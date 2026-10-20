@@ -65,3 +65,6 @@ endjinn/
 5. **Read before write.** When in doubt, the source of truth is the code:
    `tool/*/README.md` and the presets themselves describe the exact rules
    in force.
+6. Projects use TypeScript barrels. When generating code used outside of the current folder, export
+ the published functions, classes, interfaces from the "index.ts" in the folder.
+ When importing, use the highest level import possible.

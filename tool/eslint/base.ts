@@ -54,7 +54,7 @@ export default [
 		files: ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts"],
 		plugins: {  },
 		rules: {
-			"max-lines": ["error", { max: 200, skipBlankLines: true, skipComments: true, skipStrings: true }],
+			"max-lines": ["error", { max: 200, skipBlankLines: true, skipComments: true }],
 		},
 	},
 

@@ -1,4 +1,4 @@
-import base from "./base.ts";
+import base from "@endjinn/eslint/base";
 import globals from "globals";
 
 /**

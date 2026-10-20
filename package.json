@@ -1,6 +1,7 @@
 {
   "name": "@endjinn/main",
   "version": "0.1.0",
+  "private": true,
   "description": "A Typescript based ecosystem for building dynamic, remote controlled web applications.",
   "main": "index.ts",
   "scripts": {

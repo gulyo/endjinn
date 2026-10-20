@@ -20,6 +20,7 @@
     "types": [],
     "skipLibCheck": true,
     "declaration": false,
-    "sourceMap": true
-  }
+    "sourceMap": true,
+		"allowImportingTsExtensions": false
+	}
 }

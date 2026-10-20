@@ -1,4 +1,4 @@
-import base from "./base.ts";
+import base from "@endjinn/eslint/base";
 import globals from "globals";
 import react from "eslint-plugin-react";
 import reactHooks from "eslint-plugin-react-hooks";

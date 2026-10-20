@@ -22,6 +22,9 @@ catalog:
   "@angular-eslint/eslint-plugin-template": ^22.6.0
   "@angular-eslint/template-parser": ^22.6.0
 
+  typescript: ^7.0.2
+  vite: ^8.3.4
+
 # Named catalogs: "typescript-classic" (reference: "catalog:typescript-classic")
 # gives the lint toolchain the classic TypeScript 6 API, because
 # typescript-eslint (and friends) cannot run on the TypeScript 7 native
