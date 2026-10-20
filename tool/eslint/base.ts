@@ -1,0 +1,63 @@
+import js from "@eslint/js";
+import tseslint from "typescript-eslint";
+import eslintConfigPrettier from "eslint-config-prettier/flat";
+import prettier from "eslint-plugin-prettier";
+import prettierOptions from "@endjinn/prettier";
+
+
+/**
+ * Shared base ESLint configuration for the Endjinn monorepo.
+ *
+ * - strict, type-checked TypeScript (mirrors the strictness of `@endjinn/typescript`)
+ * - Prettier runs as a lint rule (`prettier/prettier`) with the shared
+ *   `@endjinn/prettier` config, so lint and format stay synchronized
+ * - `eslint-config-prettier` turns off every rule that would conflict with it
+ * - house rule: TypeScript files stay under 200 lines of code, excluding
+ *   imports and comments
+ */
+export default [
+	{
+		name: "endjinn/ignores",
+		ignores: ["**/node_modules/**", "**/dist/**", "**/build/**", "**/coverage/**", "**/.turbo/**"],
+	},
+
+	js.configs.recommended,
+
+	...tseslint.configs.strictTypeChecked,
+
+	{
+		name: "endjinn/parser-options",
+		files: ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts"],
+		languageOptions: {
+			parserOptions: {
+				// Type-checked rules; run ESLint from the project root so
+				// typescript-eslint finds that project's tsconfig.json.
+				projectService: { allowDefaultProject: [] },
+			},
+		},
+	},
+
+	{
+		name: "endjinn/prettier",
+		plugins: { prettier },
+		rules: {
+			// Run Prettier with the shared options as explicit arguments, so a
+			// project-local .prettierrc can never override them. (Explicit
+			// options take precedence over resolved config; parser inference
+			// for .html/.md/… still resolves normally.)
+			"prettier/prettier": ["error", { ...prettierOptions }],
+		},
+	},
+
+	{
+		name: "endjinn/ts-file-length",
+		files: ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts"],
+		plugins: {  },
+		rules: {
+			"max-lines": ["error", { max: 200, skipBlankLines: true, skipComments: true, skipStrings: true }],
+		},
+	},
+
+	// Must come last: turns off rules that conflict with Prettier.
+	eslintConfigPrettier,
+];

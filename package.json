@@ -1,0 +1,25 @@
+{
+  "name": "@endjinn/main",
+  "version": "0.1.0",
+  "description": "A Typescript based ecosystem for building dynamic, remote controlled web applications.",
+  "main": "index.ts",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.14.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.14.0",
+  "type": "module",
+  "devDependencies": {
+    "turbo": "^2.11.9",
+    "typescript": "^7.0.2"
+  }
+}

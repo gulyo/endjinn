@@ -1,0 +1,19 @@
+{
+	"name": "@endjinn/prettier",
+	"version": "1.0.0",
+	"description": "Shared Prettier configuration for the Endjinn monorepo",
+	"main": "index.ts",
+	"exports": {
+		".": "./index.ts"
+	},
+	"scripts": {},
+	"repository": {
+		"type": "git",
+		"url": "gitea@gitea.gulyo:gulyo/endjinn.git"
+	},
+	"private": true,
+	"type": "module",
+	"dependencies": {
+		"prettier": "catalog:"
+	}
+}

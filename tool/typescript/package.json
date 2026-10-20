@@ -1,0 +1,13 @@
+{
+  "name": "@endjinn/typescript",
+  "version": "1.0.0",
+  "description": "Shared TypeScript compiler configurations for the Endjinn monorepo",
+  "main": "base.json",
+  "scripts": {
+  },
+  "repository": {
+    "type": "git",
+    "url": "gitea@gitea.gulyo:gulyo/endjinn.git"
+  },
+  "private": true
+}

@@ -1,0 +1,19 @@
+import base from "./base.ts";
+import globals from "globals";
+
+/**
+ * Node.js runtime projects (Node 24 LTS), mirroring
+ * `@endjinn/typescript/node.json`.
+ *
+ * `process`, `Buffer`, `require`, … are available globals.
+ */
+export default [
+	...base,
+	{
+		name: "endjinn/node",
+		files: ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts"],
+		languageOptions: {
+			globals: globals.node,
+		},
+	},
+];

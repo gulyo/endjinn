@@ -1,0 +1,38 @@
+{
+	"name": "@endjinn/eslint",
+	"version": "1.0.0",
+	"description": "Shared ESLint configurations for the Endjinn monorepo",
+	"main": "base.ts",
+	"type": "module",
+	"private": true,
+	"repository": {
+		"type": "git",
+		"url": "gitea@gitea.gulyo:gulyo/endjinn.git"
+	},
+	"exports": {
+		".": "./base.ts",
+		"./base": "./base.ts",
+		"./node": "./node.ts",
+		"./library": "./library.ts",
+		"./react": "./react.ts",
+		"./angular": "./angular.ts"
+	},
+	"dependencies": {
+		"@angular-eslint/eslint-plugin": "catalog:",
+		"@angular-eslint/eslint-plugin-template": "catalog:",
+		"@angular-eslint/template-parser": "catalog:",
+		"@endjinn/prettier": "workspace:*",
+		"@eslint/js": "catalog:",
+		"eslint": "catalog:",
+		"eslint-config-prettier": "catalog:",
+		"eslint-plugin-prettier": "catalog:",
+		"eslint-plugin-react": "catalog:",
+		"eslint-plugin-react-hooks": "catalog:",
+		"eslint-plugin-react-refresh": "catalog:",
+		"globals": "catalog:",
+		"jiti": "catalog:",
+		"prettier": "catalog:",
+		"typescript": "catalog:typescript-classic",
+		"typescript-eslint": "catalog:"
+	}
+}

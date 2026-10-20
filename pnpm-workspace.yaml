@@ -1,0 +1,44 @@
+packages:
+  - "app/*"
+  - "lib/*"
+  - "tool/*"
+  - "example/*"
+  - "test/*"
+
+# All versions in the monorepo come from the "catalog:" set below.
+catalog:
+  prettier: ^3.9.10
+  eslint: ^10.13.0
+  "@eslint/js": ^10.0.1
+  typescript-eslint: ^8.72.0
+  eslint-config-prettier: ^10.1.8
+  eslint-plugin-prettier: ^5.5.7
+  eslint-plugin-react: ^7.37.5
+  eslint-plugin-react-hooks: ^7.1.1
+  eslint-plugin-react-refresh: ^0.5.7
+  globals: ^17.13.0
+  jiti: ^2.7.0
+  "@angular-eslint/eslint-plugin": ^22.6.0
+  "@angular-eslint/eslint-plugin-template": ^22.6.0
+  "@angular-eslint/template-parser": ^22.6.0
+
+# Named catalogs: "typescript-classic" (reference: "catalog:typescript-classic")
+# gives the lint toolchain the classic TypeScript 6 API, because
+# typescript-eslint (and friends) cannot run on the TypeScript 7 native
+# compiler. The repo's tsc keeps using TypeScript 7.
+catalogs:
+  typescript-classic:
+    typescript: ^6.0.3
+
+minimumReleaseAgeExclude:
+  - "@typescript-eslint/eslint-plugin@8.72.0"
+  - "@typescript-eslint/parser@8.72.0"
+  - "@typescript-eslint/project-service@8.72.0"
+  - "@typescript-eslint/scope-manager@8.72.0"
+  - "@typescript-eslint/tsconfig-utils@8.72.0"
+  - "@typescript-eslint/type-utils@8.72.0"
+  - "@typescript-eslint/types@8.72.0"
+  - "@typescript-eslint/typescript-estree@8.72.0"
+  - "@typescript-eslint/utils@8.72.0"
+  - "@typescript-eslint/visitor-keys@8.72.0"
+  - typescript-eslint@8.72.0

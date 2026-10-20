@@ -1,0 +1,67 @@
+# .ai — Global settings for AI agents and developers
+
+Global context and non-negotiable rules for the Endjinn monorepo.
+**Always** follow these in every change, without exception.
+
+## Project structure
+
+```
+endjinn/
+├── app/                  # Applications (built, not published)
+│   ├── */                # Node.js services (tool/eslint: node, typescript: node)
+│   ├── */                # React + Vite frontends (tool/eslint: react)
+│   └── */                # Angular frontends (tool/eslint: angular)
+├── lib/                  # Reusable TypeScript libraries (ESM + .d.ts)
+│   └── */                # dual Node/browser (tool/eslint: library)
+├── tool/                 # Shared tooling packages (single source of truth)
+│   ├── eslint/           # @endjinn/eslint     — shared ESLint flat configs (TS)
+│   ├── prettier/         # @endjinn/prettier   — shared Prettier config (TS)
+│   └── typescript/       # @endjinn/typescript — shared tsconfig presets (JSON)
+├── example/              # Example projects for the ecosystem
+├── test/                 # Throwaway/test projects (no publishing, no catalog pins)
+├── pnpm-workspace.yaml   # workspaces + version catalogs (package versions live HERE)
+├── turbo.json            # Turborepo pipelines
+├── .editorconfig         # editor rules, synchronized with @endjinn/prettier
+├── .ai                   # this file
+└── package.json          # @endjinn/main (root, private)
+```
+
+## Global settings
+
+- **Package manager**: pnpm 12; add dependencies with `catalog:` versions.
+  New shared versions go into `catalog:` / `catalogs:` in
+  `pnpm-workspace.yaml`, never as ad-hoc ranges in package manifests.
+- **Runtime**: Node 24 LTS. `tsc` runs on TypeScript 7 (native compiler);
+  the lint toolchain uses classic TS 6 (`catalogs.typescript-classic`).
+- **Style** (all three stay synchronized):
+  `@endjinn/prettier` (index.ts) ≡ `@endjinn/eslint` (prettier/prettier
+  rule) ≡ root `.editorconfig`:
+  tabs (width 2), double quotes, 120 columns, LF, trailing commas,
+  final newline.
+- **TypeScript files**: max **200 lines of code** per file (imports and
+  comments excluded — enforced by the `endjinn/ts-file-length` rule).
+- **Typed configs**: shared tooling configs are TypeScript
+  (`tool/eslint/*.ts`, `tool/prettier/index.ts`).
+
+## Rules
+
+1. **Always satisfy ESLint.** Code is not done until it passes
+   `pnpm exec eslint --fix .` (each project's eslint.config.ts, built on
+   `@endjinn/eslint`) with **zero errors**. Never silence, disable, or
+   downgrade rules to make them pass — fix the code. `eslint-disable`
+   comments are only acceptable with a justification comment explaining why
+   the rule is wrong for that line, and require review.
+2. **Respect the shared tooling.** Do not create local `.prettierrc*`,
+   `eslintrc*`, or per-project tsconfig presets when
+   `@endjinn/prettier` / `@endjinn/eslint` / `@endjinn/typescript` already
+   provide one. Projects extend the shared presets and add project-specific
+   overrides next to them.
+3. **Keep the trio in sync.** When the style changes, update
+   `tool/prettier/index.ts`, the `prettier/prettier` rule in
+   `tool/eslint/base.ts`, and the root `.editorconfig` together.
+4. **Version governance.** One version per package across the monorepo via
+   the pnpm catalogs. Do not add a dependency unless a catalog entry
+   exists or is added to `pnpm-workspace.yaml` in the same change.
+5. **Read before write.** When in doubt, the source of truth is the code:
+   `tool/*/README.md` and the presets themselves describe the exact rules
+   in force.
