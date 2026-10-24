@@ -6,7 +6,9 @@
 	"exports": {
 		".": "./index.ts"
 	},
-	"scripts": {},
+	"scripts": {
+		"lint": "exit 0;"
+	},
 	"repository": {
 		"type": "git",
 		"url": "gitea@gitea.gulyo:gulyo/endjinn.git"

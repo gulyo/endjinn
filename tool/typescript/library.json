@@ -6,6 +6,7 @@
 		"moduleResolution": "bundler",
 		"lib": [
 			"es2022",
+			"ESNext.Disposable",
 			"dom"
 		],
 		"declaration": true,

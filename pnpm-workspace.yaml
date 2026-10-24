@@ -18,10 +18,11 @@ catalog:
   eslint-plugin-react-refresh: ^0.5.7
   globals: ^17.13.0
   jiti: ^2.7.0
+  lefthook: ^2.2.2
   "@angular-eslint/eslint-plugin": ^22.6.0
   "@angular-eslint/eslint-plugin-template": ^22.6.0
   "@angular-eslint/template-parser": ^22.6.0
-
+  tsx: ^4.23.15
   typescript: ^7.0.2
   vite: ^8.3.4
 
@@ -48,3 +49,5 @@ minimumReleaseAgeExclude:
 
 allowBuilds:
   '@pnpm/exe': true
+  esbuild: true
+  lefthook: true

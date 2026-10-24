@@ -50,11 +50,64 @@ export default [
 	},
 
 	{
-		name: "endjinn/ts-file-length",
+		name: "endjinn/project-specific-rules",
 		files: ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts"],
-		plugins: {  },
+		plugins: {},
 		rules: {
 			"max-lines": ["error", { max: 200, skipBlankLines: true, skipComments: true }],
+			"@typescript-eslint/naming-convention": [
+				"error",
+
+				{
+					selector: "memberLike",
+					modifiers: ["public"],
+					format: ["camelCase"],
+				},
+				{
+					selector: "memberLike",
+					modifiers: ["protected"],
+					format: ["camelCase"],
+				},
+				{
+					selector: "memberLike",
+					modifiers: ["private"],
+					format: ["camelCase"],
+				},
+				{
+					selector: "memberLike",
+					modifiers: ["#private"],
+					format: ["camelCase"],
+				},
+
+				{
+					selector: "memberLike",
+					modifiers: ["static"],
+					format: ["UPPER_CASE"],
+				},
+
+				{
+					selector: "typeLike",
+					format: ["PascalCase"],
+				},
+
+				{
+					selector: ["function", "parameter"],
+					format: ["camelCase"],
+				},
+
+				{
+					selector: ["variable"],
+					format: ["camelCase", "UPPER_CASE"],
+				},
+			],
+			"@typescript-eslint/no-unused-vars": [
+				"error",
+				{
+					argsIgnorePattern: "^_",
+					varsIgnorePattern: "^_",
+					caughtErrorsIgnorePattern: "^_",
+				},
+			],
 		},
 	},
 

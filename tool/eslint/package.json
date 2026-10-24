@@ -9,6 +9,9 @@
 		"type": "git",
 		"url": "gitea@gitea.gulyo:gulyo/endjinn.git"
 	},
+	"scripts": {
+		"lint": "exit 0;"
+	},
 	"exports": {
 		".": "./base.ts",
 		"./base": "./base.ts",
