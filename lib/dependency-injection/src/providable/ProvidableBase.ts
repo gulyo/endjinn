@@ -1,6 +1,16 @@
-import type { Providable, PUid } from "@endjinn/interface";
+import type { Providable, ProvidableDto, PUid } from "@endjinn/interface";
+import { generatePUid } from "../tool";
 
 export abstract class ProvidableBase implements Providable {
-	abstract readonly pUid: PUid;
-	abstract [Symbol.dispose](): void;
+	protected _pUid: PUid;
+
+	protected constructor({ pUid }: ProvidableDto) {
+		this._pUid = pUid ?? generatePUid();
+	}
+
+	public get pUid(): PUid {
+		return this._pUid;
+	}
+
+	public [Symbol.dispose](): void {}
 }

@@ -1,4 +1,11 @@
 export type { Disposable } from "./Disposable";
+export type { InstanceGenerator } from "./InstanceGenerator";
 export type { Providable } from "./Providable";
+export type { ProvidableDto } from "./ProvidableDto";
 export type { Provider } from "./Provider";
+export type { ProviderAddress } from "./ProviderAddress";
+export type { ProviderDto } from "./ProviderDto";
+export type { ProviderKey } from "./ProviderKey";
+export type { ProviderProvideArg } from "./ProviderProvideArg";
+export type { ProviderRegisterArg } from "./ProviderRegisterArg";
 export type { PUid } from "./PUid";

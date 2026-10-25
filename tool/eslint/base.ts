@@ -3,6 +3,7 @@ import tseslint from "typescript-eslint";
 import eslintConfigPrettier from "eslint-config-prettier/flat";
 import prettier from "eslint-plugin-prettier";
 import prettierOptions from "@endjinn/prettier";
+import perfectionist from "eslint-plugin-perfectionist";
 
 
 /**
@@ -62,27 +63,32 @@ export default [
 					selector: "memberLike",
 					modifiers: ["public"],
 					format: ["camelCase"],
+					leadingUnderscore: "allow",
 				},
 				{
 					selector: "memberLike",
 					modifiers: ["protected"],
 					format: ["camelCase"],
+					leadingUnderscore: "allow",
 				},
 				{
 					selector: "memberLike",
 					modifiers: ["private"],
 					format: ["camelCase"],
+					leadingUnderscore: "allow",
 				},
 				{
 					selector: "memberLike",
 					modifiers: ["#private"],
 					format: ["camelCase"],
+					leadingUnderscore: "allow",
 				},
 
 				{
 					selector: "memberLike",
 					modifiers: ["static"],
 					format: ["UPPER_CASE"],
+					leadingUnderscore: "allow",
 				},
 
 				{
@@ -93,11 +99,13 @@ export default [
 				{
 					selector: ["function", "parameter"],
 					format: ["camelCase"],
+					leadingUnderscore: "allow",
 				},
 
 				{
 					selector: ["variable"],
 					format: ["camelCase", "UPPER_CASE"],
+					leadingUnderscore: "allow",
 				},
 			],
 			"@typescript-eslint/no-unused-vars": [
@@ -106,6 +114,56 @@ export default [
 					argsIgnorePattern: "^_",
 					varsIgnorePattern: "^_",
 					caughtErrorsIgnorePattern: "^_",
+				},
+			],
+		},
+	},
+	{
+		name: "@endjinn/perfectionist",
+		plugins: {
+			perfectionist,
+		},
+		rules: {
+			"perfectionist/sort-classes": [
+				"error",
+				{
+					type: "alphabetical",
+					order: "asc",
+					groups: [
+						"static-property",
+						"property",
+						"constructor",
+						"method",
+						"private-method",
+					],
+				},
+			],
+			"perfectionist/sort-exports": [
+				"error",
+				{
+					type: "alphabetical",
+					order: "asc",
+				},
+			],
+			"perfectionist/sort-named-exports": [
+				"error",
+				{
+					type: "alphabetical",
+					order: "asc",
+				},
+			],
+			"perfectionist/sort-modules": [
+				"error",
+				{
+					type: "alphabetical",
+					order: "asc",
+				},
+			],
+			"perfectionist/sort-interfaces": [
+				"error",
+				{
+					type: "alphabetical",
+					order: "asc",
 				},
 			],
 		},
