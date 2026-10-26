@@ -1,7 +1,9 @@
-import type { Providable, ProvidableDto, PUid } from "@endjinn/interface";
-import { generatePUid } from "../tool";
+import type { DataTransferObject, Providable, ProvidableDto, PUid, Serializable } from "@endjinn/interface";
+import { generatePUid } from "@endjinn/util";
 
-export abstract class ProvidableBase implements Providable {
+export abstract class ProvidableBase<TDto extends DataTransferObject = DataTransferObject>
+	implements Providable, Serializable<TDto>
+{
 	protected _pUid: PUid;
 
 	protected constructor({ pUid }: ProvidableDto) {
@@ -12,5 +14,15 @@ export abstract class ProvidableBase implements Providable {
 		return this._pUid;
 	}
 
+	public serialize(): TDto {
+		return {
+			pUid: this.pUid,
+		} as TDto;
+	}
+
 	public [Symbol.dispose](): void {}
+
+	public toString(): string {
+		return JSON.stringify(this.serialize());
+	}
 }

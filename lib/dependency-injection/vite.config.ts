@@ -9,7 +9,7 @@ export default defineConfig({
 		},
 		rollupOptions: {
 			// Keep runtime dependencies external — only dependency-injection code is bundled.
-			external: (id) => id === "@endjinn/interface" || id === "@endjinn/dependency-injection",
+			external: (id) => id === "@endjinn/interface" || id === "@endjinn/dependency-injection" || id === "@endjinn/util",
 		},
 		sourcemap: true,
 	},

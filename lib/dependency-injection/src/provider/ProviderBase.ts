@@ -1,4 +1,5 @@
 import type {
+	DataTransferObject,
 	InstanceGenerator,
 	Providable,
 	Provider,
@@ -8,12 +9,16 @@ import type {
 	ProviderProvideArg,
 	ProviderRegisterArg,
 } from "@endjinn/interface";
+import { generatePUid } from "@endjinn/util";
 import { ProvidableBase } from "../providable";
-import { generatePUid } from "../tool";
 import { ProviderDuplicateInstanceGeneratorError, ProviderMissingInstanceGeneratorError } from "../error";
 
-export abstract class ProviderBase<TItem extends Providable, TConstructorArgs extends object | undefined = undefined>
-	extends ProvidableBase
+export abstract class ProviderBase<
+	TItem extends Providable,
+	TConstructorArgs extends object | undefined = undefined,
+	TDto extends DataTransferObject = DataTransferObject,
+>
+	extends ProvidableBase<TDto>
 	implements Provider<TItem, TConstructorArgs>
 {
 	protected readonly _defaultDomain: ProviderKey;

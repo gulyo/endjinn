@@ -20,4 +20,3 @@
 export * from "./error";
 export * from "./providable";
 export * from "./provider";
-export * from "./tool";

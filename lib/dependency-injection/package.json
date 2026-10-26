@@ -28,7 +28,8 @@
 	},
 	"private": false,
 	"dependencies": {
-		"@endjinn/interface": "workspace:*"
+		"@endjinn/interface": "workspace:*",
+		"@endjinn/util": "workspace:*"
 	},
 	"devDependencies": {
 		"@endjinn/eslint": "workspace:*",
