@@ -276,6 +276,9 @@ importers:
 
   lib/engine:
     dependencies:
+      '@endjinn/dependency-injection':
+        specifier: workspace:*
+        version: link:../dependency-injection
       '@endjinn/interface':
         specifier: workspace:*
         version: link:../interface
