@@ -209,6 +209,9 @@ catalogs:
     prettier:
       specifier: ^3.9.10
       version: 3.9.10
+    rxjs:
+      specifier: ^7.8.2
+      version: 7.8.2
     tsx:
       specifier: ^4.23.15
       version: 4.23.15
@@ -242,6 +245,43 @@ importers:
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
+
+  lib/communication-rxjs:
+    dependencies:
+      '@endjinn/dependency-injection':
+        specifier: workspace:*
+        version: link:../dependency-injection
+      '@endjinn/interface':
+        specifier: workspace:*
+        version: link:../interface
+      '@endjinn/util':
+        specifier: workspace:*
+        version: link:../util
+    devDependencies:
+      '@endjinn/eslint':
+        specifier: workspace:*
+        version: link:../../tool/eslint
+      '@endjinn/prettier':
+        specifier: workspace:*
+        version: link:../../tool/prettier
+      '@endjinn/typescript':
+        specifier: workspace:*
+        version: link:../../tool/typescript
+      eslint:
+        specifier: 'catalog:'
+        version: 10.13.0(jiti@2.7.0)
+      prettier:
+        specifier: 'catalog:'
+        version: 3.9.10
+      rxjs:
+        specifier: 'catalog:'
+        version: 7.8.2
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vite:
+        specifier: 'catalog:'
+        version: 8.3.4(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)
 
   lib/dependency-injection:
     dependencies:
@@ -1967,6 +2007,9 @@ packages:
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
 
+  rxjs@7.8.2:
+    resolution: {integrity: sha512-dhKf903U/PQZY6boNNtAGdWbG85WAbjT/1xYoZIC7FAY0yWapOBQVsVrDl58W86//e1VpMNBtRV4MaXfdMySFA==}
+
   safe-array-concat@1.1.4:
     resolution: {integrity: sha512-wtZlHyOje6OZTGqAoaDKxFkgRtkF9CnHAVnCHKfuj200wAgL+bSJhdsCD2l0Qx/2ekEXjPWcyKkfGb5CPboslg==}
     engines: {node: '>=0.4'}
@@ -2068,6 +2111,9 @@ packages:
     engines: {node: '>=18.12'}
     peerDependencies:
       typescript: '>=4.8.4'
+
+  tslib@2.9.1:
+    resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
 
   tsx@4.23.15:
     resolution: {integrity: sha512-Yiex1Ovn8z2xPpOWckIiysV1SSyRMY9BkLF++q0yKiDxCqRhosKfMg3janKkiLBwZ5c/YryloKwGZcrEmtwxKw==}
@@ -3782,6 +3828,10 @@ snapshots:
       '@rolldown/binding-win32-arm64-msvc': 1.2.14
       '@rolldown/binding-win32-x64-msvc': 1.2.14
 
+  rxjs@7.8.2:
+    dependencies:
+      tslib: 2.9.1
+
   safe-array-concat@1.1.4:
     dependencies:
       call-bind: 1.0.9
@@ -3928,6 +3978,8 @@ snapshots:
   ts-api-utils@2.5.0(typescript@6.0.3):
     dependencies:
       typescript: 6.0.3
+
+  tslib@2.9.1: {}
 
   tsx@4.23.15:
     dependencies:

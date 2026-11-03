@@ -1,6 +1,9 @@
 /**
- * An "unsubscribe" function returned by the `subscribe` function of a Source
+ * A Subscription object for a Source
  */
 export interface SourceSubscription {
-	(): void;
+	/**
+	 * The unsubscribe function that ends the subscription
+	 */
+	unsubscribe(): void;
 }
