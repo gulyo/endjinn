@@ -209,6 +209,9 @@ catalogs:
     prettier:
       specifier: ^3.9.10
       version: 3.9.10
+    redux:
+      specifier: ^5.0.1
+      version: 5.0.1
     rxjs:
       specifier: ^7.8.2
       version: 7.8.2
@@ -362,6 +365,43 @@ importers:
       prettier:
         specifier: 'catalog:'
         version: 3.9.10
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vite:
+        specifier: 'catalog:'
+        version: 8.3.4(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)
+
+  lib/state-redux:
+    dependencies:
+      '@endjinn/dependency-injection':
+        specifier: workspace:*
+        version: link:../dependency-injection
+      '@endjinn/interface':
+        specifier: workspace:*
+        version: link:../interface
+      '@endjinn/util':
+        specifier: workspace:*
+        version: link:../util
+    devDependencies:
+      '@endjinn/eslint':
+        specifier: workspace:*
+        version: link:../../tool/eslint
+      '@endjinn/prettier':
+        specifier: workspace:*
+        version: link:../../tool/prettier
+      '@endjinn/typescript':
+        specifier: workspace:*
+        version: link:../../tool/typescript
+      eslint:
+        specifier: 'catalog:'
+        version: 10.13.0(jiti@2.7.0)
+      prettier:
+        specifier: 'catalog:'
+        version: 3.9.10
+      redux:
+        specifier: 'catalog:'
+        version: 5.0.1
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
@@ -1988,6 +2028,9 @@ packages:
 
   react-is@16.13.1:
     resolution: {integrity: sha512-24e6ynE2H+OKt4kqsOvNd8kBpV65zoxbA4BVsEOB3ARVWQki/DHzaUoC5KuON/BiccDaCCTZBuOcfZs70kR8bQ==}
+
+  redux@5.0.1:
+    resolution: {integrity: sha512-M9/ELqF6fy8FwmkpnF0S3YKOqMyoWJ4+CS5Efg2ct3oY9daQvd/Pc71FpGZsVsbl3Cpb+IIcjBDUnnyBdQbq4w==}
 
   reflect.getprototypeof@1.0.10:
     resolution: {integrity: sha512-00o4I+DVrefhv+nX0ulyi3biSHCPDe+yLv5o/p6d/UVlirijB8E16FtfwSAi4g3tcqrQ4lRAqQSoFEZJehYEcw==}
@@ -3777,6 +3820,8 @@ snapshots:
       hookified: 2.2.0
 
   react-is@16.13.1: {}
+
+  redux@5.0.1: {}
 
   reflect.getprototypeof@1.0.10:
     dependencies:

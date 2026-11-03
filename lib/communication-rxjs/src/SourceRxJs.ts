@@ -24,4 +24,9 @@ export class SourceRxJs<TItem extends DataTransferObject = DataTransferObject>
 	subscribe(observer: Listener<TItem>): SourceSubscription {
 		return this.#observable.subscribe(observer);
 	}
+
+	public override [Symbol.dispose]() {
+		this.#unsubscribe.next();
+		super[Symbol.dispose]();
+	}
 }
