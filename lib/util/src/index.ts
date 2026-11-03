@@ -18,5 +18,4 @@
  */
 
 export * from "./constant";
-export * from "./enumerable";
 export * from "./tool";

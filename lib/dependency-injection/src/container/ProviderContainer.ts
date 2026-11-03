@@ -1,7 +1,6 @@
-import { ProviderName } from "@endjinn/util";
 import { ReadOnlyObjectError } from "../error";
-import type { AllProviders } from "./AllProviders";
 import { getProviders } from "./getProviders";
+import { type AllProviders, ProviderName } from "@endjinn/interface";
 
 /**
  * A container that makes accessing Providers more convenient.

@@ -1,12 +1,9 @@
-import type { Serializable } from "../communication";
+import type { Module } from "./Module";
+import type { Manager, Named } from "../structure";
 
-export interface Bucket<TContent extends object> extends Serializable<TContent> {
+export interface Bucket extends Manager<Module<never>>, Named {
 	/**
 	 * Human-readable unique identifier.
 	 */
-	readonly id: string;
-	/**
-	 * Map of `Module.id` -> `Module.pUid` of Modules associated with this Bucket.
-	 */
-	readonly moduleIdContainer: Record<string, string>;
+	readonly name: string;
 }

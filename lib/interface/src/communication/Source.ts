@@ -1,9 +1,12 @@
-import type { Providable } from "../injection";
-import type { SourceSubscription } from "./SourceSubsription";
-import type { Listener } from "./Listener";
+import type { Observable } from "./Observable";
 
-export interface Source<TPayload = void> extends Providable {
+/**
+ * Observable source of information
+ */
+export interface Source<TPayload = void> extends Observable {
+	/**
+	 * Feed next value to the event.
+	 * @param payload
+	 */
 	next(payload?: TPayload): void;
-
-	subscribe(observer: Listener<TPayload>): SourceSubscription;
 }

@@ -22,5 +22,17 @@
 		"declaration": false,
 		"sourceMap": true,
 		"allowImportingTsExtensions": false
-	}
+	},
+	"include": [
+		"src/**/*.ts",
+		"src/**/*.tsx"
+	],
+	"exclude": [
+		"node_modules",
+		"dist",
+		"build",
+		".turbo",
+		"coverage",
+		"generated"
+	]
 }

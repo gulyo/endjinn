@@ -1,7 +1,6 @@
-import type { AllProviders } from "./AllProviders";
-import { DEFAULT_DOMAIN, DEFAULT_KEY, generatePUid, ProviderName } from "@endjinn/util";
+import { DEFAULT_DOMAIN, DEFAULT_KEY, generatePUid } from "@endjinn/util";
 import { ProviderEngine } from "../provider/ProviderEngine";
-import type { ProviderDto } from "@endjinn/interface";
+import { type AllProviders, type ProviderDto, ProviderName } from "@endjinn/interface";
 
 const DEFAULT_DTO: ProviderDto = { defaultKey: DEFAULT_KEY, defaultDomain: DEFAULT_DOMAIN };
 
