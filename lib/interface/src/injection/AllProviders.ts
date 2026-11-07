@@ -5,7 +5,7 @@ import { ProviderName } from "../enumerable";
  * This type ensures the actual class contains all required providers
  */
 export interface AllProviders extends AllProvidersInner {
-	readonly [ProviderName.BLOCK]: Provider<Providable>;
+	// readonly [ProviderName.BLOCK]: Registry<Block>;
 	readonly [ProviderName.BUCKET]: Provider<Providable>;
 	readonly [ProviderName.ENGINE]: Provider<Providable>;
 	readonly [ProviderName.LAYOUT]: Provider<Providable>;

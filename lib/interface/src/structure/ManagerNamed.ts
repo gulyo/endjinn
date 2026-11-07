@@ -1,10 +1,6 @@
 import type { Providable } from "../injection";
-import type { DataTransferObject } from "../communication";
 import type { Manager } from "./Manager";
 
-export interface ManagerNamed<
-	TItem extends Providable = Providable,
-	TDto extends DataTransferObject = DataTransferObject,
-> extends Manager<TItem, TDto> {
+export interface ManagerNamed<TItem extends Providable = Providable> extends Manager<TItem> {
 	getByName(name: string): TItem;
 }

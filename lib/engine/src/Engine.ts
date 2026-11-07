@@ -1,3 +1,3 @@
-import { ProvidableBase } from "@endjinn/dependency-injection";
+import { extenderProvidable } from "@endjinn/dependency-injection";
 
-export class Engine extends ProvidableBase {}
+export class Engine extends extenderProvidable(Object) {}

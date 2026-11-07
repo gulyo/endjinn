@@ -13,5 +13,5 @@ export interface SystemArgs {
 	/**
 	 *
 	 */
-	providerContainer: AllProviders;
+	providerContainer?: AllProviders;
 }

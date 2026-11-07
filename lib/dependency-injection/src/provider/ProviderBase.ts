@@ -10,29 +10,24 @@ import type {
 	ProviderRegisterArg,
 } from "@endjinn/interface";
 import { generatePUid } from "@endjinn/util";
-import { ProvidableBase } from "../providable";
+import { extenderProvidable } from "../providable";
 import { ProviderDuplicateInstanceGeneratorError, ProviderMissingInstanceGeneratorError } from "../error";
 
-export abstract class ProviderBase<
-	TItem extends Providable,
-	TConstructorArgs extends object | undefined = undefined,
-	TDto extends DataTransferObject = DataTransferObject,
->
-	extends ProvidableBase<TDto>
-	implements Provider<TItem, TConstructorArgs>
+export abstract class ProviderBase<TItem extends Providable, TDto extends DataTransferObject = DataTransferObject>
+	extends extenderProvidable(Object)
+	implements Provider<TItem, TDto>
 {
 	protected readonly _defaultDomain: ProviderKey;
 	protected readonly _defaultKey: ProviderKey;
-
 	protected readonly domainContainer: Record<
 		ProviderKey,
-		Record<ProviderKey, InstanceGenerator<TItem, TConstructorArgs> | undefined> | undefined
+		Record<ProviderKey, InstanceGenerator | undefined> | undefined
 	> = {};
 
-	protected constructor(args: ProviderDto) {
-		super(args);
-		this._defaultKey = args.defaultKey ?? generatePUid();
-		this._defaultDomain = args.defaultDomain ?? generatePUid();
+	protected constructor(dto: ProviderDto) {
+		super(dto);
+		this._defaultKey = dto.defaultKey ?? generatePUid();
+		this._defaultDomain = dto.defaultDomain ?? generatePUid();
 	}
 
 	protected getAddress({ domain, key }: ProviderAddress) {
@@ -43,15 +38,17 @@ export abstract class ProviderBase<
 		};
 	}
 
-	public provide({ args, ...rest }: ProviderProvideArg<TConstructorArgs>): TItem {
+	public provide({ dto, ...rest }: ProviderProvideArg<TDto>): TItem {
 		const { generatorContainer, key } = this.getAddress(rest);
 		if (!generatorContainer[key]) {
 			throw new ProviderMissingInstanceGeneratorError();
 		}
-		return generatorContainer[key](args);
+		const item = generatorContainer[key](dto) as TItem;
+		item.sysArgs = this.sysArgs;
+		return item;
 	}
 
-	public register({ generatorFn, ...rest }: ProviderRegisterArg<TItem, TConstructorArgs>): void {
+	public register({ generatorFn, ...rest }: ProviderRegisterArg): void {
 		const { generatorContainer, key } = this.getAddress(rest);
 		if (generatorContainer[key]) {
 			throw new ProviderDuplicateInstanceGeneratorError();

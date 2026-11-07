@@ -4,10 +4,10 @@ import type { DataTransferObject } from "./DataTransferObject";
 /**
  * Observable source of information
  */
-export interface Source<TPayload extends DataTransferObject = DataTransferObject> extends Observable<TPayload> {
+export interface Source extends Observable {
 	/**
 	 * Feed next value to the event.
 	 * @param payload
 	 */
-	next(payload: TPayload): void;
+	next(payload: DataTransferObject): void;
 }

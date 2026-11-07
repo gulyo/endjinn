@@ -1,8 +1,7 @@
 import type { Module } from "./Module";
-import type { Manager, ManagerDto, Named } from "../structure";
-import type { ModuleDto } from "./ModuleDto";
+import type { Manager, Named } from "../structure";
 
-export interface Bucket extends Manager<Module<never>, ManagerDto<ModuleDto>>, Named {
+export interface Bucket extends Manager<Module>, Named {
 	/**
 	 * Human-readable unique identifier.
 	 */

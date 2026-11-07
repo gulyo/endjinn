@@ -1,1 +1,1 @@
-export { ProvidableBase } from "./ProvidableBase";
+export { extenderProvidable } from "./extenderProvidable";

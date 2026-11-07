@@ -17,6 +17,8 @@
  *   declarations are emitted by the repo's TypeScript 7.
  */
 
+export * from "./container";
 export * from "./error";
+export * from "./manager";
 export * from "./providable";
 export * from "./provider";
