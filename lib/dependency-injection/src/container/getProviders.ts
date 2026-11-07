@@ -10,7 +10,6 @@ export const getProviders: () => AllProviders = () =>
 		[ProviderName.BUCKET]: new ProviderEngine({ ...DEFAULT_DTO, pUid: generatePUid() }),
 		[ProviderName.ENGINE]: new ProviderEngine({ ...DEFAULT_DTO, pUid: generatePUid() }),
 		[ProviderName.LAYOUT]: new ProviderEngine({ ...DEFAULT_DTO, pUid: generatePUid() }),
-		[ProviderName.MANAGER_BLOCK]: new ProviderEngine({ ...DEFAULT_DTO, pUid: generatePUid() }),
-		[ProviderName.MANAGER_LAYOUT]: new ProviderEngine({ ...DEFAULT_DTO, pUid: generatePUid() }),
+		[ProviderName.MODULE]: new ProviderEngine({ ...DEFAULT_DTO, pUid: generatePUid() }),
 		[ProviderName.SOURCE]: new ProviderEngine({ ...DEFAULT_DTO, pUid: generatePUid() }),
 	});

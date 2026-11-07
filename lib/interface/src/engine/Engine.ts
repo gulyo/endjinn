@@ -1,3 +1,7 @@
-import type { Providable } from "../injection";
+import { DTO_TYPE } from "../branding";
+import type { EngineDto } from "./EngineDto";
+import type { Layout } from "./Layout";
 
-export type Engine = Providable;
+export interface Engine extends Layout {
+	readonly [DTO_TYPE]: EngineDto;
+}

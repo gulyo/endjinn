@@ -17,6 +17,5 @@
  */
 
 export * from "./block";
-export { Engine } from "./Engine";
+export { EngineDefault } from "./EngineDefault";
 export * from "./layout";
-export * from "./manager";

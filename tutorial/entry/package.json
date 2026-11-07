@@ -1,0 +1,36 @@
+{
+	"name": "@tutorial/entry",
+	"version": "0.1.0",
+	"description": "Tutorial entry point for the Endjinn ecosystem",
+	"license": "MIT",
+	"type": "module",
+	"sideEffects": false,
+	"scripts": {
+		"build": "vite build",
+		"dev": "vite",
+		"check-types": "tsc -p tsconfig.json",
+		"lint": "eslint --fix ."
+	},
+	"repository": {
+		"type": "git",
+		"url": "gitea@gitea.gulyo:gulyo/endjinn.git"
+	},
+	"private": true,
+	"dependencies": {
+		"@endjinn/communication-rxjs": "workspace:*",
+		"@endjinn/dependency-injection": "workspace:*",
+		"@endjinn/engine": "workspace:*",
+		"@endjinn/interface": "workspace:*",
+		"@endjinn/state-redux": "workspace:*",
+		"@endjinn/util": "workspace:*"
+	},
+	"devDependencies": {
+		"@endjinn/eslint": "workspace:*",
+		"@endjinn/prettier": "workspace:*",
+		"@endjinn/typescript": "workspace:*",
+		"eslint": "catalog:",
+		"prettier": "catalog:",
+		"typescript": "catalog:",
+		"vite": "catalog:"
+	}
+}

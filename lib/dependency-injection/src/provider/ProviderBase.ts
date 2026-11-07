@@ -1,21 +1,21 @@
-import type {
-	DataTransferObject,
-	InstanceGenerator,
-	Providable,
-	Provider,
-	ProviderAddress,
-	ProviderDto,
-	ProviderKey,
-	ProviderProvideArg,
-	ProviderRegisterArg,
+import {
+	DTO_TYPE,
+	type InstanceGenerator,
+	type Providable,
+	type Provider,
+	type ProviderAddress,
+	type ProviderDto,
+	type ProviderKey,
+	type ProviderProvideArg,
+	type ProviderRegisterArg,
 } from "@endjinn/interface";
 import { generatePUid } from "@endjinn/util";
 import { extenderProvidable } from "../providable";
 import { ProviderDuplicateInstanceGeneratorError, ProviderMissingInstanceGeneratorError } from "../error";
 
-export abstract class ProviderBase<TItem extends Providable, TDto extends DataTransferObject = DataTransferObject>
+export abstract class ProviderBase<TItem extends Providable>
 	extends extenderProvidable(Object)
-	implements Provider<TItem, TDto>
+	implements Provider<TItem>
 {
 	protected readonly _defaultDomain: ProviderKey;
 	protected readonly _defaultKey: ProviderKey;
@@ -38,7 +38,7 @@ export abstract class ProviderBase<TItem extends Providable, TDto extends DataTr
 		};
 	}
 
-	public provide({ dto, ...rest }: ProviderProvideArg<TDto>): TItem {
+	public provide({ dto, ...rest }: ProviderProvideArg<TItem[typeof DTO_TYPE]>): TItem {
 		const { generatorContainer, key } = this.getAddress(rest);
 		if (!generatorContainer[key]) {
 			throw new ProviderMissingInstanceGeneratorError();

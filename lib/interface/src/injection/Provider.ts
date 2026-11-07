@@ -1,21 +1,18 @@
 import type { Providable } from "./Providable";
 import type { ProviderRegisterArg } from "./ProviderRegisterArg";
 import type { ProviderProvideArg } from "./ProviderProvideArg";
-import type { DataTransferObject } from "../communication";
+import { DTO_TYPE } from "../branding";
 
 /**
  * A Providable class instance factory.
  */
-export interface Provider<
-	TItem extends Providable,
-	TDto extends DataTransferObject = DataTransferObject,
-> extends Providable {
+export interface Provider<TItem extends Providable> extends Providable {
 	/**
 	 * Provides a new or the singleton instance of the Providable class associated with the `key`.
 	 * Undefined `key` will use the default key of the Provider.
 	 * @param _
 	 */
-	provide(_: ProviderProvideArg<TDto>): TItem;
+	provide(_: ProviderProvideArg<TItem[typeof DTO_TYPE]>): TItem;
 
 	/**
 	 * Registers a new Providable class instance factory.

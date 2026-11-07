@@ -3,7 +3,6 @@ export enum ProviderName {
 	BUCKET = "bucketProvider",
 	ENGINE = "engineProvider",
 	LAYOUT = "layoutProvider",
-	MANAGER_BLOCK = "managerBlockProvider",
-	MANAGER_LAYOUT = "managerLayoutProvider",
+	MODULE = "moduleProvider",
 	SOURCE = "sourceProvider",
 }

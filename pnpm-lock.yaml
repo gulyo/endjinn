@@ -499,6 +499,49 @@ importers:
 
   tool/typescript: {}
 
+  tutorial/entry:
+    dependencies:
+      '@endjinn/communication-rxjs':
+        specifier: workspace:*
+        version: link:../../lib/communication-rxjs
+      '@endjinn/dependency-injection':
+        specifier: workspace:*
+        version: link:../../lib/dependency-injection
+      '@endjinn/engine':
+        specifier: workspace:*
+        version: link:../../lib/engine
+      '@endjinn/interface':
+        specifier: workspace:*
+        version: link:../../lib/interface
+      '@endjinn/state-redux':
+        specifier: workspace:*
+        version: link:../../lib/state-redux
+      '@endjinn/util':
+        specifier: workspace:*
+        version: link:../../lib/util
+    devDependencies:
+      '@endjinn/eslint':
+        specifier: workspace:*
+        version: link:../../tool/eslint
+      '@endjinn/prettier':
+        specifier: workspace:*
+        version: link:../../tool/prettier
+      '@endjinn/typescript':
+        specifier: workspace:*
+        version: link:../../tool/typescript
+      eslint:
+        specifier: 'catalog:'
+        version: 10.13.0(jiti@2.7.0)
+      prettier:
+        specifier: 'catalog:'
+        version: 3.9.10
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vite:
+        specifier: 'catalog:'
+        version: 8.3.4(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)
+
 packages:
 
   '@angular-eslint/bundled-angular-compiler@22.6.0':

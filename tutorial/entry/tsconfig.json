@@ -1,0 +1,19 @@
+{
+	"$schema": "https://json.schemastore.org/tsconfig",
+	"extends": "@endjinn/typescript/base.json",
+	"compilerOptions": {
+		"module": "esnext",
+		"moduleResolution": "bundler",
+		"lib": [
+			"es2022",
+			"ESNext.Disposable",
+			"dom"
+		],
+		"noEmit": true
+	},
+	"include": [
+		"src/index.ts",
+		"vite.config.ts",
+		"eslint.config.ts"
+	]
+}

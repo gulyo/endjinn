@@ -2,7 +2,7 @@ packages:
   - "app/*"
   - "lib/*"
   - "tool/*"
-  - "example/*"
+  - "tutorial/*"
   - "test/*"
 
 # All versions in the monorepo come from the "catalog:" set below.
