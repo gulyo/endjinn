@@ -3,8 +3,8 @@
 > This file is the repo's agent/developer guide. It replaced the legacy
 > dot-file (`.ai`); references to `.ai` in old documents are the same file.
 
-Global context and non-negotiable rules for the Endjinn monorepo.
-**Always** follow these in every change, without exception.
+Global context and non-negotiable rules for the Endjinn monorepo. **Always** follow these in every change, without
+exception.
 
 ## Project structure
 
@@ -45,8 +45,7 @@ endjinn/
   final newline.
 - **TypeScript files**: max **200 lines of code** per file (imports and
   comments excluded — enforced by the `endjinn/ts-file-length` rule).
-- **Typed configs**: shared tooling configs are TypeScript
-  (`tool/eslint/*.ts`, `tool/prettier/index.ts`).
+- **Typed configs**: shared tooling configs are TypeScript (`tool/eslint/*.ts`, `tool/prettier/index.ts`).
 
 ## Rules
 
@@ -71,5 +70,14 @@ endjinn/
    `tool/*/README.md` and the presets themselves describe the exact rules
    in force.
 6. Projects use TypeScript barrels. When generating code used outside of the current folder, export
- the published functions, classes, interfaces from the "index.ts" in the folder.
- When importing, use the highest level import possible.
+   the published functions, classes, interfaces from the "index.ts" in the folder.
+   When importing, use the highest level import possible.
+
+### Css
+
+1. **Stylesheets instead of inline style.** ALWAYS use style sheets for style definitions! Don't add style directly to
+   HTML os TypeScript.
+2. **Use css variables from the design system.** When writing or modifying style sheet, use variables. The accessible
+   variables are defined in
+   the @lib/interface/src/design folder. If you think introducing a new variable was necessary, consult with the user.
+3. **Prefer relative units** ALWAYS use relative size and length units, like `em`, `rem`, or `vh`, `vw`.

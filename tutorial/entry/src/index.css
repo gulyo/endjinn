@@ -1,4 +1,6 @@
 :root {
 	--edj-color-sample: 200, 100%, 50%, 1;
 	color: hsla(var(--edj-color-sample));
+	--edj-font-default: normal normal 400 1rem/1 system-ui;
+	font: var(--edj-font-default);
 }
