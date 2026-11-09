@@ -1,4 +1,7 @@
-# .ai — Global settings for AI agents and developers
+# AGENTS.md — Global settings for AI agents and developers
+
+> This file is the repo's agent/developer guide. It replaced the legacy
+> dot-file (`.ai`); references to `.ai` in old documents are the same file.
 
 Global context and non-negotiable rules for the Endjinn monorepo.
 **Always** follow these in every change, without exception.
@@ -7,22 +10,24 @@ Global context and non-negotiable rules for the Endjinn monorepo.
 
 ```
 endjinn/
-├── app/                  # Applications (built, not published)
-│   ├── */                # Node.js services (tool/eslint: node, typescript: node)
-│   ├── */                # React + Vite frontends (tool/eslint: react)
-│   └── */                # Angular frontends (tool/eslint: angular)
 ├── lib/                  # Reusable TypeScript libraries (ESM + .d.ts)
 │   └── */                # dual Node/browser (tool/eslint: library)
 ├── tool/                 # Shared tooling packages (single source of truth)
 │   ├── eslint/           # @endjinn/eslint     — shared ESLint flat configs (TS)
 │   ├── prettier/         # @endjinn/prettier   — shared Prettier config (TS)
 │   └── typescript/       # @endjinn/typescript — shared tsconfig presets (JSON)
-├── example/              # Example projects for the ecosystem
+├── tutorial/             # Tutorial app projects demonstrating the ecosystem
+│   │                     # (built, not published; e.g. @tutorial/entry — Vite)
+│   ├── */                # app-type: Node.js (tool/eslint: node, typescript: node),
+│   │                     # React + Vite (tool/eslint: react), Angular (tool/eslint: angular)
+├── app/                  # Reserved for applications (built, not published) —
+│   └── */                # likely unused: endjinn is a framework solution;
+│                         # app-like projects live in tutorial/ instead
 ├── test/                 # Throwaway/test projects (no publishing, no catalog pins)
 ├── pnpm-workspace.yaml   # workspaces + version catalogs (package versions live HERE)
 ├── turbo.json            # Turborepo pipelines
 ├── .editorconfig         # editor rules, synchronized with @endjinn/prettier
-├── .ai                   # this file
+├── AGENTS.md             # this file (replaces the legacy `.ai` dot-file)
 └── package.json          # @endjinn/main (root, private)
 ```
 

@@ -1,0 +1,4 @@
+:root {
+	--edj-color-sample: 200, 100%, 50%, 1;
+	color: hsla(var(--edj-color-sample));
+}

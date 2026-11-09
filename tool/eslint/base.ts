@@ -116,6 +116,7 @@ export default [
 					caughtErrorsIgnorePattern: "^_",
 				},
 			],
+			"@typescript-eslint/prefer-literal-enum-member": "off",
 		},
 	},
 	{
