@@ -18,3 +18,4 @@
  * @packageDocumentation
  */
 export { Design } from "./Design";
+export { themeDtoConsole, themeDtoDark, themeDtoHappy, themeDtoLight } from "./theme";

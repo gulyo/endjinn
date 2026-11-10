@@ -1,0 +1,55 @@
+/*
+ * placeholder.css — CSS variables of the "light" theme (themeDtoLight).
+ *
+ * Regenerated from lib/design/src/theme/themeDtoLight.ts; keep in sync manually.
+ *
+ * Colors are hsl() parameters, use e.g.:
+ * 	color: hsla(var(--edj-color-text-primary), 1);
+ * 	background: hsl(var(--edj-color-bg-primary));
+ */
+:root {
+	--edj-color-bg-primary: 222, 22%, 96%;
+	--edj-color-bg-secondary: 0, 0%, 100%;
+	--edj-color-bg-highlight: 222, 30%, 91%;
+	--edj-color-bg-success: 145, 48%, 92%;
+	--edj-color-bg-info: 212, 45%, 92%;
+	--edj-color-bg-warning: 40, 70%, 90%;
+	--edj-color-bg-error: 0, 70%, 93%;
+
+	--edj-color-text-primary: 222, 35%, 14%;
+	--edj-color-text-secondary: 222, 14%, 40%;
+	--edj-color-text-highlight: 212, 72%, 42%;
+	--edj-color-text-comment: 222, 10%, 55%;
+	--edj-color-text-success: 145, 58%, 30%;
+	--edj-color-text-info: 212, 65%, 38%;
+	--edj-color-text-warning: 34, 72%, 32%;
+	--edj-color-text-error: 0, 62%, 44%;
+
+	--edj-duration-fancy: 1200ms;
+	--edj-duration-long: 600ms;
+	--edj-duration-medium: 300ms;
+	--edj-duration-short: 150ms;
+
+	--edj-layer-elevated: 300;
+	--edj-layer-backdrop: 100;
+	--edj-layer-popover: 200;
+	--edj-layer-toast: 400;
+
+	--edj-font-default: normal normal 400 100% 1rem/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+	--edj-font-header: normal normal 600 100% 1.25rem/1.4 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+	--edj-font-title: normal normal 700 100% 1.5rem/1.3 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+	--edj-font-subtitle: normal normal 500 100% 0.875rem/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+
+	--edj-length-x1: 0.25rem;
+	--edj-length-x2: 0.5rem;
+	--edj-length-x4: 1rem;
+	--edj-length-x8: 2rem;
+	--edj-length-x16: 4rem;
+	--edj-length-x32: 8rem;
+	--edj-length-x64: 16rem;
+	--edj-length-x128: 32rem;
+	--edj-length-x256: 64rem;
+	--edj-length-x384: 96rem;
+	--edj-length-x512: 128rem;
+	--edj-length-x768: 192rem;
+}

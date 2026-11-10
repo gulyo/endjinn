@@ -6,8 +6,9 @@ import { CSS_VARIABLE_PREFIX } from "./cssVariablePrefix";
  * This project prefers hsla function parameters as color variables.
  * Example for variable definition and usage:
  * ```css
- * 	--edj-color-sample: 200, 100%, 50%, 1;
- * 	color: hsla(var(--edj-color-sample));
+ * 	--edj-color-sample: 200, 100%, 50%;
+ * 	color: hsla(var(--edj-color-sample), 1);
+ * 	color: hsl(var(--edj-color-sample));
  * ```
  */
 export enum ColorText {
