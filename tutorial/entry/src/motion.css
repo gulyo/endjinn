@@ -23,7 +23,7 @@
 }
 
 .motion__label {
-	font-size: 0.875em;
+	font: var(--edj-font-subtitle);
 	color: hsl(var(--edj-color-text-comment));
 }
 
@@ -32,7 +32,7 @@
 .motion__button {
 	appearance: none;
 	border: var(--edj-length-x1) solid hsla(var(--edj-color-text-secondary), 0.6);
-	border-radius: 2em;
+	border-radius: var(--edj-length-x16);
 	padding: var(--edj-length-x8) var(--edj-length-x16);
 	background-color: hsl(var(--edj-color-bg-highlight));
 	color: hsl(var(--edj-color-text-primary));
@@ -50,16 +50,16 @@
 }
 
 .motion__button:focus-visible {
-	outline: 0.12em solid hsl(var(--edj-color-text-highlight));
-	outline-offset: 0.12em;
+	outline: var(--edj-length-x2) solid hsl(var(--edj-color-text-highlight));
+	outline-offset: var(--edj-length-x2);
 }
 
 /* medium: a chip that recolors on hover */
 
 .motion__swatch {
-	inline-size: 3.5em;
-	block-size: 3.5em;
-	border-radius: 0.625em;
+	inline-size: var(--edj-length-x64);
+	block-size: var(--edj-length-x64);
+	border-radius: var(--edj-length-x8);
 	background-color: hsl(var(--edj-color-bg-highlight));
 	transition: background-color var(--edj-duration-medium) ease;
 }
@@ -73,9 +73,9 @@
 .motion__slider {
 	position: relative;
 	display: inline-block;
-	inline-size: 12em;
-	block-size: 1em;
-	border-radius: 0.5em;
+	inline-size: var(--edj-length-x128);
+	block-size: var(--edj-length-x16);
+	border-radius: var(--edj-length-x8);
 	background-color: hsl(var(--edj-color-bg-primary));
 }
 
@@ -83,15 +83,15 @@
 	position: absolute;
 	inset-block-start: 0;
 	inset-inline-start: 0;
-	inline-size: 1em;
-	block-size: 1em;
+	inline-size: var(--edj-length-x16);
+	block-size: var(--edj-length-x16);
 	border-radius: 50%;
 	background-color: hsl(var(--edj-color-text-highlight));
 	transition: transform var(--edj-duration-long) ease;
 }
 
 .motion__slider:hover .motion__thumb {
-	transform: translateX(11em);
+	transform: translateX(calc(var(--edj-length-x128) - var(--edj-length-x16)));
 }
 
 /* fancy: a perpetual loop whose speed is the fancy duration */
@@ -99,9 +99,9 @@
 .motion__orbit {
 	position: relative;
 	display: inline-block;
-	inline-size: 12em;
-	block-size: 1.25em;
-	border-radius: 0.625em;
+	inline-size: var(--edj-length-x128);
+	block-size: var(--edj-length-x16);
+	border-radius: var(--edj-length-x8);
 	background-color: hsl(var(--edj-color-bg-primary));
 }
 
@@ -109,8 +109,8 @@
 	position: absolute;
 	inset-block-start: 0;
 	inset-inline-start: 0;
-	inline-size: 1.25em;
-	block-size: 1.25em;
+	inline-size: var(--edj-length-x16);
+	block-size: var(--edj-length-x16);
 	border-radius: 50%;
 	background-color: hsl(var(--edj-color-text-highlight));
 	animation: motion-swing var(--edj-duration-fancy) ease-in-out infinite alternate;
@@ -118,7 +118,7 @@
 
 @keyframes motion-swing {
 	to {
-		transform: translateX(10.75em);
+		transform: translateX(calc(var(--edj-length-x128) - var(--edj-length-x16)));
 	}
 }
 

@@ -16,7 +16,7 @@ body {
 	justify-items: stretch;
 	align-content: start;
 	gap: var(--edj-length-x32);
-	max-inline-size: 64rem;
+	max-inline-size: var(--edj-length-x768);
 	margin: 0 auto;
 	padding: var(--edj-length-x64) var(--edj-length-x32);
 }
@@ -26,14 +26,14 @@ body {
 	align-items: center;
 	justify-content: space-between;
 	flex-wrap: wrap;
-	gap: 0.75em;
+	gap: var(--edj-length-x8);
 	padding-block-end: var(--edj-length-x8);
 }
 
 .page__brand {
 	display: flex;
 	align-items: baseline;
-	gap: 0.625em;
+	gap: var(--edj-length-x16);
 	margin: 0;
 	font: var(--edj-font-title);
 }
@@ -58,15 +58,15 @@ body {
 
 .switcher {
 	display: flex;
-	gap: 0.5em;
+	gap: var(--edj-length-x8);
 	flex-wrap: wrap;
 }
 
 .switcher__button {
 	appearance: none;
 	border: var(--edj-length-x1) solid hsla(var(--edj-color-text-secondary), 0.6);
-	border-radius: 2em;
-	padding: 0.375em 1.125em;
+	border-radius: var(--edj-length-x16);
+	padding: var(--edj-length-x4) var(--edj-length-x16);
 	background-color: transparent;
 	color: hsl(var(--edj-color-text-primary));
 	font: var(--edj-font-subtitle);
@@ -81,8 +81,8 @@ body {
 }
 
 .switcher__button:focus-visible {
-	outline: 0.12em solid hsl(var(--edj-color-text-highlight));
-	outline-offset: 0.12em;
+	outline: var(--edj-length-x2) solid hsl(var(--edj-color-text-highlight));
+	outline-offset: var(--edj-length-x2);
 }
 
 .switcher__button[aria-pressed="true"] {
@@ -98,7 +98,7 @@ body {
 	gap: var(--edj-length-x32);
 	padding: var(--edj-length-x32);
 	border: var(--edj-length-x1) solid hsla(var(--edj-color-text-secondary), 0.4);
-	border-radius: 1em;
+	border-radius: var(--edj-length-x16);
 	background-color: hsl(var(--edj-color-bg-primary));
 }
 
@@ -107,7 +107,7 @@ body {
 	gap: var(--edj-length-x16);
 	padding: var(--edj-length-x32);
 	border: var(--edj-length-x1) solid hsla(var(--edj-color-text-secondary), 0.35);
-	border-radius: 0.9em;
+	border-radius: var(--edj-length-x16);
 	background-color: hsl(var(--edj-color-bg-secondary));
 }
 
@@ -118,7 +118,7 @@ body {
 }
 
 .board__hint {
-	margin: -0.5em 0 0;
+	margin-block-start: calc(0px - var(--edj-length-x8));
 	font: var(--edj-font-subtitle);
 	color: hsl(var(--edj-color-text-secondary));
 }
