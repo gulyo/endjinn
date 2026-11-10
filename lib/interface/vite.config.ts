@@ -1,4 +1,11 @@
 import { defineConfig } from "vite";
+import { name } from "./package.json" with { type: "json" };
+
+/**
+ * Keep runtime dependencies external — only design code is bundled.
+ * @param id
+ */
+const external = (id: string): boolean => id === name;
 
 export default defineConfig({
 	build: {
@@ -9,7 +16,7 @@ export default defineConfig({
 		},
 		rollupOptions: {
 			// Keep runtime dependencies external — only package code is bundled.
-			external: (id) => id === "@endjinn/interface" || id === "@endjinn/engine",
+			external,
 		},
 		sourcemap: true,
 	},
