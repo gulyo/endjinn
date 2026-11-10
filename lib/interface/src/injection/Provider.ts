@@ -1,7 +1,7 @@
 import type { Providable } from "./Providable";
 import type { ProviderRegisterArg } from "./ProviderRegisterArg";
 import type { ProviderProvideArg } from "./ProviderProvideArg";
-import { DTO_TYPE } from "../branding";
+import { type DTO_TYPE } from "../branding";
 
 /**
  * A Providable class instance factory.

@@ -1,4 +1,4 @@
-import { DTO_TYPE } from "../branding";
+import { type DTO_TYPE } from "../branding";
 import type { EngineDto } from "./EngineDto";
 import type { Layout } from "./Layout";
 

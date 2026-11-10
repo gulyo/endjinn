@@ -2,7 +2,7 @@
  * @endjinn/interface — shared TypeScript interfaces for the Endjinn monorepo.
  */
 
-export * from "./branding";
+export type * from "./branding";
 export type * from "./command";
 export type * from "./communication";
 export type * from "./design";

@@ -1,7 +1,7 @@
 import {
 	type DataTransferObject,
 	type Disposable,
-	DTO_TYPE,
+	type DTO_TYPE,
 	type Extender,
 	type ExtenderConstructor,
 	type Providable,
@@ -17,10 +17,16 @@ export const extenderProvidable: Extender<Providable> = <TBase extends ExtenderC
 	base: TBase,
 ) => {
 	return class extends base implements Providable, Serializable {
-		protected _pUid: PUid = generatePUid();
+		protected _pUid: PUid;
 		#sysArgs?: SystemArgs;
 
 		declare [DTO_TYPE]: ProvidableDto;
+
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+		public constructor(...args: any[]) {
+			super(args);
+			this._pUid = (args[0] as ProvidableDto).pUid ?? generatePUid();
+		}
 
 		public get pUid(): PUid {
 			return this._pUid;

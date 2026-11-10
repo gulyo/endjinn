@@ -17,4 +17,4 @@
  *
  * @packageDocumentation
  */
-export {};
+export { Design } from "./Design";

@@ -1,4 +1,4 @@
-import { PREFIX } from "./prefix";
+import { CSS_VARIABLE_PREFIX } from "./cssVariablePrefix";
 
 /**
  * Css variables for font definitions.
@@ -14,9 +14,9 @@ import { PREFIX } from "./prefix";
  * ```
  */
 export enum Font {
-	DEFAULT = `--${PREFIX}-font-default`,
-	HEADER = `--${PREFIX}-font-header`,
-	TITLE = `--${PREFIX}-font-title`,
-	SUBTITLE = `--${PREFIX}-font-subtitle`,
-	NOTE = `--${PREFIX}-font-subtitle`,
+	DEFAULT = `--${CSS_VARIABLE_PREFIX}-font-default`,
+	HEADER = `--${CSS_VARIABLE_PREFIX}-font-header`,
+	TITLE = `--${CSS_VARIABLE_PREFIX}-font-title`,
+	SUBTITLE = `--${CSS_VARIABLE_PREFIX}-font-subtitle`,
+	NOTE = `--${CSS_VARIABLE_PREFIX}-font-subtitle`,
 }

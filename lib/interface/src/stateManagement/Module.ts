@@ -1,7 +1,7 @@
 import type { ProvidableTagged } from "../injection";
 import type { Observable } from "../communication";
 import type { Named } from "../structure";
-import { DTO_TYPE } from "../branding";
+import { type DTO_TYPE } from "../branding";
 import type { ModuleDto } from "./ModuleDto";
 
 /**

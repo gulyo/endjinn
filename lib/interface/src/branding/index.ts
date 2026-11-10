@@ -1,1 +1,1 @@
-export * from "./DTO_TYPE";
+export type { DTO_TYPE } from "./DTO_TYPE";

@@ -1,5 +1,5 @@
 import {
-	DTO_TYPE,
+	type DTO_TYPE,
 	type InstanceGenerator,
 	type Providable,
 	type Provider,

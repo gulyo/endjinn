@@ -1,5 +1,5 @@
 import type { DataTransferObject } from "./DataTransferObject";
-import { DTO_TYPE } from "../branding";
+import { type DTO_TYPE } from "../branding";
 
 /**
  * Sending data around requires serialization.
