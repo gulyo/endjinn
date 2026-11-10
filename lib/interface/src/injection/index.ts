@@ -1,3 +1,4 @@
+export type { AddressProvider } from "./AddressProvider";
 export type { AllProviders } from "./AllProviders";
 export type { Disposable } from "./Disposable";
 export type { InstanceGenerator } from "./InstanceGenerator";
@@ -6,7 +7,6 @@ export type { ProvidableDto } from "./ProvidableDto";
 export type { ProvidableTagged } from "./ProvidableTagged";
 export type { ProvidableTaggedDto } from "./ProvidableTaggedDto";
 export type { Provider } from "./Provider";
-export type { ProviderAddress } from "./ProviderAddress";
 export type { ProviderDto } from "./ProviderDto";
 export type { ProviderKey } from "./ProviderKey";
 export type { ProviderProvideArg } from "./ProviderProvideArg";

@@ -3,7 +3,7 @@ import type { ProviderKey } from "./ProviderKey";
 /**
  * A data structure to register or address instance generators in a Provider.
  */
-export interface ProviderAddress {
+export interface AddressProvider {
 	/**
 	 * Optional scope selector.
 	 * Dynamic registration brings up the problem of name collision. To address this issue, Providers support

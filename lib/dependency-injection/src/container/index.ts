@@ -1,2 +1,1 @@
-// export { ProviderContainer } from "./ProviderContainer";
-export {};
+export { getProviders } from "./getProviders";

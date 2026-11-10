@@ -1,11 +1,11 @@
 import type { PUid } from "./PUid";
 import type { DataTransferObject } from "../communication";
-import type { ProviderAddress } from "./ProviderAddress";
+import type { AddressProvider } from "./AddressProvider";
 
 /**
  * Data Transfer Object for Providable
  */
-export interface ProvidableDto extends DataTransferObject, ProviderAddress {
+export interface ProvidableDto extends DataTransferObject, AddressProvider {
 	/**
 	 * Optional PUid.
 	 * Unset PUid presumes a random PUid will be generated.

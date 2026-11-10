@@ -1,9 +1,9 @@
 import {
+	type AddressProvider,
 	type DTO_TYPE,
 	type InstanceGenerator,
 	type Providable,
 	type Provider,
-	type ProviderAddress,
 	type ProviderDto,
 	type ProviderKey,
 	type ProviderProvideArg,
@@ -30,7 +30,7 @@ export abstract class ProviderBase<TItem extends Providable>
 		this._defaultDomain = dto.defaultDomain ?? generatePUid();
 	}
 
-	protected getAddress({ domain, key }: ProviderAddress) {
+	protected getAddress({ domain, key }: AddressProvider) {
 		const generatorContainer = (this.domainContainer[domain ?? this._defaultDomain] ??= {});
 		return {
 			key: key ?? this._defaultKey,

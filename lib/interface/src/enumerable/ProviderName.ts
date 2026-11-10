@@ -1,8 +1,8 @@
 export enum ProviderName {
-	BLOCK = "blockProvider",
-	BUCKET = "bucketProvider",
-	ENGINE = "engineProvider",
-	LAYOUT = "layoutProvider",
-	MODULE = "moduleProvider",
-	SOURCE = "sourceProvider",
+	BLOCK = "providerBlock",
+	BUCKET = "providerBucket",
+	ENGINE = "providerEngine",
+	LAYOUT = "providerLayout",
+	MODULE = "providerModule",
+	SOURCE = "providerSource",
 }

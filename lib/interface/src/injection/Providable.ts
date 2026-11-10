@@ -2,11 +2,14 @@ import type { PUid } from "./PUid";
 import type { Disposable } from "./Disposable";
 import type { SystemArgs } from "./SystemArgs";
 import type { Serializable } from "../communication";
+import { type DTO_TYPE } from "../branding";
+import type { ProvidableDto } from "./ProvidableDto";
 
 /**
  * A class that can be instantiated by the dependency injection system.
  */
 export interface Providable extends Disposable, Serializable {
+	readonly [DTO_TYPE]: ProvidableDto;
 	/**
 	 * Universal unique identifier of the instance
 	 */
