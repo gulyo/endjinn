@@ -1,0 +1,71 @@
+/*
+ * layers.css — layer section: four cards stacked in one grid cell; their
+ * z-index comes straight from the theme's layer tokens.
+ */
+
+.stage {
+	display: grid;
+	place-items: center;
+	block-size: 16em;
+	border-radius: 0.9em;
+	background-color: hsl(var(--edj-color-bg-primary));
+}
+
+.stage__card {
+	grid-area: 1 / 1;
+	inline-size: 12em;
+	aspect-ratio: 16 / 10;
+	display: grid;
+	place-content: center;
+	gap: 0.125em;
+	border: 1px solid hsla(var(--edj-color-text-secondary), 0.5);
+	border-radius: 0.625em;
+	background-color: hsl(var(--edj-color-bg-secondary));
+	font-size: 0.875em;
+	transform-origin: 50% 100%;
+	opacity: .2;
+	transition: opacity var(--edj-duration-short) ease,
+	background-color var(--edj-duration-medium) ease,
+	border-color var(--edj-duration-medium) ease,
+	color var(--edj-duration-medium) ease;
+}
+
+.stage__card:hover {
+	opacity: 1;
+	z-index: 65536;
+}
+
+.stage__card b {
+	font-size: 1.25em;
+	color: hsl(var(--edj-color-text-primary));
+}
+
+.stage__card code {
+	font-size: 0.875em;
+	color: hsl(var(--edj-color-text-comment));
+}
+
+/*
+ * The z-index ordering comes from the theme (bottom to top: elevated,
+ * backdrop, popover, toast); the fan offsets simply decorate that order.
+ */
+
+.stage__card--elevated {
+	z-index: var(--edj-layer-elevated);
+	translate: -3.2em 1.6em;
+}
+
+.stage__card--backdrop {
+	z-index: var(--edj-layer-backdrop);
+	translate: -1.1em 0.5em;
+}
+
+.stage__card--popover {
+	z-index: var(--edj-layer-popover);
+	translate: 1.1em -0.5em;
+}
+
+.stage__card--toast {
+	z-index: var(--edj-layer-toast);
+	translate: 3.2em -1.6em;
+}

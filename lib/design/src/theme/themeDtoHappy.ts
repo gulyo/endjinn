@@ -28,10 +28,10 @@ export const themeDtoHappy: ThemeDto = {
 		[Duration.MEDIUM]: "300ms",
 		[Duration.SHORT]: "150ms",
 
-		[Layer.ELEVATED]: "300",
-		[Layer.BACKDROP]: "100",
-		[Layer.POPOVER]: "200",
-		[Layer.TOAST]: "400",
+		[Layer.ELEVATED]: "128",
+		[Layer.BACKDROP]: "256",
+		[Layer.POPOVER]: "512",
+		[Layer.TOAST]: "1024",
 
 		[Font.DEFAULT]: "normal normal 400 100% 1rem/1.6 system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
 		[Font.HEADER]: "normal normal 600 100% 1.25rem/1.45 system-ui, -apple-system, Segoe UI, Roboto, sans-serif",

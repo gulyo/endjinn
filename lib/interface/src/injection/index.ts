@@ -12,4 +12,5 @@ export type { ProviderKey } from "./ProviderKey";
 export type { ProviderProvideArg } from "./ProviderProvideArg";
 export type { ProviderRegisterArg } from "./ProviderRegisterArg";
 export type { PUid } from "./PUid";
+export type { Registry } from "./Registry";
 export type { SystemArgs } from "./SystemArgs";

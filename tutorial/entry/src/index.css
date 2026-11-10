@@ -1,5 +1,142 @@
+/*
+ * index.css — page shell: body, brand header, theme switcher and the shared
+ * section frames of the design-system demo.
+ */
+
 body {
-	color: hsl(var(--edj-color-text-primary));
+	margin: 0;
+	min-block-size: 100vh;
 	background-color: hsl(var(--edj-color-bg-primary));
+	color: hsl(var(--edj-color-text-primary));
 	font: var(--edj-font-default);
+}
+
+.page {
+	display: grid;
+	justify-items: stretch;
+	align-content: start;
+	gap: var(--edj-length-x4);
+	max-inline-size: 64rem;
+	margin: 0 auto;
+	padding: var(--edj-length-x8) var(--edj-length-x4);
+}
+
+.page__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 0.75em;
+	padding-block-end: var(--edj-length-x4);
+}
+
+.page__brand {
+	display: flex;
+	align-items: baseline;
+	gap: 0.625em;
+	margin: 0;
+	font: var(--edj-font-title);
+}
+
+.page__brand span {
+	font: var(--edj-font-subtitle);
+	color: hsl(var(--edj-color-text-secondary));
+}
+
+.page__footer {
+	padding-block-start: var(--edj-length-x2);
+	text-align: center;
+	font: var(--edj-font-subtitle);
+	color: hsl(var(--edj-color-text-comment));
+}
+
+.page__footer p {
+	margin: 0;
+}
+
+/* Theme switcher */
+
+.switcher {
+	display: flex;
+	gap: 0.5em;
+	flex-wrap: wrap;
+}
+
+.switcher__button {
+	appearance: none;
+	border: 1px solid hsla(var(--edj-color-text-secondary), 0.6);
+	border-radius: 2em;
+	padding: 0.375em 1.125em;
+	background-color: transparent;
+	color: hsl(var(--edj-color-text-primary));
+	font: var(--edj-font-subtitle);
+	cursor: pointer;
+	transition:
+		background-color var(--edj-duration-short) ease,
+		border-color var(--edj-duration-short) ease,
+		color var(--edj-duration-short) ease;
+}
+
+.switcher__button:hover {
+	background-color: hsl(var(--edj-color-bg-highlight));
+}
+
+.switcher__button:focus-visible {
+	outline: 0.12em solid hsl(var(--edj-color-text-highlight));
+	outline-offset: 0.12em;
+}
+
+.switcher__button[aria-pressed="true"] {
+	background-color: hsl(var(--edj-color-text-highlight));
+	border-color: transparent;
+	color: hsl(var(--edj-color-bg-primary));
+}
+
+/* Demo canvas and section frames */
+
+.presentation {
+	display: grid;
+	gap: var(--edj-length-x4);
+	padding: var(--edj-length-x8);
+	border: 1px solid hsla(var(--edj-color-text-secondary), 0.4);
+	border-radius: 1em;
+	background-color: hsl(var(--edj-color-bg-primary));
+}
+
+.board {
+	display: grid;
+	gap: var(--edj-length-x4);
+	padding: var(--edj-length-x8);
+	border: 1px solid hsla(var(--edj-color-text-secondary), 0.35);
+	border-radius: 0.9em;
+	background-color: hsl(var(--edj-color-bg-secondary));
+}
+
+.board__title {
+	margin: 0;
+	font: var(--edj-font-title);
+	color: hsl(var(--edj-color-text-primary));
+}
+
+.board__hint {
+	margin: -0.5em 0 0;
+	font: var(--edj-font-subtitle);
+	color: hsl(var(--edj-color-text-secondary));
+}
+
+.board__footnote {
+	margin: 0;
+	font: var(--edj-font-subtitle);
+	color: hsl(var(--edj-color-text-comment));
+}
+
+/*
+ * Shared re-skin transition: elements carrying this class animate their
+ * colors and borders while a new theme is applied.
+ */
+.themed {
+	transition:
+		background-color var(--edj-duration-medium) ease,
+		border-color var(--edj-duration-medium) ease,
+		color var(--edj-duration-medium) ease;
 }

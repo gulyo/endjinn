@@ -1,0 +1,133 @@
+/*
+ * motion.css — duration section: live transitions and one perpetual loop,
+ * each paced by a theme duration token.
+ */
+
+.motion {
+	display: grid;
+	gap: var(--edj-length-x2);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.motion__row {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	align-items: center;
+	gap: var(--edj-length-x2);
+}
+
+.motion__row > :is(button, span) {
+	justify-self: start;
+}
+
+.motion__label {
+	font-size: 0.875em;
+	color: hsl(var(--edj-color-text-comment));
+}
+
+/* short: a button that fills on hover */
+
+.motion__button {
+	appearance: none;
+	border: 1px solid hsla(var(--edj-color-text-secondary), 0.6);
+	border-radius: 2em;
+	padding: var(--edj-length-x1) var(--edj-length-x4);
+	background-color: hsl(var(--edj-color-bg-highlight));
+	color: hsl(var(--edj-color-text-primary));
+	font: var(--edj-font-subtitle);
+	cursor: pointer;
+	transition:
+		background-color var(--edj-duration-short) ease,
+		border-color var(--edj-duration-short) ease,
+		color var(--edj-duration-short) ease;
+}
+
+.motion__button:is(:hover, :focus-visible) {
+	background-color: hsl(var(--edj-color-text-highlight));
+	border-color: transparent;
+	color: hsl(var(--edj-color-bg-primary));
+}
+
+.motion__button:focus-visible {
+	outline: 0.12em solid hsl(var(--edj-color-text-highlight));
+	outline-offset: 0.12em;
+}
+
+/* medium: a chip that recolors on hover */
+
+.motion__swatch {
+	inline-size: 3.5em;
+	block-size: 3.5em;
+	border-radius: 0.625em;
+	background-color: hsl(var(--edj-color-bg-highlight));
+	transition: background-color var(--edj-duration-medium) ease;
+}
+
+.motion__swatch:hover {
+	background-color: hsl(var(--edj-color-text-success));
+}
+
+/* long: a thumb that travels the track on hover */
+
+.motion__slider {
+	position: relative;
+	display: inline-block;
+	inline-size: 12em;
+	block-size: 1em;
+	border-radius: 0.5em;
+	background-color: hsl(var(--edj-color-bg-primary));
+}
+
+.motion__thumb {
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-start: 0;
+	inline-size: 1em;
+	block-size: 1em;
+	border-radius: 50%;
+	background-color: hsl(var(--edj-color-text-highlight));
+	transition: transform var(--edj-duration-long) ease;
+}
+
+.motion__slider:hover .motion__thumb {
+	transform: translateX(11em);
+}
+
+/* fancy: a perpetual loop whose speed is the fancy duration */
+
+.motion__orbit {
+	position: relative;
+	display: inline-block;
+	inline-size: 12em;
+	block-size: 1.25em;
+	border-radius: 0.625em;
+	background-color: hsl(var(--edj-color-bg-primary));
+}
+
+.motion__planet {
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-start: 0;
+	inline-size: 1.25em;
+	block-size: 1.25em;
+	border-radius: 50%;
+	background-color: hsl(var(--edj-color-text-highlight));
+	animation: motion-swing var(--edj-duration-fancy) ease-in-out infinite alternate;
+}
+
+@keyframes motion-swing {
+	to {
+		transform: translateX(10.75em);
+	}
+}
+
+/* Respect users who prefer reduced motion. */
+
+@media (prefers-reduced-motion: reduce) {
+	:where(#presentation, #presentation *) {
+		animation: none;
+		transition: none;
+	}
+}

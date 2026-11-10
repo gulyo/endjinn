@@ -1,0 +1,177 @@
+/*
+ * colors.css — typography and color sections of the design-system demo:
+ * every sample is text rendered in a theme ink on a theme surface.
+ */
+
+/* Typography */
+
+.type {
+	display: grid;
+	justify-items: start;
+	gap: 0.75em;
+	padding: var(--edj-length-x8);
+	border-radius: 0.75em;
+	background-color: hsl(var(--edj-color-bg-primary));
+}
+
+.type :is(h3, h4, p) {
+	margin: 0;
+}
+
+.type__kicker {
+	font: var(--edj-font-subtitle);
+	color: hsl(var(--edj-color-text-highlight));
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+}
+
+.type__title {
+	font: var(--edj-font-title);
+	color: hsl(var(--edj-color-text-primary));
+}
+
+.type__header {
+	font: var(--edj-font-header);
+	color: hsl(var(--edj-color-text-primary));
+}
+
+.type__body {
+	font: var(--edj-font-default);
+	color: hsl(var(--edj-color-text-primary));
+}
+
+.type__hint {
+	font: var(--edj-font-subtitle);
+	color: hsl(var(--edj-color-text-comment));
+}
+
+/* Palette */
+
+.palette {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(10em, 1fr));
+	gap: var(--edj-length-x2);
+}
+
+.tile {
+	display: grid;
+	align-content: start;
+	gap: 0.375em;
+	padding: var(--edj-length-x4);
+	border: 1px solid hsla(var(--edj-color-text-secondary), 0.4);
+	border-radius: 0.75em;
+	transition:
+		translate var(--edj-duration-short) ease,
+		background-color var(--edj-duration-medium) ease,
+		border-color var(--edj-duration-medium) ease,
+		color var(--edj-duration-medium) ease;
+}
+
+.tile:hover {
+	translate: 0 -0.25em;
+}
+
+.tile__sample {
+	margin: 0;
+	font: var(--edj-font-header);
+}
+
+.tile__note {
+	margin: 0;
+	font: var(--edj-font-subtitle);
+	opacity: 0.8;
+}
+
+.tile--primary {
+	background-color: hsl(var(--edj-color-bg-primary));
+	color: hsl(var(--edj-color-text-primary));
+}
+
+.tile--secondary {
+	background-color: hsl(var(--edj-color-bg-secondary));
+	color: hsl(var(--edj-color-text-secondary));
+}
+
+.tile--highlight {
+	background-color: hsl(var(--edj-color-bg-highlight));
+	color: hsl(var(--edj-color-text-highlight));
+}
+
+.tile--success {
+	background-color: hsl(var(--edj-color-bg-success));
+	color: hsl(var(--edj-color-text-success));
+}
+
+.tile--info {
+	background-color: hsl(var(--edj-color-bg-info));
+	color: hsl(var(--edj-color-text-info));
+}
+
+.tile--warning {
+	background-color: hsl(var(--edj-color-bg-warning));
+	color: hsl(var(--edj-color-text-warning));
+}
+
+.tile--error {
+	background-color: hsl(var(--edj-color-bg-error));
+	color: hsl(var(--edj-color-text-error));
+}
+
+/* Ink strip: every text token, written in itself, on the primary surface. */
+
+.ink {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(8em, 1fr));
+	gap: 0.375em;
+	margin: 0;
+	padding: var(--edj-length-x4);
+	border-radius: 0.75em;
+	list-style: none;
+	background-color: hsl(var(--edj-color-bg-primary));
+}
+
+.ink__item {
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+	font: var(--edj-font-subtitle);
+}
+
+.ink__glyph {
+	inline-size: 2.5ch;
+	font-size: 1.375em;
+	font-weight: 600;
+	text-align: center;
+}
+
+.ink__item--primary {
+	color: hsl(var(--edj-color-text-primary));
+}
+
+.ink__item--secondary {
+	color: hsl(var(--edj-color-text-secondary));
+}
+
+.ink__item--highlight {
+	color: hsl(var(--edj-color-text-highlight));
+}
+
+.ink__item--comment {
+	color: hsl(var(--edj-color-text-comment));
+}
+
+.ink__item--success {
+	color: hsl(var(--edj-color-text-success));
+}
+
+.ink__item--info {
+	color: hsl(var(--edj-color-text-info));
+}
+
+.ink__item--warning {
+	color: hsl(var(--edj-color-text-warning));
+}
+
+.ink__item--error {
+	color: hsl(var(--edj-color-text-error));
+}

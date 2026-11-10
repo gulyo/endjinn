@@ -30,9 +30,9 @@
 	--edj-duration-medium: 300ms;
 	--edj-duration-short: 150ms;
 
-	--edj-layer-elevated: 300;
-	--edj-layer-backdrop: 100;
-	--edj-layer-popover: 200;
+	--edj-layer-elevated: 100;
+	--edj-layer-backdrop: 200;
+	--edj-layer-popover: 300;
 	--edj-layer-toast: 400;
 
 	--edj-font-default: normal normal 400 100% 1rem/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
