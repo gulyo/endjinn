@@ -40,16 +40,16 @@
 	--edj-font-title: normal normal 700 100% 1.5rem/1.3 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
 	--edj-font-subtitle: normal normal 500 100% 0.875rem/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
 
-	--edj-length-x1: 0.25rem;
-	--edj-length-x2: 0.5rem;
-	--edj-length-x4: 1rem;
-	--edj-length-x8: 2rem;
-	--edj-length-x16: 4rem;
-	--edj-length-x32: 8rem;
-	--edj-length-x64: 16rem;
-	--edj-length-x128: 32rem;
-	--edj-length-x256: 64rem;
-	--edj-length-x384: 96rem;
-	--edj-length-x512: 128rem;
-	--edj-length-x768: 192rem;
+	--edj-length-x1: 0.0625rem;
+	--edj-length-x2: 0.125rem;
+	--edj-length-x4: 0.25rem;
+	--edj-length-x8: 0.5rem;
+	--edj-length-x16: 1rem;
+	--edj-length-x32: 2rem;
+	--edj-length-x64: 4rem;
+	--edj-length-x128: 8rem;
+	--edj-length-x256: 16rem;
+	--edj-length-x384: 24rem;
+	--edj-length-x512: 32rem;
+	--edj-length-x768: 48rem;
 }

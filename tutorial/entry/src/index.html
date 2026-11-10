@@ -94,29 +94,53 @@
 					<article class="card themed card--compact">
 						<span class="card__avatar" aria-hidden="true"></span>
 						<h3 class="card__name">Compact</h3>
-						<code class="card__specs">padding: ×1 · ×2</code>
+						<code class="card__specs">padding: ×8 · ×16</code>
 					</article>
 					<article class="card themed card--cozy">
 						<span class="card__avatar" aria-hidden="true"></span>
 						<h3 class="card__name">Cozy</h3>
-						<code class="card__specs">padding: ×2 · ×4</code>
+						<code class="card__specs">padding: ×16 · ×32</code>
 					</article>
 					<article class="card themed card--roomy">
 						<span class="card__avatar" aria-hidden="true"></span>
 						<h3 class="card__name">Roomy</h3>
-						<code class="card__specs">padding: ×4 · ×8</code>
+						<code class="card__specs">padding: ×32 · ×64</code>
 					</article>
 				</div>
 
-				<div class="scale" aria-hidden="true">
-					<span class="scale__step scale__step--x1"></span>
-					<span class="scale__step scale__step--x2"></span>
-					<span class="scale__step scale__step--x4"></span>
-					<span class="scale__step scale__step--x8"></span>
-					<span class="scale__step scale__step--x16"></span>
-					<span class="scale__step scale__step--x32"></span>
-				</div>
-				<p class="board__footnote">The scale runs from ×1 to ×768 — from hairline gaps to full-bleed layouts.</p>
+				<ul class="scale" role="list">
+					<li class="scale__step scale__step--x1">
+						<span class="scale__swatch" aria-hidden="true"></span>
+						<span class="scale__caption">×1</span>
+						<span class="scale__value">1px</span>
+					</li>
+					<li class="scale__step scale__step--x2">
+						<span class="scale__swatch" aria-hidden="true"></span>
+						<span class="scale__caption">×2</span>
+						<span class="scale__value">2px</span>
+					</li>
+					<li class="scale__step scale__step--x4">
+						<span class="scale__swatch" aria-hidden="true"></span>
+						<span class="scale__caption">×4</span>
+						<span class="scale__value">4px</span>
+					</li>
+					<li class="scale__step scale__step--x8">
+						<span class="scale__swatch" aria-hidden="true"></span>
+						<span class="scale__caption">×8</span>
+						<span class="scale__value">8px</span>
+					</li>
+					<li class="scale__step scale__step--x16">
+						<span class="scale__swatch" aria-hidden="true"></span>
+						<span class="scale__caption">×16</span>
+						<span class="scale__value">16px</span>
+					</li>
+					<li class="scale__step scale__step--x32">
+						<span class="scale__swatch" aria-hidden="true"></span>
+						<span class="scale__caption">×32</span>
+						<span class="scale__value">32px</span>
+					</li>
+				</ul>
+				<p class="board__footnote">At a 16px base each token is exactly its step in pixels — ×1 is 1px, ×4 is 4px, ×16 is 16px — up to ×768 for full-bleed layouts.</p>
 			</section>
 
 			<!-- Motion -->

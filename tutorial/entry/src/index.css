@@ -15,10 +15,10 @@ body {
 	display: grid;
 	justify-items: stretch;
 	align-content: start;
-	gap: var(--edj-length-x4);
+	gap: var(--edj-length-x32);
 	max-inline-size: 64rem;
 	margin: 0 auto;
-	padding: var(--edj-length-x8) var(--edj-length-x4);
+	padding: var(--edj-length-x64) var(--edj-length-x32);
 }
 
 .page__header {
@@ -27,7 +27,7 @@ body {
 	justify-content: space-between;
 	flex-wrap: wrap;
 	gap: 0.75em;
-	padding-block-end: var(--edj-length-x4);
+	padding-block-end: var(--edj-length-x8);
 }
 
 .page__brand {
@@ -64,17 +64,16 @@ body {
 
 .switcher__button {
 	appearance: none;
-	border: 1px solid hsla(var(--edj-color-text-secondary), 0.6);
+	border: var(--edj-length-x1) solid hsla(var(--edj-color-text-secondary), 0.6);
 	border-radius: 2em;
 	padding: 0.375em 1.125em;
 	background-color: transparent;
 	color: hsl(var(--edj-color-text-primary));
 	font: var(--edj-font-subtitle);
 	cursor: pointer;
-	transition:
-		background-color var(--edj-duration-short) ease,
-		border-color var(--edj-duration-short) ease,
-		color var(--edj-duration-short) ease;
+	transition: background-color var(--edj-duration-short) ease,
+	border-color var(--edj-duration-short) ease,
+	color var(--edj-duration-short) ease;
 }
 
 .switcher__button:hover {
@@ -96,18 +95,18 @@ body {
 
 .presentation {
 	display: grid;
-	gap: var(--edj-length-x4);
-	padding: var(--edj-length-x8);
-	border: 1px solid hsla(var(--edj-color-text-secondary), 0.4);
+	gap: var(--edj-length-x32);
+	padding: var(--edj-length-x32);
+	border: var(--edj-length-x1) solid hsla(var(--edj-color-text-secondary), 0.4);
 	border-radius: 1em;
 	background-color: hsl(var(--edj-color-bg-primary));
 }
 
 .board {
 	display: grid;
-	gap: var(--edj-length-x4);
-	padding: var(--edj-length-x8);
-	border: 1px solid hsla(var(--edj-color-text-secondary), 0.35);
+	gap: var(--edj-length-x16);
+	padding: var(--edj-length-x32);
+	border: var(--edj-length-x1) solid hsla(var(--edj-color-text-secondary), 0.35);
 	border-radius: 0.9em;
 	background-color: hsl(var(--edj-color-bg-secondary));
 }
@@ -135,8 +134,7 @@ body {
  * colors and borders while a new theme is applied.
  */
 .themed {
-	transition:
-		background-color var(--edj-duration-medium) ease,
-		border-color var(--edj-duration-medium) ease,
-		color var(--edj-duration-medium) ease;
+	transition: background-color var(--edj-duration-medium) ease,
+	border-color var(--edj-duration-medium) ease,
+	color var(--edj-duration-medium) ease;
 }

@@ -5,7 +5,7 @@
 
 .motion {
 	display: grid;
-	gap: var(--edj-length-x2);
+	gap: var(--edj-length-x8);
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -15,7 +15,7 @@
 	display: grid;
 	grid-template-columns: max-content 1fr;
 	align-items: center;
-	gap: var(--edj-length-x2);
+	gap: var(--edj-length-x16);
 }
 
 .motion__row > :is(button, span) {
@@ -31,17 +31,16 @@
 
 .motion__button {
 	appearance: none;
-	border: 1px solid hsla(var(--edj-color-text-secondary), 0.6);
+	border: var(--edj-length-x1) solid hsla(var(--edj-color-text-secondary), 0.6);
 	border-radius: 2em;
-	padding: var(--edj-length-x1) var(--edj-length-x4);
+	padding: var(--edj-length-x8) var(--edj-length-x16);
 	background-color: hsl(var(--edj-color-bg-highlight));
 	color: hsl(var(--edj-color-text-primary));
 	font: var(--edj-font-subtitle);
 	cursor: pointer;
-	transition:
-		background-color var(--edj-duration-short) ease,
-		border-color var(--edj-duration-short) ease,
-		color var(--edj-duration-short) ease;
+	transition: background-color var(--edj-duration-short) ease,
+	border-color var(--edj-duration-short) ease,
+	color var(--edj-duration-short) ease;
 }
 
 .motion__button:is(:hover, :focus-visible) {

@@ -18,7 +18,7 @@
 	display: grid;
 	place-content: center;
 	gap: 0.125em;
-	border: 1px solid hsla(var(--edj-color-text-secondary), 0.5);
+	border: var(--edj-length-x1) solid hsla(var(--edj-color-text-secondary), 0.5);
 	border-radius: 0.625em;
 	background-color: hsl(var(--edj-color-bg-secondary));
 	font-size: 0.875em;

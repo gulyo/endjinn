@@ -9,7 +9,7 @@
 	display: grid;
 	justify-items: start;
 	gap: 0.75em;
-	padding: var(--edj-length-x8);
+	padding: var(--edj-length-x32);
 	border-radius: 0.75em;
 	background-color: hsl(var(--edj-color-bg-primary));
 }
@@ -50,21 +50,20 @@
 .palette {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(10em, 1fr));
-	gap: var(--edj-length-x2);
+	gap: var(--edj-length-x8);
 }
 
 .tile {
 	display: grid;
 	align-content: start;
 	gap: 0.375em;
-	padding: var(--edj-length-x4);
-	border: 1px solid hsla(var(--edj-color-text-secondary), 0.4);
+	padding: var(--edj-length-x16);
+	border: var(--edj-length-x1) solid hsla(var(--edj-color-text-secondary), 0.4);
 	border-radius: 0.75em;
-	transition:
-		translate var(--edj-duration-short) ease,
-		background-color var(--edj-duration-medium) ease,
-		border-color var(--edj-duration-medium) ease,
-		color var(--edj-duration-medium) ease;
+	transition: translate var(--edj-duration-short) ease,
+	background-color var(--edj-duration-medium) ease,
+	border-color var(--edj-duration-medium) ease,
+	color var(--edj-duration-medium) ease;
 }
 
 .tile:hover {
@@ -124,7 +123,7 @@
 	grid-template-columns: repeat(auto-fill, minmax(8em, 1fr));
 	gap: 0.375em;
 	margin: 0;
-	padding: var(--edj-length-x4);
+	padding: var(--edj-length-x16);
 	border-radius: 0.75em;
 	list-style: none;
 	background-color: hsl(var(--edj-color-bg-primary));
