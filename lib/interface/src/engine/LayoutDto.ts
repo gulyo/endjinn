@@ -1,7 +1,8 @@
 import type { BlockDto } from "./BlockDto";
-import type { ManagerDto } from "../structure";
+import type { ManagerNamedDto } from "../structure";
+import type { Block } from "./Block";
 
-export interface LayoutDto extends BlockDto, ManagerDto {
+export interface LayoutDto extends BlockDto, ManagerNamedDto<Block> {
 	/**
 	 * Blocks registered to the LayoutInstance
 	 */

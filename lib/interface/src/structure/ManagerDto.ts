@@ -4,6 +4,6 @@ import type { ProvidableDto } from "../injection";
 /**
  * Standard structure of serializing Managers
  */
-export interface ManagerDto<TDto extends DataTransferObject = DataTransferObject> extends ProvidableDto {
-	itemContainer: TDto[];
+export interface ManagerDto<TItem extends DataTransferObject = DataTransferObject> extends ProvidableDto {
+	itemContainer: TItem[];
 }

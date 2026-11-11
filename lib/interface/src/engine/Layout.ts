@@ -4,7 +4,5 @@ import type { LayoutDto } from "./LayoutDto";
 import type { ManagerNamed } from "../structure";
 
 export interface Layout extends Block, ManagerNamed {
-	addBlock(): void;
-
 	readonly [DTO_TYPE]: LayoutDto;
 }

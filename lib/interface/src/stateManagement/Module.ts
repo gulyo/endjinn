@@ -7,6 +7,6 @@ import type { ModuleDto } from "./ModuleDto";
 /**
  * Represents a typed memory chunk handled by state management.
  */
-export interface Module extends ProvidableTagged, Named, Observable {
-	readonly [DTO_TYPE]: ModuleDto;
+export interface Module<TContent extends object = object> extends ProvidableTagged, Named, Observable {
+	readonly [DTO_TYPE]: ModuleDto<TContent>;
 }
