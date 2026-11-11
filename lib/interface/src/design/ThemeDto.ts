@@ -1,13 +1,32 @@
-import type { DataTransferObject } from "../communication";
-import type { CssVariable } from "./CssVariable";
-import type { CssVariableNumeric } from "./CssVariableNumeric";
+import { z } from "zod";
+import { ColorBG, ColorText, Duration, Font, Layer, Length } from "../enumerable";
+import { DataTransferObjectSchema } from "../communication";
 
-export interface ThemeDto extends DataTransferObject {
+/**
+ * Allowed CSS variable names (all members of the design system's CSS variable enums).
+ */
+const CssVariableValuesSchema = z.enum([
+	...Object.values(ColorBG),
+	...Object.values(ColorText),
+	...Object.values(Duration),
+	...Object.values(Font),
+	...Object.values(Layer),
+	...Object.values(Length),
+]);
+
+/**
+ * Allowed CSS variable names having a numeric representation.
+ */
+const CssVariableNumericValuesSchema = z.enum(Object.values(Duration));
+
+/**
+ * A full set of CssVariables with values.
+ */
+export const ThemeDtoSchema = DataTransferObjectSchema.extend({
 	/**
 	 * Full set of CSS variables and string values.
 	 */
-	readonly css: { readonly [key in CssVariable]: string };
-
+	css: z.record(CssVariableValuesSchema, z.string()),
 	/**
 	 * Numeric values of CSS variables having numeric representation.
 	 *
@@ -15,5 +34,7 @@ export interface ThemeDto extends DataTransferObject {
 	 *
 	 * E.g.: Durations.
 	 */
-	readonly numeric: { readonly [key in CssVariableNumeric]: number };
-}
+	numeric: z.record(CssVariableNumericValuesSchema, z.number()),
+});
+
+export type ThemeDto = z.infer<typeof ThemeDtoSchema>;

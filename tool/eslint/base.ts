@@ -97,8 +97,29 @@ export default [
 				},
 
 				{
+					// PascalCase keeps type-paired constructs (e.g. `UserDtoSchema` for `UserDto`) aligned.
+					selector: ["function", "parameter"],
+					filter: {
+						regex: "Schema$",
+						match: true,
+					},
+					format: ["camelCase", "PascalCase"],
+					leadingUnderscore: "allow",
+				},
+
+				{
 					selector: ["function", "parameter"],
 					format: ["camelCase"],
+					leadingUnderscore: "allow",
+				},
+
+				{
+					selector: ["variable"],
+					filter: {
+						regex: "Schema$",
+						match: true,
+					},
+					format: ["PascalCase"],
 					leadingUnderscore: "allow",
 				},
 

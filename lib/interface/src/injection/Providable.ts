@@ -1,4 +1,4 @@
-import type { PUid } from "./PUid";
+import type { PUid } from "../PUid";
 import type { Disposable } from "./Disposable";
 import type { SystemArgs } from "./SystemArgs";
 import type { Serializable } from "../communication";

@@ -1,12 +1,15 @@
-import type { PUid } from "../injection";
+import { z } from "zod";
+import { PUidSchema } from "../PUid";
 
-/**
- * Standard DTO object with common metadata.
- */
-export interface DataTransferObject {
+export const DataTransferObjectSchema = z.object({
 	/**
 	 * Universal unique identifier of the instance.
 	 * An empty `pUid` means new PUid should be generated.
 	 */
-	readonly pUid?: PUid;
-}
+	pUid: PUidSchema.optional(),
+});
+
+/**
+ * Standard DTO object with common metadata.
+ */
+export type DataTransferObject = z.infer<typeof DataTransferObjectSchema>;

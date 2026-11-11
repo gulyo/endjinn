@@ -1,5 +1,5 @@
-import type { AddressModule } from "../stateManagement";
+import type { PathNamed } from "../structure";
 
 export type BlockModuleMap<TBlockLabel extends string> = {
-	[label in TBlockLabel]: AddressModule;
+	[label in TBlockLabel]: PathNamed;
 };

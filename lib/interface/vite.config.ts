@@ -1,11 +1,11 @@
 import { defineConfig } from "vite";
-import { name } from "./package.json" with { type: "json" };
+import { dependencies, name } from "./package.json" with { type: "json" };
 
 /**
- * Keep runtime dependencies external — only design code is bundled.
+ * Keep runtime dependencies external — only package code is bundled.
  * @param id
  */
-const external = (id: string): boolean => id === name;
+const external = (id: string): boolean => id === name || !!Object.keys(dependencies).find((pkgName) => pkgName === id);
 
 export default defineConfig({
 	build: {
@@ -14,7 +14,7 @@ export default defineConfig({
 			formats: ["es"],
 			fileName: () => "index.js",
 		},
-		rollupOptions: {
+		rolldownOptions: {
 			// Keep runtime dependencies external — only package code is bundled.
 			external,
 		},

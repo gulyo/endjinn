@@ -1,6 +1,7 @@
-import type { Providable, PUid } from "../injection";
+import type { Providable } from "../injection";
 import { type DTO_TYPE } from "../branding";
 import type { ManagerDto } from "./ManagerDto";
+import type { PUid } from "../PUid";
 
 /**
  * A helper for keeping track and accessing Providable instances

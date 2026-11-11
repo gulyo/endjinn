@@ -227,6 +227,9 @@ catalogs:
     vite:
       specifier: ^8.3.4
       version: 8.3.4
+    zod:
+      specifier: ^4.6.7
+      version: 4.6.7
   typescript-classic:
     typescript:
       specifier: ^6.0.3
@@ -380,6 +383,10 @@ importers:
         version: 8.3.4(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)
 
   lib/interface:
+    dependencies:
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
     devDependencies:
       '@endjinn/eslint':
         specifier: workspace:*

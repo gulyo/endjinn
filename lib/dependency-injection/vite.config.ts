@@ -14,7 +14,7 @@ export default defineConfig({
 			formats: ["es"],
 			fileName: () => "index.js",
 		},
-		rollupOptions: {
+		rolldownOptions: {
 			// Keep runtime dependencies external — only dependency-injection code is bundled.
 			external,
 		},

@@ -31,5 +31,7 @@ Then import the types.
 - built with the shared `@endjinn/typescript/library` preset, TypeScript 7;
 - dual Node.js / browser: no Node globals (`@endjinn/eslint/library` lints
   with `globals.browser` only);
-- file types are plain interfaces / type aliases — no runtime values, so the
-  package stays side-effect free.
+- DTO types are Zod schemas — the `*Schema` exports are pure runtime values
+  (no side effects), and the `*Dto` type names are their `z.infer`-ed shapes;
+- the `branding` symbols (`BLOCK_LABEL`, `DTO_TYPE`) stay compile-time only —
+  they are type-level keys and must not appear at runtime.

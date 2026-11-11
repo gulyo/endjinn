@@ -1,6 +1,7 @@
-import type { Providable, PUid } from "../injection";
+import type { Providable } from "../injection";
 import type { ThemeDto } from "./ThemeDto";
 import { type DTO_TYPE } from "../branding";
+import type { PUid } from "../PUid";
 
 /**
  * A full set of CssVariables with values.
