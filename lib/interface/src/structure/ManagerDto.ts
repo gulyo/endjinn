@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { DataTransferObject } from "../communication";
+import { type DataTransferObject } from "../communication";
 import { type ProvidableDto, ProvidableDtoSchema } from "../injection";
 
 /**

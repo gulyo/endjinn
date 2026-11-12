@@ -1,1 +1,1 @@
-export { getProviders } from "./getProviders";
+export { getAllProviders } from "./getAllProviders";

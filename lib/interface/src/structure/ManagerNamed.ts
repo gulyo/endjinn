@@ -9,7 +9,7 @@ import type { ManagerNamedDto } from "./ManagerNamedDto";
  * A special kind of manager to build hierarchies.
  */
 export interface ManagerNamed<TItem extends Providable = Providable> extends Manager<TItem>, Named {
-	readonly [DTO_TYPE]: ManagerNamedDto<TItem>;
+	readonly [DTO_TYPE]: ManagerNamedDto<TItem[typeof DTO_TYPE]>;
 
 	/**
 	 * Gets an item contained directly or deeper in the structure.

@@ -4,10 +4,13 @@ import type { ManagerDto } from "./ManagerDto";
 import type { PUid } from "../PUid";
 
 /**
- * A helper for keeping track and accessing Providable instances
+ * A helper for keeping track and accessing Providable instances.
+ *
+ * `TItem` is the entity type the Manager keeps, `TItemDto` is the serialized (DTO) type of an item,
+ * so the declared DTO carries data, not entities.
  */
 export interface Manager<TItem extends Providable = Providable> extends Providable, Map<PUid, TItem> {
-	readonly [DTO_TYPE]: ManagerDto<TItem>;
+	readonly [DTO_TYPE]: ManagerDto<TItem[typeof DTO_TYPE]>;
 
 	/**
 	 * Filtered Iterable collection of Providable items

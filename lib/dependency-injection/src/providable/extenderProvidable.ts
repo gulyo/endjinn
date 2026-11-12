@@ -11,7 +11,7 @@ import {
 	type SystemArgs,
 } from "@endjinn/interface";
 import { generatePUid } from "@endjinn/util";
-import { SystemArgsIsUndefinedError } from "../error";
+import { MissingSystemArgsError } from "../error";
 
 export const extenderProvidable: Extender<Providable> = <TBase extends ExtenderConstructor<Disposable>>(
 	base: TBase,
@@ -44,7 +44,7 @@ export const extenderProvidable: Extender<Providable> = <TBase extends ExtenderC
 
 		public get sysArgs(): SystemArgs {
 			if (!this.#sysArgs) {
-				throw new SystemArgsIsUndefinedError();
+				throw new MissingSystemArgsError();
 			}
 			return this.#sysArgs;
 		}
