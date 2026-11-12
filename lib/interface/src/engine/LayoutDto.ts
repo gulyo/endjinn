@@ -11,10 +11,6 @@ export const LayoutDtoSchema = BlockDtoSchema.extend({
 	 * Container of the serialized items.
 	 */
 	itemContainer: z.array(BlockDtoSchema),
-	/**
-	 * Blocks registered to the LayoutInstance
-	 */
-	blockContainer: z.array(BlockDtoSchema),
 });
 
 /**

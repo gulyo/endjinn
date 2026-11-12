@@ -1,9 +1,8 @@
 import { z } from "zod";
 import { type ManagerNamedDto, ManagerNamedDtoSchema } from "../structure";
-import type { Module } from "./Module";
-import { ModuleDtoSchema } from "./ModuleDto";
+import { type ModuleDto, ModuleDtoSchema } from "./ModuleDto";
 
-export type BucketDto = ManagerNamedDto<Module>;
+export type BucketDto = ManagerNamedDto<ModuleDto>;
 
 /**
  * Generic schema factory: pass the Zod schema of the Modules' content to get a concrete schema.
