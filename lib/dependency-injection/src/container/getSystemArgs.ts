@@ -1,26 +1,32 @@
-import { type Engine, type EngineDto, ProviderName, type ProviderRegisterArg } from "@endjinn/interface";
+import {
+	type Engine,
+	type EngineDto,
+	ProviderName,
+	type ProviderRegisterArg,
+	type SystemArgs,
+} from "@endjinn/interface";
 import { getAllProviders } from "./getAllProviders";
+
+type GetSystemArgsArgs =
+	| undefined
+	| {
+			engineConstructor: ProviderRegisterArg;
+			engineDto: EngineDto;
+	  };
 
 /**
  * Factory for getting default SystemArgs shipped with the project.
  */
-export const getSystemArgs = ({ engineConstructor }: { engineConstructor?: ProviderRegisterArg }) => {
-	const providerContainer = getAllProviders();
+export const getSystemArgs = (args: GetSystemArgsArgs): SystemArgs => {
+	const containerProvider = getAllProviders();
 	let engine: Engine | undefined;
 
-	if (engineConstructor) {
-		providerContainer[ProviderName.ENGINE].register(engineConstructor);
+	if (args) {
+		const { engineConstructor, engineDto: dto } = args;
+		containerProvider[ProviderName.ENGINE].register(engineConstructor);
 		const { domain, key } = engineConstructor;
-		const dto: EngineDto = {
-			blockModuleMap: {},
-			itemContainer: [],
-			path: ["engine"],
-			domain,
-			key,
-			layouts: [],
-		};
-		engine = providerContainer[ProviderName.ENGINE].provide({ domain, key, dto });
+		engine = containerProvider[ProviderName.ENGINE].provide({ domain, key, dto });
 	}
 
-	return { providerContainer, engine };
+	return { containerProvider, engine };
 };

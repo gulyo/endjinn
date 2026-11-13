@@ -7,11 +7,11 @@ import type { Engine } from "../engine";
  */
 export interface SystemArgs {
 	/**
+	 *
+	 */
+	containerProvider: AllProviders;
+	/**
 	 * The core instance of the application.
 	 */
 	engine?: Engine;
-	/**
-	 *
-	 */
-	providerContainer?: AllProviders;
 }
