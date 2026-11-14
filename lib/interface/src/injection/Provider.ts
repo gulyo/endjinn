@@ -22,5 +22,5 @@ export interface Provider<TItem extends Providable> extends Providable {
 	 * Undefined `key` will use the default key of the Provider.
 	 * @param _
 	 */
-	register(_: ProviderRegisterArg): void;
+	register(_: ProviderRegisterArg<TItem>): void;
 }

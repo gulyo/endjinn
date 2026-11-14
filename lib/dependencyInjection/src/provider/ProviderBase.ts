@@ -18,7 +18,7 @@ export abstract class ProviderBase<TItem extends Providable> extends ProvidableB
 	protected readonly _defaultKey: ProviderKey;
 	protected readonly domainContainer: Record<
 		ProviderKey,
-		Record<ProviderKey, InstanceGenerator | undefined> | undefined
+		Record<ProviderKey, InstanceGenerator<TItem[typeof DTO_TYPE]> | undefined> | undefined
 	> = {};
 
 	protected constructor(dto: ProviderDto) {
@@ -48,7 +48,7 @@ export abstract class ProviderBase<TItem extends Providable> extends ProvidableB
 		return item;
 	}
 
-	public register({ generatorFn, ...rest }: ProviderRegisterArg): void {
+	public register({ generatorFn, ...rest }: ProviderRegisterArg<TItem>): void {
 		const { generatorContainer, key } = this.getAddress(rest);
 		if (generatorContainer[key]) {
 			throw new ProviderDuplicateInstanceGeneratorError();

@@ -1,8 +1,9 @@
-import { ProviderName } from "@endjinn/interface";
+import { type ManagerDto, ProviderName } from "@endjinn/interface";
 import { generatePUid } from "@endjinn/util";
 import { ProviderManager } from "../provider";
 import { ContainerProvider } from "./ContainerProvider";
 import { DEFAULT_DTO } from "./builderContainerProvider.constant";
+import { ManagerDefault } from "../manager";
 
 /**
  * Builds a ContainerProvider instance - meaning the instance will be initialized and will have all Providers set.
@@ -28,9 +29,8 @@ export class BuilderContainerProvider {
 	 */
 	protected setManager(containerProvider: ContainerProvider) {
 		const provider = new ProviderManager({ ...DEFAULT_DTO, pUid: generatePUid() });
-		// const generatorFn: InstanceGenerator = (dto) => new ManagerDefault(dto);
 
-		// provider.register({ generatorFn: (dto) => new ManagerDefault(dto) });
+		provider.register({ generatorFn: (dto: ManagerDto) => new ManagerDefault(dto) });
 
 		containerProvider.set(ProviderName.MANAGER, provider);
 	}

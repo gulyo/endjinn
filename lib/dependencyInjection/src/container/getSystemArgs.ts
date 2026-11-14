@@ -10,7 +10,7 @@ import { getAllProviders } from "./getAllProviders";
 type GetSystemArgsArgs =
 	| undefined
 	| {
-			engineConstructor: ProviderRegisterArg;
+			engineConstructor: ProviderRegisterArg<Engine>;
 			engineDto: EngineDto;
 	  };
 
