@@ -1,14 +1,11 @@
-import { z } from "zod";
-import { ProvidableDtoSchema } from "./ProvidableDto";
-
-export const ProvidableTaggedDtoSchema = ProvidableDtoSchema.extend({
-	/**
-	 * List of the Tags this instance has
-	 */
-	tagContainer: z.array(z.union([z.string(), z.number()])).optional(),
-});
+import type { ProvidableDto } from "./ProvidableDto";
 
 /**
  * Providable instance that supports Tags to make filtering easier
  */
-export type ProvidableTaggedDto = z.infer<typeof ProvidableTaggedDtoSchema>;
+export type ProvidableTaggedDto = ProvidableDto & {
+	/**
+	 * List of the Tags this instance has
+	 */
+	tagContainer?: (string | number)[];
+};

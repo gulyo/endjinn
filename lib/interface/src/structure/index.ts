@@ -1,11 +1,7 @@
 export type { Manager } from "./Manager";
 export type { ManagerDto } from "./ManagerDto";
-export { ManagerDtoSchema } from "./ManagerDto";
 export type { ManagerNamed } from "./ManagerNamed";
 export type { ManagerNamedDto } from "./ManagerNamedDto";
-export { ManagerNamedDtoSchema } from "./ManagerNamedDto";
 export type { Named } from "./Named";
 export type { NamedDto } from "./NamedDto";
-export { NamedDtoSchema } from "./NamedDto";
 export type { PathNamed } from "./PathNamed";
-export { PathNamedSchema } from "./PathNamed";

@@ -11,6 +11,6 @@ export * from "./enumerable";
 export * from "./extender";
 export * from "./injection";
 export * from "./message";
-export { type PUid, PUidSchema } from "./PUid";
+export type { PUid } from "./PUid";
 export * from "./stateManagement";
 export * from "./structure";

@@ -1,18 +1,16 @@
-import { z } from "zod";
-import { ProvidableDtoSchema } from "../injection";
-import { NamedDtoSchema, PathNamedSchema } from "../structure";
-
-export const BlockDtoSchema = ProvidableDtoSchema.extend(NamedDtoSchema.shape).extend({
-	/**
-	 * A mapping between the inner labels of the Block and actual Modules
-	 */
-	blockModuleMap: z.record(z.string(), PathNamedSchema),
-});
+import type { ProvidableDto } from "../injection";
+import type { NamedDto, PathNamed } from "../structure";
 
 /**
  * Data Transfer Object for Block.
  *
  * The `BLOCK_LABEL` branding is a deliberate phantom (non-runtime) symbol, so it is kept at the
- * type level only and is intentionally not part of the runtime schema.
+ * type level only.
  */
-export type BlockDto = z.infer<typeof BlockDtoSchema>;
+export type BlockDto = ProvidableDto &
+	NamedDto & {
+		/**
+		 * A mapping between the inner labels of the Block and actual Modules
+		 */
+		blockModuleMap: Record<string, PathNamed>;
+	};

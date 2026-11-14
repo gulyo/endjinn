@@ -1,18 +1,15 @@
-import { z } from "zod";
-import { ProvidableDtoSchema } from "./ProvidableDto";
-
-export const ProviderDtoSchema = ProvidableDtoSchema.extend({
-	/**
-	 * Optional Default Domain.
-	 */
-	defaultDomain: z.string().optional(),
-	/**
-	 * Optional Default Key.
-	 */
-	defaultKey: z.string().optional(),
-});
+import type { ProvidableDto } from "./ProvidableDto";
 
 /**
  * Data Transfer Object for Provider
  */
-export type ProviderDto = z.infer<typeof ProviderDtoSchema>;
+export type ProviderDto = ProvidableDto & {
+	/**
+	 * Optional Default Domain.
+	 */
+	defaultDomain?: string;
+	/**
+	 * Optional Default Key.
+	 */
+	defaultKey?: string;
+};

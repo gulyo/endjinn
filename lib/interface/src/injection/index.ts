@@ -1,17 +1,13 @@
 export type { AddressProvider } from "./AddressProvider";
-export { AddressProviderSchema } from "./AddressProvider";
 export type { AllProviders } from "./AllProviders";
 export type { Disposable } from "./Disposable";
 export type { DisposeHandler } from "./DisposeHandler";
 export type { InstanceGenerator } from "./InstanceGenerator";
 export type { Providable } from "./Providable";
 export type { ProvidableDto } from "./ProvidableDto";
-export { ProvidableDtoSchema } from "./ProvidableDto";
 export type { ProvidableTaggedDto } from "./ProvidableTaggedDto";
-export { ProvidableTaggedDtoSchema } from "./ProvidableTaggedDto";
 export type { Provider } from "./Provider";
 export type { ProviderDto } from "./ProviderDto";
-export { ProviderDtoSchema } from "./ProviderDto";
 export type { ProviderKey } from "./ProviderKey";
 export type { ProviderProvideArg } from "./ProviderProvideArg";
 export type { ProviderRegisterArg } from "./ProviderRegisterArg";

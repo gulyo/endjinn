@@ -1,5 +1,3 @@
-import { z } from "zod";
-
 declare const P_UID_BRAND: unique symbol;
 
 /**
@@ -16,12 +14,3 @@ declare const P_UID_BRAND: unique symbol;
 export type PUid = string & {
 	readonly [P_UID_BRAND]: true;
 };
-
-/**
- * Zod schema for {@link PUid}.
- *
- * A `PUid` is a branded string; the brand is a TypeScript-level concern, so the schema
- * validates the one declared runtime guarantee (that it is a string) while the branded
- * type is preserved in the inferred output type.
- */
-export const PUidSchema = z.custom<PUid>((v) => typeof v === "string");

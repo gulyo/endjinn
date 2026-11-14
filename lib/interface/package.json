@@ -27,9 +27,7 @@
 		"url": "gitea@gitea.gulyo:gulyo/endjinn.git"
 	},
 	"private": false,
-	"dependencies": {
-		"zod": "catalog:"
-	},
+	"dependencies": {},
 	"devDependencies": {
 		"@endjinn/eslint": "workspace:*",
 		"@endjinn/prettier": "workspace:*",

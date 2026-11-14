@@ -1,10 +1,7 @@
-import { z } from "zod";
-import { DataTransferObjectSchema } from "../communication";
-import { AddressProviderSchema } from "./AddressProvider";
-
-export const ProvidableDtoSchema = DataTransferObjectSchema.extend(AddressProviderSchema.shape);
+import type { DataTransferObject } from "../communication";
+import type { AddressProvider } from "./AddressProvider";
 
 /**
  * Data Transfer Object for Providable
  */
-export type ProvidableDto = z.infer<typeof ProvidableDtoSchema>;
+export type ProvidableDto = DataTransferObject & AddressProvider;
