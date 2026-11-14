@@ -1,9 +1,9 @@
 import type { Providable } from "./Providable";
-import type { DataTransferObject } from "../communication";
+import { type DTO_TYPE } from "../branding";
 
 /**
  * Instance creator function for a Providable class.
  */
 export interface InstanceGenerator {
-	(_: DataTransferObject): Providable;
+	(dto: Providable[typeof DTO_TYPE]): Providable;
 }

@@ -1,9 +1,7 @@
-import { DEFAULT_DOMAIN, DEFAULT_KEY, generatePUid } from "@endjinn/util";
-import { type ProviderDto, ProviderName } from "@endjinn/interface";
-import { ProviderManager } from "../provider";
 import { ContainerProvider } from "./ContainerProvider";
+import { BuilderContainerProvider } from "./BuilderContainerProvider";
 
-const DEFAULT_DTO: ProviderDto = { defaultKey: DEFAULT_KEY, defaultDomain: DEFAULT_DOMAIN };
+let containerProvider: ContainerProvider | undefined;
 
 /**
  * This is a singleton factory for setting up default Providers shipped with the project.
@@ -13,9 +11,11 @@ const DEFAULT_DTO: ProviderDto = { defaultKey: DEFAULT_KEY, defaultDomain: DEFAU
  * Provider level.
  */
 export const getAllProviders: () => ContainerProvider = () => {
-	const containerProvider = new ContainerProvider();
+	if (containerProvider) {
+		return containerProvider;
+	}
+	const builder = new BuilderContainerProvider();
 
-	containerProvider.set(ProviderName.MANAGER, new ProviderManager({ ...DEFAULT_DTO, pUid: generatePUid() }));
-
+	containerProvider = builder.build();
 	return containerProvider;
 };

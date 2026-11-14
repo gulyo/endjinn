@@ -1,1 +1,1 @@
-export {};
+export { ManagerDefault } from "./ManagerDefault";

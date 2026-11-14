@@ -9,7 +9,13 @@ import type { PUid } from "../PUid";
  * `TItem` is the entity type the Manager keeps, `TItemDto` is the serialized (DTO) type of an item,
  * so the declared DTO carries data, not entities.
  */
-export interface Manager<TItem extends Providable = Providable> extends Providable, Map<PUid, TItem> {
+export interface Manager<TItem extends Providable = Providable> extends Providable {
+	/**
+	 * Add a new item
+	 * @param item
+	 */
+	add(item: TItem): Manager<TItem>;
+
 	readonly [DTO_TYPE]: ManagerDto<TItem[typeof DTO_TYPE]>;
 
 	/**
@@ -17,4 +23,10 @@ export interface Manager<TItem extends Providable = Providable> extends Providab
 	 * @param fn
 	 */
 	filter(fn: (item: TItem) => boolean): Iterable<TItem>;
+
+	/**
+	 * Removes an item from the Manager.
+	 * @param pUid
+	 */
+	remove(pUid: PUid): boolean;
 }

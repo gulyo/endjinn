@@ -10,13 +10,10 @@ import {
 	type ProviderRegisterArg,
 } from "@endjinn/interface";
 import { generatePUid } from "@endjinn/util";
-import { extenderProvidable } from "../providable";
 import { ProviderDuplicateInstanceGeneratorError, ProviderMissingInstanceGeneratorError } from "../error";
+import { ProvidableBase } from "../providable";
 
-export abstract class ProviderBase<TItem extends Providable>
-	extends extenderProvidable(Object)
-	implements Provider<TItem>
-{
+export abstract class ProviderBase<TItem extends Providable> extends ProvidableBase implements Provider<TItem> {
 	protected readonly _defaultDomain: ProviderKey;
 	protected readonly _defaultKey: ProviderKey;
 	protected readonly domainContainer: Record<

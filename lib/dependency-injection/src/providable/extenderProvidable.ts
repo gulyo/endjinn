@@ -1,6 +1,6 @@
 import {
 	type DataTransferObject,
-	type Disposable,
+	type DisposeHandler,
 	type DTO_TYPE,
 	type Extender,
 	type ExtenderConstructor,
@@ -13,12 +13,11 @@ import {
 import { generatePUid } from "@endjinn/util";
 import { MissingSystemArgsError } from "../error";
 
-export const extenderProvidable: Extender<Providable> = <TBase extends ExtenderConstructor<Disposable>>(
-	base: TBase,
-) => {
+export const extenderProvidable: Extender<Providable> = <TBase extends ExtenderConstructor>(base: TBase) => {
 	return class extends base implements Providable, Serializable {
 		protected _pUid: PUid;
 		#sysArgs?: SystemArgs;
+		protected readonly disposeHandlerList: DisposeHandler[] = [];
 
 		declare [DTO_TYPE]: ProvidableDto;
 
@@ -26,6 +25,10 @@ export const extenderProvidable: Extender<Providable> = <TBase extends ExtenderC
 		public constructor(...args: any[]) {
 			super(args);
 			this._pUid = (args[0] as ProvidableDto).pUid ?? generatePUid();
+		}
+
+		public addDisposeHandler(handler: DisposeHandler): void {
+			this.disposeHandlerList.push(handler);
 		}
 
 		public get pUid(): PUid {
@@ -38,8 +41,10 @@ export const extenderProvidable: Extender<Providable> = <TBase extends ExtenderC
 			};
 		}
 
-		public override [Symbol.dispose]() {
-			super[Symbol.dispose]?.();
+		public [Symbol.dispose]() {
+			this.disposeHandlerList.forEach((dh) => {
+				dh();
+			});
 		}
 
 		public get sysArgs(): SystemArgs {

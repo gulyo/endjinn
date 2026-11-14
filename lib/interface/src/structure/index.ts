@@ -7,6 +7,5 @@ export { ManagerNamedDtoSchema } from "./ManagerNamedDto";
 export type { Named } from "./Named";
 export type { NamedDto } from "./NamedDto";
 export { NamedDtoSchema } from "./NamedDto";
-export type { PathManager } from "./PathManager";
 export type { PathNamed } from "./PathNamed";
 export { PathNamedSchema } from "./PathNamed";

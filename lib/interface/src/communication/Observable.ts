@@ -6,11 +6,11 @@ import type { DataTransferObject } from "./DataTransferObject";
 /**
  * High level event.
  */
-export interface Observable extends Providable {
+export interface Observable<TPayload extends DataTransferObject> extends Providable {
 	/**
 	 * Ads an observer function to the event.
 	 * The returned function can be used to unsubscribe from the event.
 	 * @param observer
 	 */
-	subscribe<TPayload extends DataTransferObject = DataTransferObject>(observer: Listener<TPayload>): SourceSubscription;
+	subscribe(observer: Listener<TPayload>): SourceSubscription;
 }

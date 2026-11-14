@@ -1,5 +1,6 @@
 import { type DTO_TYPE } from "../branding";
 import type { NamedDto } from "./NamedDto";
+import type { PathNamed } from "./PathNamed";
 
 /**
  * To support structures, certain items support naming.
@@ -9,7 +10,7 @@ import type { NamedDto } from "./NamedDto";
 export interface Named {
 	readonly [DTO_TYPE]: NamedDto;
 	/**
-	 * Human-readable unique identifier.
+	 * Human-readable unique identifiers, describing the path to an instance in a structure.
 	 */
-	readonly name: string;
+	readonly path: PathNamed;
 }
