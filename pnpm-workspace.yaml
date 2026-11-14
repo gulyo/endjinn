@@ -7,7 +7,7 @@ packages:
 
 # All versions in the monorepo come from the "catalog:" set below.
 catalog:
-  prettier: ^3.9.10
+  prettier: ^3.10.1
   eslint: ^10.13.0
   "@eslint/js": ^10.0.1
   typescript-eslint: ^8.72.0

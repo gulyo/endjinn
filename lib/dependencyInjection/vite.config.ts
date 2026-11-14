@@ -1,5 +1,7 @@
 import { defineConfig } from "vite";
-import { dependencies, name } from "./package.json" with { type: "json" };
+import packageJson from "./package.json" with { type: "json" };
+
+const { dependencies, name } = packageJson;
 
 /**
  * Keep runtime dependencies external — only design code is bundled.
