@@ -1,4 +1,4 @@
-import { ColorBG, ColorText, Duration, Font, Layer, Length, type ThemeDto } from "@endjinn/interface";
+import { ColorBg, ColorText, Duration, Font, Layer, Length, type ThemeDto } from "@endjinn/interface";
 
 /**
  * A black-green "console" theme inspired by classic terminals:
@@ -6,13 +6,13 @@ import { ColorBG, ColorText, Duration, Font, Layer, Length, type ThemeDto } from
  */
 export const themeDtoConsole: ThemeDto = {
 	css: {
-		[ColorBG.PRIMARY]: "152, 28%, 5%",
-		[ColorBG.SECONDARY]: "152, 24%, 9%",
-		[ColorBG.HIGHLIGHT]: "148, 45%, 15%",
-		[ColorBG.SUCCESS]: "145, 38%, 16%",
-		[ColorBG.INFO]: "184, 42%, 14%",
-		[ColorBG.WARNING]: "45, 52%, 17%",
-		[ColorBG.ERROR]: "0, 50%, 16%",
+		[ColorBg.PRIMARY]: "152, 28%, 5%",
+		[ColorBg.SECONDARY]: "152, 24%, 9%",
+		[ColorBg.HIGHLIGHT]: "148, 45%, 15%",
+		[ColorBg.SUCCESS]: "145, 38%, 16%",
+		[ColorBg.INFO]: "184, 42%, 14%",
+		[ColorBg.WARNING]: "45, 52%, 17%",
+		[ColorBg.ERROR]: "0, 50%, 16%",
 
 		[ColorText.PRIMARY]: "132, 65%, 74%",
 		[ColorText.SECONDARY]: "132, 28%, 56%",

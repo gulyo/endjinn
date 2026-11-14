@@ -1,4 +1,4 @@
-import { ColorBG, ColorText, Duration, Font, Layer, Length, type ThemeDto } from "@endjinn/interface";
+import { ColorBg, ColorText, Duration, Font, Layer, Length, type ThemeDto } from "@endjinn/interface";
 
 /**
  * A clean light theme: soft grey and white surfaces, near-black text,
@@ -6,13 +6,13 @@ import { ColorBG, ColorText, Duration, Font, Layer, Length, type ThemeDto } from
  */
 export const themeDtoLight: ThemeDto = {
 	css: {
-		[ColorBG.PRIMARY]: "222, 22%, 96%",
-		[ColorBG.SECONDARY]: "0, 0%, 100%",
-		[ColorBG.HIGHLIGHT]: "222, 30%, 91%",
-		[ColorBG.SUCCESS]: "145, 48%, 92%",
-		[ColorBG.INFO]: "212, 45%, 92%",
-		[ColorBG.WARNING]: "40, 70%, 90%",
-		[ColorBG.ERROR]: "0, 70%, 93%",
+		[ColorBg.PRIMARY]: "222, 22%, 96%",
+		[ColorBg.SECONDARY]: "0, 0%, 100%",
+		[ColorBg.HIGHLIGHT]: "222, 30%, 91%",
+		[ColorBg.SUCCESS]: "145, 48%, 92%",
+		[ColorBg.INFO]: "212, 45%, 92%",
+		[ColorBg.WARNING]: "40, 70%, 90%",
+		[ColorBg.ERROR]: "0, 70%, 93%",
 
 		[ColorText.PRIMARY]: "222, 35%, 14%",
 		[ColorText.SECONDARY]: "222, 14%, 40%",

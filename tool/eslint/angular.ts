@@ -66,4 +66,11 @@ export default [
 			...templateRules,
 		},
 	},
+	{
+		name: "endjinn/angular-dom-text",
+		files: ["**/*.ts", "**/*.tsx"],
+		rules: {
+			"conventions/prefer-dom-node-text-content": "error",
+		},
+	},
 ];

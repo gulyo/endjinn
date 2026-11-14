@@ -1,4 +1,4 @@
-export { ColorBG } from "./ColorBG";
+export { ColorBg } from "./ColorBg";
 export { ColorText } from "./ColorText";
 export { Duration } from "./Duration";
 export { Font } from "./Font";

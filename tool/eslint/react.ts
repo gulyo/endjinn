@@ -36,4 +36,12 @@ export default [
 			"react-refresh/only-export-components": ["warn", { allowConstantExport: true, allowCompoundComponents: true }],
 		},
 	},
+
+	{
+		name: "endjinn/react-dom-text",
+		files: ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx"],
+		rules: {
+			"conventions/prefer-dom-node-text-content": "error",
+		},
+	},
 ];

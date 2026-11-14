@@ -1,4 +1,4 @@
-import { ColorBG, ColorText, Duration, Font, Layer, Length, type ThemeDto } from "@endjinn/interface";
+import { ColorBg, ColorText, Duration, Font, Layer, Length, type ThemeDto } from "@endjinn/interface";
 
 /**
  * A bright, playful "happy" theme: warm cream surfaces, sunny and candy
@@ -6,13 +6,13 @@ import { ColorBG, ColorText, Duration, Font, Layer, Length, type ThemeDto } from
  */
 export const themeDtoHappy: ThemeDto = {
 	css: {
-		[ColorBG.PRIMARY]: "40, 60%, 96%",
-		[ColorBG.SECONDARY]: "40, 85%, 98%",
-		[ColorBG.HIGHLIGHT]: "48, 90%, 88%",
-		[ColorBG.SUCCESS]: "140, 55%, 90%",
-		[ColorBG.INFO]: "192, 60%, 90%",
-		[ColorBG.WARNING]: "48, 85%, 88%",
-		[ColorBG.ERROR]: "352, 70%, 93%",
+		[ColorBg.PRIMARY]: "40, 60%, 96%",
+		[ColorBg.SECONDARY]: "40, 85%, 98%",
+		[ColorBg.HIGHLIGHT]: "48, 90%, 88%",
+		[ColorBg.SUCCESS]: "140, 55%, 90%",
+		[ColorBg.INFO]: "192, 60%, 90%",
+		[ColorBg.WARNING]: "48, 85%, 88%",
+		[ColorBg.ERROR]: "352, 70%, 93%",
 
 		[ColorText.PRIMARY]: "30, 45%, 18%",
 		[ColorText.SECONDARY]: "30, 22%, 42%",

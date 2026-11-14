@@ -4,6 +4,8 @@ import eslintConfigPrettier from "eslint-config-prettier/flat";
 import prettier from "eslint-plugin-prettier";
 import prettierOptions from "@endjinn/prettier";
 import perfectionist from "eslint-plugin-perfectionist";
+import conventions from "eslint-plugin-conventions";
+import unicorn from "eslint-plugin-unicorn";
 
 
 /**
@@ -186,6 +188,43 @@ export default [
 				{
 					type: "alphabetical",
 					order: "asc",
+				},
+			],
+		},
+	},
+
+	{
+		name: "endjinn/conventions",
+		plugins: { conventions },
+		rules: {
+			"conventions/no-commented-code": "warn",
+		},
+	},
+
+	{
+		name: "endjinn/conventions-quality",
+		files: ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts", "**/*.js", "**/*.jsx"],
+		rules: {
+			"no-warning-comments": ["warn", { "terms": ["todo", "fixme"] }],
+			"conventions/expiring-todo-comments": "error",
+			"conventions/no-magic-numbers": "error",
+		},
+	},
+
+	{
+		name: "endjinn/filename-case",
+		files: ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts", "**/*.js", "**/*.jsx"],
+		plugins: { unicorn },
+		rules: {
+			// Class/interface files carry the exported entity's name (PascalCase, e.g.
+			// `SourceRxJs.ts` for `class SourceRxJs`); function/constant files use
+			// camelCase (`generatePUid.ts`). `index.*` barrels/entry files are ignored
+			// by the rule; `vite-env.d.ts` is a tool-fixed name, exempted here.
+			"unicorn/filename-case": [
+				"error",
+				{
+					cases: { pascalCase: true, camelCase: true },
+					ignore: ["vite-env"],
 				},
 			],
 		},

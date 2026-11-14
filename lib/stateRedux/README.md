@@ -5,7 +5,7 @@ Redux-backed state management primitives for the Endjinn ecosystem.
 The package wraps the Redux store in Endjinn's `Providable` model (a
 `ProvidableBase` with a `pUid`, from
 [`@endjinn/interface`](../interface) and
-[`@endjinn/dependency-injection`](../dependency-injection)), so Endjinn state
+[`@endjinn/dependency-injection`](../dependencyInjection)), so Endjinn state
 can be addressed and exchanged alongside the rest of the ecosystem.
 
 Shared types come from [`@endjinn/interface`](../interface) (the `injection`
