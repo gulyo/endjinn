@@ -1,5 +1,5 @@
-import type { PathNamed } from "../structure";
+import type { PathTree } from "../structure";
 
 export type BlockModuleMap<TBlockLabel extends string> = {
-	[label in TBlockLabel]: PathNamed;
+	[label in TBlockLabel]: PathTree;
 };

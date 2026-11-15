@@ -9,5 +9,5 @@ export interface Registry<TItem extends Providable> extends Provider<TItem> {
 	/**
 	 * Manager for keeping track of provided instances.
 	 */
-	readonly manager: Manager;
+	readonly manager: Manager<TItem>;
 }

@@ -31,7 +31,7 @@ catalog:
   rxjs: ^7.8.2
   redux: ^5.0.1
 
-# Named catalogs: "typescript-classic" (reference: "catalog:typescript-classic")
+# TreeNode catalogs: "typescript-classic" (reference: "catalog:typescript-classic")
 # gives the lint toolchain the classic TypeScript 6 API, because
 # typescript-eslint (and friends) cannot run on the TypeScript 7 native
 # compiler. The repo's tsc keeps using TypeScript 7.

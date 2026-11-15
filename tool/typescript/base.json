@@ -21,7 +21,10 @@
 		"skipLibCheck": true,
 		"declaration": false,
 		"sourceMap": true,
-		"allowImportingTsExtensions": false
+		"allowImportingTsExtensions": false,
+		"customConditions": [
+			"@endjinn/source"
+		]
 	},
 	"include": [
 		"src/**/*.ts",

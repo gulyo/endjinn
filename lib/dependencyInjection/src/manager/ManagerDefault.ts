@@ -12,10 +12,9 @@ export class ManagerDefault<TItem extends Providable = Providable> extends Provi
 		super(dto);
 	}
 
-	public add(item: TItem): Manager<TItem> {
+	public add(item: TItem): void {
 		this.itemContainer.set(item.pUid, item);
 		item.addDisposeHandler(() => this.remove(item.pUid));
-		return this;
 	}
 
 	public filter(fn: (item: TItem) => boolean): Iterable<TItem> {
@@ -26,6 +25,10 @@ export class ManagerDefault<TItem extends Providable = Providable> extends Provi
 			}
 		});
 		return result;
+	}
+
+	public get(pUid: PUid): TItem | undefined {
+		return this.itemContainer.get(pUid);
 	}
 
 	public remove(pUid: PUid): boolean {

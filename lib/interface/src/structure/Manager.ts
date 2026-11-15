@@ -14,7 +14,7 @@ export interface Manager<TItem extends Providable = Providable> extends Providab
 	 * Add a new item
 	 * @param item
 	 */
-	add(item: TItem): Manager<TItem>;
+	add(item: TItem): void;
 
 	readonly [DTO_TYPE]: ManagerDto<TItem[typeof DTO_TYPE]>;
 
@@ -23,6 +23,12 @@ export interface Manager<TItem extends Providable = Providable> extends Providab
 	 * @param fn
 	 */
 	filter(fn: (item: TItem) => boolean): Iterable<TItem>;
+
+	/**
+	 * Retrieves a managed item. An unregistered pUid will produce `undefined`.
+	 * @param pUid
+	 */
+	get(pUid: PUid): TItem | undefined;
 
 	/**
 	 * Removes an item from the Manager.

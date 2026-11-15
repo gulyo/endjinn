@@ -1,12 +1,12 @@
-import type { ProvidableTaggedDto } from "../injection";
-import type { NamedDto } from "../structure";
+import type { TaggedDto } from "../injection";
+import type { DataTransferObject } from "../communication";
 
 /**
  * Standard structure of serializing Modules.
  *
  * The type parameter keeps the declared content type exactly (e.g. a state slice interface).
  */
-export type ModuleDto<TContent extends object = object> = ProvidableTaggedDto &
-	NamedDto & {
-		content: TContent;
-	};
+export interface ModuleDto<TContent extends object = object> extends DataTransferObject {
+	content: TContent;
+	tagged: TaggedDto;
+}

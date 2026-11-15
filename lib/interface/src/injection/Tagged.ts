@@ -1,6 +1,7 @@
 import { type DTO_TYPE } from "../branding";
-import type { ProvidableTaggedDto } from "./ProvidableTaggedDto";
+import type { TaggedDto } from "./TaggedDto";
 import type { Serializable } from "../communication";
+import type { Tag } from "./Tag";
 
 /**
  * Tagging makes filtering of specific items easier.
@@ -9,10 +10,23 @@ import type { Serializable } from "../communication";
  * for "#question" tag.
  */
 export interface Tagged extends Serializable {
-	readonly [DTO_TYPE]: ProvidableTaggedDto;
+	readonly [DTO_TYPE]: TaggedDto;
 
 	/**
-	 * Query optimized container for the tags.
+	 * Checks if the instance has a specific Tag.
+	 * @param tag
 	 */
-	tagContainer?: Set<string | number>;
+	has(tag: Tag): boolean;
+
+	/**
+	 * Removes a Tag from the instance
+	 * @param tag
+	 */
+	remove(tag: Tag): void;
+
+	/**
+	 * Sets one or more Tags
+	 * @param tag
+	 */
+	set(tag: Tag | Tag[]): void;
 }

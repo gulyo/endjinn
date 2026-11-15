@@ -1,4 +1,6 @@
-import type { BlockDto } from "./BlockDto";
+import type { ManagerDto, TreeNodeDto } from "../structure";
+import type { Block } from "./Block";
+import { type DTO_TYPE } from "../branding";
 
 /**
  * Data Transfer Object for Layout.
@@ -7,9 +9,4 @@ import type { BlockDto } from "./BlockDto";
  * `itemContainer` carries the serialized (DTO) data of the items; the registered
  * Blocks are additionally available in `blockContainer`.
  */
-export type LayoutDto = BlockDto & {
-	/**
-	 * Container of the serialized items.
-	 */
-	itemContainer: BlockDto[];
-};
+export type LayoutDto = Block[typeof DTO_TYPE] & ManagerDto<Block[typeof DTO_TYPE]> & TreeNodeDto;

@@ -4,4 +4,4 @@ import type { AddressProvider } from "./AddressProvider";
 /**
  * Data Transfer Object for Providable
  */
-export type ProvidableDto = DataTransferObject & AddressProvider;
+export interface ProvidableDto extends DataTransferObject, AddressProvider {}

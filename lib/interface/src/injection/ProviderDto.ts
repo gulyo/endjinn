@@ -3,7 +3,7 @@ import type { ProvidableDto } from "./ProvidableDto";
 /**
  * Data Transfer Object for Provider
  */
-export type ProviderDto = ProvidableDto & {
+export interface ProviderDto extends ProvidableDto {
 	/**
 	 * Optional Default Domain.
 	 */
@@ -12,4 +12,4 @@ export type ProviderDto = ProvidableDto & {
 	 * Optional Default Key.
 	 */
 	defaultKey?: string;
-};
+}
