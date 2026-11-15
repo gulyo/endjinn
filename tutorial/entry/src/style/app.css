@@ -65,7 +65,7 @@ body {
 .switcher__button {
 	appearance: none;
 	border: var(--edj-length-x1) solid hsla(var(--edj-color-text-secondary), 0.6);
-	border-radius: var(--edj-length-x16);
+	border-radius: var(--edj-border-radius);
 	padding: var(--edj-length-x4) var(--edj-length-x16);
 	background-color: transparent;
 	color: hsl(var(--edj-color-text-primary));
@@ -98,7 +98,7 @@ body {
 	gap: var(--edj-length-x32);
 	padding: var(--edj-length-x32);
 	border: var(--edj-length-x1) solid hsla(var(--edj-color-text-secondary), 0.4);
-	border-radius: var(--edj-length-x16);
+	border-radius: var(--edj-border-radius);
 	background-color: hsl(var(--edj-color-bg-primary));
 }
 
@@ -107,7 +107,7 @@ body {
 	gap: var(--edj-length-x16);
 	padding: var(--edj-length-x32);
 	border: var(--edj-length-x1) solid hsla(var(--edj-color-text-secondary), 0.35);
-	border-radius: var(--edj-length-x16);
+	border-radius: var(--edj-border-radius);
 	background-color: hsl(var(--edj-color-bg-secondary));
 }
 

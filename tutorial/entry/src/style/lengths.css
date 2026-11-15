@@ -16,7 +16,7 @@
 	align-content: start;
 	gap: var(--edj-length-x8);
 	border: var(--edj-length-x1) solid hsla(var(--edj-color-text-secondary), 0.4);
-	border-radius: var(--edj-length-x8);
+	border-radius: var(--edj-border-radius);
 	background-color: hsl(var(--edj-color-bg-primary));
 	color: hsl(var(--edj-color-text-primary));
 }
@@ -59,7 +59,7 @@
 	gap: var(--edj-length-x8) var(--edj-length-x16);
 	margin: 0;
 	padding: var(--edj-length-x16);
-	border-radius: var(--edj-length-x8);
+	border-radius: var(--edj-border-radius);
 	list-style: none;
 	background-color: hsl(var(--edj-color-bg-primary));
 }
@@ -71,7 +71,7 @@
 }
 
 .scale__swatch {
-	border-radius: var(--edj-length-x4);
+	border-radius: var(--edj-border-radius);
 	background-color: hsl(var(--edj-color-text-highlight));
 }
 

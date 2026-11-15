@@ -32,7 +32,7 @@
 .motion__button {
 	appearance: none;
 	border: var(--edj-length-x1) solid hsla(var(--edj-color-text-secondary), 0.6);
-	border-radius: var(--edj-length-x16);
+	border-radius: var(--edj-border-radius);
 	padding: var(--edj-length-x8) var(--edj-length-x16);
 	background-color: hsl(var(--edj-color-bg-highlight));
 	color: hsl(var(--edj-color-text-primary));
@@ -59,7 +59,7 @@
 .motion__swatch {
 	inline-size: var(--edj-length-x64);
 	block-size: var(--edj-length-x64);
-	border-radius: var(--edj-length-x8);
+	border-radius: var(--edj-border-radius);
 	background-color: hsl(var(--edj-color-bg-highlight));
 	transition: background-color var(--edj-duration-medium) ease;
 }
@@ -75,7 +75,7 @@
 	display: inline-block;
 	inline-size: var(--edj-length-x128);
 	block-size: var(--edj-length-x16);
-	border-radius: var(--edj-length-x8);
+	border-radius: var(--edj-border-radius);
 	background-color: hsl(var(--edj-color-bg-primary));
 }
 
@@ -101,7 +101,7 @@
 	display: inline-block;
 	inline-size: var(--edj-length-x128);
 	block-size: var(--edj-length-x16);
-	border-radius: var(--edj-length-x8);
+	border-radius: var(--edj-border-radius);
 	background-color: hsl(var(--edj-color-bg-primary));
 }
 

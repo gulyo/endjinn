@@ -10,7 +10,7 @@
 	justify-items: start;
 	gap: var(--edj-length-x8);
 	padding: var(--edj-length-x32);
-	border-radius: var(--edj-length-x8);
+	border-radius: var(--edj-border-radius);
 	background-color: hsl(var(--edj-color-bg-primary));
 }
 
@@ -59,7 +59,7 @@
 	gap: var(--edj-length-x4);
 	padding: var(--edj-length-x16);
 	border: var(--edj-length-x1) solid hsla(var(--edj-color-text-secondary), 0.4);
-	border-radius: var(--edj-length-x8);
+	border-radius: var(--edj-border-radius);
 	transition: translate var(--edj-duration-short) ease,
 	background-color var(--edj-duration-medium) ease,
 	border-color var(--edj-duration-medium) ease,
@@ -124,7 +124,7 @@
 	gap: var(--edj-length-x4);
 	margin: 0;
 	padding: var(--edj-length-x16);
-	border-radius: var(--edj-length-x8);
+	border-radius: var(--edj-border-radius);
 	list-style: none;
 	background-color: hsl(var(--edj-color-bg-primary));
 }

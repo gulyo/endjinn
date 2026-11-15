@@ -7,7 +7,7 @@
 	display: grid;
 	place-items: center;
 	block-size: var(--edj-length-x256);
-	border-radius: var(--edj-length-x16);
+	border-radius: var(--edj-border-radius);
 	background-color: hsl(var(--edj-color-bg-primary));
 }
 
@@ -19,7 +19,7 @@
 	place-content: center;
 	gap: var(--edj-length-x2);
 	border: var(--edj-length-x1) solid hsla(var(--edj-color-text-secondary), 0.5);
-	border-radius: var(--edj-length-x8);
+	border-radius: var(--edj-border-radius);
 	background-color: hsl(var(--edj-color-bg-secondary));
 	font: var(--edj-font-subtitle);
 	transform-origin: 50% 100%;
