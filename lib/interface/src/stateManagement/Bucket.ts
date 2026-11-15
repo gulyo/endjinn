@@ -3,8 +3,12 @@ import type { BucketDto } from "./BucketDto";
 import type { Providable } from "../injection";
 import type { Manager } from "../structure";
 import type { Module } from "./Module";
+import type { WithUid } from "./WithUid";
 
-export interface Bucket extends Providable {
+/**
+ * A collections of Modules.
+ */
+export interface Bucket extends Providable, WithUid {
 	readonly [DTO_TYPE]: BucketDto;
 	readonly moduleManager: Manager<Module>;
 }

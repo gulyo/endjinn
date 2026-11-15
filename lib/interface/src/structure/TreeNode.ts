@@ -1,14 +1,21 @@
 import { type DTO_TYPE } from "../branding";
 import type { TreeNodeDto } from "./TreeNodeDto";
 import type { PathTree } from "./PathTree";
+import type { Providable } from "../injection";
 
 /**
  * To support structures, certain items support naming.
  * The name is a human-readable identifier, which is unique inside the parent item.
  * This makes it possible to navigate a path of names inside a structure - a tree by definition.
  */
-export interface TreeNode {
+export interface TreeNode extends Providable {
 	readonly [DTO_TYPE]: TreeNodeDto;
+
+	/**
+	 * Gets a directly contained item
+	 * @param name
+	 */
+	get(name: string): TreeNode | undefined;
 
 	/**
 	 * Gets an item contained directly or deeper in the structure.
@@ -19,17 +26,11 @@ export interface TreeNode {
 	 * and removed from the absolute path to retrieve the item by a relative path.
 	 * @param path
 	 */
-	getByAbsolutePath(path: PathTree): TreeNode | undefined;
-
-	/**
-	 * Gets a directly contained item
-	 * @param name
-	 */
-	getByName(name: string): TreeNode | undefined;
+	getAbsolute(path: PathTree): TreeNode | undefined;
 
 	/**
 	 * Retrieves an element from the hierarchy as current Manager was the
 	 * @param path
 	 */
-	getByRelativePath(path: PathTree): TreeNode | undefined;
+	getRelative(path: PathTree): TreeNode | undefined;
 }

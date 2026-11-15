@@ -1,5 +1,5 @@
 /**
- * @endjinn/interface — shared TypeScript interfaces for the Endjinn monorepo.
+ * @endjinn/interface — shared TypeScript interfaces for the EnDjinn monorepo.
  */
 
 export * from "./branding";
@@ -8,7 +8,6 @@ export * from "./communication";
 export * from "./design";
 export * from "./engine";
 export * from "./enumerable";
-export * from "./extender";
 export * from "./injection";
 export * from "./message";
 export type { PUid } from "./PUid";

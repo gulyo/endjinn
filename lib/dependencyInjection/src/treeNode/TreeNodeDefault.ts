@@ -14,18 +14,18 @@ export class TreeNodeDefault extends ProvidableBase implements TreeNode {
 		this.name = this.path.at(-1) ?? "";
 	}
 
-	getByAbsolutePath(path: PathTree): TreeNode | undefined {
-		return this.getByRelativePath(path.slice(Math.max(this.path.length - 1)));
-	}
-
-	getByName(name: string): TreeNode | undefined {
+	get(name: string): TreeNode | undefined {
 		return name === this.name ? this : undefined;
 	}
 
-	getByRelativePath(path: PathTree): TreeNode | undefined {
+	getAbsolute(path: PathTree): TreeNode | undefined {
+		return this.getRelative(path.slice(Math.max(this.path.length - 1)));
+	}
+
+	getRelative(path: PathTree): TreeNode | undefined {
 		if (path.length === 1) {
 			return path[0] === this.name ? this : undefined;
 		}
-		return this.children.get(path[1])?.getByRelativePath(path.slice(1));
+		return this.children.get(path[1])?.getRelative(path.slice(1));
 	}
 }

@@ -1,6 +1,6 @@
 import { type ManagerDto, ProviderName } from "@endjinn/interface";
 import { generatePUid } from "@endjinn/util";
-import { ProviderManager } from "../provider";
+import { ProviderManager, ProviderTreeNode } from "../provider";
 import { ContainerProvider } from "./ContainerProvider";
 import { DEFAULT_DTO } from "./builderContainerProvider.constant";
 import { ManagerDefault } from "../manager";
@@ -18,6 +18,7 @@ export class BuilderContainerProvider {
 		const containerProvider = new ContainerProvider();
 
 		this.setManager(containerProvider);
+		this.setTreeNode(containerProvider);
 
 		return containerProvider;
 	}
@@ -29,9 +30,19 @@ export class BuilderContainerProvider {
 	 */
 	protected setManager(containerProvider: ContainerProvider) {
 		const provider = new ProviderManager({ ...DEFAULT_DTO, pUid: generatePUid() });
-
 		provider.register({ generatorFn: (dto: ManagerDto) => new ManagerDefault(dto) });
 
 		containerProvider.set(ProviderName.MANAGER, provider);
+	}
+
+	/**
+	 * Sets `ProviderName.TREE_NODE` in a ContainerProvider
+	 * @param containerProvider
+	 * @protected
+	 */
+	protected setTreeNode(containerProvider: ContainerProvider) {
+		const treeNode = new ProviderTreeNode({ ...DEFAULT_DTO, pUid: generatePUid() });
+
+		containerProvider.set(ProviderName.TREE_NODE, treeNode);
 	}
 }

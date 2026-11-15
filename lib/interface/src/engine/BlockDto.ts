@@ -1,5 +1,5 @@
 import type { ProvidableDto } from "../injection";
-import type { ManagerDto, TreeNodeDto } from "../structure";
+import type { TreeNodeDto } from "../structure";
 
 /**
  * Data Transfer Object for Block.
@@ -7,4 +7,4 @@ import type { ManagerDto, TreeNodeDto } from "../structure";
  * The `BLOCK_LABEL` branding is a deliberate phantom (non-runtime) symbol, so it is kept at the
  * type level only.
  */
-export type BlockDto = ProvidableDto & TreeNodeDto & ManagerDto<ProvidableDto>;
+export interface BlockDto extends ProvidableDto, TreeNodeDto {}

@@ -3,7 +3,6 @@ import {
 	type Block,
 	type Bucket,
 	type Engine,
-	type Layout,
 	type Manager,
 	type Module,
 	type Providable,
@@ -11,6 +10,7 @@ import {
 	ProviderName,
 	type Registry,
 	type Source,
+	type TreeNode,
 } from "@endjinn/interface";
 import { UninitializedProviderAccessError } from "../error";
 
@@ -29,10 +29,10 @@ export class ContainerProvider extends Map<ProviderName, Provider<Providable>> i
 	declare [ProviderName.BLOCK]: Registry<Block>;
 	declare [ProviderName.BUCKET]: Registry<Bucket>;
 	declare [ProviderName.ENGINE]: Registry<Engine>;
-	declare [ProviderName.LAYOUT]: Registry<Layout>;
 	declare [ProviderName.MANAGER]: Provider<Manager>;
 	declare [ProviderName.MODULE]: Registry<Module>;
 	declare [ProviderName.SOURCE]: Registry<Source>;
+	declare [ProviderName.TREE_NODE]: Provider<TreeNode>;
 
 	public override get(key: ProviderName): Provider<Providable> {
 		if (!this.has(key)) {
