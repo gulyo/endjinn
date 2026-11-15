@@ -12,8 +12,10 @@ import { generatePUid } from "@endjinn/util";
 import { MissingSystemArgsError } from "../error";
 
 export class ProvidableBase implements Providable, Serializable {
+	protected _domainArgs?: unknown;
 	protected _pUid: PUid;
 	#sysArgs?: SystemArgs;
+
 	protected readonly disposeHandlerList: DisposeHandler[] = [];
 
 	declare [DTO_TYPE]: ProvidableDto;
@@ -24,6 +26,10 @@ export class ProvidableBase implements Providable, Serializable {
 
 	public addDisposeHandler(handler: DisposeHandler): void {
 		this.disposeHandlerList.push(handler);
+	}
+
+	set domainArgs(args: unknown) {
+		this._domainArgs = args;
 	}
 
 	public get pUid(): PUid {

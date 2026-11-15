@@ -34,9 +34,11 @@
 		"@endjinn/util": "workspace:*"
 	},
 	"peerDependencies": {
+		"@reduxjs/toolkit": "catalog:",
 		"redux": "catalog:"
 	},
 	"devDependencies": {
+		"@reduxjs/toolkit": "catalog:",
 		"@endjinn/eslint": "workspace:*",
 		"@endjinn/prettier": "workspace:*",
 		"@endjinn/typescript": "workspace:*",

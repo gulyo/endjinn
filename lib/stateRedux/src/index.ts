@@ -15,9 +15,11 @@
  * - shared `injection` contracts come from
  *   [`@endjinn/interface`](../interface);
  * - the Redux runtime is a **peer dependency** — the consumer provides
- *   `redux`, it is kept external in the Vite library bundle;
+ *   `redux` / `@reduxjs/toolkit`, they are kept external in the Vite
+ *   library bundle;
  * - ESM output + `.d.ts` in `dist/` — the JS is bundled with Vite, the
  *   declarations are emitted by the repo's TypeScript 7.
  */
 
-export {};
+export * from "./interface";
+export * from "./util";

@@ -5,6 +5,7 @@ export type { DisposeHandler } from "./DisposeHandler";
 export type { InstanceGenerator } from "./InstanceGenerator";
 export type { Providable } from "./Providable";
 export type { ProvidableDto } from "./ProvidableDto";
+export type { ProvidableLibrary } from "./ProvidableLibrary";
 export type { Provider } from "./Provider";
 export type { ProviderDto } from "./ProviderDto";
 export type { ProviderKey } from "./ProviderKey";

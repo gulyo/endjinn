@@ -9,7 +9,13 @@ import type { ProvidableDto } from "./ProvidableDto";
  * A class that can be instantiated by the dependency injection system.
  */
 export interface Providable extends Disposable, Serializable {
+	/**
+	 * Providers may set domain specific args on Providable instances
+	 * @param args
+	 */
+	set domainArgs(args: unknown);
 	readonly [DTO_TYPE]: ProvidableDto;
+
 	/**
 	 * Universal unique identifier of the instance
 	 */

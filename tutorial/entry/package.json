@@ -23,7 +23,8 @@
 		"@endjinn/engine": "workspace:*",
 		"@endjinn/interface": "workspace:*",
 		"@endjinn/state-redux": "workspace:*",
-		"@endjinn/util": "workspace:*"
+		"@endjinn/util": "workspace:*",
+		"@reduxjs/toolkit": "catalog:"
 	},
 	"devDependencies": {
 		"@endjinn/eslint": "workspace:*",

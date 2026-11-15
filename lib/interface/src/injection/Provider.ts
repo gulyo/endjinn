@@ -3,6 +3,7 @@ import type { ProviderRegisterArg } from "./ProviderRegisterArg";
 import type { ProviderProvideArg } from "./ProviderProvideArg";
 import { type DTO_TYPE } from "../branding";
 import type { ProviderDto } from "./ProviderDto";
+import type { ProviderKey } from "./ProviderKey";
 
 /**
  * A Providable class instance factory.
@@ -23,4 +24,12 @@ export interface Provider<TItem extends Providable> extends Providable {
 	 * @param _
 	 */
 	register(_: ProviderRegisterArg<TItem>): void;
+
+	/**
+	 * Providers can set domain specific args on provided instances.
+	 *
+	 * Use-case example: redux based Module-s will need a `dispatch` function.
+	 * @param _
+	 */
+	setDomainArgs(_: { domain?: ProviderKey; args: unknown }): void;
 }

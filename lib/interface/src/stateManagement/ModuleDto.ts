@@ -1,6 +1,7 @@
-import type { TaggedDto } from "../injection";
-import type { DataTransferObject } from "../communication";
+import type { Tagged } from "../injection";
+import type { DataTransferObject, Observable } from "../communication";
 import type { WithUid } from "./WithUid";
+import type { DTO_TYPE } from "../branding";
 
 /**
  * Standard structure of serializing Modules.
@@ -9,5 +10,6 @@ import type { WithUid } from "./WithUid";
  */
 export interface ModuleDto<TContent extends object = object> extends DataTransferObject, Partial<WithUid> {
 	content: TContent;
-	tagged: TaggedDto;
+	observable: Observable<TContent>[typeof DTO_TYPE];
+	tagged: Tagged[typeof DTO_TYPE];
 }

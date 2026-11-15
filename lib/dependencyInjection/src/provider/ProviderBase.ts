@@ -9,13 +9,15 @@ import {
 	type ProviderProvideArg,
 	type ProviderRegisterArg,
 } from "@endjinn/interface";
-import { generatePUid } from "@endjinn/util";
+import { DEFAULT_DOMAIN, generatePUid } from "@endjinn/util";
 import { ProviderDuplicateInstanceGeneratorError, ProviderMissingInstanceGeneratorError } from "../error";
 import { ProvidableBase } from "../providable";
 
 export abstract class ProviderBase<TItem extends Providable> extends ProvidableBase implements Provider<TItem> {
 	protected readonly _defaultDomain: ProviderKey;
 	protected readonly _defaultKey: ProviderKey;
+	protected readonly _domainArgsContainer: Record<ProviderKey, unknown> = {};
+
 	protected readonly domainContainer: Record<
 		ProviderKey,
 		Record<ProviderKey, InstanceGenerator<TItem[typeof DTO_TYPE]> | undefined> | undefined
@@ -54,5 +56,9 @@ export abstract class ProviderBase<TItem extends Providable> extends ProvidableB
 			throw new ProviderDuplicateInstanceGeneratorError();
 		}
 		generatorContainer[key] = generatorFn;
+	}
+
+	public setDomainArgs({ domain, args }: { domain?: ProviderKey; args: unknown }) {
+		this._domainArgsContainer[domain ?? DEFAULT_DOMAIN] = args;
 	}
 }

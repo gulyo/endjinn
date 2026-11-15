@@ -30,6 +30,7 @@ catalog:
   vite: ^8.3.4
   rxjs: ^7.8.2
   redux: ^5.0.1
+  "@reduxjs/toolkit": ^2.14.0
 
 # TreeNode catalogs: "typescript-classic" (reference: "catalog:typescript-classic")
 # gives the lint toolchain the classic TypeScript 6 API, because
