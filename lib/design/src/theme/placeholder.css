@@ -52,4 +52,11 @@
 	--edj-length-x384: 24rem;
 	--edj-length-x512: 32rem;
 	--edj-length-x768: 48rem;
+
+	--edj-border-radius: var(--edj-length-x8);
+
+	--edj-shadow-subtle: 0 0.0625rem 0.25rem hsl(var(--edj-color-text-primary) / 0.12);
+	--edj-shadow-prominent:
+		0 0.25rem 0.5rem hsl(var(--edj-color-text-primary) / 0.14),
+		0 0.5rem 1.25rem hsl(var(--edj-color-text-primary) / 0.1);
 }

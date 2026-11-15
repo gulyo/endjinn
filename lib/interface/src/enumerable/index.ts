@@ -5,3 +5,4 @@ export { Font } from "./Font";
 export { Layer } from "./Layer";
 export { Length } from "./Length";
 export { ProviderName } from "./ProviderName";
+export { Shadow } from "./Shadow";

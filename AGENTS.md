@@ -80,4 +80,5 @@ endjinn/
 2. **Use css variables from the design system.** When writing or modifying style sheet, use variables. The accessible
    variables are defined in
    the @lib/interface/src/design folder. If you think introducing a new variable was necessary, consult with the user.
-3. **Prefer relative units** ALWAYS use relative size and length units, like `em`, `rem`, or `vh`, `vw`.
+3. **Prefer relative units** ALWAYS use relative size and length units, like `em`, `rem`, or `vh`, `vw`. You may use `%`
+   as well.

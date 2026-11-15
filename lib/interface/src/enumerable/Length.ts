@@ -13,4 +13,11 @@ export enum Length {
 	X384 = `--${CSS_VARIABLE_PREFIX}-length-x384`,
 	X512 = `--${CSS_VARIABLE_PREFIX}-length-x512`,
 	X768 = `--${CSS_VARIABLE_PREFIX}-length-x768`,
+	/**
+	 * The themed border-radius.
+	 *
+	 * Derived — themes resolve it from one of the length tokens above, e.g.
+	 * `var(--edj-length-x8)`.
+	 */
+	BORDER_RADIUS = `--${CSS_VARIABLE_PREFIX}-border-radius`,
 }

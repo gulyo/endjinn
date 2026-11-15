@@ -1,4 +1,4 @@
-import { ColorBg, ColorText, Duration, Font, Layer, Length, type ThemeDto } from "@endjinn/interface";
+import { ColorBg, ColorText, Duration, Font, Layer, Length, Shadow, type ThemeDto } from "@endjinn/interface";
 
 /**
  * A black-green "console" theme inspired by classic terminals:
@@ -50,6 +50,11 @@ export const themeDtoConsole: ThemeDto = {
 		[Length.X384]: "24rem",
 		[Length.X512]: "32rem",
 		[Length.X768]: "48rem",
+		[Length.BORDER_RADIUS]: "var(--edj-length-x8)",
+
+		[Shadow.SUBTLE]: "0 0.0625rem 0.25rem hsla(var(--edj-color-text-primary), 0.12)",
+		[Shadow.PROMINENT]:
+			"0 0.25rem 0.5rem hsla(var(--edj-color-text-primary), 0.14), 0 0.5rem 1.25rem hsla(var(--edj-color-text-primary), 0.1)",
 	},
 	numeric: {
 		[Duration.FANCY]: 1200,

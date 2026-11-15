@@ -1,0 +1,56 @@
+/*
+ * radii.css — radii & shadows section: the themed border-radius token and the
+ * two layered shadows, compared on a resting card and a lifted one.
+ */
+
+.radii {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(var(--edj-length-x128), 1fr));
+	align-items: start;
+	gap: var(--edj-length-x16);
+}
+
+.radii__card {
+	display: grid;
+	justify-items: start;
+	align-content: start;
+	gap: var(--edj-length-x8);
+	padding: var(--edj-length-x32);
+	border: var(--edj-length-x1) solid hsla(var(--edj-color-text-secondary), 0.35);
+	border-radius: var(--edj-border-radius);
+	background-color: hsl(var(--edj-color-bg-primary));
+	transition:
+		box-shadow var(--edj-duration-short) ease,
+		translate var(--edj-duration-short) ease,
+		background-color var(--edj-duration-medium) ease,
+		border-color var(--edj-duration-medium) ease;
+}
+
+.radii__name {
+	margin: 0;
+	font: var(--edj-font-header);
+	color: hsl(var(--edj-color-text-primary));
+}
+
+.radii__specs {
+	margin: 0;
+	font: var(--edj-font-subtitle);
+	color: hsl(var(--edj-color-text-comment));
+}
+
+/* Resting and lifted share one radius; only the shadow differs. */
+
+.radii__card--resting {
+	box-shadow: var(--edj-shadow-subtle);
+}
+
+.radii__card--lifted {
+	box-shadow: var(--edj-shadow-prominent);
+}
+
+/* Hover lifts any card — the elevation swap is a pure shadow change. */
+
+.radii__card:hover {
+	box-shadow: var(--edj-shadow-prominent);
+	translate: 0 calc(0px - var(--edj-length-x2));
+}
