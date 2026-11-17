@@ -334,6 +334,9 @@ importers:
       '@endjinn/interface':
         specifier: workspace:*
         version: link:../interface
+      '@endjinn/util':
+        specifier: workspace:*
+        version: link:../util
     devDependencies:
       '@endjinn/eslint':
         specifier: workspace:*

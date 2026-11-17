@@ -1,4 +1,5 @@
 import type { AllProviders } from "./AllProviders";
+import type { ProviderKey } from "./ProviderKey";
 
 /**
  * To load libraries (e.g.: extensions or device/framework specific implementations), all Providable Libraries must
@@ -7,8 +8,25 @@ import type { AllProviders } from "./AllProviders";
  */
 export interface ProvidableLibrary {
 	/**
-	 * Entry point for the loader
-	 * @param providers
+	 * Entry point for the loader, or for registering Providable constructors manually
+	 * @param _
 	 */
-	registerProvidableConstructors(providers: AllProviders): void;
+	registerProvidableConstructors: (args: RegisterProvidableConstructorsArgs) => unknown;
+}
+
+interface RegisterProvidableConstructorsArgs<TExtraArgs = unknown> {
+	/**
+	 * Specifies the domain in which the Providable constructors should be registered.
+	 *
+	 * Uses the default domain as fallback.
+	 */
+	domain?: ProviderKey;
+	/**
+	 * Slot for optional extra arguments used specifically by the loaded library.
+	 */
+	extraArgs?: TExtraArgs;
+	/**
+	 * A fully set up set of Providers -  constructors will be registered into this.
+	 */
+	providers: AllProviders;
 }

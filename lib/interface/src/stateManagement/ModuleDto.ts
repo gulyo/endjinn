@@ -1,5 +1,5 @@
 import type { Tagged } from "../injection";
-import type { DataTransferObject, Observable } from "../communication";
+import type { DataTransferObject } from "../communication";
 import type { WithUid } from "./WithUid";
 import type { DTO_TYPE } from "../branding";
 
@@ -10,6 +10,5 @@ import type { DTO_TYPE } from "../branding";
  */
 export interface ModuleDto<TContent extends object = object> extends DataTransferObject, Partial<WithUid> {
 	content: TContent;
-	observable: Observable<TContent>[typeof DTO_TYPE];
 	tagged: Tagged[typeof DTO_TYPE];
 }

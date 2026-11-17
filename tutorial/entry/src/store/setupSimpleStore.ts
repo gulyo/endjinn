@@ -5,7 +5,7 @@ import type { PUid } from "@endjinn/interface";
 export const setupSimpleStore = (): void => {
 	const sliceName: string = "engine";
 
-	const slice = createEngineSlice(sliceName);
+	const slice = createEngineSlice({ name: sliceName });
 
 	const store = configureStore({
 		reducer: {

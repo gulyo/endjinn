@@ -1,9 +1,9 @@
-import { type DTO_TYPE, type TreeNode, type TreeNodeDto, type PathTree } from "@endjinn/interface";
+import { type DTO_TYPE, type PathTree, type TreeNode, type TreeNodeDto } from "@endjinn/interface";
 import { ProvidableBase } from "../providable";
 
 export class TreeNodeDefault extends ProvidableBase implements TreeNode {
 	protected readonly children: Map<string, TreeNode> = new Map();
-	declare [DTO_TYPE]: TreeNodeDto;
+	declare readonly [DTO_TYPE]: TreeNodeDto;
 	protected readonly name: string;
 
 	protected readonly path: PathTree;

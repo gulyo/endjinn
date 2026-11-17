@@ -29,7 +29,8 @@
 	"private": false,
 	"dependencies": {
 		"@endjinn/dependency-injection": "workspace:*",
-		"@endjinn/interface": "workspace:*"
+		"@endjinn/interface": "workspace:*",
+		"@endjinn/util": "workspace:*"
 	},
 	"devDependencies": {
 		"@endjinn/eslint": "workspace:*",

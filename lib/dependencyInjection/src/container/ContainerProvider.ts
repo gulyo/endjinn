@@ -10,6 +10,7 @@ import {
 	ProviderName,
 	type Registry,
 	type Source,
+	type Theme,
 	type TreeNode,
 } from "@endjinn/interface";
 import { UninitializedProviderAccessError } from "../error";
@@ -22,12 +23,11 @@ import { UninitializedProviderAccessError } from "../error";
  * `ProviderName.MANAGER` instance needs to be there.) To keep the "runtime" type rules intact, this class
  * does a runtime check instead of compile time check. Use it carefully, or expect runtime errors :)
  *
- * The benefit on the other hand is the Providers will present their real types, instead of just
- * `Provider<Providable>`
  */
 export class ContainerProvider extends Map<ProviderName, Provider<Providable>> implements AllProviders {
 	declare [ProviderName.BLOCK]: Registry<Block>;
 	declare [ProviderName.BUCKET]: Registry<Bucket>;
+	declare [ProviderName.DESIGN]: Provider<Theme>;
 	declare [ProviderName.ENGINE]: Registry<Engine>;
 	declare [ProviderName.MANAGER]: Provider<Manager>;
 	declare [ProviderName.MODULE]: Registry<Module>;

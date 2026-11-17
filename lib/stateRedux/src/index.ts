@@ -22,4 +22,15 @@
  */
 
 export * from "./interface";
+
+import type { ProvidableLibrary } from "@endjinn/interface";
+import { registerProvidableConstructors } from "./registerProvidableConstructors";
+
+export { registerProvidableConstructors } from "./registerProvidableConstructors";
 export * from "./util";
+
+const library: ProvidableLibrary = {
+	registerProvidableConstructors,
+};
+
+export default library;

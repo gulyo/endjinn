@@ -18,4 +18,14 @@
  * @packageDocumentation
  */
 export { Design } from "./Design";
+export { registerProvidableConstructors } from "./registerProvidableConstructors";
+import type { ProvidableLibrary } from "@endjinn/interface";
+import { registerProvidableConstructors } from "./registerProvidableConstructors";
+
 export * from "./theme";
+
+const library: ProvidableLibrary = {
+	registerProvidableConstructors,
+};
+
+export default library;

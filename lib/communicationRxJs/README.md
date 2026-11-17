@@ -5,7 +5,7 @@ RxJS-backed communication primitives for the Endjinn ecosystem.
 The package implements the `communication` contracts from
 [`@endjinn/interface`](../interface) on top of RxJS, so Endjinn's high-level
 `Source` / `Observable` model (`subscribe` returning an unsubscribable
-`Listener` binding) sits directly on top of the standard RxJS streaming
+`Observer` binding) sits directly on top of the standard RxJS streaming
 pipeline.
 
 Shared types come from [`@endjinn/interface`](../interface) (the `communication`

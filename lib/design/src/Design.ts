@@ -3,7 +3,7 @@ import { type CssVariable, type CssVariableNumeric, type DTO_TYPE, type Theme } 
 
 export class Design extends ProvidableBase implements Theme {
 	readonly css: { readonly [key in CssVariable]: string };
-	declare [DTO_TYPE]: Theme[typeof DTO_TYPE];
+	declare readonly [DTO_TYPE]: Theme[typeof DTO_TYPE];
 	readonly numeric: { readonly [key in CssVariableNumeric]: number };
 
 	public constructor(dto: Theme[typeof DTO_TYPE]) {
