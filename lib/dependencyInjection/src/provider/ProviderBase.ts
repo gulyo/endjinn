@@ -47,6 +47,9 @@ export abstract class ProviderBase<TItem extends Providable> extends ProvidableB
 		}
 		const item = generatorContainer[key](dto) as TItemOverride;
 		item.sysArgs = this.sysArgs;
+		if (this._domainArgs[dto.domain ?? DEFAULT_DOMAIN]) {
+			item.domainArgs = this._domainArgs[dto.domain ?? DEFAULT_DOMAIN];
+		}
 		return item;
 	}
 

@@ -4,15 +4,16 @@ import {
 	type DTO_TYPE,
 	type Providable,
 	type ProvidableDto,
+	type ProviderKey,
 	type PUid,
 	type Serializable,
 	type SystemArgs,
 } from "@endjinn/interface";
-import { generatePUid } from "@endjinn/util";
+import { DEFAULT_DOMAIN, generatePUid } from "@endjinn/util";
 import { MissingSystemArgsError } from "../error";
 
 export class ProvidableBase implements Providable, Serializable {
-	protected _domainArgs?: unknown;
+	protected _domainArgs: Record<ProviderKey, unknown> = {};
 	protected _pUid: PUid;
 	#sysArgs?: SystemArgs;
 
@@ -28,8 +29,8 @@ export class ProvidableBase implements Providable, Serializable {
 		this.disposeHandlerList.push(handler);
 	}
 
-	set domainArgs(args: unknown) {
-		this._domainArgs = args;
+	set domainArgs({ domain, args }: { domain?: ProviderKey; args: unknown }) {
+		this._domainArgs[domain ?? DEFAULT_DOMAIN] = args;
 	}
 
 	public get pUid(): PUid {
