@@ -27,6 +27,7 @@ import type { ProvidableLibrary } from "@endjinn/interface";
 import { registerProvidableConstructors } from "./registerProvidableConstructors";
 
 export { registerProvidableConstructors } from "./registerProvidableConstructors";
+export * from "./stateManagement";
 export * from "./util";
 
 const library: ProvidableLibrary = {

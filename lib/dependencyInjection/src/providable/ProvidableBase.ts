@@ -15,7 +15,8 @@ import { MissingSystemArgsError } from "../error";
 export class ProvidableBase implements Providable, Serializable {
 	protected _domainArgs: Record<ProviderKey, unknown> = {};
 	protected _pUid: PUid;
-	#sysArgs?: SystemArgs;
+
+	protected _sysArgs?: SystemArgs;
 
 	protected readonly disposeHandlerList: DisposeHandler[] = [];
 
@@ -50,14 +51,14 @@ export class ProvidableBase implements Providable, Serializable {
 	}
 
 	public get sysArgs(): SystemArgs {
-		if (!this.#sysArgs) {
+		if (!this._sysArgs) {
 			throw new MissingSystemArgsError();
 		}
-		return this.#sysArgs;
+		return this._sysArgs;
 	}
 
 	public set sysArgs(value: SystemArgs) {
-		this.#sysArgs = value;
+		this._sysArgs = value;
 	}
 
 	public toString(): string {
