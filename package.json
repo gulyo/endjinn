@@ -27,7 +27,7 @@
 	"devDependencies": {
 		"lefthook": "catalog:",
 		"tsx": "catalog:",
-		"turbo": "^2.11.12",
+		"turbo": "^2.11.13",
 		"typescript": "catalog:"
 	}
 }
