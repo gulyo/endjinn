@@ -13,9 +13,11 @@ endjinn/
 ├── lib/                  # Reusable TypeScript libraries (ESM + .d.ts)
 │   └── */                # dual Node/browser (tool/eslint: library)
 ├── tool/                 # Shared tooling packages (single source of truth)
-│   ├── eslint/           # @endjinn/eslint     — shared ESLint flat configs (TS)
-│   ├── prettier/         # @endjinn/prettier   — shared Prettier config (TS)
-│   └── typescript/       # @endjinn/typescript — shared tsconfig presets (JSON)
+│   ├── eslint/           # @endjinn/eslint                      — shared ESLint flat configs (TS)
+│   ├── prettier/         # @endjinn/prettier                    — shared Prettier config (TS)
+│   ├── typescript/       # @endjinn/typescript                  — shared tsconfig presets (JSON)
+│   └── vite-plugin-json-schema/ # @endjinn/vite-plugin-json-schema — Vite plugin that generates JSON
+│   │                         # schemas (ts-json-schema-generator) for matched TypeScript files
 ├── tutorial/             # Tutorial app projects demonstrating the ecosystem
 │   │                     # (built, not published; e.g. @tutorial/entry — Vite)
 │   ├── */                # app-type: Node.js (tool/eslint: node, typescript: node),

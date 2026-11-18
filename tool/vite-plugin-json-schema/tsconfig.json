@@ -1,0 +1,11 @@
+{
+	"$schema": "https://json.schemastore.org/tsconfig",
+	"extends": "@endjinn/typescript/node.json",
+	"compilerOptions": {
+		// This package ships raw .ts (tool convention) and is loaded by Node's native
+		// TypeScript support from consumer Vite configs, so relative imports keep the .ts extension.
+		"allowImportingTsExtensions": true
+	},
+	"include": ["*.ts"],
+	"exclude": ["node_modules", "dist"]
+}
