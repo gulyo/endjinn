@@ -84,3 +84,71 @@ endjinn/
    the @lib/interface/src/design folder. If you think introducing a new variable was necessary, consult with the user.
 3. **Prefer relative units** ALWAYS use relative size and length units, like `em`, `rem`, or `vh`, `vw`. You may use `%`
    as well.
+
+## Generating JSON schemas (@endjinn/vite-plugin-json-schema)
+
+Projects that want to publish their DTO types as JSON schemas (e.g. `lib/interface`) wire
+into the `@endjinn/vite-plugin-json-schema` Vite plugin, which during `vite build` emits into
+the build output (default: `dist/`):
+
+- `<file>.schema.json` per matched source file
+- `dto_schema.json` — all generated schema entries, aggregated
+- `dto_schema.ts` — an importable view of `dto_schema.json` (exports `schemas`, `byName`, `definitions`)
+
+### How to adopt it in a project
+
+1. **Add the plugin** to the project's `package.json` devDependencies (workspace package, no catalog entry
+   needed): `"@endjinn/vite-plugin-json-schema": "workspace:*"`.
+2. **Register it in `vite.config.ts`** with the `include` glob of the DTO files to generate from
+   (default `dto_schema` base output name can be changed with the `name` option):
+
+   ```ts
+   import jsonSchema from "@endjinn/vite-plugin-json-schema";
+   import { defineConfig } from "vite";
+
+   export default defineConfig({
+       plugins: [jsonSchema({ include: "./src/**/*Dto.ts" })],
+       // …build config
+   });
+   ```
+
+3. **Type-check the config.** The plugin ships raw `.ts` whose internal `.ts`-extension imports only
+   type-check with `allowImportingTsExtensions`. Since that flag must stay out of the project's main
+   `tsconfig.json` (it would leak into `src/`), create a **`tsconfig.schema.json`** in the project root:
+
+   ```json
+   {
+	   "$schema": "https://json.schemastore.org/tsconfig",
+	   "extends": "./tsconfig.json",
+	   "compilerOptions": {
+	       "allowImportingTsExtensions": true
+	   },
+	   "include": ["vite.config.ts"]
+   }
+   ```
+
+   and a script that checks both projects, e.g. `"check-types": "tsc -p tsconfig.json && tsc -p tsconfig.schema.json"`.
+4. **Expose the generated outputs** in the project's `package.json` `exports` map (no `files` change needed
+   when `dist` is already published):
+
+   ```json
+   "exports": {
+       ".": {
+           "@endjinn/source": "./src/index.ts",
+           "types": "./dist/index.d.ts",
+           "import": "./dist/index.js"
+       },
+       "./dto_schema": {
+           "types": "./dist/dto_schema.ts",
+           "import": "./dist/dto_schema.ts"
+       },
+       "./dto_schema.json": "./dist/dto_schema.json"
+   }
+   ```
+
+   Consumers then import from the package root subpaths:
+   `import { schemas } from "@endjinn/interface/dto_schema";`
+   or `import raw from "@endjinn/interface/dto_schema.json" with { type: "json" };`
+
+Schemas are (re)generated on every `vite build`; a `dist/` cleanup removes them too. See
+`tool/vite-plugin-json-schema/README.md` for all options (`include`, `name`, `types`, `generator`).

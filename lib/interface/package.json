@@ -11,7 +11,12 @@
 			"@endjinn/source": "./src/index.ts",
 			"types": "./dist/index.d.ts",
 			"import": "./dist/index.js"
-		}
+		},
+		"./dto_schema": {
+			"types": "./dist/dto_schema.ts",
+			"import": "./dist/dto_schema.ts"
+		},
+		"./dto_schema.json": "./dist/dto_schema.json"
 	},
 	"files": [
 		"dist"
