@@ -24,3 +24,23 @@ How should the Module in this case choose the domain to obtain the Source instan
     - HUGE impact on complexity
     - most dynamic, flexible solution
 
+## Decision - 2026.11.19
+
+An optional function can be passed to the ProvidableLibrary.
+
+1: No function passed ⇒ default domain / key will be used
+
+2: The function maps a given AddressProvidable
+
+```typescript
+// Proposed type
+import { AddressProvider } from "@endjinn/interface";
+
+type AdressProviderMapper = (address: AddressProvider) => AddressProvider
+```
+
+This combines convenience with flexibility.
+
+- The function is optional
+- AddressProvider has no mandatory member
+- Makes it possible to create custom mapping for any downloaded library

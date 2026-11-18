@@ -408,6 +408,9 @@ importers:
       '@endjinn/typescript':
         specifier: workspace:*
         version: link:../../tool/typescript
+      '@endjinn/vite-plugin-json-schema':
+        specifier: workspace:*
+        version: link:../../tool/vite-plugin-json-schema
       eslint:
         specifier: 'catalog:'
         version: 10.15.0(jiti@2.7.0)

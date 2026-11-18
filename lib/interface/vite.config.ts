@@ -1,3 +1,4 @@
+import jsonSchema from "@endjinn/vite-plugin-json-schema";
 import { defineConfig } from "vite";
 import packageJson from "./package.json" with { type: "json" };
 
@@ -10,6 +11,7 @@ const { dependencies, name } = packageJson;
 const external = (id: string): boolean => id === name || !!Object.keys(dependencies).find((pkgName) => pkgName === id);
 
 export default defineConfig({
+	plugins: [jsonSchema({ include: "./src/**/*Dto.ts" })],
 	build: {
 		lib: {
 			entry: "src/index.ts",

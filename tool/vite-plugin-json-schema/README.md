@@ -6,12 +6,16 @@ for the TypeScript files matching a glob, in any Vite project.
 
 During `vite build` it emits into the project's build output (default: `dist/`):
 
-- `<name>.schema.json` per matched source file — a JSON Schema document (`$schema`,
+- `<file>.schema.json` per matched source file — a JSON Schema document (`$schema`,
   `definitions`) with one definition per top-level exported type
-- `index.json` — all generated schema entries, aggregated
-- `index.ts` — an importable, iterable view of `index.json`: exports `schemas`
-  (array), `byName` (map) and `definitions` (flat type name → schema lookup), so
-  another project can import the generated schemas and iterate them
+- `dto_schema.json` (default) — all generated schema entries, aggregated
+- `dto_schema.ts` (default) — an importable, iterable view of `dto_schema.json`: exports
+  `schemas` (array), `byName` (map) and `definitions` (flat type name → schema lookup),
+  so another project can import the generated schemas and iterate them
+
+The base output name (without extension) of the aggregated `json` / `ts` files defaults to
+`dto_schema` and can be overridden with the `name` option (e.g. `name: "my_schemas"` emits
+`my_schemas.json` / `my_schemas.ts`).
 
 ## Usage
 
@@ -39,7 +43,7 @@ In a workspace package add the plugin to `devDependencies`:
 Then consume the generated schemas from another package:
 
 ```ts
-import { byName, definitions, schemas } from "@tutorial/entry/dist/index.ts";
+import { byName, definitions, schemas } from "@tutorial/entry/dist/dto_schema.ts";
 
 for (const entry of schemas) {
 	// entry.file, entry.name, entry.schema.definitions
@@ -53,6 +57,7 @@ const user = definitions.User;
 | Option       | Type                              | Notes                                                                                   |
 | ------------ | --------------------------------- | --------------------------------------------------------------------------------------- |
 | `include`    | `string \| string[]`              | **required** — glob pattern(s) of the source files, relative to the Vite `root`         |
+| `name`       | `string`                          | default: `dto_schema` — base output name (without extension) of the aggregated `json` / `ts` files |
 | `types`      | `string \| string[]`              | default: all — keep only these top-level type names (plus their `#/definitions/…` deps) |
 | `generator`  | `Record<string, unknown>`         | extra `ts-json-schema-generator` options, merged on top of the defaults                 |
 

@@ -9,6 +9,8 @@ const DEFAULT_GENERATOR = {
 	functions: "hide",
 	skipTypeCheck: true,
 } as const;
+/** Default base output name (without extension) for the aggregated index module (`dto_schema.ts` / `dto_schema.json`). */
+const DEFAULT_NAME = "dto_schema";
 /** Options of the `@endjinn/vite-plugin-json-schema` Vite plugin. */
 export interface JsonSchemaPluginOptions {
 	/**
@@ -19,6 +21,11 @@ export interface JsonSchemaPluginOptions {
 	generator?: Record<string, unknown>;
 	/** Glob pattern(s) of the TypeScript files to generate schemas for, relative to the Vite root (e.g. all files ending in `.model.ts`). */
 	include: string | string[];
+	/**
+	 * Base output name (without extension) for the aggregated index files. Emits `<name>.json` and
+	 * an importable `<name>.ts` view. Default: `dto_schema` (i.e. `dto_schema.ts` / `dto_schema.json`).
+	 */
+	name?: string;
 	/** Restrict the emitted definitions to these top-level type names (plus their `#/definitions/…` dependencies). Default: all. */
 	types?: string | string[];
 }
@@ -29,11 +36,14 @@ type GeneratorOptions = typeof DEFAULT_GENERATOR & Record<string, unknown>;
  * Vite plugin that generates JSON schemas (via `ts-json-schema-generator`) into the build output
  * (default: `dist/`) for every TypeScript file matching `include`:
  *
- * - `<name>.schema.json` per matched source file — a JSON Schema document with one definition
+ * - `<file>.schema.json` per matched source file — a JSON Schema document with one definition
  *   per top-level exported type (`User`, `Role`, …)
- * - `index.json` — all generated schema entries, aggregated
- * - `index.ts` — an importable, iterable view of `index.json`: export `schemas`, `byName`,
- *   `definitions`, so another project can import and iterate the generated schemas
+ * - `dto_schema.json` (default) — all generated schema entries, aggregated
+ * - `dto_schema.ts` (default) — an importable, iterable view of `dto_schema.json`: export `schemas`,
+ *   `byName`, `definitions`, so another project can import and iterate the generated schemas
+ *
+ * The base output name (without extension) of the aggregated files can be overridden with the
+ * `name` option (e.g. `name: "my_schemas"` emits `my_schemas.ts` / `my_schemas.json`).
  *
  * Example:
  *
@@ -47,6 +57,7 @@ export default function jsonSchema(options: JsonSchemaPluginOptions): Plugin {
 	const includes = Array.isArray(options.include) ? options.include : [options.include];
 	const types =
 		options.types == null ? undefined : new Set(Array.isArray(options.types) ? options.types : [options.types]);
+	const name = options.name ?? DEFAULT_NAME;
 	const generatorOptions: GeneratorOptions = { ...DEFAULT_GENERATOR, ...options.generator };
 	let root = process.cwd();
 	return {
@@ -84,10 +95,10 @@ export default function jsonSchema(options: JsonSchemaPluginOptions): Plugin {
 			}
 			this.emitFile({
 				type: "asset",
-				fileName: "index.json",
+				fileName: `${name}.json`,
 				source: JSON.stringify(entries, null, JSON_INDENT) + "\n",
 			});
-			this.emitFile({ type: "asset", fileName: "index.ts", source: buildIndexTs() });
+			this.emitFile({ type: "asset", fileName: `${name}.ts`, source: buildIndexTs(name) });
 		},
 	};
 }
