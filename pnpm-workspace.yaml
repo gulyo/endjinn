@@ -54,6 +54,13 @@ minimumReleaseAgeExclude:
   - "@typescript-eslint/utils@8.72.0"
   - "@typescript-eslint/visitor-keys@8.72.0"
   - typescript-eslint@8.72.0
+  - "@turbo/darwin-64@2.11.13"
+  - "@turbo/darwin-arm64@2.11.13"
+  - "@turbo/linux-64@2.11.13"
+  - "@turbo/linux-arm64@2.11.13"
+  - "@turbo/windows-64@2.11.13"
+  - "@turbo/windows-arm64@2.11.13"
+  - turbo@2.11.13
 
 allowBuilds:
   '@pnpm/exe': true
