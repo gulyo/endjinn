@@ -27,8 +27,6 @@ catalog:
   "@angular-eslint/template-parser": ^22.6.0
   tsx: ^4.23.15
   typescript: ^7.0.2
-  typia: ^15.4.1
-  ttsc: ^0.37.2
   vite: ^8.3.4
   rxjs: ^7.8.2
   redux: ^5.0.1
@@ -54,14 +52,6 @@ minimumReleaseAgeExclude:
   - "@typescript-eslint/utils@8.72.0"
   - "@typescript-eslint/visitor-keys@8.72.0"
   - typescript-eslint@8.72.0
-  - "@ttsc/darwin-arm64@0.37.2"
-  - "@ttsc/darwin-x64@0.37.2"
-  - "@ttsc/linux-arm64@0.37.2"
-  - "@ttsc/linux-arm@0.37.2"
-  - "@ttsc/linux-x64@0.37.2"
-  - "@ttsc/win32-arm64@0.37.2"
-  - "@ttsc/win32-x64@0.37.2"
-  - ttsc@0.37.2
 
 allowBuilds:
   '@pnpm/exe': true
