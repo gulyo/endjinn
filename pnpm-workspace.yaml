@@ -59,3 +59,11 @@ allowBuilds:
   '@pnpm/exe': true
   esbuild: true
   lefthook: true
+
+permissions:
+  '@reduxjs/toolkit':
+    skills: [modern-redux, redux-dataflow, debug-redux-toolkit-apps, migrate-to-modern-redux, adopt-rtk-query, build-slices-and-selectors, design-state-ownership, handle-side-effects]
+
+skills:
+  dirs:
+    - .agents/skills
