@@ -1,9 +1,10 @@
-import { type ManagerDto, ProviderName } from "@endjinn/interface";
+import { type DTO_TYPE, type Manager, ProviderName, type Tagged, type TreeNode } from "@endjinn/interface";
 import { generatePUid } from "@endjinn/util";
-import { ProviderManager, ProviderTreeNode } from "../provider";
+import { ProviderManager, ProviderTagged, ProviderTreeNode } from "../provider";
 import { ContainerProvider } from "./ContainerProvider";
 import { DEFAULT_DTO } from "./builderContainerProvider.constant";
-import { ManagerDefault } from "../manager";
+import { ManagerDefault, TreeNodeDefault } from "../structure";
+import { TaggedDefault } from "../providable";
 
 /**
  * Builds a ContainerProvider instance - meaning the instance will be initialized and will have all Providers set.
@@ -19,6 +20,7 @@ export class BuilderContainerProvider {
 
 		this.setManager(containerProvider);
 		this.setTreeNode(containerProvider);
+		this.setTagged(containerProvider);
 
 		return containerProvider;
 	}
@@ -30,9 +32,21 @@ export class BuilderContainerProvider {
 	 */
 	protected setManager(containerProvider: ContainerProvider) {
 		const provider = new ProviderManager({ ...DEFAULT_DTO, pUid: generatePUid() });
-		provider.register({ generatorFn: (dto: ManagerDto) => new ManagerDefault(dto) });
+		provider.register({ generatorFn: (dto: Manager[typeof DTO_TYPE]) => new ManagerDefault(dto) });
 
 		containerProvider.set(ProviderName.MANAGER, provider);
+	}
+
+	/**
+	 * Sets `ProviderName.TAGGED` in a ContainerProvider
+	 * @param containerProvider
+	 * @protected
+	 */
+	protected setTagged(containerProvider: ContainerProvider) {
+		const provider = new ProviderTagged({ ...DEFAULT_DTO, pUid: generatePUid() });
+		provider.register({ generatorFn: (dto: Tagged[typeof DTO_TYPE]) => new TaggedDefault(dto) });
+
+		containerProvider.set(ProviderName.TAGGED, provider);
 	}
 
 	/**
@@ -41,8 +55,9 @@ export class BuilderContainerProvider {
 	 * @protected
 	 */
 	protected setTreeNode(containerProvider: ContainerProvider) {
-		const treeNode = new ProviderTreeNode({ ...DEFAULT_DTO, pUid: generatePUid() });
+		const provider = new ProviderTreeNode({ ...DEFAULT_DTO, pUid: generatePUid() });
+		provider.register({ generatorFn: (dto: TreeNode[typeof DTO_TYPE]) => new TreeNodeDefault(dto) });
 
-		containerProvider.set(ProviderName.TREE_NODE, treeNode);
+		containerProvider.set(ProviderName.TREE_NODE, provider);
 	}
 }

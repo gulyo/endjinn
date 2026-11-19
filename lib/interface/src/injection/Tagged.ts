@@ -10,6 +10,12 @@ import type { Providable } from "./Providable";
  * for "#question" tag.
  */
 export interface Tagged extends Providable {
+	/**
+	 * Sets one or more Tags
+	 * @param tag
+	 */
+	addTag(tag: Tag | Tag[]): void;
+
 	readonly [DTO_TYPE]: TaggedDto;
 
 	/**
@@ -22,11 +28,5 @@ export interface Tagged extends Providable {
 	 * Removes a Tag from the instance
 	 * @param tag
 	 */
-	remove(tag: Tag): void;
-
-	/**
-	 * Sets one or more Tags
-	 * @param tag
-	 */
-	set(tag: Tag | Tag[]): void;
+	remove(tag: Tag | Tag[]): void;
 }

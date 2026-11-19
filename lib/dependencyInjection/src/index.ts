@@ -19,6 +19,6 @@
 
 export * from "./container";
 export * from "./error";
-export * from "./manager";
 export * from "./providable";
 export * from "./provider";
+export * from "./structure";

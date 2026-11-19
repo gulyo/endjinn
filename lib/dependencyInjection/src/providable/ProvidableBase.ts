@@ -5,7 +5,6 @@ import {
 	type DomainArgs,
 	type DTO_TYPE,
 	type Providable,
-	type ProvidableDto,
 	type PUid,
 	type Serializable,
 	type SystemArgs,
@@ -15,14 +14,13 @@ import { MissingSystemArgsError } from "../error";
 
 export class ProvidableBase implements Providable, Serializable {
 	protected _domainArgs?: DomainArgs;
-	protected _dto: Providable[typeof DTO_TYPE];
-	protected _pUid: PUid;
-
+	protected readonly _dto: Providable[typeof DTO_TYPE];
+	protected readonly _pUid: PUid;
 	protected _sysArgs?: SystemArgs;
 
 	protected readonly disposeHandlerList: DisposeHandler[] = [];
 
-	declare readonly [DTO_TYPE]: ProvidableDto;
+	declare readonly [DTO_TYPE]: Providable[typeof DTO_TYPE];
 
 	public constructor(dto: Providable[typeof DTO_TYPE]) {
 		this._dto = dto;
@@ -33,7 +31,7 @@ export class ProvidableBase implements Providable, Serializable {
 		this.disposeHandlerList.push(handler);
 	}
 
-	set domainArgs(args: DomainArgs) {
+	public set domainArgs(args: DomainArgs) {
 		this._domainArgs = args;
 	}
 

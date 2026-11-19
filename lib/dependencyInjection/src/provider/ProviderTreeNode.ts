@@ -1,8 +1,8 @@
 import { ProviderBase } from "./ProviderBase";
-import type { ProviderDto, TreeNode } from "@endjinn/interface";
+import type { DTO_TYPE, Provider, TreeNode } from "@endjinn/interface";
 
 export class ProviderTreeNode extends ProviderBase<TreeNode> {
-	public constructor(dto: ProviderDto) {
+	public constructor(dto: Provider<TreeNode>[typeof DTO_TYPE]) {
 		super(dto);
 	}
 }

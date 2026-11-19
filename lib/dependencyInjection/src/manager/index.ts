@@ -1,1 +1,0 @@
-export { ManagerDefault } from "./ManagerDefault";
