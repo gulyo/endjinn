@@ -15,6 +15,7 @@ import { MissingSystemArgsError } from "../error";
 
 export class ProvidableBase implements Providable, Serializable {
 	protected _domainArgs?: DomainArgs;
+	protected _dto: Providable[typeof DTO_TYPE];
 	protected _pUid: PUid;
 
 	protected _sysArgs?: SystemArgs;
@@ -24,7 +25,8 @@ export class ProvidableBase implements Providable, Serializable {
 	declare readonly [DTO_TYPE]: ProvidableDto;
 
 	public constructor(dto: Providable[typeof DTO_TYPE]) {
-		this._pUid = dto.pUid ?? generatePUid();
+		this._dto = dto;
+		this._pUid = this._dto.pUid ?? generatePUid();
 	}
 
 	public addDisposeHandler(handler: DisposeHandler): void {

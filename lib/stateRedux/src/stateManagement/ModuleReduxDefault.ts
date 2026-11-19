@@ -10,7 +10,7 @@ import {
 	type SystemArgs,
 	type Tagged,
 } from "@endjinn/interface";
-import { UninitializedProvidableProperty } from "../error";
+import { MissingDomainArgsError, UninitializedProvidableProperty } from "../error";
 import type { DomainArgsRedux } from "../interface";
 
 /**
@@ -29,6 +29,8 @@ export class ModuleReduxDefault<TContent extends DataTransferObject = DataTransf
 {
 	declare _domainArgs?: DomainArgsRedux;
 
+	declare _dto: ModuleReduxDefault<TContent>[typeof DTO_TYPE];
+	protected _tagged?: Tagged;
 	declare readonly [DTO_TYPE]: Module<TContent>[typeof DTO_TYPE];
 
 	protected source?: Source<TContent>;
@@ -48,13 +50,28 @@ export class ModuleReduxDefault<TContent extends DataTransferObject = DataTransf
 		super.sysArgs = value;
 		const address = this.translateAddressProvider();
 		this.source = this.sysArgs.containerProvider[ProviderName.SOURCE].provide({ dto: {}, ...address });
+		this._tagged = this.sysArgs.containerProvider[ProviderName.TAGGED].provide({ dto: this._dto.tagged, ...address });
 	}
 
 	get tagged(): Tagged {
-		throw new Error("Not implemented.");
+		if (!this._tagged) {
+			throw new UninitializedProvidableProperty();
+		}
+		return this._tagged;
 	}
 
 	get uid(): string {
-		throw new Error("Not implemented.");
+		return this._dto.uid ?? this.pUid;
+	}
+
+	public update(content: Partial<TContent>) {
+		if (!this._domainArgs) {
+			throw new MissingDomainArgsError();
+		}
+		const {
+			update,
+			store: { dispatch },
+		} = this._domainArgs;
+		dispatch(update({ pUid: this.pUid, data: content }));
 	}
 }

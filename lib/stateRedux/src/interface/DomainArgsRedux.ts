@@ -11,7 +11,7 @@ export interface DomainArgsRedux extends DomainArgs {
 	delete: ActionCreatorWithPayload<ReducerArg, `${string}/delete`>;
 
 	/**
-	 * Redux store providing `dispatch` and `getStore`
+	 * Redux store providing `dispatch` and `getState`
 	 */
 	store: Store;
 
