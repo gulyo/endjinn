@@ -4,6 +4,7 @@ import type { SystemArgs } from "./SystemArgs";
 import type { Serializable } from "../communication";
 import { type DTO_TYPE } from "../branding";
 import type { ProvidableDto } from "./ProvidableDto";
+import type { DomainArgs } from "./DomainArgs";
 
 /**
  * A class that can be instantiated by the dependency injection system.
@@ -13,7 +14,7 @@ export interface Providable extends Disposable, Serializable {
 	 * Providers may set domain specific args on Providable instances
 	 * @param args
 	 */
-	set domainArgs(args: unknown);
+	set domainArgs(args: DomainArgs);
 	readonly [DTO_TYPE]: ProvidableDto;
 
 	/**

@@ -10,6 +10,7 @@ import {
 	ProviderName,
 	type Registry,
 	type Source,
+	type Tagged,
 	type Theme,
 	type TreeNode,
 } from "@endjinn/interface";
@@ -32,6 +33,7 @@ export class ContainerProvider extends Map<ProviderName, Provider<Providable>> i
 	declare [ProviderName.MANAGER]: Provider<Manager>;
 	declare [ProviderName.MODULE]: Registry<Module>;
 	declare [ProviderName.SOURCE]: Registry<Source>;
+	declare [ProviderName.TAGGED]: Provider<Tagged>;
 	declare [ProviderName.TREE_NODE]: Provider<TreeNode>;
 
 	public override get(key: ProviderName): Provider<Providable> {

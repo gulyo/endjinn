@@ -1,13 +1,23 @@
-import type { DomainArgs, LibraryArgs } from "../interface";
+import type { DomainArgsRedux, LibraryArgs } from "../interface";
 import type { createEngineSlice } from "./createEngineSlice";
 import { configureStore } from "@reduxjs/toolkit";
+import type { AddressProviderOverride } from "@endjinn/interface";
 
-interface CreateDomainArgs extends LibraryArgs {
+interface CreateDomainArgsArgs extends LibraryArgs {
+	/**
+	 * An override for the inner AddressProviders
+	 */
+	addressProviderOverride?: AddressProviderOverride;
 	name: string;
 	slice: ReturnType<typeof createEngineSlice>;
 }
 
-export const createDomainArgs = ({ name, slice, sliceInjectorFn }: CreateDomainArgs): DomainArgs => {
+export const createDomainArgs = ({
+	name,
+	slice,
+	sliceInjectorFn,
+	addressProviderOverride,
+}: CreateDomainArgsArgs): DomainArgsRedux => {
 	const store =
 		sliceInjectorFn?.(slice) ??
 		configureStore({
@@ -21,5 +31,6 @@ export const createDomainArgs = ({ name, slice, sliceInjectorFn }: CreateDomainA
 		update: slice.actions.update,
 		delete: slice.actions.delete,
 		store,
+		addressProviderOverride,
 	};
 };

@@ -1,5 +1,6 @@
 import type { AllProviders } from "./AllProviders";
 import type { ProviderKey } from "./ProviderKey";
+import type { AddressProviderOverride } from "./AddressProviderOverride";
 
 /**
  * To load libraries (e.g.: extensions or device/framework specific implementations), all Providable Libraries must
@@ -15,6 +16,11 @@ export interface ProvidableLibrary {
 }
 
 interface RegisterProvidableConstructorsArgs<TExtraArgs = unknown> {
+	/**
+	 * Optional override for domains / keys used inside the ProvidableLibrary.
+	 */
+	addressProviderOverride?: AddressProviderOverride;
+
 	/**
 	 * Specifies the domain in which the Providable constructors should be registered.
 	 *

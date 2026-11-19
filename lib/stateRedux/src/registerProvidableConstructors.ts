@@ -8,14 +8,15 @@ export const registerProvidableConstructors: ProvidableLibrary["registerProvidab
 	extraArgs,
 	providers,
 	domain,
+	addressProviderOverride,
 }) => {
 	const { name: nameSuggested, sliceInjectorFn } = extraArgs as LibraryArgs;
 	const name = nameSuggested ?? DEFAULT_SLICE_NAME;
 	const slice = createEngineSlice({ name });
 
-	const domainArgs = createDomainArgs({ sliceInjectorFn, slice, name });
+	const domainArgs = createDomainArgs({ sliceInjectorFn, slice, name, addressProviderOverride });
 
-	providers[ProviderName.MODULE].setDomainArgs({ args: domainArgs, domain });
+	providers[ProviderName.MODULE].setDomainSpecificArgs({ args: domainArgs, domain });
 
 	return;
 };

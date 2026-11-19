@@ -8,7 +8,7 @@ import type { ProviderKey } from "./ProviderKey";
 /**
  * A Providable class instance factory.
  */
-export interface Provider<TItem extends Providable> extends Providable {
+export interface Provider<TItem extends Providable> {
 	readonly [DTO_TYPE]: ProviderDto;
 
 	/**
@@ -31,5 +31,5 @@ export interface Provider<TItem extends Providable> extends Providable {
 	 * Use-case example: redux based Module-s will need a `dispatch` function.
 	 * @param _
 	 */
-	setDomainArgs(_: { domain?: ProviderKey; args: unknown }): void;
+	setDomainSpecificArgs(_: { domain?: ProviderKey; args: unknown }): void;
 }

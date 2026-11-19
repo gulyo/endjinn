@@ -2,8 +2,9 @@ import type { ReducerUpdateArg } from "./ReducerUpdateArg";
 import type { ActionCreatorWithPayload } from "@reduxjs/toolkit";
 import type { ReducerArg } from "./ReducerArg";
 import type { Store } from "redux";
+import type { DomainArgs } from "@endjinn/interface";
 
-export interface DomainArgs {
+export interface DomainArgsRedux extends DomainArgs {
 	/**
 	 * Delete action for removing a Module from the store
 	 */

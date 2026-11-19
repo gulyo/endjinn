@@ -6,5 +6,6 @@ export enum ProviderName {
 	MANAGER = "providerManager",
 	MODULE = "providerModule",
 	SOURCE = "providerSource",
+	TAGGED = "providerTagged",
 	TREE_NODE = "providerTreeNode",
 }

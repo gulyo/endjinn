@@ -1,7 +1,7 @@
 import { type DTO_TYPE } from "../branding";
 import type { TaggedDto } from "./TaggedDto";
-import type { Serializable } from "../communication";
 import type { Tag } from "./Tag";
+import type { Providable } from "./Providable";
 
 /**
  * Tagging makes filtering of specific items easier.
@@ -9,7 +9,7 @@ import type { Tag } from "./Tag";
  * Use case example: Modules are created runtime. Finding all that contain questions is easier if one could filter
  * for "#question" tag.
  */
-export interface Tagged extends Serializable {
+export interface Tagged extends Providable {
 	readonly [DTO_TYPE]: TaggedDto;
 
 	/**

@@ -1,19 +1,20 @@
 import {
+	type AddressProvider,
 	type DataTransferObject,
 	type DisposeHandler,
+	type DomainArgs,
 	type DTO_TYPE,
 	type Providable,
 	type ProvidableDto,
-	type ProviderKey,
 	type PUid,
 	type Serializable,
 	type SystemArgs,
 } from "@endjinn/interface";
-import { DEFAULT_DOMAIN, generatePUid } from "@endjinn/util";
+import { DEFAULT_DOMAIN, DEFAULT_KEY, generatePUid } from "@endjinn/util";
 import { MissingSystemArgsError } from "../error";
 
 export class ProvidableBase implements Providable, Serializable {
-	protected _domainArgs: Record<ProviderKey, unknown> = {};
+	protected _domainArgs?: DomainArgs;
 	protected _pUid: PUid;
 
 	protected _sysArgs?: SystemArgs;
@@ -30,8 +31,8 @@ export class ProvidableBase implements Providable, Serializable {
 		this.disposeHandlerList.push(handler);
 	}
 
-	set domainArgs({ domain, args }: { domain?: ProviderKey; args: unknown }) {
-		this._domainArgs[domain ?? DEFAULT_DOMAIN] = args;
+	set domainArgs(args: DomainArgs) {
+		this._domainArgs = args;
 	}
 
 	public get pUid(): PUid {
@@ -63,5 +64,14 @@ export class ProvidableBase implements Providable, Serializable {
 
 	public toString(): string {
 		return JSON.stringify(this.serialize());
+	}
+
+	protected translateAddressProvider(address?: AddressProvider): AddressProvider {
+		return (
+			this._domainArgs?.addressProviderOverride?.(address) ?? {
+				domain: address?.domain ?? DEFAULT_DOMAIN,
+				key: address?.key ?? DEFAULT_KEY,
+			}
+		);
 	}
 }

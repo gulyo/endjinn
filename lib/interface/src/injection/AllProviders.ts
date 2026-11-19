@@ -7,6 +7,7 @@ import type { Bucket, Module } from "../stateManagement";
 import type { Theme } from "../design";
 import type { Manager, TreeNode } from "../structure";
 import type { Source } from "../communication";
+import type { Tagged } from "./Tagged";
 
 export interface AllProviders extends AllProvidersInner {
 	[ProviderName.BLOCK]: Registry<Block>;
@@ -16,6 +17,7 @@ export interface AllProviders extends AllProvidersInner {
 	[ProviderName.MANAGER]: Provider<Manager>;
 	[ProviderName.MODULE]: Registry<Module>;
 	[ProviderName.SOURCE]: Registry<Source>;
+	[ProviderName.TAGGED]: Provider<Tagged>;
 	[ProviderName.TREE_NODE]: Provider<TreeNode>;
 }
 

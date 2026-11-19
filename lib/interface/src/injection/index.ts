@@ -1,7 +1,9 @@
 export type { AddressProvider } from "./AddressProvider";
+export type { AddressProviderOverride } from "./AddressProviderOverride";
 export type { AllProviders } from "./AllProviders";
 export type { Disposable } from "./Disposable";
 export type { DisposeHandler } from "./DisposeHandler";
+export type { DomainArgs } from "./DomainArgs";
 export type { InstanceGenerator } from "./InstanceGenerator";
 export type { Providable } from "./Providable";
 export type { ProvidableDto } from "./ProvidableDto";

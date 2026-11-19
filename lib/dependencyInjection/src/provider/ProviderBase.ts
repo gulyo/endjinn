@@ -1,5 +1,6 @@
 import {
 	type AddressProvider,
+	type DomainArgs,
 	type DTO_TYPE,
 	type InstanceGenerator,
 	type Providable,
@@ -16,7 +17,7 @@ import { ProvidableBase } from "../providable";
 export abstract class ProviderBase<TItem extends Providable> extends ProvidableBase implements Provider<TItem> {
 	protected readonly _defaultDomain: ProviderKey;
 	protected readonly _defaultKey: ProviderKey;
-	protected readonly _domainArgsContainer: Record<ProviderKey, unknown> = {};
+	protected readonly _domainArgsContainer: { [key in ProviderKey]?: DomainArgs } = {};
 
 	protected readonly domainContainer: Record<
 		ProviderKey,
@@ -47,8 +48,9 @@ export abstract class ProviderBase<TItem extends Providable> extends ProvidableB
 		}
 		const item = generatorContainer[key](dto) as TItemOverride;
 		item.sysArgs = this.sysArgs;
-		if (this._domainArgs[dto.domain ?? DEFAULT_DOMAIN]) {
-			item.domainArgs = this._domainArgs[dto.domain ?? DEFAULT_DOMAIN];
+		const args = this._domainArgsContainer[dto.domain ?? DEFAULT_DOMAIN];
+		if (args) {
+			item.domainArgs = args;
 		}
 		return item;
 	}
@@ -61,7 +63,7 @@ export abstract class ProviderBase<TItem extends Providable> extends ProvidableB
 		generatorContainer[key] = generatorFn;
 	}
 
-	public setDomainArgs({ domain, args }: { domain?: ProviderKey; args: unknown }) {
+	public setDomainSpecificArgs({ domain, args }: { domain?: ProviderKey; args: DomainArgs }) {
 		this._domainArgsContainer[domain ?? DEFAULT_DOMAIN] = args;
 	}
 }
