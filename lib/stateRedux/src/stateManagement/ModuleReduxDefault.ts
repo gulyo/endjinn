@@ -11,7 +11,8 @@ import {
 	type Tagged,
 } from "@endjinn/interface";
 import { MissingDomainArgsError, UninitializedProvidableProperty } from "../error";
-import type { DomainArgsRedux } from "../interface";
+import type { DomainArgsRedux, FullState, State } from "../interface";
+import { createSelector, type Unsubscribe } from "@reduxjs/toolkit";
 
 /**
  * This is a default Module implementation.
@@ -27,23 +28,46 @@ export class ModuleReduxDefault<TContent extends DataTransferObject = DataTransf
 	extends ProvidableBase
 	implements Module<TContent>
 {
-	declare _domainArgs?: DomainArgsRedux;
-
-	declare _dto: ModuleReduxDefault<TContent>[typeof DTO_TYPE];
+	declare protected _domainArgs?: DomainArgsRedux;
+	declare protected readonly _dto: ModuleReduxDefault<TContent>[typeof DTO_TYPE];
 	protected _tagged?: Tagged;
 	declare readonly [DTO_TYPE]: Module<TContent>[typeof DTO_TYPE];
+	protected selector?: (state: FullState) => TContent;
 
 	protected source?: Source<TContent>;
+
+	protected unsubscribeStore?: Unsubscribe;
 
 	public constructor(dto: Module<TContent>[typeof DTO_TYPE]) {
 		super(dto);
 	}
 
-	get observable(): Observable<TContent> {
+	public get content(): TContent {
+		if (!this._domainArgs || !this.selector) {
+			throw new MissingDomainArgsError();
+		}
+		return this.selector(this._domainArgs.store.getState() as FullState);
+	}
+
+	public override set domainArgs(args: DomainArgsRedux) {
+		super.domainArgs = args;
+		this.unsubscribeStore?.();
+		this.unsubscribeStore = args.store.subscribe(() => {
+			this.source?.next(this.content);
+		});
+		this.selector = createSelector([args.selectorRoot], (state: State) => state[this.pUid] as TContent);
+	}
+
+	public get observable(): Observable<TContent> {
 		if (!this.source) {
 			throw new UninitializedProvidableProperty();
 		}
 		return this.source.observable;
+	}
+
+	public override [Symbol.dispose]() {
+		this.unsubscribeStore?.();
+		super[Symbol.dispose]();
 	}
 
 	public override set sysArgs(value: SystemArgs) {
@@ -53,14 +77,14 @@ export class ModuleReduxDefault<TContent extends DataTransferObject = DataTransf
 		this._tagged = this.sysArgs.containerProvider[ProviderName.TAGGED].provide({ dto: this._dto.tagged, ...address });
 	}
 
-	get tagged(): Tagged {
+	public get tagged(): Tagged {
 		if (!this._tagged) {
 			throw new UninitializedProvidableProperty();
 		}
 		return this._tagged;
 	}
 
-	get uid(): string {
+	public get uid(): string {
 		return this._dto.uid ?? this.pUid;
 	}
 

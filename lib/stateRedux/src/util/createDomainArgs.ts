@@ -1,4 +1,4 @@
-import type { DomainArgsRedux, LibraryArgs } from "../interface";
+import type { DomainArgsRedux, FullState, LibraryArgs } from "../interface";
 import type { createEngineSlice } from "./createEngineSlice";
 import { configureStore } from "@reduxjs/toolkit";
 import type { AddressProviderOverride } from "@endjinn/interface";
@@ -27,9 +27,12 @@ export const createDomainArgs = ({
 			devTools: true,
 		});
 
+	const selectorRoot = (state: FullState) => state[name];
+
 	return {
 		update: slice.actions.update,
 		delete: slice.actions.delete,
+		selectorRoot,
 		store,
 		addressProviderOverride,
 	};
