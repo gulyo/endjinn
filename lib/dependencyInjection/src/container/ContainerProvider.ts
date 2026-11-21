@@ -30,7 +30,7 @@ export class ContainerProvider implements AllProviders {
 	declare [ProviderName.ENGINE]: Registry<Engine>;
 	declare [ProviderName.MANAGER]: Provider<Manager>;
 	declare [ProviderName.MODULE]: Registry<Module>;
-	declare [ProviderName.SOURCE]: Registry<Source>;
+	declare [ProviderName.SOURCE]: Provider<Source>;
 	declare [ProviderName.TAGGED]: Provider<Tagged>;
 	declare [ProviderName.THEME]: Provider<Theme>;
 	declare [ProviderName.TREE_NODE]: Provider<TreeNode>;

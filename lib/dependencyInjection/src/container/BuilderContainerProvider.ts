@@ -7,7 +7,14 @@ import {
 	type TreeNode,
 } from "@endjinn/interface";
 import { generatePUid } from "@endjinn/util";
-import { ProviderManager, ProviderModule, ProviderTagged, ProviderTheme, ProviderTreeNode } from "../provider";
+import {
+	ProviderManager,
+	ProviderModule,
+	ProviderSource,
+	ProviderTagged,
+	ProviderTheme,
+	ProviderTreeNode,
+} from "../provider";
 import { ContainerProvider } from "./ContainerProvider";
 import { DEFAULT_DTO } from "./builderContainerProvider.constant";
 import { ManagerDefault, TreeNodeDefault } from "../structure";
@@ -30,6 +37,7 @@ export class BuilderContainerProvider {
 		};
 
 		this.setManager(containerProvider, sysArgs);
+		this.setSource(containerProvider, sysArgs);
 		this.setTagged(containerProvider, sysArgs);
 		this.setTheme(containerProvider, sysArgs);
 		this.setTreeNode(containerProvider, sysArgs);
@@ -64,6 +72,18 @@ export class BuilderContainerProvider {
 		const provider = new ProviderModule({ ...DEFAULT_DTO, pUid: generatePUid() });
 		provider.sysArgs = sysArgs;
 		containerProvider[ProviderName.MODULE] = provider;
+	}
+
+	/**
+	 * Sets `ProviderName.SOURCE` in a ContainerProvider
+	 * @param containerProvider
+	 * @param sysArgs
+	 * @protected
+	 */
+	protected setSource(containerProvider: ContainerProvider, sysArgs: SystemArgs) {
+		const provider = new ProviderSource({ ...DEFAULT_DTO, pUid: generatePUid() });
+		provider.sysArgs = sysArgs;
+		containerProvider[ProviderName.SOURCE] = provider;
 	}
 
 	/**

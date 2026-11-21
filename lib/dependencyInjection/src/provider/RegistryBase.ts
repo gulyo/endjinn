@@ -1,4 +1,4 @@
-import { type Manager, type Providable, type ProviderDto, type Registry } from "@endjinn/interface";
+import { type DTO_TYPE, type Manager, type Providable, type Registry } from "@endjinn/interface";
 import { ProviderBase } from "./ProviderBase";
 
 export abstract class RegistryBase<TItem extends Providable = Providable>
@@ -7,7 +7,7 @@ export abstract class RegistryBase<TItem extends Providable = Providable>
 {
 	protected _manager?: Manager<TItem>;
 
-	public constructor(dto: ProviderDto) {
+	protected constructor(dto: Registry<TItem>[typeof DTO_TYPE]) {
 		super(dto);
 	}
 

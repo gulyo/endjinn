@@ -56,6 +56,8 @@ export class ModuleReduxDefault<TContent extends DataTransferObject = DataTransf
 			this.source?.next(this.content);
 		});
 		this.selector = createSelector([args.selectorRoot], (state: State) => state[this.pUid] as TContent);
+
+		this.update(this._dto.content);
 	}
 
 	public get observable(): Observable<TContent> {
@@ -68,6 +70,10 @@ export class ModuleReduxDefault<TContent extends DataTransferObject = DataTransf
 	public override [Symbol.dispose]() {
 		this.unsubscribeStore?.();
 		super[Symbol.dispose]();
+	}
+
+	public override get sysArgs(): SystemArgs {
+		return super.sysArgs;
 	}
 
 	public override set sysArgs(value: SystemArgs) {

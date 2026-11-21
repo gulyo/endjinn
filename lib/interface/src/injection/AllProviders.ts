@@ -15,7 +15,7 @@ export interface AllProviders extends AllProvidersInner {
 	[ProviderName.ENGINE]: Registry<Engine>;
 	[ProviderName.MANAGER]: Provider<Manager>;
 	[ProviderName.MODULE]: Registry<Module>;
-	[ProviderName.SOURCE]: Registry<Source>;
+	[ProviderName.SOURCE]: Provider<Source>;
 	[ProviderName.TAGGED]: Provider<Tagged>;
 	[ProviderName.THEME]: Provider<Theme>;
 	[ProviderName.TREE_NODE]: Provider<TreeNode>;
