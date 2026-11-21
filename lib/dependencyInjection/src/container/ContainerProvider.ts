@@ -5,7 +5,6 @@ import {
 	type Engine,
 	type Manager,
 	type Module,
-	type Providable,
 	type Provider,
 	ProviderName,
 	type Registry,
@@ -25,21 +24,25 @@ import { UninitializedProviderAccessError } from "../error";
  * does a runtime check instead of compile time check. Use it carefully, or expect runtime errors :)
  *
  */
-export class ContainerProvider extends Map<ProviderName, Provider<Providable>> implements AllProviders {
+export class ContainerProvider implements AllProviders {
 	declare [ProviderName.BLOCK]: Registry<Block>;
 	declare [ProviderName.BUCKET]: Registry<Bucket>;
-	declare [ProviderName.DESIGN]: Provider<Theme>;
 	declare [ProviderName.ENGINE]: Registry<Engine>;
 	declare [ProviderName.MANAGER]: Provider<Manager>;
 	declare [ProviderName.MODULE]: Registry<Module>;
 	declare [ProviderName.SOURCE]: Registry<Source>;
 	declare [ProviderName.TAGGED]: Provider<Tagged>;
+	declare [ProviderName.THEME]: Provider<Theme>;
 	declare [ProviderName.TREE_NODE]: Provider<TreeNode>;
 
-	public override get(key: ProviderName): Provider<Providable> {
-		if (!this.has(key)) {
-			throw new UninitializedProviderAccessError();
-		}
-		return super.get(key) as Provider<Providable>;
+	public constructor() {
+		return new Proxy<ContainerProvider>(this, {
+			get: (_, p: ProviderName) => {
+				if (!Reflect.has(this, p)) {
+					throw new UninitializedProviderAccessError();
+				}
+				return this[p];
+			},
+		});
 	}
 }

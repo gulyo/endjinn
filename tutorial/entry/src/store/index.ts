@@ -1,1 +1,0 @@
-export { setupSimpleStore } from "./setupSimpleStore";

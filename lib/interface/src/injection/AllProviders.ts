@@ -12,12 +12,12 @@ import type { Tagged } from "./Tagged";
 export interface AllProviders extends AllProvidersInner {
 	[ProviderName.BLOCK]: Registry<Block>;
 	[ProviderName.BUCKET]: Registry<Bucket>;
-	[ProviderName.DESIGN]: Provider<Theme>;
 	[ProviderName.ENGINE]: Registry<Engine>;
 	[ProviderName.MANAGER]: Provider<Manager>;
 	[ProviderName.MODULE]: Registry<Module>;
 	[ProviderName.SOURCE]: Registry<Source>;
 	[ProviderName.TAGGED]: Provider<Tagged>;
+	[ProviderName.THEME]: Provider<Theme>;
 	[ProviderName.TREE_NODE]: Provider<TreeNode>;
 }
 

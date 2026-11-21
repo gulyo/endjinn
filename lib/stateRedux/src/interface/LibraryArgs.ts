@@ -1,7 +1,13 @@
 import type { Store } from "redux";
 import { createEngineSlice } from "../util";
+import type { AddressProviderOverride } from "@endjinn/interface";
 
 export interface LibraryArgs {
+	/**
+	 * An override for the inner AddressProviders
+	 */
+	addressProviderOverride?: AddressProviderOverride;
+
 	/**
 	 * Name of the slice in the Store
 	 */

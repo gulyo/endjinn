@@ -1,6 +1,13 @@
-import { type DTO_TYPE, type Manager, ProviderName, type Tagged, type TreeNode } from "@endjinn/interface";
+import {
+	type DTO_TYPE,
+	type Manager,
+	ProviderName,
+	type SystemArgs,
+	type Tagged,
+	type TreeNode,
+} from "@endjinn/interface";
 import { generatePUid } from "@endjinn/util";
-import { ProviderManager, ProviderTagged, ProviderTreeNode } from "../provider";
+import { ProviderManager, ProviderModule, ProviderTagged, ProviderTheme, ProviderTreeNode } from "../provider";
 import { ContainerProvider } from "./ContainerProvider";
 import { DEFAULT_DTO } from "./builderContainerProvider.constant";
 import { ManagerDefault, TreeNodeDefault } from "../structure";
@@ -18,9 +25,16 @@ export class BuilderContainerProvider {
 	public build(): ContainerProvider {
 		const containerProvider = new ContainerProvider();
 
-		this.setManager(containerProvider);
-		this.setTreeNode(containerProvider);
-		this.setTagged(containerProvider);
+		const sysArgs: SystemArgs = {
+			containerProvider,
+		};
+
+		this.setManager(containerProvider, sysArgs);
+		this.setTagged(containerProvider, sysArgs);
+		this.setTheme(containerProvider, sysArgs);
+		this.setTreeNode(containerProvider, sysArgs);
+
+		this.setModule(containerProvider, sysArgs);
 
 		return containerProvider;
 	}
@@ -28,36 +42,68 @@ export class BuilderContainerProvider {
 	/**
 	 * Sets `ProviderName.MANAGER` in a ContainerProvider
 	 * @param containerProvider
+	 * @param sysArgs
 	 * @protected
 	 */
-	protected setManager(containerProvider: ContainerProvider) {
+	protected setManager(containerProvider: ContainerProvider, sysArgs: SystemArgs) {
 		const provider = new ProviderManager({ ...DEFAULT_DTO, pUid: generatePUid() });
+		provider.sysArgs = sysArgs;
+
 		provider.register({ generatorFn: (dto: Manager[typeof DTO_TYPE]) => new ManagerDefault(dto) });
 
-		containerProvider.set(ProviderName.MANAGER, provider);
+		containerProvider[ProviderName.MANAGER] = provider;
+	}
+
+	/**
+	 * Sets `ProviderName.MODULE` in a ContainerProvider
+	 * @param containerProvider
+	 * @param sysArgs
+	 * @protected
+	 */
+	protected setModule(containerProvider: ContainerProvider, sysArgs: SystemArgs) {
+		const provider = new ProviderModule({ ...DEFAULT_DTO, pUid: generatePUid() });
+		provider.sysArgs = sysArgs;
+		containerProvider[ProviderName.MODULE] = provider;
 	}
 
 	/**
 	 * Sets `ProviderName.TAGGED` in a ContainerProvider
 	 * @param containerProvider
+	 * @param sysArgs
 	 * @protected
 	 */
-	protected setTagged(containerProvider: ContainerProvider) {
+	protected setTagged(containerProvider: ContainerProvider, sysArgs: SystemArgs) {
 		const provider = new ProviderTagged({ ...DEFAULT_DTO, pUid: generatePUid() });
+		provider.sysArgs = sysArgs;
+
 		provider.register({ generatorFn: (dto: Tagged[typeof DTO_TYPE]) => new TaggedDefault(dto) });
 
-		containerProvider.set(ProviderName.TAGGED, provider);
+		containerProvider[ProviderName.TAGGED] = provider;
+	}
+
+	/**
+	 * Sets `ProviderName.THEME` in a ContainerProvider
+	 * @param containerProvider
+	 * @param sysArgs
+	 * @protected
+	 */
+	protected setTheme(containerProvider: ContainerProvider, sysArgs: SystemArgs) {
+		const provider = new ProviderTheme({ ...DEFAULT_DTO, pUid: generatePUid() });
+		provider.sysArgs = sysArgs;
+		containerProvider[ProviderName.THEME] = provider;
 	}
 
 	/**
 	 * Sets `ProviderName.TREE_NODE` in a ContainerProvider
 	 * @param containerProvider
+	 * @param sysArgs
 	 * @protected
 	 */
-	protected setTreeNode(containerProvider: ContainerProvider) {
+	protected setTreeNode(containerProvider: ContainerProvider, sysArgs: SystemArgs) {
 		const provider = new ProviderTreeNode({ ...DEFAULT_DTO, pUid: generatePUid() });
+		provider.sysArgs = sysArgs;
 		provider.register({ generatorFn: (dto: TreeNode[typeof DTO_TYPE]) => new TreeNodeDefault(dto) });
 
-		containerProvider.set(ProviderName.TREE_NODE, provider);
+		containerProvider[ProviderName.TREE_NODE] = provider;
 	}
 }

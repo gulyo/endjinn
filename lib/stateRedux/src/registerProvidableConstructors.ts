@@ -1,20 +1,20 @@
 import { type ProvidableLibrary, ProviderName } from "@endjinn/interface";
-import { createDomainArgs, createEngineSlice } from "./util";
+import { createDomainArgs } from "./util";
+import { MissingLibraryArgsError } from "./error";
 import type { LibraryArgs } from "./interface";
 
-const DEFAULT_SLICE_NAME = "_engine_";
-
-export const registerProvidableConstructors: ProvidableLibrary["registerProvidableConstructors"] = ({
-	extraArgs,
+export const registerProvidableConstructors: ProvidableLibrary<LibraryArgs>["registerProvidableConstructors"] = ({
+	libraryArgs,
 	providers,
 	domain,
 	addressProviderOverride,
 }) => {
-	const { name: nameSuggested, sliceInjectorFn } = extraArgs as LibraryArgs;
-	const name = nameSuggested ?? DEFAULT_SLICE_NAME;
-	const slice = createEngineSlice({ name });
+	if (!libraryArgs) {
+		throw new MissingLibraryArgsError();
+	}
+	const { name, sliceInjectorFn } = libraryArgs;
 
-	const domainArgs = createDomainArgs({ sliceInjectorFn, slice, name, addressProviderOverride });
+	const domainArgs = createDomainArgs({ sliceInjectorFn, name, addressProviderOverride });
 
 	providers[ProviderName.MODULE].setDomainSpecificArgs({ args: domainArgs, domain });
 

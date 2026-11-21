@@ -21,16 +21,17 @@
  *   declarations are emitted by the repo's TypeScript 7.
  */
 
-export * from "./interface";
-
+import type { LibraryArgs } from "./interface";
 import type { ProvidableLibrary } from "@endjinn/interface";
 import { registerProvidableConstructors } from "./registerProvidableConstructors";
+
+export * from "./interface";
 
 export { registerProvidableConstructors } from "./registerProvidableConstructors";
 export * from "./stateManagement";
 export * from "./util";
 
-const library: ProvidableLibrary = {
+const library: ProvidableLibrary<LibraryArgs> = {
 	registerProvidableConstructors,
 };
 

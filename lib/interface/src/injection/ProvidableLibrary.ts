@@ -7,15 +7,15 @@ import type { AddressProviderOverride } from "./AddressProviderOverride";
  * implement this interface.
  * (Provided the project usees the official loading mechanism. Build-time includes might bypass this.)
  */
-export interface ProvidableLibrary {
+export interface ProvidableLibrary<TLibraryArgs = unknown> {
 	/**
 	 * Entry point for the loader, or for registering Providable constructors manually
 	 * @param _
 	 */
-	registerProvidableConstructors: (args: RegisterProvidableConstructorsArgs) => unknown;
+	registerProvidableConstructors: (args: RegisterProvidableConstructorsArgs<TLibraryArgs>) => unknown;
 }
 
-interface RegisterProvidableConstructorsArgs<TExtraArgs = unknown> {
+interface RegisterProvidableConstructorsArgs<TLibraryArgs = unknown> {
 	/**
 	 * Optional override for domains / keys used inside the ProvidableLibrary.
 	 */
@@ -30,7 +30,7 @@ interface RegisterProvidableConstructorsArgs<TExtraArgs = unknown> {
 	/**
 	 * Slot for optional extra arguments used specifically by the loaded library.
 	 */
-	extraArgs?: TExtraArgs;
+	libraryArgs?: TLibraryArgs;
 	/**
 	 * A fully set up set of Providers -  constructors will be registered into this.
 	 */

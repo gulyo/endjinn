@@ -7,7 +7,7 @@ export const registerProvidableConstructors: ProvidableLibrary["registerProvidab
 	providers,
 }) => {
 	const generatorFn = (dto: Design[typeof DTO_TYPE]) => new Design(dto);
-	providers[ProviderName.DESIGN].register({
+	providers[ProviderName.THEME].register({
 		domain: domain ?? DEFAULT_DOMAIN,
 		key: DEFAULT_KEY,
 		generatorFn,
