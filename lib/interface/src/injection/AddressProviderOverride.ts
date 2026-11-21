@@ -1,4 +1,5 @@
 import type { AddressProvider } from "./AddressProvider";
+import type { AddressProviderOverrideArgs } from "./AddressProviderOverrideArgs";
 
 /**
  * A mapper function that translates AddressProviders.
@@ -7,5 +8,5 @@ import type { AddressProvider } from "./AddressProvider";
  * the library.
  */
 export interface AddressProviderOverride {
-	(address?: AddressProvider): AddressProvider;
+	(args?: AddressProviderOverrideArgs): AddressProvider;
 }

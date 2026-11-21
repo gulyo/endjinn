@@ -1,5 +1,6 @@
 export type { AddressProvider } from "./AddressProvider";
 export type { AddressProviderOverride } from "./AddressProviderOverride";
+export type { AddressProviderOverrideArgs } from "./AddressProviderOverrideArgs";
 export type { AllProviders } from "./AllProviders";
 export type { Disposable } from "./Disposable";
 export type { DisposeHandler } from "./DisposeHandler";

@@ -26,6 +26,14 @@ export interface Provider<TItem extends Providable> {
 	register(_: ProviderRegisterArg<TItem>): void;
 
 	/**
+	 * Registers a new Providable class instance factory.
+	 * Undefined `key` will use the default key of the Provider.
+	 * Duplicate registration is safeguarded
+	 * @param _
+	 */
+	registerGuarded(_: ProviderRegisterArg<TItem>): void;
+
+	/**
 	 * Providers can set domain specific args on provided instances.
 	 *
 	 * Use-case example: redux based Module-s will need a `dispatch` function.

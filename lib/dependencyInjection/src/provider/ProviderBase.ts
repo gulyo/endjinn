@@ -57,10 +57,15 @@ export abstract class ProviderBase<TItem extends Providable> extends ProvidableB
 
 	public register({ generatorFn, ...rest }: ProviderRegisterArg<TItem>): void {
 		const { generatorContainer, key } = this.getAddress(rest);
+		generatorContainer[key] = generatorFn;
+	}
+
+	public registerGuarded(args: ProviderRegisterArg<TItem>): void {
+		const { generatorContainer, key } = this.getAddress(args);
 		if (generatorContainer[key]) {
 			throw new ProviderDuplicateInstanceGeneratorError();
 		}
-		generatorContainer[key] = generatorFn;
+		this.register(args);
 	}
 
 	public setDomainSpecificArgs({ domain, args }: { domain?: ProviderKey; args: DomainArgs }) {

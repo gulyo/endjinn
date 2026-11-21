@@ -1,5 +1,6 @@
 import {
 	type AddressProvider,
+	type AddressProviderOverrideArgs,
 	type DataTransferObject,
 	type DisposeHandler,
 	type DomainArgs,
@@ -66,11 +67,11 @@ export class ProvidableBase implements Providable, Serializable {
 		return JSON.stringify(this.serialize());
 	}
 
-	protected translateAddressProvider(address?: AddressProvider): AddressProvider {
+	protected translateAddressProvider(args?: AddressProviderOverrideArgs): AddressProvider {
 		return (
-			this._domainArgs?.addressProviderOverride?.(address) ?? {
-				domain: address?.domain ?? DEFAULT_DOMAIN,
-				key: address?.key ?? DEFAULT_KEY,
+			this._domainArgs?.addressProviderOverride?.(args) ?? {
+				domain: args?.address?.domain ?? DEFAULT_DOMAIN,
+				key: args?.address?.key ?? DEFAULT_KEY,
 			}
 		);
 	}
