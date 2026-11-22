@@ -1,7 +1,6 @@
 import type { Providable } from "../injection";
 import { type DTO_TYPE } from "../branding";
 import type { ManagerDto } from "./ManagerDto";
-import type { PUid } from "../PUid";
 
 /**
  * A helper for keeping track and accessing Providable instances.
@@ -11,7 +10,8 @@ import type { PUid } from "../PUid";
  * `TItem` is the entity type the Manager keeps, `TItemDto` is the serialized (DTO) type of an item,
  * so the declared DTO carries data, not entities.
  */
-export interface Manager<TItem extends Providable = Providable, TUid extends string = PUid> extends Providable {
+export interface Manager<TItem extends Providable = Providable, TUid extends string = string>
+	extends Providable, Iterable<[TUid, TItem]> {
 	/**
 	 * Add a new item
 	 * @param uid
@@ -53,4 +53,13 @@ export interface Manager<TItem extends Providable = Providable, TUid extends str
 	 * @param uid
 	 */
 	remove(uid: TUid): boolean;
+
+	/**
+	 * A callback function the Manager will call on all added items.
+	 *
+	 * Note: Managers are usually helper objects used by for example a Provider. When a Manager initializes from
+	 * a dto, it is useful to have a callback the parent object can inject into the process.
+	 * @param value
+	 */
+	setOnAddHandler(value: (item: TItem) => void): void;
 }

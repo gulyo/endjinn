@@ -50,6 +50,15 @@ export class ModuleRedux<TContent extends DataTransferObject = DataTransferObjec
 
 	public override [Symbol.dispose]() {
 		this.unsubscribeStore?.();
+		if (!this._domainArgs) {
+			super[Symbol.dispose]();
+			return;
+		}
+		const {
+			erase,
+			store: { dispatch },
+		} = this._domainArgs;
+		dispatch(erase({ pUid: this.pUid }));
 		super[Symbol.dispose]();
 	}
 

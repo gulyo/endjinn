@@ -9,7 +9,7 @@ export interface DomainArgsRedux extends DomainArgs {
 	/**
 	 * Delete action for removing a Module from the store
 	 */
-	delete: ActionCreatorWithPayload<ReducerArg, `${string}/delete`>;
+	erase: ActionCreatorWithPayload<ReducerArg, `${string}/erase`>;
 
 	/**
 	 * Selector for the Engine slice state

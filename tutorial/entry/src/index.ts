@@ -16,6 +16,20 @@ registerProvidableConstructorsRedux({ providers, libraryArgs: { name: "engine" }
 
 changeThemeInit(providers);
 
-const module = providers[ProviderName.MODULE].provide({ dto: { content: { a: 2, title: "" }, tagged: {} } });
+const bucket = providers[ProviderName.BUCKET].provide({
+	dto: {
+		moduleManager: {
+			providerName: ProviderName.MODULE,
+			itemContainer: [
+				{
+					uid: "main",
+					dto: { content: { a: 2, title: "" }, tagged: {} },
+				},
+			],
+		},
+	},
+});
+
+const module = bucket.moduleManager.getSafe("main");
 module.observable.subscribe((content) => (document.title = (content as { title: string }).title));
 module.update({ title: "EnDjinn Tutorial" });

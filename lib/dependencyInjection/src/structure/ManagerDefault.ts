@@ -1,23 +1,27 @@
-import { type DTO_TYPE, type Manager, type ManagerDto, type Providable, type PUid } from "@endjinn/interface";
+import { type DTO_TYPE, type Manager, type Providable, type SystemArgs } from "@endjinn/interface";
 import { ProvidableBase } from "../providable";
 import { TakenUidAccessInManagerError, UnregisteredUidAccessInManagerError } from "../error";
+import { resolveProvider } from "../util/resolveProvider";
 
 /**
  * Default Manager for Providable instances
  */
-export class ManagerDefault<TItem extends Providable = Providable, TUid extends string = PUid>
+export class ManagerDefault<TItem extends Providable = Providable, TUid extends string = string>
 	extends ProvidableBase
 	implements Manager<TItem, TUid>
 {
+	declare protected readonly _dto: Manager[typeof DTO_TYPE];
+	protected _onAddHandler?: (item: TItem) => void;
 	declare public readonly [DTO_TYPE]: Manager[typeof DTO_TYPE];
 	protected readonly itemContainer: Map<TUid, TItem> = new Map();
 
-	public constructor(dto: ManagerDto) {
+	public constructor(dto: Manager[typeof DTO_TYPE]) {
 		super(dto);
 	}
 
 	public add(uid: TUid, item: TItem): void {
 		this.itemContainer.set(uid, item);
+		this._onAddHandler?.(item);
 		item.addDisposeHandler(() => this.remove(uid));
 	}
 
@@ -52,5 +56,34 @@ export class ManagerDefault<TItem extends Providable = Providable, TUid extends 
 
 	public remove(uid: TUid): boolean {
 		return this.itemContainer.delete(uid);
+	}
+
+	public setOnAddHandler(value: (item: TItem) => void): void {
+		this._onAddHandler = value;
+	}
+
+	public [Symbol.iterator](): Iterator<[TUid, TItem]> {
+		return this.itemContainer[Symbol.iterator]();
+	}
+
+	public override get sysArgs(): SystemArgs {
+		return super.sysArgs;
+	}
+
+	public override set sysArgs(value: SystemArgs) {
+		super.sysArgs = value;
+		this._dto.itemContainer.forEach(({ uid, dto }) => {
+			const address = this.translateAddressProvider({
+				provider: this._dto.providerName,
+				address: { domain: dto.domain, key: dto.key },
+			});
+			// This is ugly, but TypeScript gets a bit confused around Providers in this case.
+			const provider = resolveProvider<TItem>(this.sysArgs.containerProvider, this._dto.providerName);
+			const item = provider.provide({
+				dto,
+				...address,
+			});
+			this.add(uid as TUid, item);
+		});
 	}
 }

@@ -1,5 +1,6 @@
 import type { DataTransferObject } from "../communication";
 import type { ProvidableDto } from "../injection";
+import { ProviderName } from "../enumerable";
 
 /**
  * Standard structure of serializing Managers.
@@ -11,5 +12,11 @@ export type ManagerDto<TItem extends DataTransferObject = DataTransferObject> = 
 	/**
 	 * Container of the serialized items.
 	 */
-	itemContainer: TItem[];
+	itemContainer: [{ uid: string; dto: TItem }];
+
+	/**
+	 * Managers instantiate their contained Providable-s using their own dto. This requires the knowledge of which
+	 * Provider should be used.
+	 */
+	providerName: ProviderName;
 };

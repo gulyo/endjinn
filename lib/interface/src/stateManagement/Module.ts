@@ -1,8 +1,8 @@
 import type { Providable, Tagged } from "../injection";
 import type { Observable } from "../communication";
 import type { DTO_TYPE } from "../branding";
-import type { ModuleDto } from "./ModuleDto";
 import type { WithUid } from "./WithUid";
+import type { ModuleDto } from "./ModuleDto";
 
 /**
  * Represents a typed memory chunk handled by state management.

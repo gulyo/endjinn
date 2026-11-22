@@ -9,6 +9,15 @@ import type { WithUid } from "./WithUid";
  * A collections of Modules.
  */
 export interface Bucket extends Providable, WithUid {
+	/**
+	 * Creates a new Module in the bucket.
+	 * @param dto
+	 */
+	createModule(dto: Module[typeof DTO_TYPE]): Module;
 	readonly [DTO_TYPE]: BucketDto;
-	readonly moduleManager: Manager<Module>;
+
+	/**
+	 * A manager to access Modules in the Bucket by name
+	 */
+	readonly moduleManager: Manager<Module, string>;
 }

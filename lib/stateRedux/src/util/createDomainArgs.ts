@@ -24,7 +24,7 @@ export const createDomainArgs = ({
 
 	return {
 		update: slice.actions.update,
-		delete: slice.actions.delete,
+		erase: slice.actions.erase,
 		selectorRoot,
 		store,
 		addressProviderOverride,
