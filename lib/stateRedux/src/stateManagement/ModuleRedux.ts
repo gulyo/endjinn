@@ -21,7 +21,7 @@ export class ModuleRedux<TContent extends DataTransferObject = DataTransferObjec
 {
 	declare protected _domainArgs?: DomainArgsRedux;
 	declare protected readonly _dto: ModuleRedux<TContent>[typeof DTO_TYPE];
-	declare readonly [DTO_TYPE]: Module<TContent>[typeof DTO_TYPE];
+	declare public readonly [DTO_TYPE]: Module<TContent>[typeof DTO_TYPE];
 	protected selector?: (state: FullState) => TContent;
 
 	protected unsubscribeStore?: Unsubscribe;

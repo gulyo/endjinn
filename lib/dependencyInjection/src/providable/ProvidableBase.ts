@@ -21,7 +21,7 @@ export class ProvidableBase implements Providable, Serializable {
 
 	protected readonly disposeHandlerList: DisposeHandler[] = [];
 
-	declare readonly [DTO_TYPE]: Providable[typeof DTO_TYPE];
+	declare public readonly [DTO_TYPE]: Providable[typeof DTO_TYPE];
 
 	public constructor(dto: Providable[typeof DTO_TYPE]) {
 		this._dto = dto;

@@ -12,12 +12,6 @@ export interface TreeNode extends Providable {
 	readonly [DTO_TYPE]: TreeNodeDto;
 
 	/**
-	 * Gets a directly contained item
-	 * @param name
-	 */
-	get(name: string): TreeNode | undefined;
-
-	/**
 	 * Gets an item contained directly or deeper in the structure.
 	 *
 	 * Accepts an absolute path.
@@ -27,6 +21,12 @@ export interface TreeNode extends Providable {
 	 * @param path
 	 */
 	getAbsolute(path: PathTree): TreeNode | undefined;
+
+	/**
+	 * Gets a directly contained item
+	 * @param name
+	 */
+	getNode(name: string): TreeNode | undefined;
 
 	/**
 	 * Retrieves an element from the hierarchy as current Manager was the

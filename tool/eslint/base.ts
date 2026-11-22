@@ -58,6 +58,7 @@ export default [
 		plugins: {},
 		rules: {
 			"max-lines": ["error", { max: 200, skipBlankLines: true, skipComments: true }],
+			"@typescript-eslint/explicit-member-accessibility": "warn",
 			"@typescript-eslint/naming-convention": [
 				"error",
 

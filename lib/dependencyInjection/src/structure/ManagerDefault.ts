@@ -9,7 +9,7 @@ export class ManagerDefault<TItem extends Providable = Providable, TUid extends 
 	extends ProvidableBase
 	implements Manager<TItem, TUid>
 {
-	declare readonly [DTO_TYPE]: Manager[typeof DTO_TYPE];
+	declare public readonly [DTO_TYPE]: Manager[typeof DTO_TYPE];
 	protected readonly itemContainer: Map<TUid, TItem> = new Map();
 
 	public constructor(dto: ManagerDto) {

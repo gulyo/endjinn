@@ -25,15 +25,15 @@ import { UninitializedProviderAccessError } from "../error";
  *
  */
 export class ContainerProvider implements AllProviders {
-	declare [ProviderName.BLOCK]: Registry<Block>;
-	declare [ProviderName.BUCKET]: Registry<Bucket>;
-	declare [ProviderName.ENGINE]: Registry<Engine>;
-	declare [ProviderName.MANAGER]: Provider<Manager>;
-	declare [ProviderName.MODULE]: Registry<Module>;
-	declare [ProviderName.SOURCE]: Provider<Source>;
-	declare [ProviderName.TAGGED]: Provider<Tagged>;
-	declare [ProviderName.THEME]: Provider<Theme>;
-	declare [ProviderName.TREE_NODE]: Provider<TreeNode>;
+	declare public [ProviderName.BLOCK]: Registry<Block>;
+	declare public [ProviderName.BUCKET]: Registry<Bucket>;
+	declare public [ProviderName.ENGINE]: Registry<Engine>;
+	declare public [ProviderName.MANAGER]: Provider<Manager>;
+	declare public [ProviderName.MODULE]: Registry<Module>;
+	declare public [ProviderName.SOURCE]: Provider<Source>;
+	declare public [ProviderName.TAGGED]: Provider<Tagged>;
+	declare public [ProviderName.THEME]: Provider<Theme>;
+	declare public [ProviderName.TREE_NODE]: Provider<TreeNode>;
 
 	public constructor() {
 		return new Proxy<ContainerProvider>(this, {
