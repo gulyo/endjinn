@@ -6,6 +6,7 @@ import {
 	type Instructor,
 	type Manager,
 	type Module,
+	type Processor,
 	type Provider,
 	ProviderName,
 	type Registry,
@@ -32,6 +33,7 @@ export class ContainerProvider implements AllProviders {
 	declare public [ProviderName.INSTRUCTOR]: Provider<Instructor>;
 	declare public [ProviderName.MANAGER]: Provider<Manager>;
 	declare public [ProviderName.MODULE]: Registry<Module>;
+	declare public [ProviderName.PROCESSOR]: Provider<Processor>;
 	declare public [ProviderName.SOURCE]: Provider<Source>;
 	declare public [ProviderName.TAGGED]: Provider<Tagged>;
 	declare public [ProviderName.THEME]: Provider<Theme>;

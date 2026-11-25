@@ -24,6 +24,7 @@ import { DEFAULT_DTO } from "./builderContainerProvider.constant";
 import { ManagerDefault, TreeNodeDefault } from "../structure";
 import { TaggedDefault } from "../providable";
 import { BucketDefault, ModuleDefault } from "../state";
+import { ProviderProcessor } from "../provider/ProviderProcessor";
 
 /**
  * Builds a ContainerProvider instance - meaning the instance will be initialized and will have all Providers set.
@@ -109,6 +110,18 @@ export class BuilderContainerProvider {
 		provider.register({ generatorFn: (dto: Module[typeof DTO_TYPE]) => new ModuleDefault(dto) });
 
 		containerProvider[ProviderName.MODULE] = provider;
+	}
+
+	/**
+	 * Sets `ProviderName.PROCESSOR` in a ContainerProvider
+	 * @param containerProvider
+	 * @param sysArgs
+	 * @protected
+	 */
+	protected setProcessor(containerProvider: ContainerProvider, sysArgs: SystemArgs) {
+		const provider = new ProviderProcessor({ ...DEFAULT_DTO, pUid: generatePUid() });
+		provider.sysArgs = sysArgs;
+		containerProvider[ProviderName.PROCESSOR] = provider;
 	}
 
 	/**

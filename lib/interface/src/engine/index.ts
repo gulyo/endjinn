@@ -4,3 +4,6 @@ export type { Engine } from "./Engine";
 export type { EngineDto } from "./EngineDto";
 export type { InstructFn } from "./InstructFn";
 export type { Instructor } from "./Instructor";
+export type { InstructorDto } from "./InstructorDto";
+export type { Processor } from "./Processor";
+export type { ProcessorDto } from "./ProcessorDto";

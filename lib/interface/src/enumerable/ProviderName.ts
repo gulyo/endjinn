@@ -5,6 +5,7 @@ export enum ProviderName {
 	INSTRUCTOR = "providerInstructor",
 	MANAGER = "providerManager",
 	MODULE = "providerModule",
+	PROCESSOR = "providerProcessor",
 	SOURCE = "providerSource",
 	TAGGED = "providerTagged",
 	THEME = "providerTheme",
