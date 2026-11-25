@@ -16,13 +16,10 @@ export class BucketDefault extends ProvidableBase implements Bucket {
 
 	declare public readonly [DTO_TYPE]: Bucket[typeof DTO_TYPE];
 
-	public createModule(dto: Module[typeof DTO_TYPE]): Module {
+	public createModule(uid: string, dto: Module[typeof DTO_TYPE]): Module {
 		const address = this.translateAddressProvider({ provider: ProviderName.MODULE });
 		const module = this.sysArgs.containerProvider["providerModule"].provide({ dto, ...address });
-		this.moduleManager.addSafe(module.uid, module);
-		module.addDisposeHandler(() => {
-			this.moduleManager.remove(module.uid);
-		});
+		this.moduleManager.addSafe(uid, module);
 		return module;
 	}
 
@@ -53,9 +50,10 @@ export class BucketDefault extends ProvidableBase implements Bucket {
 			dto: this._dto.moduleManager,
 			...this.translateAddressProvider({ provider: ProviderName.MANAGER }),
 		});
-	}
-
-	public get uid(): string {
-		return this._dto.uid ?? this.pUid;
+		this.moduleManager.setOnAddHandler((uid, module) => {
+			module.addDisposeHandler(() => {
+				this.moduleManager.remove(uid);
+			});
+		});
 	}
 }

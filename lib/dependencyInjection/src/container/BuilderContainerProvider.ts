@@ -10,6 +10,7 @@ import {
 } from "@endjinn/interface";
 import { generatePUid } from "@endjinn/util";
 import {
+	ProviderInstructor,
 	ProviderManager,
 	ProviderSource,
 	ProviderTagged,
@@ -49,6 +50,8 @@ export class BuilderContainerProvider {
 		this.setBucket(containerProvider, sysArgs);
 		this.setModule(containerProvider, sysArgs);
 
+		this.setInstructor(containerProvider, sysArgs);
+
 		return containerProvider;
 	}
 
@@ -64,6 +67,18 @@ export class BuilderContainerProvider {
 
 		provider.register({ generatorFn: (dto: Bucket[typeof DTO_TYPE]) => new BucketDefault(dto) });
 		containerProvider[ProviderName.BUCKET] = provider;
+	}
+
+	/**
+	 * Sets `ProviderName.INSTRUCTOR` in a ContainerProvider
+	 * @param containerProvider
+	 * @param sysArgs
+	 * @protected
+	 */
+	protected setInstructor(containerProvider: ContainerProvider, sysArgs: SystemArgs) {
+		const provider = new ProviderInstructor({ ...DEFAULT_DTO, pUid: generatePUid() });
+		provider.sysArgs = sysArgs;
+		containerProvider[ProviderName.INSTRUCTOR] = provider;
 	}
 
 	/**

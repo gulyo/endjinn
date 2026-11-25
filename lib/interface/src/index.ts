@@ -3,8 +3,8 @@
  */
 
 export * from "./branding";
-export * from "./command";
 export * from "./communication";
+export * from "./control";
 export * from "./design";
 export * from "./engine";
 export * from "./enumerable";

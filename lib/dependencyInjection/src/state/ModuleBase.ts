@@ -49,9 +49,5 @@ export abstract class ModuleBase<TContent extends object = object> extends Provi
 		return this._tagged;
 	}
 
-	public get uid(): string {
-		return this._dto.uid ?? this.pUid;
-	}
-
 	public abstract update(content: Partial<TContent>): void;
 }

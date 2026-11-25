@@ -11,7 +11,7 @@ export class ManagerDefault<TItem extends Providable = Providable, TUid extends 
 	implements Manager<TItem, TUid>
 {
 	declare protected readonly _dto: Manager[typeof DTO_TYPE];
-	protected _onAddHandler?: (item: TItem) => void;
+	protected _onAddHandler?: (uid: TUid, item: TItem) => void;
 	declare public readonly [DTO_TYPE]: Manager[typeof DTO_TYPE];
 	protected readonly itemContainer: Map<TUid, TItem> = new Map();
 
@@ -21,7 +21,7 @@ export class ManagerDefault<TItem extends Providable = Providable, TUid extends 
 
 	public add(uid: TUid, item: TItem): void {
 		this.itemContainer.set(uid, item);
-		this._onAddHandler?.(item);
+		this._onAddHandler?.(uid, item);
 		item.addDisposeHandler(() => this.remove(uid));
 	}
 
@@ -58,7 +58,7 @@ export class ManagerDefault<TItem extends Providable = Providable, TUid extends 
 		return this.itemContainer.delete(uid);
 	}
 
-	public setOnAddHandler(value: (item: TItem) => void): void {
+	public setOnAddHandler(value: (uid: TUid, item: TItem) => void): void {
 		this._onAddHandler = value;
 	}
 

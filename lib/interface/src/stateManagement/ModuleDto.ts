@@ -1,6 +1,5 @@
 import type { Tagged } from "../injection";
 import type { DataTransferObject } from "../communication";
-import type { WithUid } from "./WithUid";
 import type { DTO_TYPE } from "../branding";
 
 /**
@@ -8,7 +7,7 @@ import type { DTO_TYPE } from "../branding";
  *
  * The type parameter keeps the declared content type exactly (e.g. a state slice interface).
  */
-export interface ModuleDto<TContent extends object = object> extends DataTransferObject, Partial<WithUid> {
+export interface ModuleDto<TContent extends object = object> extends DataTransferObject {
 	content: TContent;
 	tagged: Tagged[typeof DTO_TYPE];
 }

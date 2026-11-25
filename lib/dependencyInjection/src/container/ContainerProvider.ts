@@ -3,6 +3,7 @@ import {
 	type Block,
 	type Bucket,
 	type Engine,
+	type Instructor,
 	type Manager,
 	type Module,
 	type Provider,
@@ -28,6 +29,7 @@ export class ContainerProvider implements AllProviders {
 	declare public [ProviderName.BLOCK]: Registry<Block>;
 	declare public [ProviderName.BUCKET]: Registry<Bucket>;
 	declare public [ProviderName.ENGINE]: Registry<Engine>;
+	declare public [ProviderName.INSTRUCTOR]: Provider<Instructor>;
 	declare public [ProviderName.MANAGER]: Provider<Manager>;
 	declare public [ProviderName.MODULE]: Registry<Module>;
 	declare public [ProviderName.SOURCE]: Provider<Source>;

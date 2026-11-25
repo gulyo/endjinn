@@ -61,5 +61,5 @@ export interface Manager<TItem extends Providable = Providable, TUid extends str
 	 * a dto, it is useful to have a callback the parent object can inject into the process.
 	 * @param value
 	 */
-	setOnAddHandler(value: (item: TItem) => void): void;
+	setOnAddHandler(value: (uid: TUid, item: TItem) => void): void;
 }

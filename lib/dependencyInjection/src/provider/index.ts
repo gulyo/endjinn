@@ -1,5 +1,6 @@
 export { ProviderBase } from "./ProviderBase";
 export { ProviderEngine } from "./ProviderEngine";
+export { ProviderInstructor } from "./ProviderInstructor";
 export { ProviderManager } from "./ProviderManager";
 export { ProviderSource } from "./ProviderSource";
 export { ProviderTagged } from "./ProviderTagged";

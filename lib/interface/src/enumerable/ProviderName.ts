@@ -2,6 +2,7 @@ export enum ProviderName {
 	BLOCK = "providerBlock",
 	BUCKET = "providerBucket",
 	ENGINE = "providerEngine",
+	INSTRUCTOR = "providerInstructor",
 	MANAGER = "providerManager",
 	MODULE = "providerModule",
 	SOURCE = "providerSource",

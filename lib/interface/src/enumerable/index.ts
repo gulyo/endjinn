@@ -1,5 +1,6 @@
 export { ColorBg } from "./ColorBg";
 export { ColorText } from "./ColorText";
+export { CommandType } from "./CommandType";
 export { Duration } from "./Duration";
 export { Font } from "./Font";
 export { Layer } from "./Layer";

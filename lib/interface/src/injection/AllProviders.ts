@@ -2,7 +2,7 @@ import { ProviderName } from "../enumerable";
 import type { Provider } from "./Provider";
 import type { Providable } from "./Providable";
 import type { Registry } from "./Registry";
-import type { Block, Engine } from "../engine";
+import type { Block, Engine, Instructor } from "../engine";
 import type { Bucket, Module } from "../stateManagement";
 import type { Theme } from "../design";
 import type { Manager, TreeNode } from "../structure";
@@ -13,6 +13,7 @@ export interface AllProviders extends AllProvidersInner {
 	[ProviderName.BLOCK]: Registry<Block>;
 	[ProviderName.BUCKET]: Registry<Bucket>;
 	[ProviderName.ENGINE]: Registry<Engine>;
+	[ProviderName.INSTRUCTOR]: Provider<Instructor>;
 	[ProviderName.MANAGER]: Provider<Manager>;
 	[ProviderName.MODULE]: Registry<Module>;
 	[ProviderName.SOURCE]: Provider<Source>;
