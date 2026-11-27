@@ -8,7 +8,7 @@ import {
 } from "@endjinn/interface";
 import { ProvidableBase } from "@endjinn/dependency-injection";
 import { UninitializedProvidablePropertyError } from "../error";
-import { resolveProvider } from "../util/resolveProvider";
+import { resolveProvider } from "../util";
 
 export class BucketDefault extends ProvidableBase implements Bucket {
 	declare protected readonly _dto: Bucket[typeof DTO_TYPE];
@@ -49,11 +49,6 @@ export class BucketDefault extends ProvidableBase implements Bucket {
 		).provide({
 			dto: this._dto.moduleManager,
 			...this.translateAddressProvider({ provider: ProviderName.MANAGER }),
-		});
-		this.moduleManager.setOnAddHandler((uid, module) => {
-			module.addDisposeHandler(() => {
-				this.moduleManager.remove(uid);
-			});
 		});
 	}
 }

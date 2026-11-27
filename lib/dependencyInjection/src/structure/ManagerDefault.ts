@@ -1,7 +1,7 @@
 import { type DTO_TYPE, type Manager, type Providable, type SystemArgs } from "@endjinn/interface";
 import { ProvidableBase } from "../providable";
 import { TakenUidAccessInManagerError, UnregisteredUidAccessInManagerError } from "../error";
-import { resolveProvider } from "../util/resolveProvider";
+import { resolveProvider } from "../util";
 
 /**
  * Default Manager for Providable instances

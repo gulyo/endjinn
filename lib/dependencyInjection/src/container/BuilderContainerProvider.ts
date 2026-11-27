@@ -16,7 +16,9 @@ import {
 	ProviderTagged,
 	ProviderTheme,
 	ProviderTreeNode,
+	RegistryBlock,
 	RegistryBucket,
+	RegistryEngine,
 	RegistryModule,
 } from "../provider";
 import { ContainerProvider } from "./ContainerProvider";
@@ -53,7 +55,24 @@ export class BuilderContainerProvider {
 
 		this.setInstructor(containerProvider, sysArgs);
 
+		this.setProcessor(containerProvider, sysArgs);
+		this.setBlock(containerProvider, sysArgs);
+		this.setEngine(containerProvider, sysArgs);
+
 		return containerProvider;
+	}
+
+	/**
+	 * Sets `ProviderName.BLOCK` in a ContainerProvider
+	 * @param containerProvider
+	 * @param sysArgs
+	 * @protected
+	 */
+	protected setBlock(containerProvider: ContainerProvider, sysArgs: SystemArgs) {
+		const provider = new RegistryBlock({ ...DEFAULT_DTO, pUid: generatePUid() });
+		provider.sysArgs = sysArgs;
+
+		containerProvider[ProviderName.BLOCK] = provider;
 	}
 
 	/**
@@ -68,6 +87,19 @@ export class BuilderContainerProvider {
 
 		provider.register({ generatorFn: (dto: Bucket[typeof DTO_TYPE]) => new BucketDefault(dto) });
 		containerProvider[ProviderName.BUCKET] = provider;
+	}
+
+	/**
+	 * Sets `ProviderName.ENGINE` in a ContainerProvider
+	 * @param containerProvider
+	 * @param sysArgs
+	 * @protected
+	 */
+	protected setEngine(containerProvider: ContainerProvider, sysArgs: SystemArgs) {
+		const provider = new RegistryEngine({ ...DEFAULT_DTO, pUid: generatePUid() });
+		provider.sysArgs = sysArgs;
+
+		containerProvider[ProviderName.ENGINE] = provider;
 	}
 
 	/**

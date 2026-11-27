@@ -1,1 +1,1 @@
-export {};
+export { resolveProvider } from "./resolveProvider";

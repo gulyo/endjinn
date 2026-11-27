@@ -2,6 +2,7 @@ export type { Block } from "./Block";
 export type { BlockDto } from "./BlockDto";
 export type { Engine } from "./Engine";
 export type { EngineDto } from "./EngineDto";
+export type { FunctionContainer } from "./FunctionContainer";
 export type { InstructFn } from "./InstructFn";
 export type { Instructor } from "./Instructor";
 export type { InstructorDto } from "./InstructorDto";
