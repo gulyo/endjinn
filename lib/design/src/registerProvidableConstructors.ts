@@ -5,11 +5,22 @@ import { Design } from "./Design";
 export const registerProvidableConstructors: ProvidableLibrary["registerProvidableConstructors"] = ({
 	domain,
 	providers,
+	addressProviderOverride,
 }) => {
 	const generatorFn = (dto: Design[typeof DTO_TYPE]) => new Design(dto);
-	providers[ProviderName.THEME].register({
+	const address = addressProviderOverride?.({
+		address: {
+			domain: domain ?? DEFAULT_DOMAIN,
+			key: DEFAULT_KEY,
+		},
+		provider: ProviderName.THEME,
+	}) || {
 		domain: domain ?? DEFAULT_DOMAIN,
 		key: DEFAULT_KEY,
+	};
+
+	providers[ProviderName.THEME].register({
+		...address,
 		generatorFn,
 	});
 

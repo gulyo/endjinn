@@ -7,7 +7,9 @@ import {
 	type Processor,
 	type Provider,
 	ProviderName,
+	type SystemArgs,
 } from "@endjinn/interface";
+import { ProviderProcessorIsUndefinedError } from "../error";
 
 interface ProcessorCase {
 	processor: Processor;
@@ -22,14 +24,14 @@ export class InstructorDefault extends ProvidableBase implements Instructor {
 				processor.process(command);
 			});
 	};
-	declare public readonly [DTO_TYPE]: Instructor[typeof DTO_TYPE];
-	protected readonly processors: ProcessorCase[] = [];
+	protected _providerProcessor?: Provider<Processor>;
 
-	protected readonly providerProcessor: Provider<Processor>;
+	declare public readonly [DTO_TYPE]: Instructor[typeof DTO_TYPE];
+
+	protected readonly processors: ProcessorCase[] = [];
 
 	public constructor(dto: Instructor[typeof DTO_TYPE]) {
 		super(dto);
-		this.providerProcessor = resolveProvider<Processor>(this.sysArgs.containerProvider, ProviderName.PROCESSOR);
 	}
 
 	public addProcessor(dto: Processor[typeof DTO_TYPE] | Processor[typeof DTO_TYPE][]): void {
@@ -51,5 +53,21 @@ export class InstructorDefault extends ProvidableBase implements Instructor {
 
 	public get instruct(): InstructFn {
 		return this._instruct;
+	}
+
+	protected get providerProcessor(): Provider<Processor> {
+		if (!this._providerProcessor) {
+			throw new ProviderProcessorIsUndefinedError();
+		}
+		return this._providerProcessor;
+	}
+
+	public override get sysArgs(): SystemArgs {
+		return super.sysArgs;
+	}
+
+	public override set sysArgs(value: SystemArgs) {
+		super.sysArgs = value;
+		this._providerProcessor = resolveProvider<Processor>(this.sysArgs.containerProvider, ProviderName.PROCESSOR);
 	}
 }

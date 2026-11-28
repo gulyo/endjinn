@@ -1,1 +1,3 @@
-export class ProviderMissingInstanceGeneratorError extends Error {}
+import { ErrorBase } from "@endjinn/util";
+
+export class ProviderMissingInstanceGeneratorError extends ErrorBase {}

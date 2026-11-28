@@ -1,1 +1,3 @@
-export class MissingDomainArgsError extends Error {}
+import { ErrorBase } from "@endjinn/util";
+
+export class MissingDomainArgsError extends ErrorBase {}

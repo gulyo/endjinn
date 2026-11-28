@@ -1,1 +1,3 @@
-export class UninitializedProvidablePropertyError extends Error {}
+import { ErrorBase } from "@endjinn/util";
+
+export class UninitializedProvidablePropertyError extends ErrorBase {}

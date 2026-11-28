@@ -16,6 +16,17 @@
  *   declarations are emitted by the repo's TypeScript 7.
  */
 
+import type { ProvidableLibrary } from "@endjinn/interface";
+import { registerProvidableConstructors } from "./registerProvidableConstructors";
+
 export * from "./block";
 export * from "./control";
+export * from "./error";
 export * from "./interface";
+export { registerProvidableConstructors } from "./registerProvidableConstructors";
+
+const library: ProvidableLibrary = {
+	registerProvidableConstructors,
+};
+
+export default library;

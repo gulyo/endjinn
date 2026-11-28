@@ -1,1 +1,3 @@
-export class UninitializedProviderAccessError extends Error {}
+import { ErrorBase } from "@endjinn/util";
+
+export class UninitializedProviderAccessError extends ErrorBase {}

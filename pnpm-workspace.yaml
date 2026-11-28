@@ -8,31 +8,32 @@ packages:
 # All versions in the monorepo come from the "catalog:" set below.
 catalog:
   prettier: ^3.10.1
-  "@types/node": ^24.19.2
-  ts-json-schema-generator: ^2.9.0
-  eslint: ^10.13.0
+  "@types/node": ^26.6.11
+  ts-json-schema-generator: ^2.10.0
+  eslint: ^10.16.0
   "@eslint/js": ^10.0.1
-  typescript-eslint: ^8.72.0
-  eslint-plugin-conventions: ^7.0.1
-  eslint-plugin-perfectionist: ^5.13.0
-  eslint-config-prettier: ^10.1.8
+  typescript-eslint: ^8.74.0
+  eslint-plugin-conventions: ^7.3.0
+  eslint-plugin-perfectionist: ^5.14.0
+  eslint-config-prettier: ^10.1.9
   eslint-plugin-prettier: ^5.5.7
-  eslint-plugin-unicorn: ^79.0.0
+  eslint-plugin-unicorn: ^80.0.0
   eslint-plugin-react: ^7.37.5
   eslint-plugin-react-hooks: ^7.1.1
-  eslint-plugin-react-refresh: ^0.5.7
-  globals: ^17.13.0
+  eslint-plugin-react-refresh: ^0.5.8
+  globals: ^17.14.0
   jiti: ^2.7.0
-  lefthook: ^2.2.2
-  "@angular-eslint/eslint-plugin": ^22.6.0
-  "@angular-eslint/eslint-plugin-template": ^22.6.0
-  "@angular-eslint/template-parser": ^22.6.0
+  lefthook: ^2.2.4
+  "@angular-eslint/eslint-plugin": ^22.8.0
+  "@angular-eslint/eslint-plugin-template": ^22.8.0
+  "@angular-eslint/template-parser": ^22.8.0
+  "tslog": ^5.5.0
   tsx: ^4.23.15
   typescript: ^7.0.2
-  vite: ^8.3.4
+  vite: ^8.4.0
   rxjs: ^7.8.2
   redux: ^5.0.1
-  "@reduxjs/toolkit": ^2.14.0
+  "@reduxjs/toolkit": ^2.15.0
 
 # TreeNode catalogs: "typescript-classic" (reference: "catalog:typescript-classic")
 # gives the lint toolchain the classic TypeScript 6 API, because
@@ -69,7 +70,7 @@ allowBuilds:
 
 permissions:
   '@reduxjs/toolkit':
-    skills: [modern-redux, redux-dataflow, debug-redux-toolkit-apps, migrate-to-modern-redux, adopt-rtk-query, build-slices-and-selectors, design-state-ownership, handle-side-effects]
+    skills: [ modern-redux, redux-dataflow, debug-redux-toolkit-apps, migrate-to-modern-redux, adopt-rtk-query, build-slices-and-selectors, design-state-ownership, handle-side-effects ]
 
 skills:
   dirs:

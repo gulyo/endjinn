@@ -35,6 +35,7 @@
 		"@endjinn/eslint": "workspace:*",
 		"@endjinn/prettier": "workspace:*",
 		"@endjinn/typescript": "workspace:*",
+		"@endjinn/util": "workspace:*",
 		"eslint": "catalog:",
 		"prettier": "catalog:",
 		"typescript": "catalog:",
