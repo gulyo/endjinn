@@ -1,3 +1,4 @@
+import type { TreeNodeAddNodeArgs } from "@endjinn/interface";
 import { type DTO_TYPE, type PathTree, type TreeNode } from "@endjinn/interface";
 import { ProvidableBase } from "../providable";
 
@@ -14,12 +15,16 @@ export class TreeNodeDefault extends ProvidableBase implements TreeNode {
 		this.name = this.path.at(-1) ?? "";
 	}
 
+	public addNode({ uid, node }: TreeNodeAddNodeArgs): void {
+		this.children.set(uid, node);
+	}
+
 	public getAbsolute(path: PathTree): TreeNode | undefined {
 		return this.getRelative(path.slice(Math.max(this.path.length - 1)));
 	}
 
-	public getNode(name: string): TreeNode | undefined {
-		return name === this.name ? this : undefined;
+	public getNode(uid: string): TreeNode | undefined {
+		return uid === this.name ? this : undefined;
 	}
 
 	public getRelative(path: PathTree): TreeNode | undefined {

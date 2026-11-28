@@ -2,6 +2,7 @@ import { type DTO_TYPE } from "../branding";
 import type { TreeNodeDto } from "./TreeNodeDto";
 import type { PathTree } from "./PathTree";
 import type { Providable } from "../injection";
+import type { TreeNodeAddNodeArgs } from "./TreeNodeAddNodeArgs";
 
 /**
  * To support structures, certain items support naming.
@@ -9,6 +10,12 @@ import type { Providable } from "../injection";
  * This makes it possible to navigate a path of names inside a structure - a tree by definition.
  */
 export interface TreeNode extends Providable {
+	/**
+	 * Adds a TreeNode as a child node to this TreeNode
+	 * @param args
+	 */
+	addNode(args: TreeNodeAddNodeArgs): void;
+
 	readonly [DTO_TYPE]: TreeNodeDto;
 
 	/**
@@ -24,9 +31,9 @@ export interface TreeNode extends Providable {
 
 	/**
 	 * Gets a directly contained item
-	 * @param name
+	 * @param uid
 	 */
-	getNode(name: string): TreeNode | undefined;
+	getNode(uid: string): TreeNode | undefined;
 
 	/**
 	 * Retrieves an element from the hierarchy as current Manager was the

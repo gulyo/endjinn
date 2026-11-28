@@ -7,6 +7,7 @@ import {
 	ProviderName,
 	type SystemArgs,
 	type TreeNode,
+	type TreeNodeAddNodeArgs,
 } from "@endjinn/interface";
 import { UninitializedTreeNodeError } from "../error";
 
@@ -19,6 +20,10 @@ export class BlockBase<TData extends object = object, TFnContainer extends Funct
 	declare public readonly [DTO_TYPE]: Block[typeof DTO_TYPE];
 
 	protected treeNode?: TreeNode;
+
+	public addNode(args: TreeNodeAddNodeArgs): void {
+		return this.treeNode?.addNode(args);
+	}
 
 	public get fnContainer(): TFnContainer {
 		return this._fnContainer;
