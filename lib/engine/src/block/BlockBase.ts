@@ -7,9 +7,9 @@ import {
 	ProviderName,
 	type SystemArgs,
 	type TreeNode,
-	type TreeNodeAddNodeArgs,
 } from "@endjinn/interface";
 import { UninitializedTreeNodeError } from "../error";
+import type { BlockBaseAddBlockArgs } from "../interface";
 
 export class BlockBase<TData extends object = object, TFnContainer extends FunctionContainer = FunctionContainer>
 	extends ProvidableBase
@@ -21,7 +21,7 @@ export class BlockBase<TData extends object = object, TFnContainer extends Funct
 
 	protected treeNode?: TreeNode;
 
-	public addNode(args: TreeNodeAddNodeArgs): void {
+	public addNode(args: BlockBaseAddBlockArgs): void {
 		return this.treeNode?.addNode(args);
 	}
 
@@ -29,29 +29,29 @@ export class BlockBase<TData extends object = object, TFnContainer extends Funct
 		return this._fnContainer;
 	}
 
-	public getAbsolute(path: PathTree): TreeNode | undefined {
+	public getAbsolute(path: PathTree): Block | undefined {
 		if (!this.treeNode) {
 			throw new UninitializedTreeNodeError();
 		}
-		return this.treeNode.getAbsolute(path);
+		return this.treeNode.getAbsolute(path) as Block;
 	}
 
 	public getData(): TData {
 		return {} as TData;
 	}
 
-	public getNode(name: string): TreeNode | undefined {
+	public getNode(name: string): Block | undefined {
 		if (!this.treeNode) {
 			throw new UninitializedTreeNodeError();
 		}
-		return this.treeNode.getNode(name);
+		return this.treeNode.getNode(name) as Block;
 	}
 
-	public getRelative(path: PathTree): TreeNode | undefined {
+	public getRelative(path: PathTree): Block | undefined {
 		if (!this.treeNode) {
 			throw new UninitializedTreeNodeError();
 		}
-		return this.treeNode.getRelative(path);
+		return this.treeNode.getRelative(path) as Block;
 	}
 
 	public override get sysArgs(): SystemArgs {

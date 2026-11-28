@@ -18,3 +18,4 @@
 
 export * from "./block";
 export * from "./control";
+export * from "./interface";
