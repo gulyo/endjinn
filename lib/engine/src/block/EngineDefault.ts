@@ -63,7 +63,7 @@ export class EngineDefault extends BlockBase implements Engine {
 		this.instructor = providerInstructor.provide({ dto: this._dto.instructorDto, ...addressInstructor });
 		const providerBuckets = resolveProvider<Manager<Bucket>>({
 			containerProvider: this.sysArgs.containerProvider,
-			providerName: ProviderName.BUCKET,
+			providerName: ProviderName.MANAGER,
 		});
 		const addressBuckets = this.translateAddressProvider({ provider: ProviderName.MANAGER });
 		this._buckets = providerBuckets.provide({
