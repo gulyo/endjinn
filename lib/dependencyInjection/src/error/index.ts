@@ -1,3 +1,4 @@
+export { EngineIsNotSetError } from "./EngineIsNotSetError";
 export { MissingSystemArgsError } from "./MissingSystemArgsError";
 export { ProviderDuplicateInstanceGeneratorError } from "./ProviderDuplicateInstanceGeneratorError";
 export { ProviderMissingInstanceGeneratorError } from "./ProviderMissingInstanceGeneratorError";

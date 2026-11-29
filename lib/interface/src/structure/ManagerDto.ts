@@ -12,7 +12,7 @@ export type ManagerDto<TItem extends DataTransferObject = DataTransferObject> = 
 	/**
 	 * Container of the serialized items.
 	 */
-	itemContainer: [{ uid: string; dto: TItem }];
+	itemContainer: { uid: string; dto: TItem }[];
 
 	/**
 	 * Managers instantiate their contained Providable-s using their own dto. This requires the knowledge of which

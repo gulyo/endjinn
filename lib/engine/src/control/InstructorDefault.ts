@@ -51,7 +51,7 @@ export class InstructorDefault extends ProvidableBase implements Instructor {
 		this.processors.sort(({ weight: a }, { weight: b }) => a - b);
 	}
 
-	public get instruct(): InstructFn {
+	public override get instruct(): InstructFn {
 		return this._instruct;
 	}
 

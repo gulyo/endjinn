@@ -1,25 +1,52 @@
 import { resolveProvider } from "@endjinn/dependency-injection";
 import {
+	type Bucket,
 	type DTO_TYPE,
 	type Engine,
 	type InstructFn,
 	type Instructor,
+	type Manager,
 	ProviderName,
 	type SystemArgs,
 } from "@endjinn/interface";
 import { BlockBase } from "./BlockBase";
+import { BucketsIsUndefinedError, UninitializedInstructorError } from "../error";
 
 export class EngineDefault extends BlockBase implements Engine {
+	protected _buckets?: Manager<Bucket>;
 	declare protected readonly _dto: Engine[typeof DTO_TYPE];
 	declare public readonly [DTO_TYPE]: Engine[typeof DTO_TYPE];
+
 	protected instructor?: Instructor;
 
 	public constructor(dto: Engine[typeof DTO_TYPE]) {
 		super(dto);
 	}
 
-	public get instruct(): InstructFn {
+	public addBucket({ uid, bucket }: { uid: string; bucket: Bucket }): void {
+		this.buckets.add(uid, bucket);
 		throw new Error("Method not implemented.");
+	}
+
+	public get buckets(): Manager<Bucket> {
+		if (!this._buckets) {
+			throw new BucketsIsUndefinedError();
+		}
+		return this._buckets;
+	}
+
+	public override get instruct(): InstructFn {
+		if (!this.instructor) {
+			throw new UninitializedInstructorError();
+		}
+		return this.instructor.instruct;
+	}
+
+	public override [Symbol.dispose]() {
+		for (const [_, bucket] of this._buckets ?? []) {
+			bucket[Symbol.dispose]();
+		}
+		super[Symbol.dispose]();
 	}
 
 	public override get sysArgs(): SystemArgs {
@@ -28,8 +55,17 @@ export class EngineDefault extends BlockBase implements Engine {
 
 	public override set sysArgs(value: SystemArgs) {
 		super.sysArgs = value;
-		const provider = resolveProvider<Instructor>(this.sysArgs.containerProvider, ProviderName.INSTRUCTOR);
-		const address = this.translateAddressProvider();
-		this.instructor = provider.provide({ dto: this._dto.instructorDto, ...address });
+		const providerInstructor = resolveProvider<Instructor>(this.sysArgs.containerProvider, ProviderName.INSTRUCTOR);
+		const addressInstructor = this.translateAddressProvider({ provider: ProviderName.INSTRUCTOR });
+		this.instructor = providerInstructor.provide({ dto: this._dto.instructorDto, ...addressInstructor });
+		const providerBuckets = resolveProvider<Manager<Bucket>>(this.sysArgs.containerProvider, ProviderName.BUCKET);
+		const addressBuckets = this.translateAddressProvider({ provider: ProviderName.BUCKET });
+		this._buckets = providerBuckets.provide({
+			dto: {
+				itemContainer: [],
+				providerName: ProviderName.BUCKET,
+			},
+			...addressBuckets,
+		});
 	}
 }

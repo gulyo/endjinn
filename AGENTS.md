@@ -38,7 +38,7 @@ endjinn/
 - **Package manager**: pnpm 12; add dependencies with `catalog:` versions.
   New shared versions go into `catalog:` / `catalogs:` in
   `pnpm-workspace.yaml`, never as ad-hoc ranges in package manifests.
-- **Runtime**: Node 24 LTS. `tsc` runs on TypeScript 7 (native compiler);
+- **Runtime**: Node latest LTS. `tsc` runs on TypeScript 7 (native compiler);
   the lint toolchain uses classic TS 6 (`catalogs.typescript-classic`).
 - **Style** (all three stay synchronized):
   `@endjinn/prettier` (index.ts) ≡ `@endjinn/eslint` (prettier/prettier
@@ -74,6 +74,10 @@ endjinn/
 6. Projects use TypeScript barrels. When generating code used outside of the current folder, export
    the published functions, classes, interfaces from the "index.ts" in the folder.
    When importing, use the highest level import possible.
+7. Use a bundler for projects by default. The default bundler for projects is Vite.
+8. Prefer classes to tons of functions, and follow SOLID principles
+9. Each exported class, exported interface, exported function has its own file. (named after the exported thing)
+10. Put constants into "<topic>.constant.ts" files
 
 ### Css
 
@@ -99,8 +103,8 @@ the build output (default: `dist/`):
 
 1. **Add the plugin** to the project's `package.json` devDependencies (workspace package, no catalog entry
    needed): `"@endjinn/vite-plugin-json-schema": "workspace:*"`.
-2. **Register it in `vite.config.ts`** with the `include` glob of the DTO files to generate from
-   (default `dto_schema` base output name can be changed with the `name` option):
+2. **Register it in `vite.config.ts`** with the `include` glob of the DTO files to generate from (default `dto_schema`
+   base output name can be changed with the `name` option):
 
    ```ts
    import jsonSchema from "@endjinn/vite-plugin-json-schema";

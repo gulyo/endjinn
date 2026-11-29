@@ -1,16 +1,21 @@
 import { type DTO_TYPE } from "../branding";
 import type { EngineDto } from "./EngineDto";
 import type { Block } from "./Block";
-import type { InstructFn } from "./InstructFn";
+import type { Bucket } from "../stateManagement";
+import type { Manager } from "../structure";
 
 /**
  * Main orchestrator of the app
  */
 export interface Engine extends Block {
-	readonly [DTO_TYPE]: EngineDto;
-
 	/**
-	 * Entry point for issuing Commands
+	 * Adds a Bucket to the Engine (state)
 	 */
-	get instruct(): InstructFn;
+	addBucket(args: { uid: string; bucket: Bucket }): void;
+	/**
+	 * Registered Buckets
+	 */
+	readonly buckets: Manager<Bucket>;
+
+	readonly [DTO_TYPE]: EngineDto;
 }

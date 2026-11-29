@@ -1,0 +1,1 @@
+export { registerProcessorsConstructors } from "./registerProcessorsConstructors";
