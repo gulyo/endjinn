@@ -11,8 +11,9 @@ import {
 	type Serializable,
 	type SystemArgs,
 } from "@endjinn/interface";
-import { DEFAULT_DOMAIN, DEFAULT_KEY, generatePUid } from "@endjinn/util";
+import { generatePUid } from "@endjinn/util";
 import { EngineIsNotSetError, MissingSystemArgsError } from "../error";
+import { addressProviderIdentical } from "../util";
 
 export class ProvidableBase implements Providable, Serializable {
 	protected _domainArgs?: DomainArgs;
@@ -76,11 +77,6 @@ export class ProvidableBase implements Providable, Serializable {
 	}
 
 	protected translateAddressProvider(args?: AddressProviderOverrideArgs): AddressProvider {
-		return (
-			this._domainArgs?.addressProviderOverride?.(args) ?? {
-				domain: args?.address?.domain ?? DEFAULT_DOMAIN,
-				key: args?.address?.key ?? DEFAULT_KEY,
-			}
-		);
+		return (this._domainArgs?.addressProviderOverride ?? addressProviderIdentical)(args);
 	}
 }

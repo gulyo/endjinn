@@ -5,9 +5,12 @@ import { getAllProviders } from "@endjinn/dependency-injection";
 import { registerProvidableConstructors as registerProvidableConstructorsDesign } from "@endjinn/design";
 import { registerProvidableConstructors as registerProvidableConstructorsSource } from "@endjinn/communication-rxjs";
 import { registerProvidableConstructors as registerProvidableConstructorsRedux } from "@endjinn/state-redux";
-import { registerProvidableConstructors as registerProvidableConstructorsEngine } from "@endjinn/engine";
-import { ProviderName } from "@endjinn/interface";
-import { logger } from "@endjinn/util";
+import {
+	getDefaultProcessorList,
+	registerProvidableConstructors as registerProvidableConstructorsEngine,
+} from "@endjinn/engine";
+import { CommandType, ProviderName } from "@endjinn/interface";
+import { generatePUid, logger } from "@endjinn/util";
 
 const providers = getAllProviders();
 
@@ -21,13 +24,16 @@ changeThemeInit(providers);
 const engine = providers[ProviderName.ENGINE].provide({
 	dto: {
 		path: ["root"],
-		instructorDto: { processorContainer: [] },
+		instructorDto: { processorContainer: getDefaultProcessorList() },
 	},
 });
 
 logger.debug(engine.pUid);
 
-const bucket = providers[ProviderName.BUCKET].provide({
+engine.instruct({
+	pUid: generatePUid(),
+	timestamp: Date.now(),
+	type: CommandType.CREATE_BUCKET,
 	dto: {
 		moduleManager: {
 			providerName: ProviderName.MODULE,
@@ -39,8 +45,9 @@ const bucket = providers[ProviderName.BUCKET].provide({
 			],
 		},
 	},
+	uid: "test",
 });
 
-const module = bucket.moduleManager.getSafe("main");
+const module = engine.buckets.getSafe("test").moduleManager.getSafe("main");
 module.observable.subscribe((content) => (document.title = (content as { title: string }).title));
 module.update({ title: "EnDjinn Tutorial" });

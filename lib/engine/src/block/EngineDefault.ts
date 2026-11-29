@@ -25,7 +25,6 @@ export class EngineDefault extends BlockBase implements Engine {
 
 	public addBucket({ uid, bucket }: { uid: string; bucket: Bucket }): void {
 		this.buckets.add(uid, bucket);
-		throw new Error("Method not implemented.");
 	}
 
 	public get buckets(): Manager<Bucket> {
@@ -42,6 +41,30 @@ export class EngineDefault extends BlockBase implements Engine {
 		return this.instructor.instruct;
 	}
 
+	protected setUpBuckets() {
+		const providerBuckets = resolveProvider<Manager<Bucket>>({
+			containerProvider: this.sysArgs.containerProvider,
+			providerName: ProviderName.MANAGER,
+		});
+		const addressBuckets = this.translateAddressProvider({ provider: ProviderName.MANAGER });
+		this._buckets = providerBuckets.provide({
+			dto: {
+				itemContainer: [],
+				providerName: ProviderName.BUCKET,
+			},
+			...addressBuckets,
+		});
+	}
+
+	protected setUpInstructor() {
+		const providerInstructor = resolveProvider<Instructor>({
+			containerProvider: this.sysArgs.containerProvider,
+			providerName: ProviderName.INSTRUCTOR,
+		});
+		const addressInstructor = this.translateAddressProvider({ provider: ProviderName.INSTRUCTOR });
+		this.instructor = providerInstructor.provide({ dto: this._dto.instructorDto, ...addressInstructor });
+	}
+
 	public override [Symbol.dispose]() {
 		for (const [_, bucket] of this._buckets ?? []) {
 			bucket[Symbol.dispose]();
@@ -55,23 +78,8 @@ export class EngineDefault extends BlockBase implements Engine {
 
 	public override set sysArgs(value: SystemArgs) {
 		super.sysArgs = value;
-		const providerInstructor = resolveProvider<Instructor>({
-			containerProvider: this.sysArgs.containerProvider,
-			providerName: ProviderName.INSTRUCTOR,
-		});
-		const addressInstructor = this.translateAddressProvider({ provider: ProviderName.INSTRUCTOR });
-		this.instructor = providerInstructor.provide({ dto: this._dto.instructorDto, ...addressInstructor });
-		const providerBuckets = resolveProvider<Manager<Bucket>>({
-			containerProvider: this.sysArgs.containerProvider,
-			providerName: ProviderName.MANAGER,
-		});
-		const addressBuckets = this.translateAddressProvider({ provider: ProviderName.MANAGER });
-		this._buckets = providerBuckets.provide({
-			dto: {
-				itemContainer: [],
-				providerName: ProviderName.BUCKET,
-			},
-			...addressBuckets,
-		});
+		this.sysArgs.engine = this;
+		this.setUpInstructor();
+		this.setUpBuckets();
 	}
 }

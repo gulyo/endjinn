@@ -17,6 +17,7 @@ interface ProcessorCase {
 }
 
 export class InstructorDefault extends ProvidableBase implements Instructor {
+	declare protected readonly _dto: Instructor[typeof DTO_TYPE];
 	protected _instruct: InstructFn = (command: CommandDto) => {
 		this.processors
 			.map(({ processor }) => processor)
@@ -72,5 +73,6 @@ export class InstructorDefault extends ProvidableBase implements Instructor {
 			containerProvider: this.sysArgs.containerProvider,
 			providerName: ProviderName.PROCESSOR,
 		});
+		this.addProcessor(this._dto.processorContainer);
 	}
 }
