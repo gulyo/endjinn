@@ -8,7 +8,10 @@ export const registerProcessorsConstructors: ProvidableLibrary["registerProvidab
 	providers,
 	addressProviderOverride,
 }) => {
-	const providerProcessor = resolveProvider<Processor>(providers, ProviderName.PROCESSOR);
+	const providerProcessor = resolveProvider<Processor>({
+		containerProvider: providers,
+		providerName: ProviderName.PROCESSOR,
+	});
 	const override = addressProviderOverride ?? addressProviderIdentical;
 
 	const processors: ProviderRegisterArg<Processor>[] = [

@@ -14,7 +14,10 @@ export class ProcessorCreateBucket extends ProcessorBase {
 			provider: ProviderName.BUCKET,
 		});
 
-		const provider = resolveProvider<Bucket>(this.sysArgs.containerProvider, ProviderName.BUCKET);
+		const provider = resolveProvider<Bucket>({
+			containerProvider: this.sysArgs.containerProvider,
+			providerName: ProviderName.BUCKET,
+		});
 
 		const bucket = provider.provide({ ...address, dto });
 

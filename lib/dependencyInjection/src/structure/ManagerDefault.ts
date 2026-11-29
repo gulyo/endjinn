@@ -78,7 +78,10 @@ export class ManagerDefault<TItem extends Providable = Providable, TUid extends 
 				address: { domain: dto.domain, key: dto.key },
 			});
 			// This is ugly, but TypeScript gets a bit confused around Providers in this case.
-			const provider = resolveProvider<TItem>(this.sysArgs.containerProvider, this._dto.providerName);
+			const provider = resolveProvider<TItem>({
+				containerProvider: this.sysArgs.containerProvider,
+				providerName: this._dto.providerName,
+			});
 			const item = provider.provide({
 				dto,
 				...address,

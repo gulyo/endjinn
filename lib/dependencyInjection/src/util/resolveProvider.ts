@@ -9,9 +9,14 @@ import { type AllProviders, type Providable, type Provider, ProviderName } from 
  *
  * This function encapsulates the type checking bypass, so this should not spread in the codebase.
  */
-export function resolveProvider<TItemOverride extends Providable = Providable>(
-	containerProvider: AllProviders,
-	providerName: ProviderName,
-): Provider<TItemOverride> {
+interface ResolveProviderArgs {
+	containerProvider: AllProviders;
+	providerName: ProviderName;
+}
+
+export function resolveProvider<TItemOverride extends Providable = Providable>({
+	containerProvider,
+	providerName,
+}: ResolveProviderArgs): Provider<TItemOverride> {
 	return containerProvider[providerName] as unknown as Provider<TItemOverride>;
 }

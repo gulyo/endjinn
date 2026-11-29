@@ -60,7 +60,10 @@ export class BlockBase<TData extends object = object, TFnContainer extends Funct
 
 	public override set sysArgs(value: SystemArgs) {
 		super.sysArgs = value;
-		const provider = resolveProvider<TreeNode>(this.sysArgs.containerProvider, ProviderName.TREE_NODE);
+		const provider = resolveProvider<TreeNode>({
+			containerProvider: this.sysArgs.containerProvider,
+			providerName: ProviderName.TREE_NODE,
+		});
 		const address = this.translateAddressProvider();
 		this.treeNode = provider.provide({ dto: this._dto, ...address });
 	}

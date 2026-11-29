@@ -55,11 +55,17 @@ export class EngineDefault extends BlockBase implements Engine {
 
 	public override set sysArgs(value: SystemArgs) {
 		super.sysArgs = value;
-		const providerInstructor = resolveProvider<Instructor>(this.sysArgs.containerProvider, ProviderName.INSTRUCTOR);
+		const providerInstructor = resolveProvider<Instructor>({
+			containerProvider: this.sysArgs.containerProvider,
+			providerName: ProviderName.INSTRUCTOR,
+		});
 		const addressInstructor = this.translateAddressProvider({ provider: ProviderName.INSTRUCTOR });
 		this.instructor = providerInstructor.provide({ dto: this._dto.instructorDto, ...addressInstructor });
-		const providerBuckets = resolveProvider<Manager<Bucket>>(this.sysArgs.containerProvider, ProviderName.BUCKET);
-		const addressBuckets = this.translateAddressProvider({ provider: ProviderName.BUCKET });
+		const providerBuckets = resolveProvider<Manager<Bucket>>({
+			containerProvider: this.sysArgs.containerProvider,
+			providerName: ProviderName.BUCKET,
+		});
+		const addressBuckets = this.translateAddressProvider({ provider: ProviderName.MANAGER });
 		this._buckets = providerBuckets.provide({
 			dto: {
 				itemContainer: [],

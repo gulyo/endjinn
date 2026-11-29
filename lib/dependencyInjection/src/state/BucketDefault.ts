@@ -43,10 +43,10 @@ export class BucketDefault extends ProvidableBase implements Bucket {
 
 	public override set sysArgs(value: SystemArgs) {
 		super.sysArgs = value;
-		this._moduleManager = resolveProvider<Manager<Module>>(
-			this.sysArgs.containerProvider,
-			ProviderName.MANAGER,
-		).provide({
+		this._moduleManager = resolveProvider<Manager<Module>>({
+			containerProvider: this.sysArgs.containerProvider,
+			providerName: ProviderName.MANAGER,
+		}).provide({
 			dto: this._dto.moduleManager,
 			...this.translateAddressProvider({ provider: ProviderName.MANAGER }),
 		});
