@@ -4,9 +4,27 @@ import { KeyProcessor } from "../enumerable";
 /**
  * A simple helper function that lists the Processors used by EndJinn by default.
  */
-export const getDefaultProcessorList = (): ProcessorDto[] => [
-	{
-		address: { key: KeyProcessor.CREATE_BUCKET },
-		weight: 10,
-	},
-];
+export const getDefaultProcessorList = (args?: { debug?: boolean }): ProcessorDto[] => {
+	const weightStep = 10;
+	const processors: ProcessorDto[] = [
+		{
+			address: { key: KeyProcessor.CREATE_BUCKET },
+		},
+		{
+			address: { key: KeyProcessor.CREATE_MODULE },
+		},
+	].map((p, index) => ({ ...p, weight: (index + 1) * weightStep }));
+
+	if (args?.debug) {
+		const debugWeight = -1000;
+		return [
+			{
+				address: { key: KeyProcessor.DEBUG },
+				weight: debugWeight,
+			},
+			...processors,
+		];
+	}
+
+	return processors;
+};

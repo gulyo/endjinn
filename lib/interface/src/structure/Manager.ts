@@ -27,7 +27,7 @@ export interface Manager<TItem extends Providable = Providable, TUid extends str
 	 */
 	addSafe(uid: TUid, item: TItem): void;
 
-	readonly [DTO_TYPE]: ManagerDto<TItem[typeof DTO_TYPE]>;
+	readonly [DTO_TYPE]: ManagerDto<TItem>;
 
 	/**
 	 * Filtered Iterable collection of Providable items

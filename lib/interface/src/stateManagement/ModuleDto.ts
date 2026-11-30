@@ -9,5 +9,5 @@ import type { DTO_TYPE } from "../branding";
  */
 export interface ModuleDto<TContent extends object = object> extends DataTransferObject {
 	content: TContent;
-	tagged: Tagged[typeof DTO_TYPE];
+	tagged?: Tagged[typeof DTO_TYPE];
 }

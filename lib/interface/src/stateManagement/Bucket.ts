@@ -9,16 +9,15 @@ import type { Module } from "./Module";
  */
 export interface Bucket extends Providable {
 	/**
-	 * Creates a new Module in the bucket.
+	 * Adds a new Module to the bucket.
 	 *
-	 * @param uid
-	 * @param dto
+	 * @param args
 	 */
-	createModule(uid: string, dto: Module[typeof DTO_TYPE]): Module;
+	addModule(args: { uid: string; module: Module }): void;
 	readonly [DTO_TYPE]: BucketDto;
 
 	/**
 	 * A manager to access Modules in the Bucket by name
 	 */
-	readonly moduleManager: Manager<Module>;
+	readonly modules: Manager<Module>;
 }

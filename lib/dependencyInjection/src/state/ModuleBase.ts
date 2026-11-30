@@ -37,7 +37,7 @@ export abstract class ModuleBase<TContent extends object = object> extends Provi
 			...this.translateAddressProvider({ provider: ProviderName.SOURCE }),
 		});
 		this._tagged = this.sysArgs.containerProvider[ProviderName.TAGGED].provide({
-			dto: this._dto.tagged,
+			dto: this._dto.tagged ?? {},
 			...this.translateAddressProvider({ provider: ProviderName.TAGGED }),
 		});
 	}

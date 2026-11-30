@@ -9,7 +9,12 @@ import {
 	getDefaultProcessorList,
 	registerProvidableConstructors as registerProvidableConstructorsEngine,
 } from "@endjinn/engine";
-import { CommandType, ProviderName } from "@endjinn/interface";
+import {
+	type CommandCreateBucketDto,
+	type CommandCreateModuleDto,
+	CommandType,
+	ProviderName,
+} from "@endjinn/interface";
 import { generatePUid, logger } from "@endjinn/util";
 
 const providers = getAllProviders();
@@ -24,30 +29,34 @@ changeThemeInit(providers);
 const engine = providers[ProviderName.ENGINE].provide({
 	dto: {
 		path: ["root"],
-		instructorDto: { processorContainer: getDefaultProcessorList() },
+		instructorDto: { processorContainer: getDefaultProcessorList({ debug: true }) },
 	},
 });
 
 logger.debug(engine.pUid);
 
-engine.instruct({
-	pUid: generatePUid(),
-	timestamp: Date.now(),
-	type: CommandType.CREATE_BUCKET,
-	dto: {
-		moduleManager: {
-			providerName: ProviderName.MODULE,
-			itemContainer: [
-				{
-					uid: "main",
-					dto: { content: { a: 2, title: "" }, tagged: {} },
-				},
-			],
+engine.instruct([
+	{
+		pUid: generatePUid(),
+		timestamp: Date.now(),
+		type: CommandType.CREATE_BUCKET,
+		dto: {
+			moduleManager: {
+				itemContainer: [],
+			},
 		},
-	},
-	uid: "test",
-});
+		uid: "test",
+	} satisfies CommandCreateBucketDto,
+	{
+		pUid: generatePUid(),
+		timestamp: Date.now(),
+		type: CommandType.CREATE_MODULE,
+		bucketUid: "test",
+		uid: "main",
+		dto: { content: { a: 2, title: "" }, tagged: {} },
+	} satisfies CommandCreateModuleDto,
+]);
 
-const module = engine.buckets.getSafe("test").moduleManager.getSafe("main");
+const module = engine.buckets.getSafe("test").modules.getSafe("main");
 module.observable.subscribe((content) => (document.title = (content as { title: string }).title));
 module.update({ title: "EnDjinn Tutorial" });

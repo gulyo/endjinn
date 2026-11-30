@@ -12,6 +12,7 @@ import { generatePUid } from "@endjinn/util";
 import {
 	ProviderInstructor,
 	ProviderManager,
+	ProviderProcessor,
 	ProviderSource,
 	ProviderTagged,
 	ProviderTheme,
@@ -26,7 +27,6 @@ import { DEFAULT_DTO } from "./builderContainerProvider.constant";
 import { ManagerDefault, TreeNodeDefault } from "../structure";
 import { TaggedDefault } from "../providable";
 import { BucketDefault, ModuleDefault } from "../state";
-import { ProviderProcessor } from "../provider/ProviderProcessor";
 
 /**
  * Builds a ContainerProvider instance - meaning the instance will be initialized and will have all Providers set.

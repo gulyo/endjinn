@@ -1,7 +1,6 @@
 import { ProcessorBase } from "./ProcessorBase";
-import { type Bucket, type CommandDto, CommandType, ProviderName } from "@endjinn/interface";
+import { type CommandDto, CommandType, ProviderName } from "@endjinn/interface";
 import { DEFAULT_DOMAIN, DEFAULT_KEY } from "@endjinn/util";
-import { resolveProvider } from "@endjinn/dependency-injection";
 
 export class ProcessorCreateBucket extends ProcessorBase {
 	public process({ type, dto, uid }: CommandDto): boolean {
@@ -14,10 +13,7 @@ export class ProcessorCreateBucket extends ProcessorBase {
 			provider: ProviderName.BUCKET,
 		});
 
-		const provider = resolveProvider<Bucket>({
-			containerProvider: this.sysArgs.containerProvider,
-			providerName: ProviderName.BUCKET,
-		});
+		const provider = this.sysArgs.containerProvider[ProviderName.BUCKET];
 
 		const bucket = provider.provide({ ...address, dto });
 

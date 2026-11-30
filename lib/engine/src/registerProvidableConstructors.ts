@@ -1,7 +1,7 @@
 import { type DTO_TYPE, type Engine, type Instructor, type ProvidableLibrary, ProviderName } from "@endjinn/interface";
 import { DEFAULT_DOMAIN, DEFAULT_KEY } from "@endjinn/util";
 import { EngineDefault } from "./block";
-import { InstructorDefault } from "./control/InstructorDefault";
+import { InstructorDefault } from "./control";
 import { registerProcessorsConstructors } from "./util";
 import { addressProviderIdentical } from "@endjinn/dependency-injection";
 

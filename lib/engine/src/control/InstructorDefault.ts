@@ -1,4 +1,4 @@
-import { ProvidableBase, resolveProvider } from "@endjinn/dependency-injection";
+import { ProvidableBase } from "@endjinn/dependency-injection";
 import {
 	type CommandDto,
 	type DTO_TYPE,
@@ -18,13 +18,21 @@ interface ProcessorCase {
 
 export class InstructorDefault extends ProvidableBase implements Instructor {
 	declare protected readonly _dto: Instructor[typeof DTO_TYPE];
-	protected _instruct: InstructFn = (command: CommandDto) => {
+	protected readonly _executeSingleCommand = (command: CommandDto) => {
 		this.processors
 			.map(({ processor }) => processor)
 			.forEach((processor) => {
 				processor.process(command);
 			});
 	};
+	protected _instruct: InstructFn = (command: CommandDto | CommandDto[]) => {
+		if (Array.isArray(command)) {
+			command.forEach(this._executeSingleCommand);
+		} else {
+			this._executeSingleCommand(command);
+		}
+	};
+
 	protected _providerProcessor?: Provider<Processor>;
 
 	declare public readonly [DTO_TYPE]: Instructor[typeof DTO_TYPE];
@@ -69,10 +77,7 @@ export class InstructorDefault extends ProvidableBase implements Instructor {
 
 	public override set sysArgs(value: SystemArgs) {
 		super.sysArgs = value;
-		this._providerProcessor = resolveProvider<Processor>({
-			containerProvider: this.sysArgs.containerProvider,
-			providerName: ProviderName.PROCESSOR,
-		});
+		this._providerProcessor = this.sysArgs.containerProvider[ProviderName.PROCESSOR];
 		this.addProcessor(this._dto.processorContainer);
 	}
 }

@@ -1,4 +1,5 @@
 export { InstructorDefault } from "./InstructorDefault";
 export { ProcessorBase } from "./ProcessorBase";
 export { ProcessorCreateBucket } from "./ProcessorCreateBucket";
-export { ProcessorCreateNode } from "./ProcessorCreateNode";
+export { ProcessorCreateModule } from "./ProcessorCreateModule";
+export { ProcessorDebug } from "./ProcessorDebug";
