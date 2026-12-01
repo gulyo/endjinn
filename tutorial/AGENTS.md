@@ -1,0 +1,25 @@
+# AGENTS.md — tutorial projects
+
+> Tutorial-specific rules for the projects in this folder. The root [`AGENTS.md`](../AGENTS.md) **still applies in
+> full** (global style, ESLint rules, version governance, barrels, file naming, …) — this file only adds the
+> tutorial-specific details.
+
+## Purpose and rules
+
+1. **Built, not published.** Tutorial apps demonstrate the ecosystem — they are **not** npm-publishable
+   (`private: true`, no publish metadata needed like libs/kits have). They still resolve versions through
+   `catalog:` / `workspace:*` (root version-governance rule); only throwaway experiments in `test/` are exempt
+   from catalog pins.
+2. **Presets match the project type, never `library`.** Extend the shared preset that fits the project's
+   actual runtime — plain browser/Vite app → `base` presets; Node.js → `node`; React → `react`; Angular →
+   `angular` (there is deliberately **no `vite` preset**); the Node.js side of a Vite project uses
+   `@endjinn/typescript/vite.json` (see `@endjinn/eslint` / `@endjinn/typescript` READMEs for the full preset
+   lists). `entry` uses `@endjinn/eslint/base` precisely because it is a plain Vite web app.
+3. **`entry` is the living example.** `tutorial/entry` is the repo's canonical consumer of
+   `@endjinn/design`, `@endjinn/communication-rxjs`, `@endjinn/state-redux`, `@endjinn/engine` on top of the
+   `@endjinn/dependency-injection` provider system. `kit/AGENTS.md` points to `tutorial/entry/src/index.ts` as
+   the reference for the supported `registerProvidableConstructors` call shapes
+   (`{ providers }`, `{ providers, domain }`, `{ providers, libraryArgs }`). Whenever a calling convention in any
+   `lib` or `kit` changes, update `entry` in the same change — it is documentation by running code.
+4. **Vite by default.** Per the root bundler rule, tutorial apps bundle with Vite (the Angular variant excepted,
+   which uses the Angular CLI per the `@endjinn/eslint/angular` preset documentation).

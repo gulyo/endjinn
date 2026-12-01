@@ -16,12 +16,15 @@ descendant of `ModuleDefault`.
 Unlike `lib/` (generic building blocks, contracts and base classes), kits ship
 concrete, ready-to-use implementations.
 
-## Current kits
+## Current kits + registration map
 
-| Project | Package | Implements of | Registered into |
-|:---|:---|:---|:---|
-| `kit-block-essential` | `@endjinn/kit-block-essential` | generic `Block`-es — base classes `BlockBase`, `EngineDefault` from `@endjinn/engine` | `Registry<Block>` — `ProviderName.BLOCK` |
-| `kit-module-essential` | `@endjinn/kit-module-essential` | generic `Module`-es — base classes `ModuleBase`, `ModuleDefault` from `@endjinn/dependency-injection` | `Registry<Module>` — `ProviderName.MODULE` |
+The member list (which kits exist, what each implements) lives in the [`README.md`](./README.md) member table.
+The agent-relevant part — where each kit's implementations must register:
+
+| Project                | Registered into                            |
+| :--------------------- | :----------------------------------------- |
+| `kit-block-essential`  | `Registry<Block>` — `ProviderName.BLOCK`   |
+| `kit-module-essential` | `Registry<Module>` — `ProviderName.MODULE` |
 
 ## Non-negotiables
 

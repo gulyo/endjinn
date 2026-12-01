@@ -52,14 +52,58 @@ for (const entry of schemas) {
 const user = definitions.User;
 ```
 
+## Project setup (adoption list)
+
+1. **Add the plugin** to the project's `package.json` devDependencies (workspace package, no catalog entry
+   needed): `"@endjinn/vite-plugin-json-schema": "workspace:*"` — see Usage above.
+2. **Type-check the config.** The plugin ships raw `.ts` whose internal `.ts`-extension imports only
+   type-check with `allowImportingTsExtensions`. Since that flag must stay out of the project's main
+   `tsconfig.json` (it would leak into `src/`), create a **`tsconfig.schema.json`** in the project root:
+
+   ```json
+   {
+   	"$schema": "https://json.schemastore.org/tsconfig",
+   	"extends": "./tsconfig.json",
+   	"compilerOptions": {
+   		"allowImportingTsExtensions": true
+   	},
+   	"include": ["vite.config.ts"]
+   }
+   ```
+
+   and a script that checks both, e.g. `"check-types": "tsc -p tsconfig.json && tsc -p tsconfig.schema.json"`
+   (see `lib/interface`).
+
+3. **Expose the generated outputs** in the project's `package.json` `exports` map (no `files` change needed
+   when `dist` is already published):
+
+   ```json
+   "exports": {
+       ".": {
+           "@endjinn/source": "./src/index.ts",
+           "types": "./dist/index.d.ts",
+           "import": "./dist/index.js"
+       },
+       "./dto_schema": {
+           "types": "./dist/dto_schema.ts",
+           "import": "./dist/dto_schema.ts"
+       },
+       "./dto_schema.json": "./dist/dto_schema.json"
+   }
+   ```
+
+   Consumers then import from the package root subpaths:
+   `import { schemas } from "@endjinn/interface/dto_schema";`
+   or `import raw from "@endjinn/interface/dto_schema.json" with { type: "json" };`
+
 ## Options
 
-| Option       | Type                              | Notes                                                                                   |
-| ------------ | --------------------------------- | --------------------------------------------------------------------------------------- |
-| `include`    | `string \| string[]`              | **required** — glob pattern(s) of the source files, relative to the Vite `root`         |
-| `name`       | `string`                          | default: `dto_schema` — base output name (without extension) of the aggregated `json` / `ts` files |
-| `types`      | `string \| string[]`              | default: all — keep only these top-level type names (plus their `#/definitions/…` deps) |
-| `generator`  | `Record<string, unknown>`         | extra `ts-json-schema-generator` options, merged on top of the defaults                 |
+| Option      | Type                      | Notes                                                                                              |
+| ----------- | ------------------------- | -------------------------------------------------------------------------------------------------- |
+| `include`   | `string \| string[]`      | **required** — glob pattern(s) of the source files, relative to the Vite `root`                    |
+| `name`      | `string`                  | default: `dto_schema` — base output name (without extension) of the aggregated `json` / `ts` files |
+| `types`     | `string \| string[]`      | default: all — keep only these top-level type names (plus their `#/definitions/…` deps)            |
+| `generator` | `Record<string, unknown>` | extra `ts-json-schema-generator` options, merged on top of the defaults                            |
 
 Defaults applied for `generator`: `{ expose: "export", functions: "hide", skipTypeCheck: true }`.
 See the `Config` type of `ts-json-schema-generator` for the full option list

@@ -1,0 +1,16 @@
+# tool — shared tooling
+
+The packages in this folder are the monorepo's **single source of truth** for code style and build tooling. Every
+other project extends these presets — there is no project-level `.prettierrc*`, `eslintrc*`, or tsconfig preset
+instead of them; projects only add project-specific overrides next to the shared config.
+
+Rules for working in `tool` packages: [`AGENTS.md`](./AGENTS.md).
+
+## Members
+
+| Package                                                         | Purpose                                                                                                                                |
+| --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| [`@endjinn/eslint`](./eslint)                                   | Shared ESLint flat configs (`base`, `library`, `node`, `react`, `angular`) — TypeScript presets that also run Prettier as a lint rule. |
+| [`@endjinn/prettier`](./prettier)                               | Shared Prettier configuration, as a TypeScript file that Prettier ≥ 3.6 loads natively.                                                |
+| [`@endjinn/typescript`](./typescript)                           | Shared strict tsconfig presets (`base`, `library`, `node`, `vite`, `react`, `angular`) written for TypeScript 7.                       |
+| [`@endjinn/vite-plugin-json-schema`](./vite-plugin-json-schema) | Vite plugin (raw TS) that generates JSON schemas from TypeScript files during `vite build`.                                            |

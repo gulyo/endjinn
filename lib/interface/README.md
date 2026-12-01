@@ -6,7 +6,7 @@ The package exists so application and tooling projects share one canonical
 source of types instead of duplicating them:
 
 ```ts
-import type { /* ... */ } from "@endjinn/interface";
+import type {} from /* ... */ "@endjinn/interface";
 ```
 
 ## Usage
@@ -22,6 +22,19 @@ In each consuming project's `package.json`, add it as a workspace dependency:
 ```
 
 Then import the types.
+
+## JSON schemas
+
+The package publishes its DTO types as JSON schemas, generated at build time by
+[`@endjinn/vite-plugin-json-schema`](../../tool/vite-plugin-json-schema) (see that plugin's README for the full
+adoption guide):
+
+- `./dto_schema.json` — all generated schema entries, aggregated
+- `./dto_schema` — the importable view (`schemas`, `byName`, `definitions`)
+
+```ts
+import { schemas } from "@endjinn/interface/dto_schema";
+```
 
 ## Build
 
