@@ -1,4 +1,4 @@
-import { type DTO_TYPE, type ProvidableLibrary, ProviderName } from "@endjinn/interface";
+import { type ProvidableLibrary, ProviderName } from "@endjinn/interface";
 import { DEFAULT_DOMAIN, DEFAULT_KEY } from "@endjinn/util";
 import { Design } from "./Design";
 
@@ -7,7 +7,7 @@ export const registerProvidableConstructors: ProvidableLibrary["registerProvidab
 	providers,
 	addressProviderOverride,
 }) => {
-	const generatorFn = (dto: Design[typeof DTO_TYPE]) => new Design(dto);
+	const constructorFn = Design;
 	const address = addressProviderOverride?.({
 		address: {
 			domain: domain ?? DEFAULT_DOMAIN,
@@ -21,7 +21,7 @@ export const registerProvidableConstructors: ProvidableLibrary["registerProvidab
 
 	providers[ProviderName.THEME].register({
 		...address,
-		generatorFn,
+		constructorFn,
 	});
 
 	return 1;

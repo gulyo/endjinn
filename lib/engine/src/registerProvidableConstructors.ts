@@ -1,4 +1,4 @@
-import { type DTO_TYPE, type Engine, type Instructor, type ProvidableLibrary, ProviderName } from "@endjinn/interface";
+import { type ProvidableLibrary, ProviderName } from "@endjinn/interface";
 import { DEFAULT_DOMAIN, DEFAULT_KEY } from "@endjinn/util";
 import { EngineDefault } from "./block";
 import { InstructorDefault } from "./control";
@@ -10,8 +10,6 @@ export const registerProvidableConstructors: ProvidableLibrary["registerProvidab
 
 	const override = addressProviderOverride ?? addressProviderIdentical;
 
-	const generatorFnInstructor = (dto: Instructor[typeof DTO_TYPE]) => new InstructorDefault(dto);
-
 	const addressInstructor = override({
 		address: {
 			domain: domain ?? DEFAULT_DOMAIN,
@@ -21,10 +19,8 @@ export const registerProvidableConstructors: ProvidableLibrary["registerProvidab
 	});
 	providers[ProviderName.INSTRUCTOR].register({
 		...addressInstructor,
-		generatorFn: generatorFnInstructor,
+		constructorFn: InstructorDefault,
 	});
-
-	const generatorFnEngine = (dto: Engine[typeof DTO_TYPE]) => new EngineDefault(dto);
 
 	const addressEngine = override({
 		address: {
@@ -35,7 +31,7 @@ export const registerProvidableConstructors: ProvidableLibrary["registerProvidab
 	});
 	providers[ProviderName.ENGINE].register({
 		...addressEngine,
-		generatorFn: generatorFnEngine,
+		constructorFn: EngineDefault,
 	});
 
 	registerProcessorsConstructors(args);

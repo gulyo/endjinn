@@ -1,6 +1,6 @@
 export { EngineIsNotSetError } from "./EngineIsNotSetError";
 export { MissingSystemArgsError } from "./MissingSystemArgsError";
-export { ProviderDuplicateInstanceGeneratorError } from "./ProviderDuplicateInstanceGeneratorError";
+export { ProviderDuplicateConstructorFunctionError } from "./ProviderDuplicateConstructorFunctionError";
 export { ProviderMissingInstanceGeneratorError } from "./ProviderMissingInstanceGeneratorError";
 export { ReadOnlyObjectError } from "./ReadOnlyObjectError";
 export { TakenUidAccessInManagerError } from "./TakenUidAccessInManagerError";

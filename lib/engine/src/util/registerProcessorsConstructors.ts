@@ -14,20 +14,20 @@ export const registerProcessorsConstructors: ProvidableLibrary["registerProvidab
 	const processors: ProviderRegisterArg<Processor>[] = [
 		{
 			key: KeyProcessor.CREATE_BUCKET,
-			generatorFn: (dto) => new ProcessorCreateBucket(dto),
+			constructorFn: ProcessorCreateBucket,
 		},
 		{
 			key: KeyProcessor.CREATE_MODULE,
-			generatorFn: (dto) => new ProcessorCreateModule(dto),
+			constructorFn: ProcessorCreateModule,
 		},
 		{
 			key: KeyProcessor.DEBUG,
-			generatorFn: (dto) => new ProcessorDebug(dto),
+			constructorFn: ProcessorDebug,
 		},
 	] as const;
 
-	processors.forEach(({ key, generatorFn }) => {
+	processors.forEach(({ key, constructorFn }) => {
 		const address = override({ address: { key, domain }, provider: ProviderName.PROCESSOR });
-		providerProcessor.register({ ...address, generatorFn });
+		providerProcessor.register({ ...address, constructorFn });
 	});
 };

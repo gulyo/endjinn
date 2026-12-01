@@ -1,13 +1,4 @@
-import {
-	type Bucket,
-	type DTO_TYPE,
-	type Manager,
-	type Module,
-	ProviderName,
-	type SystemArgs,
-	type Tagged,
-	type TreeNode,
-} from "@endjinn/interface";
+import { ProviderName, type SystemArgs } from "@endjinn/interface";
 import { generatePUid } from "@endjinn/util";
 import {
 	ProviderEngine,
@@ -85,7 +76,7 @@ export class BuilderContainerProvider {
 		const provider = new RegistryBucket({ ...DEFAULT_DTO, pUid: generatePUid(), manager: {} });
 		provider.sysArgs = sysArgs;
 
-		provider.register({ generatorFn: (dto: Bucket[typeof DTO_TYPE]) => new BucketDefault(dto) });
+		provider.register({ constructorFn: BucketDefault });
 		containerProvider[ProviderName.BUCKET] = provider;
 	}
 
@@ -124,7 +115,7 @@ export class BuilderContainerProvider {
 		const provider = new ProviderManager({ ...DEFAULT_DTO, pUid: generatePUid() });
 		provider.sysArgs = sysArgs;
 
-		provider.register({ generatorFn: (dto: Manager[typeof DTO_TYPE]) => new ManagerDefault(dto) });
+		provider.register({ constructorFn: ManagerDefault });
 
 		containerProvider[ProviderName.MANAGER] = provider;
 	}
@@ -139,7 +130,7 @@ export class BuilderContainerProvider {
 		const provider = new RegistryModule({ ...DEFAULT_DTO, pUid: generatePUid(), manager: {} });
 		provider.sysArgs = sysArgs;
 
-		provider.register({ generatorFn: (dto: Module[typeof DTO_TYPE]) => new ModuleDefault(dto) });
+		provider.register({ constructorFn: ModuleDefault });
 
 		containerProvider[ProviderName.MODULE] = provider;
 	}
@@ -178,7 +169,7 @@ export class BuilderContainerProvider {
 		const provider = new ProviderTagged({ ...DEFAULT_DTO, pUid: generatePUid() });
 		provider.sysArgs = sysArgs;
 
-		provider.register({ generatorFn: (dto: Tagged[typeof DTO_TYPE]) => new TaggedDefault(dto) });
+		provider.register({ constructorFn: TaggedDefault });
 
 		containerProvider[ProviderName.TAGGED] = provider;
 	}
@@ -204,7 +195,7 @@ export class BuilderContainerProvider {
 	protected setTreeNode(containerProvider: ContainerProvider, sysArgs: SystemArgs) {
 		const provider = new ProviderTreeNode({ ...DEFAULT_DTO, pUid: generatePUid() });
 		provider.sysArgs = sysArgs;
-		provider.register({ generatorFn: (dto: TreeNode[typeof DTO_TYPE]) => new TreeNodeDefault(dto) });
+		provider.register({ constructorFn: TreeNodeDefault });
 
 		containerProvider[ProviderName.TREE_NODE] = provider;
 	}

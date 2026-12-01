@@ -4,6 +4,8 @@ import type { ProviderProvideArg } from "./ProviderProvideArg";
 import { type DTO_TYPE } from "../branding";
 import type { ProviderDto } from "./ProviderDto";
 import type { ProviderKey } from "./ProviderKey";
+import type { AddressProvider } from "./AddressProvider";
+import type { ProvidableConstructor } from "./ProvidableConstructor";
 
 /**
  * A Providable class instance factory.
@@ -32,6 +34,14 @@ export interface Provider<TItem extends Providable> {
 	 * @param _
 	 */
 	registerGuarded(_: ProviderRegisterArg<TItem>): void;
+
+	/**
+	 * Returns a registered constructor function.
+	 * This makes possible to extend classes registered in providers.
+	 *
+	 * @param address
+	 */
+	resolve(address: AddressProvider): ProvidableConstructor<TItem[typeof DTO_TYPE]>;
 
 	/**
 	 * Providers can set domain specific args on provided instances.

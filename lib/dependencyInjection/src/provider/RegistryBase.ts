@@ -33,11 +33,11 @@ export abstract class RegistryBase<TItem extends Providable = Providable>
 	}
 
 	public override provide({ dto, ...rest }: ProviderProvideArg<TItem>): TItem {
-		const { generatorContainer, key } = this.getAddress(rest);
-		if (!generatorContainer[key]) {
+		const { constructorContainer, key } = this.getAddress(rest);
+		if (!constructorContainer[key]) {
 			throw new ProviderMissingInstanceGeneratorError();
 		}
-		const item = generatorContainer[key](dto) as TItem;
+		const item = new constructorContainer[key](dto) as TItem;
 		this._manager?.addSafe({ uid: item.pUid, item });
 		const args = this._domainArgsContainer[dto.domain ?? DEFAULT_DOMAIN];
 		if (args) {

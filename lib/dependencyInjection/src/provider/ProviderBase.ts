@@ -2,8 +2,8 @@ import {
 	type AddressProvider,
 	type DomainArgs,
 	type DTO_TYPE,
-	type InstanceGenerator,
 	type Providable,
+	type ProvidableConstructor,
 	type Provider,
 	type ProviderDto,
 	type ProviderKey,
@@ -11,7 +11,7 @@ import {
 	type ProviderRegisterArg,
 } from "@endjinn/interface";
 import { DEFAULT_DOMAIN, generatePUid } from "@endjinn/util";
-import { ProviderDuplicateInstanceGeneratorError, ProviderMissingInstanceGeneratorError } from "../error";
+import { ProviderDuplicateConstructorFunctionError, ProviderMissingInstanceGeneratorError } from "../error";
 import { ProvidableBase } from "../providable";
 
 export abstract class ProviderBase<TItem extends Providable> extends ProvidableBase implements Provider<TItem> {
@@ -21,7 +21,7 @@ export abstract class ProviderBase<TItem extends Providable> extends ProvidableB
 
 	protected readonly domainContainer: Record<
 		ProviderKey,
-		Record<ProviderKey, InstanceGenerator<TItem[typeof DTO_TYPE]> | undefined> | undefined
+		Record<ProviderKey, ProvidableConstructor<TItem[typeof DTO_TYPE]> | undefined> | undefined
 	> = {};
 
 	protected constructor(dto: ProviderDto) {
@@ -31,19 +31,19 @@ export abstract class ProviderBase<TItem extends Providable> extends ProvidableB
 	}
 
 	protected getAddress({ domain, key }: AddressProvider) {
-		const generatorContainer = (this.domainContainer[domain ?? this._defaultDomain] ??= {});
+		const constructorContainer = (this.domainContainer[domain ?? this._defaultDomain] ??= {});
 		return {
 			key: key ?? this._defaultKey,
-			generatorContainer,
+			constructorContainer,
 		};
 	}
 
 	public provide({ dto, ...rest }: ProviderProvideArg<TItem>): TItem {
-		const { generatorContainer, key } = this.getAddress(rest);
-		if (!generatorContainer[key]) {
+		const { constructorContainer, key } = this.getAddress(rest);
+		if (!constructorContainer[key]) {
 			throw new ProviderMissingInstanceGeneratorError();
 		}
-		const item = generatorContainer[key](dto) as TItem;
+		const item = new constructorContainer[key](dto) as TItem;
 		const args = this._domainArgsContainer[dto.domain ?? DEFAULT_DOMAIN];
 		if (args) {
 			item.domainArgs = args;
@@ -52,17 +52,25 @@ export abstract class ProviderBase<TItem extends Providable> extends ProvidableB
 		return item;
 	}
 
-	public register({ generatorFn, ...rest }: ProviderRegisterArg<TItem>): void {
-		const { generatorContainer, key } = this.getAddress(rest);
-		generatorContainer[key] = generatorFn;
+	public register({ constructorFn, ...rest }: ProviderRegisterArg<TItem>): void {
+		const { constructorContainer, key } = this.getAddress(rest);
+		constructorContainer[key] = constructorFn;
 	}
 
 	public registerGuarded(args: ProviderRegisterArg<TItem>): void {
-		const { generatorContainer, key } = this.getAddress(args);
-		if (generatorContainer[key]) {
-			throw new ProviderDuplicateInstanceGeneratorError();
+		const { constructorContainer, key } = this.getAddress(args);
+		if (constructorContainer[key]) {
+			throw new ProviderDuplicateConstructorFunctionError();
 		}
 		this.register(args);
+	}
+
+	public resolve(address: AddressProvider): ProvidableConstructor<TItem[typeof DTO_TYPE]> {
+		const { constructorContainer, key } = this.getAddress(address);
+		if (!constructorContainer[key]) {
+			throw new ProviderMissingInstanceGeneratorError();
+		}
+		return constructorContainer[key];
 	}
 
 	public setDomainSpecificArgs({ domain, args }: { domain?: ProviderKey; args: DomainArgs }) {

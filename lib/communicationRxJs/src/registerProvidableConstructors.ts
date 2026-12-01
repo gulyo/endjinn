@@ -1,4 +1,4 @@
-import { type DTO_TYPE, type ProvidableLibrary, ProviderName, type Source } from "@endjinn/interface";
+import { type ProvidableLibrary, ProviderName } from "@endjinn/interface";
 import { DEFAULT_DOMAIN, DEFAULT_KEY } from "@endjinn/util";
 import { SourceRxJs } from "./SourceRxJs";
 
@@ -6,11 +6,11 @@ export const registerProvidableConstructors: ProvidableLibrary["registerProvidab
 	domain,
 	providers,
 }) => {
-	const generatorFn = (dto: Source[typeof DTO_TYPE]) => new SourceRxJs(dto);
+	const generatorFn = SourceRxJs;
 	providers[ProviderName.SOURCE].register({
 		domain: domain ?? DEFAULT_DOMAIN,
 		key: DEFAULT_KEY,
-		generatorFn,
+		constructorFn: generatorFn,
 	});
 
 	return 1;

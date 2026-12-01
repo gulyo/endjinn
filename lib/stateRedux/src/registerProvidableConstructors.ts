@@ -1,4 +1,4 @@
-import { type DTO_TYPE, type Module, type ProvidableLibrary, ProviderName } from "@endjinn/interface";
+import { type ProvidableLibrary, ProviderName } from "@endjinn/interface";
 import { createDomainArgs } from "./util";
 import { MissingLibraryArgsError } from "./error";
 import type { LibraryArgs } from "./interface";
@@ -20,7 +20,7 @@ export const registerProvidableConstructors: ProvidableLibrary<LibraryArgs>["reg
 	providers[ProviderName.MODULE].setDomainSpecificArgs({ args: domainArgs, domain });
 
 	providers[ProviderName.MODULE].register({
-		generatorFn: (dto: Module[typeof DTO_TYPE]) => new ModuleRedux(dto),
+		constructorFn: ModuleRedux,
 	});
 
 	return;
