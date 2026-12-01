@@ -1,0 +1,141 @@
+# AGENTS.md — kit projects
+
+> Kit-specific rules for the projects in this folder. The root
+> [`AGENTS.md`](../AGENTS.md) **still applies in full** (global style, ESLint
+> rules, version governance, barrels, file naming, …) — this file only adds
+> the kit-specific details.
+
+## What is a kit
+
+A `kit` is a project that implements frequently used Endjinn elements — like
+`Block`, `Module`, and in the future `Renderer`, … — as the **specific
+implementations** of the more generic "interfaces" / "base classes" / "default
+classes", which live in `lib/`. For example `ModuleTextInput` will be a
+descendant of `ModuleDefault`.
+
+Unlike `lib/` (generic building blocks, contracts and base classes), kits ship
+concrete, ready-to-use implementations.
+
+## Current kits
+
+| Project | Package | Implements of | Registered into |
+|:---|:---|:---|:---|
+| `kit-block-essential` | `@endjinn/kit-block-essential` | generic `Block`-es — base classes `BlockBase`, `EngineDefault` from `@endjinn/engine` | `Registry<Block>` — `ProviderName.BLOCK` |
+| `kit-module-essential` | `@endjinn/kit-module-essential` | generic `Module`-es — base classes `ModuleBase`, `ModuleDefault` from `@endjinn/dependency-injection` | `Registry<Module>` — `ProviderName.MODULE` |
+
+## Non-negotiables
+
+1. **Kits count as libraries.** `eslint.config.ts` uses
+   `@endjinn/eslint/library`; the tsconfigs extend
+   `@endjinn/typescript/library.json`. Dual Node.js / browser: no Node globals.
+2. **Always Vite.** Every kit bundles with Vite in library mode
+   (`vite.config.ts` mirrors `lib/engine/vite.config.ts` — `es` format,
+   workspace runtime dependencies kept external via `package.json`, sourcemap).
+3. **Always npm-publishable.** Each kit's `package.json` must stay publish-ready
+   (see the current kits for the exact shape): `0.1.0`-style version, MIT
+   license, `type: module`, `exports` with the custom `@endjinn/source`
+   condition, `files: ["dist"]`, `sideEffects: false`, `repository`,
+   `private: false`.
+
+## Project layout
+
+Every kit mirrors `lib/engine` exactly:
+
+```
+kit/<project-name>/
+├── src/
+│   ├── <Thing>.ts                     # one file per exported class / interface / function
+│   ├── index.ts                       # barrel + `ProvidableLibrary` default export
+│   └── registerProvidableConstructors.ts
+├── eslint.config.ts                   # `@endjinn/eslint/library`
+├── package.json
+├── README.md
+├── tsconfig.json                      # extends `@endjinn/typescript/library.json`, noEmit
+├── tsconfig.build.json                # emitDeclarationOnly → `dist/`
+└── vite.config.ts
+```
+
+Runtime dependencies are `workspace:*`; any other dependency must use a
+`catalog:` version (see the root AGENTS.md version-governance rule).
+
+## The `ProvidableLibrary` contract
+
+Every kit implements the `ProvidableLibrary` interface from
+`@endjinn/interface` (`lib/interface/src/injection/ProvidableLibrary.ts`):
+
+1. `src/registerProvidableConstructors.ts` exports the entry point, typed as
+   `ProvidableLibrary["registerProvidableConstructors"]` (or
+   `ProvidableLibrary<TLibraryArgs>` when the kit needs extra loader args —
+   see `lib/stateRedux/src/registerProvidableConstructors.ts`).
+
+   Prepped state, before any implementation exists (current shape of both
+   kits):
+
+   ```ts
+   import { type ProvidableLibrary } from "@endjinn/interface";
+
+   export const registerProvidableConstructors: ProvidableLibrary["registerProvidableConstructors"] = (args) => {
+   	return args.providers;
+   };
+   ```
+
+2. `src/index.ts` re-exports it and hands the package itself over as a
+   `ProvidableLibrary` via the default export — exactly the shape of
+   `lib/engine/src/index.ts`:
+
+   ```ts
+   import type { ProvidableLibrary } from "@endjinn/interface";
+   import { registerProvidableConstructors } from "./registerProvidableConstructors";
+
+   export { registerProvidableConstructors } from "./registerProvidableConstructors";
+
+   const library: ProvidableLibrary = {
+   	registerProvidableConstructors,
+   };
+
+   export default library;
+   ```
+
+### Registering implementations (when classes are added)
+
+Each concrete kit class is registered in its kit's `registerProvidableConstructors`
+into the matching registry — follow `lib/engine/src/registerProvidableConstructors.ts`:
+
+```ts
+const override = addressProviderOverride ?? addressProviderIdentical;
+
+providers[ProviderName.BLOCK].register({
+	...override({
+		address: {
+			domain: domain ?? DEFAULT_DOMAIN,
+			key: "myKitBlock",
+		},
+		provider: ProviderName.BLOCK,
+	}),
+	constructorFn: MyKitBlock,
+});
+```
+
+- `DEFAULT_DOMAIN` / `DEFAULT_KEY` come from `@endjinn/util`,
+  `addressProviderIdentical` from `@endjinn/dependency-injection`;
+- `domain` / `addressProviderOverride` come from the `args` of
+  `registerProvidableConstructors` — they let loaders and downloaded kits
+  re-address registrations;
+- consumers call the **named** export with the fully set up provider set —
+  see `tutorial/entry/src/index.ts` for every supported call shape
+  (`{ providers }`, `{ providers, domain }`,
+  `{ providers, libraryArgs }`).
+
+## Current state
+
+- **No `Block` / `Module` implementations yet** in either kit. The barrels
+  export only `registerProvidableConstructors`, and that function is the
+  prepped no-op shown above — ready to receive the first registrations.
+
+## Verification (repo root)
+
+```sh
+pnpm --filter @endjinn/kit-block-essential --filter @endjinn/kit-module-essential run lint
+pnpm --filter @endjinn/kit-block-essential --filter @endjinn/kit-module-essential run check-types
+pnpm --filter @endjinn/kit-block-essential --filter @endjinn/kit-module-essential run build
+```

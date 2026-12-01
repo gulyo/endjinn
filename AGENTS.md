@@ -12,6 +12,10 @@ exception.
 endjinn/
 ├── lib/                  # Reusable TypeScript libraries (ESM + .d.ts)
 │   └── */                # dual Node/browser (tool/eslint: library)
+├── kit/                  # Kit projects — concrete implementations of the
+│   │                     # frequently used generic Endjinn elements from `lib/`
+│   │                     # (e.g. `Block`, `Module`). Kits count as libraries;
+│   │                     # all details in `kit/AGENTS.md`.
 ├── tool/                 # Shared tooling packages (single source of truth)
 │   ├── eslint/           # @endjinn/eslint                      — shared ESLint flat configs (TS)
 │   ├── prettier/         # @endjinn/prettier                    — shared Prettier config (TS)
@@ -48,6 +52,8 @@ endjinn/
 - **TypeScript files**: max **200 lines of code** per file (imports and
   comments excluded — enforced by the `endjinn/ts-file-length` rule).
 - **Typed configs**: shared tooling configs are TypeScript (`tool/eslint/*.ts`, `tool/prettier/index.ts`).
+- **Kit projects** (in `kit/`) count as libraries — all details in
+  **`kit/AGENTS.md`**.
 
 ## Rules
 

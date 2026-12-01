@@ -1,0 +1,44 @@
+{
+	"name": "@endjinn/kit-module-essential",
+	"version": "0.1.0",
+	"description": "Essential `Module` implementations for the Endjinn ecosystem",
+	"license": "MIT",
+	"type": "module",
+	"main": "dist/index.js",
+	"types": "dist/index.d.ts",
+	"exports": {
+		".": {
+			"@endjinn/source": "./src/index.ts",
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		}
+	},
+	"files": [
+		"dist"
+	],
+	"sideEffects": false,
+	"scripts": {
+		"build": "vite build && tsc -p tsconfig.build.json",
+		"check-types": "tsc -p tsconfig.json",
+		"lint": "eslint --fix ."
+	},
+	"repository": {
+		"type": "git",
+		"url": "gitea@gitea.gulyo:gulyo/endjinn.git"
+	},
+	"private": false,
+	"dependencies": {
+		"@endjinn/dependency-injection": "workspace:*",
+		"@endjinn/interface": "workspace:*"
+	},
+	"devDependencies": {
+		"@endjinn/eslint": "workspace:*",
+		"@endjinn/prettier": "workspace:*",
+		"@endjinn/typescript": "workspace:*",
+		"@endjinn/util": "workspace:*",
+		"eslint": "catalog:",
+		"prettier": "catalog:",
+		"typescript": "catalog:",
+		"vite": "catalog:"
+	}
+}

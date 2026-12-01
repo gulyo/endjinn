@@ -286,6 +286,74 @@ importers:
         specifier: 'catalog:'
         version: 7.0.2
 
+  kit/kit-block-essential:
+    dependencies:
+      '@endjinn/engine':
+        specifier: workspace:*
+        version: link:../../lib/engine
+      '@endjinn/interface':
+        specifier: workspace:*
+        version: link:../../lib/interface
+    devDependencies:
+      '@endjinn/eslint':
+        specifier: workspace:*
+        version: link:../../tool/eslint
+      '@endjinn/prettier':
+        specifier: workspace:*
+        version: link:../../tool/prettier
+      '@endjinn/typescript':
+        specifier: workspace:*
+        version: link:../../tool/typescript
+      '@endjinn/util':
+        specifier: workspace:*
+        version: link:../../lib/util
+      eslint:
+        specifier: 'catalog:'
+        version: 10.16.0(jiti@2.7.0)
+      prettier:
+        specifier: 'catalog:'
+        version: 3.10.1
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vite:
+        specifier: 'catalog:'
+        version: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
+
+  kit/kit-module-essential:
+    dependencies:
+      '@endjinn/dependency-injection':
+        specifier: workspace:*
+        version: link:../../lib/dependencyInjection
+      '@endjinn/interface':
+        specifier: workspace:*
+        version: link:../../lib/interface
+    devDependencies:
+      '@endjinn/eslint':
+        specifier: workspace:*
+        version: link:../../tool/eslint
+      '@endjinn/prettier':
+        specifier: workspace:*
+        version: link:../../tool/prettier
+      '@endjinn/typescript':
+        specifier: workspace:*
+        version: link:../../tool/typescript
+      '@endjinn/util':
+        specifier: workspace:*
+        version: link:../../lib/util
+      eslint:
+        specifier: 'catalog:'
+        version: 10.16.0(jiti@2.7.0)
+      prettier:
+        specifier: 'catalog:'
+        version: 3.10.1
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vite:
+        specifier: 'catalog:'
+        version: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
+
   lib/communicationRxJs:
     dependencies:
       '@endjinn/dependency-injection':
