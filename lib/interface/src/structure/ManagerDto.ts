@@ -11,5 +11,5 @@ export interface ManagerDto<TItem extends Providable = Providable> extends Provi
 	/**
 	 * Container of the serialized items.
 	 */
-	itemContainer: { uid: string; dto: TItem[typeof DTO_TYPE] }[];
+	itemContainer?: { uid: string; dto: TItem[typeof DTO_TYPE] }[];
 }

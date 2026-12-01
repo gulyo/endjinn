@@ -1,5 +1,8 @@
 import type { BlockDto } from "./BlockDto";
-import type { InstructorDto } from "./InstructorDto";
+import type { Manager } from "../structure";
+import type { Bucket } from "../stateManagement";
+import { type DTO_TYPE } from "../branding";
+import type { Instructor } from "./Instructor";
 
 /**
  * Data Transfer Object for Engine.
@@ -8,5 +11,6 @@ import type { InstructorDto } from "./InstructorDto";
  * available in `itemContainer` and the registered Blocks in `blockContainer`.
  */
 export interface EngineDto extends BlockDto {
-	instructorDto: InstructorDto;
+	buckets?: Manager<Bucket>[typeof DTO_TYPE];
+	instructor: Instructor[typeof DTO_TYPE];
 }

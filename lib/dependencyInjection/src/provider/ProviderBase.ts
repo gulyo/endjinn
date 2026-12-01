@@ -38,17 +38,17 @@ export abstract class ProviderBase<TItem extends Providable> extends ProvidableB
 		};
 	}
 
-	public provide({ dto, ...rest }: ProviderProvideArg<TItem[typeof DTO_TYPE]>): TItem {
+	public provide({ dto, ...rest }: ProviderProvideArg<TItem>): TItem {
 		const { generatorContainer, key } = this.getAddress(rest);
 		if (!generatorContainer[key]) {
 			throw new ProviderMissingInstanceGeneratorError();
 		}
 		const item = generatorContainer[key](dto) as TItem;
-		item.sysArgs = this.sysArgs;
 		const args = this._domainArgsContainer[dto.domain ?? DEFAULT_DOMAIN];
 		if (args) {
 			item.domainArgs = args;
 		}
+		item.sysArgs = this.sysArgs;
 		return item;
 	}
 

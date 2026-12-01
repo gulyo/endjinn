@@ -1,4 +1,4 @@
-import { type DTO_TYPE, type Manager, type Providable } from "@endjinn/interface";
+import { type DTO_TYPE, type Manager, type ManagerAddArgs, type Providable } from "@endjinn/interface";
 import { ProvidableBase } from "../providable";
 import { TakenUidAccessInManagerError, UnregisteredUidAccessInManagerError } from "../error";
 
@@ -18,17 +18,17 @@ export class ManagerDefault<TItem extends Providable = Providable, TUid extends 
 		super(dto);
 	}
 
-	public add(uid: TUid, item: TItem): void {
+	public add({ uid, item }: ManagerAddArgs<TItem, TUid>): void {
 		this.itemContainer.set(uid, item);
 		this._onAddHandler?.(uid, item);
 		item.addDisposeHandler(() => this.remove(uid));
 	}
 
-	public addSafe(uid: TUid, item: TItem) {
-		if (this.itemContainer.has(uid)) {
+	public addSafe(args: ManagerAddArgs<TItem, TUid>) {
+		if (this.itemContainer.has(args.uid)) {
 			throw new TakenUidAccessInManagerError();
 		}
-		this.add(uid, item);
+		this.add(args);
 	}
 
 	public filter(fn: (item: TItem) => boolean): Iterable<TItem> {

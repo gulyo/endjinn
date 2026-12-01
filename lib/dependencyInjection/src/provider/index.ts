@@ -9,5 +9,4 @@ export { ProviderTheme } from "./ProviderTheme";
 export { ProviderTreeNode } from "./ProviderTreeNode";
 export { RegistryBlock } from "./RegistryBlock";
 export { RegistryBucket } from "./RegistryBucket";
-export { RegistryEngine } from "./RegistryEngine";
 export { RegistryModule } from "./RegistryModule";

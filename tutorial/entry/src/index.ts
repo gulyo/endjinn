@@ -28,8 +28,40 @@ changeThemeInit(providers);
 
 const engine = providers[ProviderName.ENGINE].provide({
 	dto: {
-		path: ["root"],
-		instructorDto: { processorContainer: getDefaultProcessorList({ debug: true }) },
+		path: ["engine"],
+		instructor: { processorContainer: getDefaultProcessorList({ debug: true }) },
+		buckets: {
+			itemContainer: [
+				{
+					uid: "engine",
+					dto: {
+						modules: {
+							itemContainer: [
+								{ uid: "first", dto: { content: { a: 10 } } },
+								{
+									uid: "second",
+									dto: { content: { a: 20 } },
+								},
+							],
+						},
+					},
+				},
+				{
+					uid: "backupEngine",
+					dto: {
+						modules: {
+							itemContainer: [
+								{ uid: "third", dto: { content: { a: 30 } } },
+								{
+									uid: "fourth",
+									dto: { content: { a: 40 } },
+								},
+							],
+						},
+					},
+				},
+			],
+		},
 	},
 });
 
@@ -41,7 +73,7 @@ engine.instruct([
 		timestamp: Date.now(),
 		type: CommandType.CREATE_BUCKET,
 		dto: {
-			moduleManager: {
+			modules: {
 				itemContainer: [],
 			},
 		},

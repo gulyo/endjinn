@@ -4,6 +4,7 @@ export { ProviderDuplicateInstanceGeneratorError } from "./ProviderDuplicateInst
 export { ProviderMissingInstanceGeneratorError } from "./ProviderMissingInstanceGeneratorError";
 export { ReadOnlyObjectError } from "./ReadOnlyObjectError";
 export { TakenUidAccessInManagerError } from "./TakenUidAccessInManagerError";
+export { UninitializedManagerError } from "./UninitializedManagerError";
 export { UninitializedProvidablePropertyError } from "./UninitializedProvidablePropertyError";
 export { UninitializedProviderAccessError } from "./UninitializedProviderAccessError";
 export { UnregisteredUidAccessInManagerError } from "./UnregisteredUidAccessInManagerError";

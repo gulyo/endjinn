@@ -1,10 +1,10 @@
 export enum ProviderName {
-	BLOCK = "providerBlock",
-	BUCKET = "providerBucket",
+	BLOCK = "registryBlock",
+	BUCKET = "registryBucket",
 	ENGINE = "providerEngine",
 	INSTRUCTOR = "providerInstructor",
 	MANAGER = "providerManager",
-	MODULE = "providerModule",
+	MODULE = "registryModule",
 	PROCESSOR = "providerProcessor",
 	SOURCE = "providerSource",
 	TAGGED = "providerTagged",

@@ -1,6 +1,8 @@
 import { resolveProvider } from "@endjinn/dependency-injection";
 import {
 	type Bucket,
+	type CommandCreateBucketDto,
+	CommandType,
 	type DTO_TYPE,
 	type Engine,
 	type InstructFn,
@@ -11,6 +13,7 @@ import {
 } from "@endjinn/interface";
 import { BlockBase } from "./BlockBase";
 import { BucketsIsUndefinedError, UninitializedInstructorError } from "../error";
+import { commandHeader } from "@endjinn/util";
 
 export class EngineDefault extends BlockBase implements Engine {
 	protected _buckets?: Manager<Bucket>;
@@ -24,7 +27,7 @@ export class EngineDefault extends BlockBase implements Engine {
 	}
 
 	public addBucket({ uid, bucket }: { uid: string; bucket: Bucket }): void {
-		this.buckets.add(uid, bucket);
+		this.buckets.add({ uid, item: bucket });
 	}
 
 	public get buckets(): Manager<Bucket> {
@@ -32,6 +35,12 @@ export class EngineDefault extends BlockBase implements Engine {
 			throw new BucketsIsUndefinedError();
 		}
 		return this._buckets;
+	}
+
+	protected fillBuckets(): void {
+		this._dto.buckets?.itemContainer?.forEach(({ uid, dto }) => {
+			this.instruct({ ...commandHeader(), type: CommandType.CREATE_BUCKET, uid, dto } satisfies CommandCreateBucketDto);
+		});
 	}
 
 	public override get instruct(): InstructFn {
@@ -53,12 +62,13 @@ export class EngineDefault extends BlockBase implements Engine {
 			},
 			...addressBuckets,
 		});
+		this.fillBuckets();
 	}
 
 	protected setUpInstructor() {
 		const providerInstructor = this.sysArgs.containerProvider[ProviderName.INSTRUCTOR];
 		const addressInstructor = this.translateAddressProvider({ provider: ProviderName.INSTRUCTOR });
-		this.instructor = providerInstructor.provide({ dto: this._dto.instructorDto, ...addressInstructor });
+		this.instructor = providerInstructor.provide({ dto: this._dto.instructor, ...addressInstructor });
 	}
 
 	public override [Symbol.dispose]() {

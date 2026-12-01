@@ -1,6 +1,7 @@
 import type { Providable } from "../injection";
 import { type DTO_TYPE } from "../branding";
 import type { ManagerDto } from "./ManagerDto";
+import type { ManagerAddArgs } from "./ManagerAddArgs";
 
 /**
  * A helper for keeping track and accessing Providable instances.
@@ -14,18 +15,16 @@ export interface Manager<TItem extends Providable = Providable, TUid extends str
 	extends Providable, Iterable<[TUid, TItem]> {
 	/**
 	 * Add a new item
-	 * @param uid
-	 * @param item
+	 * @param args
 	 */
-	add(uid: TUid, item: TItem): void;
+	add(args: ManagerAddArgs<TItem, TUid>): void;
 
 	/**
 	 * Add a new item in a safe way.
 	 * Should the `uid` been registered already, this throws Error.
-	 * @param uid
-	 * @param item
+	 * @param args
 	 */
-	addSafe(uid: TUid, item: TItem): void;
+	addSafe(args: ManagerAddArgs<TItem, TUid>): void;
 
 	readonly [DTO_TYPE]: ManagerDto<TItem>;
 

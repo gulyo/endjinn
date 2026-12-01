@@ -10,6 +10,7 @@ import {
 } from "@endjinn/interface";
 import { generatePUid } from "@endjinn/util";
 import {
+	ProviderEngine,
 	ProviderInstructor,
 	ProviderManager,
 	ProviderProcessor,
@@ -19,7 +20,6 @@ import {
 	ProviderTreeNode,
 	RegistryBlock,
 	RegistryBucket,
-	RegistryEngine,
 	RegistryModule,
 } from "../provider";
 import { ContainerProvider } from "./ContainerProvider";
@@ -69,7 +69,7 @@ export class BuilderContainerProvider {
 	 * @protected
 	 */
 	protected setBlock(containerProvider: ContainerProvider, sysArgs: SystemArgs) {
-		const provider = new RegistryBlock({ ...DEFAULT_DTO, pUid: generatePUid() });
+		const provider = new RegistryBlock({ ...DEFAULT_DTO, pUid: generatePUid(), manager: {} });
 		provider.sysArgs = sysArgs;
 
 		containerProvider[ProviderName.BLOCK] = provider;
@@ -82,7 +82,7 @@ export class BuilderContainerProvider {
 	 * @protected
 	 */
 	protected setBucket(containerProvider: ContainerProvider, sysArgs: SystemArgs) {
-		const provider = new RegistryBucket({ ...DEFAULT_DTO, pUid: generatePUid() });
+		const provider = new RegistryBucket({ ...DEFAULT_DTO, pUid: generatePUid(), manager: {} });
 		provider.sysArgs = sysArgs;
 
 		provider.register({ generatorFn: (dto: Bucket[typeof DTO_TYPE]) => new BucketDefault(dto) });
@@ -96,7 +96,7 @@ export class BuilderContainerProvider {
 	 * @protected
 	 */
 	protected setEngine(containerProvider: ContainerProvider, sysArgs: SystemArgs) {
-		const provider = new RegistryEngine({ ...DEFAULT_DTO, pUid: generatePUid() });
+		const provider = new ProviderEngine({ ...DEFAULT_DTO, pUid: generatePUid() });
 		provider.sysArgs = sysArgs;
 
 		containerProvider[ProviderName.ENGINE] = provider;
@@ -136,7 +136,7 @@ export class BuilderContainerProvider {
 	 * @protected
 	 */
 	protected setModule(containerProvider: ContainerProvider, sysArgs: SystemArgs) {
-		const provider = new RegistryModule({ ...DEFAULT_DTO, pUid: generatePUid() });
+		const provider = new RegistryModule({ ...DEFAULT_DTO, pUid: generatePUid(), manager: {} });
 		provider.sysArgs = sysArgs;
 
 		provider.register({ generatorFn: (dto: Module[typeof DTO_TYPE]) => new ModuleDefault(dto) });

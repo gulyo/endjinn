@@ -29,7 +29,7 @@ import { UninitializedProviderAccessError } from "../error";
 export class ContainerProvider implements AllProviders {
 	declare public [ProviderName.BLOCK]: Registry<Block>;
 	declare public [ProviderName.BUCKET]: Registry<Bucket>;
-	declare public [ProviderName.ENGINE]: Registry<Engine>;
+	declare public [ProviderName.ENGINE]: Provider<Engine>;
 	declare public [ProviderName.INSTRUCTOR]: Provider<Instructor>;
 	declare public [ProviderName.MANAGER]: Provider<Manager>;
 	declare public [ProviderName.MODULE]: Registry<Module>;

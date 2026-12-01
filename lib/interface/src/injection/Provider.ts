@@ -16,7 +16,7 @@ export interface Provider<TItem extends Providable> {
 	 * Undefined `key` will use the default key of the Provider.
 	 * @param _
 	 */
-	provide(_: ProviderProvideArg<TItem[typeof DTO_TYPE]>): TItem;
+	provide(_: ProviderProvideArg<TItem>): TItem;
 
 	/**
 	 * Registers a new Providable class instance factory.
