@@ -6,7 +6,7 @@ import type { Manager } from "../structure";
 /**
  * Main orchestrator of the app
  */
-export interface Engine extends Block {
+export interface Engine<TData extends object = object> extends Block<TData> {
 	/**
 	 * Adds a Bucket to the Engine (state)
 	 */

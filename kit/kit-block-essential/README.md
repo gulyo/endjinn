@@ -6,7 +6,7 @@ A kit implements frequently used Endjinn elements as concrete, specific
 implementations of the generic interfaces / base classes / default classes
 from `lib/`: the `Block` implementations in this package will descend from
 the generic `Block` base classes shipped by
-[`@endjinn/engine`](../engine) (e.g. `BlockBase`, `EngineDefault`), while
+[`@endjinn/engine`](../engine) (e.g. `createBlockBase`, `createEngineDefault`), while
 shared types come from [`@endjinn/interface`](../interface).
 
 No `Block` implementations are provided yet — the package barrel is

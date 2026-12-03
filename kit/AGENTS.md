@@ -101,21 +101,35 @@ Every kit implements the `ProvidableLibrary` interface from
 
 ### Registering implementations (when classes are added)
 
-Each concrete kit class is registered in its kit's `registerProvidableConstructors`
-into the matching registry — follow `lib/engine/src/registerProvidableConstructors.ts`:
+Each concrete kit class is built with the **Providable implementation pattern** (see
+[`../lib/AGENTS.md`](../lib/AGENTS.md) — canonical example
+`lib/dependencyInjection/src/state/createBucketDefault.ts`): a `createMyKitBlock` function that takes the
+resolved `TreeNode` base class and returns a constructor implementing `Block`. It is then registered in the
+kit's `registerProvidableConstructors` into the matching registry — follow
+`lib/engine/src/registerProvidableConstructors.ts`:
 
 ```ts
 const override = addressProviderOverride ?? addressProviderIdentical;
 
+const addressTreeNode = override({
+	address: {
+		domain: domain ?? DEFAULT_DOMAIN,
+		key: DEFAULT_KEY,
+	},
+	provider: ProviderName.TREE_NODE,
+});
+const baseClass = providers[ProviderName.TREE_NODE].resolve(addressTreeNode);
+
+const addressBlock = override({
+	address: {
+		domain: domain ?? DEFAULT_DOMAIN,
+		key: "myKitBlock",
+	},
+	provider: ProviderName.BLOCK,
+});
 providers[ProviderName.BLOCK].register({
-	...override({
-		address: {
-			domain: domain ?? DEFAULT_DOMAIN,
-			key: "myKitBlock",
-		},
-		provider: ProviderName.BLOCK,
-	}),
-	constructorFn: MyKitBlock,
+	...addressBlock,
+	constructorFn: createMyKitBlock(baseClass),
 });
 ```
 

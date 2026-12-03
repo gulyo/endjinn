@@ -10,8 +10,8 @@
  * A kit implements frequently used Endjinn elements as concrete descendants
  * of the generic interfaces / base classes / default classes from `lib/`:
  * the `Block` implementations in this package will extend the generic
- * `Block` base classes shipped by `@endjinn/engine` (e.g. `BlockBase`,
- * `EngineDefault`), while shared types come from `@endjinn/interface`.
+ * `Block` base classes shipped by `@endjinn/engine` (e.g. `createBlockBase`,
+ * `createEngineDefault`), while shared types come from `@endjinn/interface`.
  *
  * Conventions:
  *

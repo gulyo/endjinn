@@ -35,9 +35,7 @@ changeThemeInit(providers);
 
 const engine = providers[ProviderName.ENGINE].provide({
 	dto: {
-		treeNode: {
-			path: ["engine"],
-		},
+		path: ["engine"],
 		instructor: { processorContainer: getDefaultProcessorList({ debug: true }) },
 		buckets: {
 			itemContainer: [

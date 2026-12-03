@@ -6,8 +6,8 @@ import { type ProvidableLibrary } from "@endjinn/interface";
  *
  * No `Block` implementations are provided yet — each concrete `Block` added
  * to this kit will be registered here under `ProviderName.BLOCK` (e.g.
- * subclasses of the `BlockBase` / `EngineDefault` base classes from
- * `@endjinn/engine`).
+ * subclasses of the `createBlockBase` / `createEngineDefault` base classes
+ * from `@endjinn/engine`).
  *
  * @param args
  */

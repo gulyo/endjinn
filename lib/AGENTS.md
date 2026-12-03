@@ -23,6 +23,33 @@ implementations of those are **kits** and live in [`../kit/AGENTS.md`](../kit/AG
    (`rxjs`, `redux`), that runtime is a **peer dependency** — the consuming project provides it and it is kept
    external in the published bundle.
 
+## Providable implementation pattern
+
+Implementations of `Providable` descendant interfaces (`Bucket`, `Block`, `Module`, …) are **not standalone
+classes**. They are created by a `createX` function that receives a registered implementation of a parent
+interface as `baseClass` and returns a constructor implementing at least one additional interface:
+
+```ts
+export const createX = (baseClass: ProvidableConstructor<Parent>): ProvidableConstructor<Child> =>
+	class X extends baseClass implements Child {
+		declare public readonly dto: Child["dto"];
+		// ...
+	};
+```
+
+Rules:
+
+- The anonymous class uses **only public members** of the `baseClass` (`dto`, `sysArgs`,
+  `translateAddressProvider`, `instruct`, `pUid`, …) — never its protected members.
+- The return type is `ProvidableConstructor<Child>`, which keeps the anonymous class's protected members out
+  of the declaration emit.
+- `baseClass` is obtained by resolving a registered implementation —
+  `providers[ProviderName.PARENT].resolve(address)` — inside `registerProvidableConstructors`, which then
+  registers `createX(baseClass)` under the child's `ProviderName`.
+
+Canonical example: `lib/dependencyInjection/src/state/createBucketDefault.ts` (also
+`lib/engine/src/block/createBlockBase.ts` and `createEngineDefault.ts`).
+
 ## Project layout
 
 ```

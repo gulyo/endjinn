@@ -71,6 +71,7 @@ endjinn/
 8. Prefer classes to tons of functions, and follow SOLID principles
 9. Each exported class, exported interface, exported function has its own file. (named after the exported thing)
 10. Put constants into "<topic>.constant.ts" files
+11. **Providable implementations follow the `createX(baseClass)` pattern** — a factory that extends the resolved base class and implements the additional interface(s); full rules in `lib/AGENTS.md`.
 
 ### Css
 
