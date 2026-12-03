@@ -1,13 +1,13 @@
 import { type DTO_TYPE } from "../branding";
 import type { BucketDto } from "./BucketDto";
 import type { Providable } from "../injection";
-import type { Manager } from "../structure";
+import type { Manager, TreeNode } from "../structure";
 import type { Module } from "./Module";
 
 /**
  * A collections of Modules.
  */
-export interface Bucket extends Providable {
+export interface Bucket extends Providable, TreeNode {
 	/**
 	 * Adds a new Module to the bucket.
 	 *

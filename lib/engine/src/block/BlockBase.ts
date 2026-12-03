@@ -17,12 +17,12 @@ export class BlockBase<TData extends object = object, TFnContainer extends Funct
 {
 	declare protected readonly _dto: Block[typeof DTO_TYPE];
 	protected _fnContainer: TFnContainer = {} as TFnContainer;
+	protected _treeNode?: TreeNode;
+
 	declare public readonly [DTO_TYPE]: Block[typeof DTO_TYPE];
 
-	protected treeNode?: TreeNode;
-
 	public addNode(args: BlockBaseAddBlockArgs): void {
-		return this.treeNode?.addNode(args);
+		return this._treeNode?.addNode(args);
 	}
 
 	public get fnContainer(): TFnContainer {
@@ -30,10 +30,10 @@ export class BlockBase<TData extends object = object, TFnContainer extends Funct
 	}
 
 	public getAbsolute(path: PathTree): Block | undefined {
-		if (!this.treeNode) {
+		if (!this._treeNode) {
 			throw new UninitializedTreeNodeError();
 		}
-		return this.treeNode.getAbsolute(path) as Block;
+		return this._treeNode.getAbsolute(path) as Block;
 	}
 
 	public getData(): TData {
@@ -41,17 +41,17 @@ export class BlockBase<TData extends object = object, TFnContainer extends Funct
 	}
 
 	public getNode(name: string): Block | undefined {
-		if (!this.treeNode) {
+		if (!this._treeNode) {
 			throw new UninitializedTreeNodeError();
 		}
-		return this.treeNode.getNode(name) as Block;
+		return this._treeNode.getNode(name) as Block;
 	}
 
 	public getRelative(path: PathTree): Block | undefined {
-		if (!this.treeNode) {
+		if (!this._treeNode) {
 			throw new UninitializedTreeNodeError();
 		}
-		return this.treeNode.getRelative(path) as Block;
+		return this._treeNode.getRelative(path) as Block;
 	}
 
 	public override get sysArgs(): SystemArgs {
@@ -62,6 +62,6 @@ export class BlockBase<TData extends object = object, TFnContainer extends Funct
 		super.sysArgs = value;
 		const provider = this.sysArgs.containerProvider[ProviderName.TREE_NODE];
 		const address = this.translateAddressProvider();
-		this.treeNode = provider.provide({ dto: this._dto, ...address });
+		this._treeNode = provider.provide({ dto: this._dto, ...address });
 	}
 }
