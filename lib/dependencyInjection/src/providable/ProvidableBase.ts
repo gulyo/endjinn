@@ -37,6 +37,10 @@ export class ProvidableBase implements Providable, Serializable {
 		this._domainArgs = args;
 	}
 
+	public get dto(): Providable[typeof DTO_TYPE] {
+		return this._dto;
+	}
+
 	public get instruct(): InstructFn {
 		if (!this.sysArgs.engine) {
 			throw new EngineIsNotSetError();
@@ -75,7 +79,7 @@ export class ProvidableBase implements Providable, Serializable {
 		return JSON.stringify(this.serialize());
 	}
 
-	protected translateAddressProvider(args?: AddressProviderOverrideArgs): AddressProvider {
+	public translateAddressProvider(args?: AddressProviderOverrideArgs): AddressProvider {
 		return (this._domainArgs?.addressProviderOverride ?? addressProviderIdentical)(args);
 	}
 }

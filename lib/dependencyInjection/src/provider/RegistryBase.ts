@@ -43,7 +43,7 @@ export abstract class RegistryBase<TItem extends Providable = Providable>
 		if (!constructorContainer[key]) {
 			throw new ProviderMissingInstanceGeneratorError();
 		}
-		const item = new constructorContainer[key](dto) as TItem;
+		const item = new constructorContainer[key](dto);
 		this.manager.addSafe({ uid: item.pUid, item });
 		const args = this._domainArgsContainer[dto.domain ?? DEFAULT_DOMAIN];
 		if (args) {

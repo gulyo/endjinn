@@ -6,6 +6,8 @@ import { type DTO_TYPE } from "../branding";
 import type { ProvidableDto } from "./ProvidableDto";
 import type { DomainArgs } from "./DomainArgs";
 import type { InstructFn } from "../engine";
+import type { AddressProvider } from "./AddressProvider";
+import type { AddressProviderOverrideArgs } from "./AddressProviderOverrideArgs";
 
 /**
  * A class that can be instantiated by the dependency injection system.
@@ -16,6 +18,11 @@ export interface Providable extends Disposable, Serializable {
 	 * @param args
 	 */
 	set domainArgs(args: DomainArgs);
+	/**
+	 * The DataTransferObject of the instance.
+	 */
+	readonly dto: ProvidableDto;
+
 	readonly [DTO_TYPE]: ProvidableDto;
 
 	/**
@@ -37,4 +44,11 @@ export interface Providable extends Disposable, Serializable {
 	 * @param args
 	 */
 	set sysArgs(args: SystemArgs);
+
+	/**
+	 * Translates AddressProviderOverrideArgs to an AddressProvider,
+	 * applying the instance's domain specific addressProviderOverride if set.
+	 * @param args
+	 */
+	translateAddressProvider(args?: AddressProviderOverrideArgs): AddressProvider;
 }

@@ -41,7 +41,7 @@ export interface Provider<TItem extends Providable> {
 	 *
 	 * @param address
 	 */
-	resolve(address: AddressProvider): ProvidableConstructor<TItem[typeof DTO_TYPE]>;
+	resolve(address: AddressProvider): ProvidableConstructor<TItem>;
 
 	/**
 	 * Providers can set domain specific args on provided instances.

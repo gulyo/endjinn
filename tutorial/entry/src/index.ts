@@ -44,9 +44,7 @@ const engine = providers[ProviderName.ENGINE].provide({
 				{
 					uid: "engine",
 					dto: {
-						treeNode: {
-							path: ["engine", "engine"],
-						},
+						path: ["engine"],
 						modules: {
 							itemContainer: [
 								{ uid: "first", dto: { content: { a: 10 } } },
@@ -61,9 +59,7 @@ const engine = providers[ProviderName.ENGINE].provide({
 				{
 					uid: "backupEngine",
 					dto: {
-						treeNode: {
-							path: ["engine", "backupEngine"],
-						},
+						path: ["backupEngine"],
 						modules: {
 							itemContainer: [
 								{ uid: "third", dto: { content: { a: 30 } } },
@@ -88,9 +84,7 @@ engine.instruct([
 		timestamp: Date.now(),
 		type: CommandType.CREATE_BUCKET,
 		dto: {
-			treeNode: {
-				path: ["engine", "test"],
-			},
+			path: ["test"],
 			modules: {
 				itemContainer: [],
 			},

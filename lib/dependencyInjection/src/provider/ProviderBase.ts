@@ -1,7 +1,6 @@
 import {
 	type AddressProvider,
 	type DomainArgs,
-	type DTO_TYPE,
 	type Providable,
 	type ProvidableConstructor,
 	type Provider,
@@ -21,7 +20,7 @@ export abstract class ProviderBase<TItem extends Providable> extends ProvidableB
 
 	protected readonly domainContainer: Record<
 		ProviderKey,
-		Record<ProviderKey, ProvidableConstructor<TItem[typeof DTO_TYPE]> | undefined> | undefined
+		Record<ProviderKey, ProvidableConstructor<TItem> | undefined> | undefined
 	> = {};
 
 	protected constructor(dto: ProviderDto) {
@@ -43,7 +42,7 @@ export abstract class ProviderBase<TItem extends Providable> extends ProvidableB
 		if (!constructorContainer[key]) {
 			throw new ProviderMissingInstanceGeneratorError();
 		}
-		const item = new constructorContainer[key](dto) as TItem;
+		const item = new constructorContainer[key](dto);
 		const args = this._domainArgsContainer[dto.domain ?? DEFAULT_DOMAIN];
 		if (args) {
 			item.domainArgs = args;
@@ -65,7 +64,7 @@ export abstract class ProviderBase<TItem extends Providable> extends ProvidableB
 		this.register(args);
 	}
 
-	public resolve(address: AddressProvider): ProvidableConstructor<TItem[typeof DTO_TYPE]> {
+	public resolve(address: AddressProvider): ProvidableConstructor<TItem> {
 		const { constructorContainer, key } = this.getAddress(address);
 		if (!constructorContainer[key]) {
 			throw new ProviderMissingInstanceGeneratorError();
