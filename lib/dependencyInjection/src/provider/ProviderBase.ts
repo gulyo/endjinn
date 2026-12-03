@@ -14,25 +14,22 @@ import { ProviderDuplicateConstructorFunctionError, ProviderMissingInstanceGener
 import { ProvidableBase } from "../providable";
 
 export abstract class ProviderBase<TItem extends Providable> extends ProvidableBase implements Provider<TItem> {
-	protected readonly _defaultDomain: ProviderKey;
-	protected readonly _defaultKey: ProviderKey;
 	protected readonly _domainArgsContainer: { [key in ProviderKey]?: DomainArgs } = {};
 
-	protected readonly domainContainer: Record<
-		ProviderKey,
-		Record<ProviderKey, ProvidableConstructor<TItem> | undefined> | undefined
-	> = {};
+	#defaultDomain: ProviderKey;
+	#defaultKey: ProviderKey;
+	#domainContainer: Record<ProviderKey, Record<ProviderKey, ProvidableConstructor<TItem> | undefined> | undefined> = {};
 
 	protected constructor(dto: ProviderDto) {
 		super(dto);
-		this._defaultKey = dto.defaultKey ?? generatePUid();
-		this._defaultDomain = dto.defaultDomain ?? generatePUid();
+		this.#defaultKey = dto.defaultKey ?? generatePUid();
+		this.#defaultDomain = dto.defaultDomain ?? generatePUid();
 	}
 
 	protected getAddress({ domain, key }: AddressProvider) {
-		const constructorContainer = (this.domainContainer[domain ?? this._defaultDomain] ??= {});
+		const constructorContainer = (this.#domainContainer[domain ?? this.#defaultDomain] ??= {});
 		return {
-			key: key ?? this._defaultKey,
+			key: key ?? this.#defaultKey,
 			constructorContainer,
 		};
 	}

@@ -15,20 +15,20 @@ import { EngineIsNotSetError, MissingSystemArgsError } from "../error";
 
 export class ProvidableBase implements Providable, Serializable {
 	protected _domainArgs?: DomainArgs;
-	protected readonly _pUid: PUid;
-	protected _sysArgs?: SystemArgs;
+	#disposeHandlerList: DisposeHandler[] = [];
+	#pUid: PUid;
 
-	protected readonly disposeHandlerList: DisposeHandler[] = [];
+	#sysArgs?: SystemArgs;
 
 	public readonly dto: Providable["dto"];
 
 	public constructor(dto: Providable["dto"]) {
 		this.dto = dto;
-		this._pUid = this.dto.pUid ?? generatePUid();
+		this.#pUid = this.dto.pUid ?? generatePUid();
 	}
 
 	public addDisposeHandler(handler: DisposeHandler): void {
-		this.disposeHandlerList.push(handler);
+		this.#disposeHandlerList.push(handler);
 	}
 
 	public set domainArgs(args: DomainArgs) {
@@ -43,7 +43,7 @@ export class ProvidableBase implements Providable, Serializable {
 	}
 
 	public get pUid(): PUid {
-		return this._pUid;
+		return this.#pUid;
 	}
 
 	public serialize(): DataTransferObject {
@@ -53,20 +53,20 @@ export class ProvidableBase implements Providable, Serializable {
 	}
 
 	public [Symbol.dispose]() {
-		this.disposeHandlerList.forEach((dh) => {
+		this.#disposeHandlerList.forEach((dh) => {
 			dh();
 		});
 	}
 
 	public get sysArgs(): SystemArgs {
-		if (!this._sysArgs) {
+		if (!this.#sysArgs) {
 			throw new MissingSystemArgsError();
 		}
-		return this._sysArgs;
+		return this.#sysArgs;
 	}
 
 	public set sysArgs(value: SystemArgs) {
-		this._sysArgs = value;
+		this.#sysArgs = value;
 	}
 
 	public toString(): string {

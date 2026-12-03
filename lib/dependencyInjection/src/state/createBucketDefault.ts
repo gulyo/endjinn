@@ -23,8 +23,7 @@ import { commandHeader } from "@endjinn/util";
  */
 export const createBucketDefault = (baseClass: ProvidableConstructor<TreeNode>): ProvidableConstructor<Bucket> =>
 	class BucketDefault extends baseClass implements Bucket {
-		protected _modules?: Manager<Module>;
-
+		#modules?: Manager<Module>;
 		declare public readonly dto: Bucket["dto"];
 
 		public addModule({ uid, module }: { uid: string; module: Module }): void {
@@ -32,10 +31,10 @@ export const createBucketDefault = (baseClass: ProvidableConstructor<TreeNode>):
 		}
 
 		public get modules(): Manager<Module> {
-			if (!this._modules) {
+			if (!this.#modules) {
 				throw new UninitializedProvidablePropertyError();
 			}
-			return this._modules;
+			return this.#modules;
 		}
 
 		public override [Symbol.dispose]() {
@@ -51,7 +50,7 @@ export const createBucketDefault = (baseClass: ProvidableConstructor<TreeNode>):
 
 		public override set sysArgs(value: SystemArgs) {
 			super.sysArgs = value;
-			this._modules = resolveProvider<Manager<Module>>({
+			this.#modules = resolveProvider<Manager<Module>>({
 				containerProvider: this.sysArgs.providers,
 				providerName: ProviderName.MANAGER,
 			}).provide({
