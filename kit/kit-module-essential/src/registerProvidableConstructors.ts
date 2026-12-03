@@ -12,5 +12,5 @@ import { type ProvidableLibrary } from "@endjinn/interface";
  * @param args
  */
 export const registerProvidableConstructors: ProvidableLibrary["registerProvidableConstructors"] = (args) => {
-	return args.providers;
+	return args;
 };

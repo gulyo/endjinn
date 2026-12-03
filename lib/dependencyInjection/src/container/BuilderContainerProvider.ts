@@ -22,7 +22,7 @@ import { BucketDefault, ModuleDefault } from "../state";
 /**
  * Builds a ContainerProvider instance - meaning the instance will be initialized and will have all Providers set.
  *
- * This mechanism is organized into a class, so users could override the Provider creation granually.
+ * This mechanism is organized into a class, so users could override the Provider creation gradually.
  */
 export class BuilderContainerProvider {
 	/**

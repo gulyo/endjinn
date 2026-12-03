@@ -1,12 +1,15 @@
 import { type ProvidableLibrary, ProviderName } from "@endjinn/interface";
 import { DEFAULT_DOMAIN, DEFAULT_KEY } from "@endjinn/util";
 import { Design } from "./Design";
+import { ProvidersNotSetError } from "@endjinn/dependency-injection";
 
-export const registerProvidableConstructors: ProvidableLibrary["registerProvidableConstructors"] = ({
-	domain,
-	providers,
-	addressProviderOverride,
-}) => {
+export const registerProvidableConstructors: ProvidableLibrary["registerProvidableConstructors"] = (args) => {
+	const { domain, providers, addressProviderOverride } = args;
+
+	if (!providers) {
+		throw new ProvidersNotSetError();
+	}
+
 	const constructorFn = Design;
 	const address = addressProviderOverride?.({
 		address: {
@@ -24,5 +27,5 @@ export const registerProvidableConstructors: ProvidableLibrary["registerProvidab
 		constructorFn,
 	});
 
-	return 1;
+	return args;
 };

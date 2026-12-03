@@ -3,15 +3,18 @@ import { createDomainArgs } from "./util";
 import { MissingLibraryArgsError } from "./error";
 import type { LibraryArgs } from "./interface";
 import { ModuleRedux } from "./stateManagement";
+import { ProvidersNotSetError } from "@endjinn/dependency-injection";
 
-export const registerProvidableConstructors: ProvidableLibrary<LibraryArgs>["registerProvidableConstructors"] = ({
-	libraryArgs,
-	providers,
-	domain,
-	addressProviderOverride,
-}) => {
+export const registerProvidableConstructors: ProvidableLibrary<LibraryArgs>["registerProvidableConstructors"] = (
+	args,
+) => {
+	const { libraryArgs, providers, domain, addressProviderOverride } = args;
+
 	if (!libraryArgs) {
 		throw new MissingLibraryArgsError();
+	}
+	if (!providers) {
+		throw new ProvidersNotSetError();
 	}
 	const { name, sliceInjectorFn } = libraryArgs;
 
@@ -23,5 +26,5 @@ export const registerProvidableConstructors: ProvidableLibrary<LibraryArgs>["reg
 		constructorFn: ModuleRedux,
 	});
 
-	return;
+	return args;
 };

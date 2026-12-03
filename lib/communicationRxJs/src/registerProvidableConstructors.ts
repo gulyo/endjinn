@@ -1,11 +1,15 @@
 import { type ProvidableLibrary, ProviderName } from "@endjinn/interface";
 import { DEFAULT_DOMAIN, DEFAULT_KEY } from "@endjinn/util";
 import { SourceRxJs } from "./SourceRxJs";
+import { ProvidersNotSetError } from "@endjinn/dependency-injection";
 
-export const registerProvidableConstructors: ProvidableLibrary["registerProvidableConstructors"] = ({
-	domain,
-	providers,
-}) => {
+export const registerProvidableConstructors: ProvidableLibrary["registerProvidableConstructors"] = (args) => {
+	const { domain, providers } = args;
+
+	if (!providers) {
+		throw new ProvidersNotSetError();
+	}
+
 	const generatorFn = SourceRxJs;
 	providers[ProviderName.SOURCE].register({
 		domain: domain ?? DEFAULT_DOMAIN,
@@ -13,5 +17,5 @@ export const registerProvidableConstructors: ProvidableLibrary["registerProvidab
 		constructorFn: generatorFn,
 	});
 
-	return 1;
+	return args;
 };

@@ -3,10 +3,14 @@ import { DEFAULT_DOMAIN, DEFAULT_KEY } from "@endjinn/util";
 import { EngineDefault } from "./block";
 import { InstructorDefault } from "./control";
 import { registerProcessorsConstructors } from "./util";
-import { addressProviderIdentical } from "@endjinn/dependency-injection";
+import { addressProviderIdentical, ProvidersNotSetError } from "@endjinn/dependency-injection";
 
 export const registerProvidableConstructors: ProvidableLibrary["registerProvidableConstructors"] = (args) => {
 	const { domain, providers, addressProviderOverride } = args;
+
+	if (!providers) {
+		throw new ProvidersNotSetError();
+	}
 
 	const override = addressProviderOverride ?? addressProviderIdentical;
 
@@ -34,5 +38,5 @@ export const registerProvidableConstructors: ProvidableLibrary["registerProvidab
 		constructorFn: EngineDefault,
 	});
 
-	registerProcessorsConstructors(args);
+	return registerProcessorsConstructors(args);
 };

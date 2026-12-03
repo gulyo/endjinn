@@ -1,7 +1,10 @@
 import "./style";
 
 import { changeThemeInit } from "./presentation";
-import { getAllProviders } from "@endjinn/dependency-injection";
+import {
+	ProvidersNotSetError,
+	registerProvidableConstructors as registerProvidableConstructorsDI,
+} from "@endjinn/dependency-injection";
 import { registerProvidableConstructors as registerProvidableConstructorsDesign } from "@endjinn/design";
 import { registerProvidableConstructors as registerProvidableConstructorsSource } from "@endjinn/communication-rxjs";
 import { registerProvidableConstructors as registerProvidableConstructorsRedux } from "@endjinn/state-redux";
@@ -17,12 +20,16 @@ import {
 } from "@endjinn/interface";
 import { generatePUid, logger } from "@endjinn/util";
 
-const providers = getAllProviders();
+const args = registerProvidableConstructorsDI({});
+if (!args.providers) {
+	throw new ProvidersNotSetError();
+}
+const providers = args.providers;
 
-registerProvidableConstructorsDesign({ providers });
-registerProvidableConstructorsSource({ providers });
-registerProvidableConstructorsRedux({ providers, libraryArgs: { name: "engine" } });
-registerProvidableConstructorsEngine({ providers });
+registerProvidableConstructorsDesign(args);
+registerProvidableConstructorsSource(args);
+registerProvidableConstructorsRedux({ ...args, libraryArgs: { name: "engine" } });
+registerProvidableConstructorsEngine(args);
 
 changeThemeInit(providers);
 
