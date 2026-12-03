@@ -1,5 +1,4 @@
 import {
-	type DTO_TYPE,
 	type Manager,
 	type Providable,
 	ProviderName,
@@ -16,12 +15,11 @@ export abstract class RegistryBase<TItem extends Providable = Providable>
 	extends ProviderBase<TItem>
 	implements Registry<TItem>
 {
-	declare protected readonly _dto: Registry<TItem>[typeof DTO_TYPE];
 	protected _manager?: Manager<TItem>;
 
-	declare public readonly [DTO_TYPE]: Registry<TItem>[typeof DTO_TYPE];
+	declare public readonly dto: Registry<TItem>["dto"];
 
-	protected constructor(dto: Registry<TItem>[typeof DTO_TYPE]) {
+	protected constructor(dto: Registry<TItem>["dto"]) {
 		super(dto);
 	}
 
@@ -31,7 +29,7 @@ export abstract class RegistryBase<TItem extends Providable = Providable>
 				containerProvider: this.sysArgs.providers,
 				providerName: ProviderName.MANAGER,
 			}).provide({
-				dto: this._dto.manager,
+				dto: this.dto.manager,
 				...this.translateAddressProvider({ provider: ProviderName.MANAGER }),
 			});
 		}

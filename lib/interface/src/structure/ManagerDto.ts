@@ -1,5 +1,4 @@
 import type { Providable, ProvidableDto } from "../injection";
-import { type DTO_TYPE } from "../branding";
 
 /**
  * Standard structure of serializing Managers.
@@ -11,5 +10,5 @@ export interface ManagerDto<TItem extends Providable = Providable> extends Provi
 	/**
 	 * Container of the serialized items.
 	 */
-	itemContainer?: { uid: string; dto: TItem[typeof DTO_TYPE] }[];
+	itemContainer?: { uid: string; dto: TItem["dto"] }[];
 }

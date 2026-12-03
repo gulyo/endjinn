@@ -1,10 +1,10 @@
 import { ModuleBase } from "./ModuleBase";
-import { type DTO_TYPE, type Module } from "@endjinn/interface";
+import { type Module } from "@endjinn/interface";
 
 export class ModuleDefault<TContent extends object = object> extends ModuleBase<TContent> {
 	protected _content: TContent;
 
-	public constructor(dto: Module<TContent>[typeof DTO_TYPE]) {
+	public constructor(dto: Module<TContent>["dto"]) {
 		super(dto);
 		this._content = dto.content;
 	}

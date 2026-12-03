@@ -1,4 +1,3 @@
-import { type DTO_TYPE } from "../branding";
 import type { BucketDto } from "./BucketDto";
 import type { Providable } from "../injection";
 import type { Manager, TreeNode } from "../structure";
@@ -14,7 +13,7 @@ export interface Bucket extends Providable, TreeNode {
 	 * @param args
 	 */
 	addModule(args: { uid: string; module: Module }): void;
-	readonly [DTO_TYPE]: BucketDto;
+	readonly dto: BucketDto;
 
 	/**
 	 * A manager to access Modules in the Bucket by name

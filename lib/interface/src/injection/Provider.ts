@@ -1,7 +1,6 @@
 import type { Providable } from "./Providable";
 import type { ProviderRegisterArg } from "./ProviderRegisterArg";
 import type { ProviderProvideArg } from "./ProviderProvideArg";
-import { type DTO_TYPE } from "../branding";
 import type { ProviderDto } from "./ProviderDto";
 import type { ProviderKey } from "./ProviderKey";
 import type { AddressProvider } from "./AddressProvider";
@@ -11,7 +10,7 @@ import type { ProvidableConstructor } from "./ProvidableConstructor";
  * A Providable class instance factory.
  */
 export interface Provider<TItem extends Providable> {
-	readonly [DTO_TYPE]: ProviderDto;
+	readonly dto: ProviderDto;
 
 	/**
 	 * Provides a new or the singleton instance of the Providable class associated with the `key`.

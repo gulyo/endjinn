@@ -1,6 +1,5 @@
 import type { Tagged } from "../injection";
 import type { DataTransferObject } from "../communication";
-import type { DTO_TYPE } from "../branding";
 
 /**
  * Standard structure of serializing Modules.
@@ -9,5 +8,5 @@ import type { DTO_TYPE } from "../branding";
  */
 export interface ModuleDto<TContent extends object = object> extends DataTransferObject {
 	content: TContent;
-	tagged?: Tagged[typeof DTO_TYPE];
+	tagged?: Tagged["dto"];
 }

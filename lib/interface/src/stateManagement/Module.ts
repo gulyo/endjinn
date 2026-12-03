@@ -1,6 +1,5 @@
 import type { Providable, Tagged } from "../injection";
 import type { Observable } from "../communication";
-import type { DTO_TYPE } from "../branding";
 import type { ModuleDto } from "./ModuleDto";
 
 /**
@@ -11,7 +10,7 @@ export interface Module<TContent extends object = object> extends Providable {
 	 * The actual content of the Module
 	 */
 	get content(): TContent;
-	readonly [DTO_TYPE]: ModuleDto<TContent>;
+	readonly dto: ModuleDto<TContent>;
 	/**
 	 * An observable reporting all changes of Module content
 	 */

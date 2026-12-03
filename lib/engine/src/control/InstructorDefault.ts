@@ -1,7 +1,6 @@
 import { ProvidableBase } from "@endjinn/dependency-injection";
 import {
 	type CommandDto,
-	type DTO_TYPE,
 	type InstructFn,
 	type Instructor,
 	type Processor,
@@ -17,7 +16,6 @@ interface ProcessorCase {
 }
 
 export class InstructorDefault extends ProvidableBase implements Instructor {
-	declare protected readonly _dto: Instructor[typeof DTO_TYPE];
 	protected readonly _executeSingleCommand = (command: CommandDto) => {
 		this.processors
 			.map(({ processor }) => processor)
@@ -35,15 +33,15 @@ export class InstructorDefault extends ProvidableBase implements Instructor {
 
 	protected _providerProcessor?: Provider<Processor>;
 
-	declare public readonly [DTO_TYPE]: Instructor[typeof DTO_TYPE];
+	declare public readonly dto: Instructor["dto"];
 
 	protected readonly processors: ProcessorCase[] = [];
 
-	public constructor(dto: Instructor[typeof DTO_TYPE]) {
+	public constructor(dto: Instructor["dto"]) {
 		super(dto);
 	}
 
-	public addProcessor(dto: Processor[typeof DTO_TYPE] | Processor[typeof DTO_TYPE][]): void {
+	public addProcessor(dto: Processor["dto"] | Processor["dto"][]): void {
 		if (Array.isArray(dto)) {
 			dto.forEach((d) => {
 				this.addProcessorSingle(d);
@@ -53,7 +51,7 @@ export class InstructorDefault extends ProvidableBase implements Instructor {
 		}
 	}
 
-	protected addProcessorSingle(dto: Processor[typeof DTO_TYPE]): void {
+	protected addProcessorSingle(dto: Processor["dto"]): void {
 		const address = this.translateAddressProvider(dto);
 		const processor = this.providerProcessor.provide({ dto, ...address });
 		this.processors.push({ processor, weight: dto.weight ?? 0 });
@@ -78,6 +76,6 @@ export class InstructorDefault extends ProvidableBase implements Instructor {
 	public override set sysArgs(value: SystemArgs) {
 		super.sysArgs = value;
 		this._providerProcessor = this.sysArgs.providers[ProviderName.PROCESSOR];
-		this.addProcessor(this._dto.processorContainer);
+		this.addProcessor(this.dto.processorContainer);
 	}
 }

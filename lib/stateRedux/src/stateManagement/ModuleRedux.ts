@@ -1,6 +1,6 @@
 import { ModuleBase } from "@endjinn/dependency-injection";
 
-import { type DataTransferObject, type DTO_TYPE, type Module } from "@endjinn/interface";
+import { type DataTransferObject, type Module } from "@endjinn/interface";
 import { MissingDomainArgsError } from "../error";
 import type { DomainArgsRedux, FullState, State } from "../interface";
 import { createSelector, type Unsubscribe } from "@reduxjs/toolkit";
@@ -20,13 +20,12 @@ export class ModuleRedux<TContent extends DataTransferObject = DataTransferObjec
 	implements Module<TContent>
 {
 	declare protected _domainArgs?: DomainArgsRedux;
-	declare protected readonly _dto: ModuleRedux<TContent>[typeof DTO_TYPE];
-	declare public readonly [DTO_TYPE]: Module<TContent>[typeof DTO_TYPE];
+	declare public readonly dto: Module<TContent>["dto"];
 	protected selector?: (state: FullState) => TContent;
 
 	protected unsubscribeStore?: Unsubscribe;
 
-	public constructor(dto: Module<TContent>[typeof DTO_TYPE]) {
+	public constructor(dto: Module<TContent>["dto"]) {
 		super(dto);
 	}
 
@@ -45,7 +44,7 @@ export class ModuleRedux<TContent extends DataTransferObject = DataTransferObjec
 		});
 		this.selector = createSelector([args.selectorRoot], (state: State) => state[this.pUid] as TContent);
 
-		this.update(this._dto.content);
+		this.update(this.dto.content);
 	}
 
 	public override [Symbol.dispose]() {

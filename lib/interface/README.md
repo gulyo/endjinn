@@ -44,5 +44,3 @@ import { schemas } from "@endjinn/interface/dto_schema";
 - built with the shared `@endjinn/typescript/library` preset, TypeScript 7;
 - dual Node.js / browser: no Node globals (`@endjinn/eslint/library` lints
   with `globals.browser` only);
-- the `branding` symbols (`BLOCK_LABEL`, `DTO_TYPE`) stay compile-time only —
-  they are type-level keys and must not appear at runtime.

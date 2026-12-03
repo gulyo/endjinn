@@ -4,7 +4,6 @@ import {
 	type DataTransferObject,
 	type DisposeHandler,
 	type DomainArgs,
-	type DTO_TYPE,
 	type InstructFn,
 	type Providable,
 	type PUid,
@@ -16,17 +15,16 @@ import { EngineIsNotSetError, MissingSystemArgsError } from "../error";
 
 export class ProvidableBase implements Providable, Serializable {
 	protected _domainArgs?: DomainArgs;
-	protected readonly _dto: Providable[typeof DTO_TYPE];
 	protected readonly _pUid: PUid;
 	protected _sysArgs?: SystemArgs;
 
 	protected readonly disposeHandlerList: DisposeHandler[] = [];
 
-	declare public readonly [DTO_TYPE]: Providable[typeof DTO_TYPE];
+	public readonly dto: Providable["dto"];
 
-	public constructor(dto: Providable[typeof DTO_TYPE]) {
-		this._dto = dto;
-		this._pUid = this._dto.pUid ?? generatePUid();
+	public constructor(dto: Providable["dto"]) {
+		this.dto = dto;
+		this._pUid = this.dto.pUid ?? generatePUid();
 	}
 
 	public addDisposeHandler(handler: DisposeHandler): void {
@@ -35,10 +33,6 @@ export class ProvidableBase implements Providable, Serializable {
 
 	public set domainArgs(args: DomainArgs) {
 		this._domainArgs = args;
-	}
-
-	public get dto(): Providable[typeof DTO_TYPE] {
-		return this._dto;
 	}
 
 	public get instruct(): InstructFn {

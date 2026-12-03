@@ -1,5 +1,4 @@
 import type { Providable } from "../injection";
-import { type DTO_TYPE } from "../branding";
 import type { InstructorDto } from "./InstructorDto";
 import type { ProcessorDto } from "./ProcessorDto";
 
@@ -13,5 +12,5 @@ export interface Instructor extends Providable {
 	 */
 	addProcessor(dto: ProcessorDto | ProcessorDto[]): void;
 
-	readonly [DTO_TYPE]: InstructorDto;
+	readonly dto: InstructorDto;
 }

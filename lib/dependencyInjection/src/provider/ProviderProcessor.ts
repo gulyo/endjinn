@@ -1,8 +1,8 @@
 import { ProviderBase } from "./ProviderBase";
-import type { DTO_TYPE, Processor, Provider } from "@endjinn/interface";
+import type { Processor, Provider } from "@endjinn/interface";
 
 export class ProviderProcessor extends ProviderBase<Processor> {
-	public constructor(dto: Provider<Processor>[typeof DTO_TYPE]) {
+	public constructor(dto: Provider<Processor>["dto"]) {
 		super(dto);
 	}
 }

@@ -1,6 +1,5 @@
 import { ProvidableBase } from "../providable";
 import {
-	type DTO_TYPE,
 	type Module,
 	type Observable,
 	ProviderName,
@@ -11,9 +10,8 @@ import {
 import { UninitializedProvidablePropertyError } from "../error";
 
 export abstract class ModuleBase<TContent extends object = object> extends ProvidableBase implements Module<TContent> {
-	declare protected readonly _dto: Module<TContent>[typeof DTO_TYPE];
 	protected _tagged?: Tagged;
-	declare public readonly [DTO_TYPE]: Module<TContent>[typeof DTO_TYPE];
+	declare public readonly dto: Module<TContent>["dto"];
 
 	protected source?: Source<TContent>;
 
@@ -37,7 +35,7 @@ export abstract class ModuleBase<TContent extends object = object> extends Provi
 			...this.translateAddressProvider({ provider: ProviderName.SOURCE }),
 		});
 		this._tagged = this.sysArgs.providers[ProviderName.TAGGED].provide({
-			dto: this._dto.tagged ?? {},
+			dto: this.dto.tagged ?? {},
 			...this.translateAddressProvider({ provider: ProviderName.TAGGED }),
 		});
 	}

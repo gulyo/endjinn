@@ -1,4 +1,3 @@
-import { type DTO_TYPE } from "../branding";
 import type { TreeNodeDto } from "./TreeNodeDto";
 import type { PathTree } from "./PathTree";
 import type { Providable } from "../injection";
@@ -16,7 +15,7 @@ export interface TreeNode<TItem extends Providable = Providable> extends Provida
 	 */
 	addNode(args: TreeNodeAddNodeArgs): void;
 
-	readonly [DTO_TYPE]: TreeNodeDto;
+	readonly dto: TreeNodeDto;
 
 	/**
 	 * Gets an item contained directly or deeper in the structure.

@@ -1,6 +1,5 @@
 import type { CommandFrame } from "./CommandFrame";
 import { CommandType } from "../enumerable";
-import { type DTO_TYPE } from "../branding";
 import type { Block } from "../engine";
 
 /**
@@ -10,6 +9,6 @@ export interface CommandCreateBlockDto extends CommandFrame {
 	/**
 	 * DTO of the new Bucket.
 	 */
-	dto: Block[typeof DTO_TYPE];
+	dto: Block["dto"];
 	type: CommandType.CREATE_BLOCK;
 }

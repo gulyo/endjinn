@@ -2,7 +2,6 @@ import {
 	type Bucket,
 	type CommandCreateModuleDto,
 	CommandType,
-	type DTO_TYPE,
 	type Manager,
 	type Module,
 	type ProvidableConstructor,
@@ -26,8 +25,7 @@ export const createBucketDefault = (baseClass: ProvidableConstructor<TreeNode>):
 	class BucketDefault extends baseClass implements Bucket {
 		protected _modules?: Manager<Module>;
 
-		declare public readonly dto: Bucket[typeof DTO_TYPE];
-		declare public readonly [DTO_TYPE]: Bucket[typeof DTO_TYPE];
+		declare public readonly dto: Bucket["dto"];
 
 		public addModule({ uid, module }: { uid: string; module: Module }): void {
 			this.modules.addSafe({ uid, item: module });

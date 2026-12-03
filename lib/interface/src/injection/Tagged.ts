@@ -1,4 +1,3 @@
-import { type DTO_TYPE } from "../branding";
 import type { TaggedDto } from "./TaggedDto";
 import type { Tag } from "./Tag";
 import type { Providable } from "./Providable";
@@ -16,7 +15,7 @@ export interface Tagged extends Providable {
 	 */
 	addTag(tag: Tag | Tag[]): void;
 
-	readonly [DTO_TYPE]: TaggedDto;
+	readonly dto: TaggedDto;
 
 	/**
 	 * Checks if the instance has a specific Tag.

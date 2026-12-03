@@ -1,8 +1,8 @@
 import { ProviderBase } from "./ProviderBase";
-import type { DTO_TYPE, Provider, Theme } from "@endjinn/interface";
+import type { Provider, Theme } from "@endjinn/interface";
 
 export class ProviderTheme extends ProviderBase<Theme> {
-	public constructor(dto: Provider<Theme>[typeof DTO_TYPE]) {
+	public constructor(dto: Provider<Theme>["dto"]) {
 		super(dto);
 	}
 }

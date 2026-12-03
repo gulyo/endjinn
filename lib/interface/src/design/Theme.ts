@@ -1,6 +1,5 @@
 import type { Providable } from "../injection";
 import type { ThemeDto } from "./ThemeDto";
-import { type DTO_TYPE } from "../branding";
 import type { PUid } from "../PUid";
 
 /**
@@ -14,7 +13,7 @@ export interface Theme extends Providable, ThemeDto {
 	 * @param elem
 	 */
 	applyToDom(elem: HTMLElement): void;
-	readonly [DTO_TYPE]: ThemeDto;
+	readonly dto: ThemeDto;
 
 	readonly pUid: PUid;
 }

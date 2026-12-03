@@ -1,4 +1,4 @@
-import { type DTO_TYPE, type Manager, type ManagerAddArgs, type Providable } from "@endjinn/interface";
+import { type Manager, type ManagerAddArgs, type Providable } from "@endjinn/interface";
 import { ProvidableBase } from "../providable";
 import { TakenUidAccessInManagerError, UnregisteredUidAccessInManagerError } from "../error";
 
@@ -9,12 +9,11 @@ export class ManagerDefault<TItem extends Providable = Providable, TUid extends 
 	extends ProvidableBase
 	implements Manager<TItem, TUid>
 {
-	declare protected readonly _dto: Manager[typeof DTO_TYPE];
 	protected _onAddHandler?: (uid: TUid, item: TItem) => void;
-	declare public readonly [DTO_TYPE]: Manager<TItem>[typeof DTO_TYPE];
+	declare public readonly dto: Manager<TItem>["dto"];
 	protected readonly itemContainer: Map<TUid, TItem> = new Map();
 
-	public constructor(dto: Manager[typeof DTO_TYPE]) {
+	public constructor(dto: Manager["dto"]) {
 		super(dto);
 	}
 

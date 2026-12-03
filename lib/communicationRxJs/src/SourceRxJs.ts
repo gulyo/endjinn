@@ -1,10 +1,4 @@
-import {
-	type DataTransferObject,
-	type DTO_TYPE,
-	type Observable,
-	type Providable,
-	type Source,
-} from "@endjinn/interface";
+import { type DataTransferObject, type Observable, type Providable, type Source } from "@endjinn/interface";
 import { ProvidableBase } from "@endjinn/dependency-injection";
 import { Subject } from "rxjs";
 
@@ -15,7 +9,7 @@ export class SourceRxJs<TPayload extends DataTransferObject = DataTransferObject
 	public readonly observable: Observable<TPayload>;
 	protected readonly subject: Subject<TPayload> = new Subject<TPayload>();
 
-	public constructor(dto: Providable[typeof DTO_TYPE]) {
+	public constructor(dto: Providable["dto"]) {
 		super(dto);
 		this.observable = this.subject.asObservable();
 	}

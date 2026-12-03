@@ -1,5 +1,4 @@
 import type { Providable } from "../injection";
-import { type DTO_TYPE } from "../branding";
 import type { ManagerDto } from "./ManagerDto";
 import type { ManagerAddArgs } from "./ManagerAddArgs";
 
@@ -26,7 +25,7 @@ export interface Manager<TItem extends Providable = Providable, TUid extends str
 	 */
 	addSafe(args: ManagerAddArgs<TItem, TUid>): void;
 
-	readonly [DTO_TYPE]: ManagerDto<TItem>;
+	readonly dto: ManagerDto<TItem>;
 
 	/**
 	 * Filtered Iterable collection of Providable items

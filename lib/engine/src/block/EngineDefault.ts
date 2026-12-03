@@ -3,7 +3,6 @@ import {
 	type Bucket,
 	type CommandCreateBucketDto,
 	CommandType,
-	type DTO_TYPE,
 	type Engine,
 	type InstructFn,
 	type Instructor,
@@ -17,12 +16,11 @@ import { commandHeader } from "@endjinn/util";
 
 export class EngineDefault extends BlockBase implements Engine {
 	protected _buckets?: Manager<Bucket>;
-	declare protected readonly _dto: Engine[typeof DTO_TYPE];
-	declare public readonly [DTO_TYPE]: Engine[typeof DTO_TYPE];
+	declare public readonly dto: Engine["dto"];
 
 	protected instructor?: Instructor;
 
-	public constructor(dto: Engine[typeof DTO_TYPE]) {
+	public constructor(dto: Engine["dto"]) {
 		super(dto);
 	}
 
@@ -38,7 +36,7 @@ export class EngineDefault extends BlockBase implements Engine {
 	}
 
 	protected fillBuckets(): void {
-		this._dto.buckets?.itemContainer?.forEach(({ uid, dto }) => {
+		this.dto.buckets?.itemContainer?.forEach(({ uid, dto }) => {
 			this.instruct({ ...commandHeader(), type: CommandType.CREATE_BUCKET, uid, dto } satisfies CommandCreateBucketDto);
 		});
 	}
@@ -68,7 +66,10 @@ export class EngineDefault extends BlockBase implements Engine {
 	protected setUpInstructor() {
 		const providerInstructor = this.sysArgs.providers[ProviderName.INSTRUCTOR];
 		const addressInstructor = this.translateAddressProvider({ provider: ProviderName.INSTRUCTOR });
-		this.instructor = providerInstructor.provide({ dto: this._dto.instructor, ...addressInstructor });
+		this.instructor = providerInstructor.provide({
+			dto: this.dto.instructor,
+			...addressInstructor,
+		});
 	}
 
 	public override [Symbol.dispose]() {

@@ -1,12 +1,12 @@
 import { ProvidableBase } from "@endjinn/dependency-injection";
-import { type CssVariable, type CssVariableNumeric, type DTO_TYPE, type Theme } from "@endjinn/interface";
+import { type CssVariable, type CssVariableNumeric, type Theme } from "@endjinn/interface";
 
 export class Design extends ProvidableBase implements Theme {
 	public readonly css: { readonly [key in CssVariable]: string };
-	declare public readonly [DTO_TYPE]: Theme[typeof DTO_TYPE];
+	declare public readonly dto: Theme["dto"];
 	public readonly numeric: { readonly [key in CssVariableNumeric]: number };
 
-	public constructor(dto: Theme[typeof DTO_TYPE]) {
+	public constructor(dto: Theme["dto"]) {
 		super(dto);
 		this.css = dto.css;
 		this.numeric = dto.numeric;

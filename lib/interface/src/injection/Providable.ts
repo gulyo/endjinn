@@ -2,7 +2,6 @@ import type { PUid } from "../PUid";
 import type { Disposable } from "./Disposable";
 import type { SystemArgs } from "./SystemArgs";
 import type { Serializable } from "../communication";
-import { type DTO_TYPE } from "../branding";
 import type { ProvidableDto } from "./ProvidableDto";
 import type { DomainArgs } from "./DomainArgs";
 import type { InstructFn } from "../engine";
@@ -22,8 +21,6 @@ export interface Providable extends Disposable, Serializable {
 	 * The DataTransferObject of the instance.
 	 */
 	readonly dto: ProvidableDto;
-
-	readonly [DTO_TYPE]: ProvidableDto;
 
 	/**
 	 * Issue a command for the system.

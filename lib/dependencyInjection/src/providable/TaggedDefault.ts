@@ -1,16 +1,15 @@
 import { ProvidableBase } from "./ProvidableBase";
-import type { DTO_TYPE, Tag, Tagged } from "@endjinn/interface";
+import type { Tag, Tagged } from "@endjinn/interface";
 
 export class TaggedDefault extends ProvidableBase implements Tagged {
-	declare protected readonly _dto: Tagged[typeof DTO_TYPE];
-	declare public readonly [DTO_TYPE]: Tagged[typeof DTO_TYPE];
+	declare public readonly dto: Tagged["dto"];
 
 	protected tagContainer: Set<Tag> = new Set<Tag>();
 
-	public constructor(dto: Tagged[typeof DTO_TYPE]) {
+	public constructor(dto: Tagged["dto"]) {
 		super(dto);
-		if (this._dto.tagContainer) {
-			this.addTag(this._dto.tagContainer);
+		if (this.dto.tagContainer) {
+			this.addTag(this.dto.tagContainer);
 		}
 	}
 
