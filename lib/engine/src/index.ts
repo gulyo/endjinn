@@ -23,7 +23,6 @@ export * from "./block";
 export * from "./control";
 export * from "./enumerable";
 export * from "./error";
-export * from "./interface";
 export { registerProvidableConstructors } from "./registerProvidableConstructors";
 export * from "./util";
 

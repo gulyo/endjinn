@@ -1,4 +1,4 @@
-import { ColorBg, ColorText, Duration, Font, Layer, Length, Shadow, type ThemeDto } from "@endjinn/interface";
+import { ColorBackground, ColorText, Duration, Font, Layer, Length, Shadow, type ThemeDto } from "@endjinn/interface";
 
 /**
  * A modern, neutral dark theme: blue-grey surfaces, near-white text,
@@ -6,13 +6,13 @@ import { ColorBg, ColorText, Duration, Font, Layer, Length, Shadow, type ThemeDt
  */
 export const themeDtoDark: ThemeDto = {
 	css: {
-		[ColorBg.PRIMARY]: "222, 14%, 11%",
-		[ColorBg.SECONDARY]: "222, 13%, 16%",
-		[ColorBg.HIGHLIGHT]: "222, 15%, 23%",
-		[ColorBg.SUCCESS]: "145, 32%, 17%",
-		[ColorBg.INFO]: "212, 36%, 18%",
-		[ColorBg.WARNING]: "38, 40%, 18%",
-		[ColorBg.ERROR]: "0, 40%, 18%",
+		[ColorBackground.PRIMARY]: "222, 14%, 11%",
+		[ColorBackground.SECONDARY]: "222, 13%, 16%",
+		[ColorBackground.HIGHLIGHT]: "222, 15%, 23%",
+		[ColorBackground.SUCCESS]: "145, 32%, 17%",
+		[ColorBackground.INFO]: "212, 36%, 18%",
+		[ColorBackground.WARNING]: "38, 40%, 18%",
+		[ColorBackground.ERROR]: "0, 40%, 18%",
 
 		[ColorText.PRIMARY]: "222, 30%, 92%",
 		[ColorText.SECONDARY]: "222, 12%, 70%",

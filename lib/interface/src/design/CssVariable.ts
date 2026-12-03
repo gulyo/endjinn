@@ -1,6 +1,6 @@
-import { ColorBg, ColorText, Duration, Font, Layer, Length, Shadow } from "../enumerable";
+import { ColorBackground, ColorText, Duration, Font, Layer, Length, Shadow } from "../enumerable";
 
 /**
  * A union of all CSS variables supported / required by this design system.
  */
-export type CssVariable = ColorBg | ColorText | Duration | Layer | Font | Length | Shadow;
+export type CssVariable = ColorBackground | ColorText | Duration | Layer | Font | Length | Shadow;

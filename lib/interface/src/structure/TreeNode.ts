@@ -9,7 +9,7 @@ import type { TreeNodeAddNodeArgs } from "./TreeNodeAddNodeArgs";
  * The name is a human-readable identifier, which is unique inside the parent item.
  * This makes it possible to navigate a path of names inside a structure - a tree by definition.
  */
-export interface TreeNode extends Providable {
+export interface TreeNode<TItem extends Providable = Providable> extends Providable {
 	/**
 	 * Adds a TreeNode as a child node to this TreeNode
 	 * @param args
@@ -40,4 +40,9 @@ export interface TreeNode extends Providable {
 	 * @param path
 	 */
 	getRelative(path: PathTree): TreeNode | undefined;
+
+	/**
+	 * The item this TreeNode represents in the structure.
+	 */
+	item: TItem;
 }

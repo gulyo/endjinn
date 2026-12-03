@@ -11,7 +11,7 @@ import { CSS_VARIABLE_PREFIX } from "./cssVariablePrefix";
  * 	color: hsl(var(--edj-color-sample));
  * ```
  */
-export enum ColorBg {
+export enum ColorBackground {
 	PRIMARY = `--${CSS_VARIABLE_PREFIX}-color-bg-primary`,
 	SECONDARY = `--${CSS_VARIABLE_PREFIX}-color-bg-secondary`,
 	HIGHLIGHT = `--${CSS_VARIABLE_PREFIX}-color-bg-highlight`,

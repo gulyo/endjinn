@@ -1,4 +1,4 @@
-export { ColorBg } from "./ColorBg";
+export { ColorBackground } from "./ColorBackground";
 export { ColorText } from "./ColorText";
 export { CommandType } from "./CommandType";
 export { Duration } from "./Duration";

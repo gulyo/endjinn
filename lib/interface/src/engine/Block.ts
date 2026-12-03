@@ -1,6 +1,6 @@
 import type { Providable } from "../injection";
 import { type DTO_TYPE } from "../branding";
-import type { TreeNode } from "../structure";
+import type { TreeNodeItem } from "../structure";
 import type { BlockDto } from "./BlockDto";
 import type { FunctionContainer } from "./FunctionContainer";
 
@@ -11,7 +11,7 @@ import type { FunctionContainer } from "./FunctionContainer";
  * Based on tha watched data, the Block produces derived data, calculated with the inside logic.
  */
 export interface Block<TData extends object = object, TFnContainer extends FunctionContainer = FunctionContainer>
-	extends Providable, TreeNode {
+	extends Providable, TreeNodeItem<Block<TData, TFnContainer>> {
 	readonly [DTO_TYPE]: BlockDto;
 	/**
 	 * A container for helper functions and

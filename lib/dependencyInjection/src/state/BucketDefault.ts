@@ -1,16 +1,13 @@
 import {
-	type Block,
 	type Bucket,
 	type CommandCreateModuleDto,
 	CommandType,
 	type DTO_TYPE,
 	type Manager,
 	type Module,
-	type PathTree,
 	ProviderName,
 	type SystemArgs,
 	type TreeNode,
-	type TreeNodeAddNodeArgs,
 } from "@endjinn/interface";
 import { ProvidableBase } from "@endjinn/dependency-injection";
 import { UninitializedProvidablePropertyError } from "../error";
@@ -20,37 +17,12 @@ import { commandHeader } from "@endjinn/util";
 export class BucketDefault extends ProvidableBase implements Bucket {
 	declare protected readonly _dto: Bucket[typeof DTO_TYPE];
 	protected _modules?: Manager<Module>;
-	protected _treeNode?: TreeNode;
+	protected _treeNode?: TreeNode<Bucket>;
 
 	declare public readonly [DTO_TYPE]: Bucket[typeof DTO_TYPE];
 
 	public addModule({ uid, module }: { uid: string; module: Module }): void {
 		this.modules.addSafe({ uid, item: module });
-	}
-
-	public addNode(args: TreeNodeAddNodeArgs): void {
-		return this._treeNode?.addNode(args);
-	}
-
-	public getAbsolute(path: PathTree): Block | undefined {
-		if (!this._treeNode) {
-			throw new Error();
-		}
-		return this._treeNode.getAbsolute(path) as Block;
-	}
-
-	public getNode(name: string): Block | undefined {
-		if (!this._treeNode) {
-			throw new Error();
-		}
-		return this._treeNode.getNode(name) as Block;
-	}
-
-	public getRelative(path: PathTree): Block | undefined {
-		if (!this._treeNode) {
-			throw new Error();
-		}
-		return this._treeNode.getRelative(path) as Block;
 	}
 
 	public get modules(): Manager<Module> {
@@ -92,6 +64,14 @@ export class BucketDefault extends ProvidableBase implements Bucket {
 
 		const provider = this.sysArgs.containerProvider[ProviderName.TREE_NODE];
 		const address = this.translateAddressProvider();
-		this._treeNode = provider.provide({ dto: this._dto, ...address });
+		this._treeNode = provider.provide({ dto: this._dto.treeNode, ...address }) as TreeNode<Bucket>;
+		this._treeNode.item = this;
+	}
+
+	public get treeNode(): TreeNode<Bucket> {
+		if (this._treeNode === undefined) {
+			throw new UninitializedProvidablePropertyError();
+		}
+		return this._treeNode;
 	}
 }

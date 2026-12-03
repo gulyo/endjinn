@@ -1,8 +1,10 @@
 import type { TreeNodeAddNodeArgs } from "@endjinn/interface";
-import { type DTO_TYPE, type PathTree, type TreeNode } from "@endjinn/interface";
+import { type DTO_TYPE, type PathTree, type Providable, type TreeNode } from "@endjinn/interface";
 import { ProvidableBase } from "../providable";
+import { UninitializedItemError } from "../error";
 
-export class TreeNodeDefault extends ProvidableBase implements TreeNode {
+export class TreeNodeDefault<TItem extends Providable = Providable> extends ProvidableBase implements TreeNode<TItem> {
+	protected _item?: TItem;
 	protected readonly children: Map<string, TreeNode> = new Map();
 	declare public readonly [DTO_TYPE]: TreeNode[typeof DTO_TYPE];
 	protected readonly name: string;
@@ -32,5 +34,16 @@ export class TreeNodeDefault extends ProvidableBase implements TreeNode {
 			return path[0] === this.name ? this : undefined;
 		}
 		return this.children.get(path[1])?.getRelative(path.slice(1));
+	}
+
+	public get item(): TItem {
+		if (this._item === undefined) {
+			throw new UninitializedItemError();
+		}
+		return this._item;
+	}
+
+	public set item(value: TItem) {
+		this._item = value;
 	}
 }
