@@ -1,5 +1,6 @@
 import { type Processor, type ProvidableLibrary, ProviderName, type ProviderRegisterArg } from "@endjinn/interface";
-import { addressProviderIdentical, ProvidersNotSetError } from "@endjinn/dependency-injection";
+import { ProvidersNotSetError } from "@endjinn/dependency-injection";
+import { addressProviderIdentical } from "@endjinn/util";
 import { KeyProcessor } from "../enumerable";
 import { ProcessorCreateBucket, ProcessorCreateModule, ProcessorDebug } from "../control";
 

@@ -11,9 +11,8 @@ import {
 	type Serializable,
 	type SystemArgs,
 } from "@endjinn/interface";
-import { generatePUid } from "@endjinn/util";
+import { addressProviderIdentical, generatePUid } from "@endjinn/util";
 import { EngineIsNotSetError, MissingSystemArgsError } from "../error";
-import { addressProviderIdentical } from "../util";
 
 export class ProvidableBase implements Providable, Serializable {
 	protected _domainArgs?: DomainArgs;

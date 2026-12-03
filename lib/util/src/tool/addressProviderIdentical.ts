@@ -1,5 +1,5 @@
 import type { AddressProviderOverride } from "@endjinn/interface";
-import { DEFAULT_DOMAIN, DEFAULT_KEY } from "@endjinn/util";
+import { DEFAULT_DOMAIN, DEFAULT_KEY } from "../constant";
 
 export const addressProviderIdentical: AddressProviderOverride = (args) => ({
 	domain: args?.address?.domain ?? DEFAULT_DOMAIN,

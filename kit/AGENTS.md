@@ -119,8 +119,8 @@ providers[ProviderName.BLOCK].register({
 });
 ```
 
-- `DEFAULT_DOMAIN` / `DEFAULT_KEY` come from `@endjinn/util`,
-  `addressProviderIdentical` from `@endjinn/dependency-injection`;
+- `DEFAULT_DOMAIN` / `DEFAULT_KEY` / `addressProviderIdentical` come from
+  `@endjinn/util`;
 - `domain` / `addressProviderOverride` come from the `args` of
   `registerProvidableConstructors` — they let loaders and downloaded kits
   re-address registrations;

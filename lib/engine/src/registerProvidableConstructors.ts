@@ -1,9 +1,9 @@
 import { type ProvidableLibrary, ProviderName } from "@endjinn/interface";
-import { DEFAULT_DOMAIN, DEFAULT_KEY } from "@endjinn/util";
+import { addressProviderIdentical, DEFAULT_DOMAIN, DEFAULT_KEY } from "@endjinn/util";
 import { EngineDefault } from "./block";
 import { InstructorDefault } from "./control";
 import { registerProcessorsConstructors } from "./util";
-import { addressProviderIdentical, ProvidersNotSetError } from "@endjinn/dependency-injection";
+import { ProvidersNotSetError } from "@endjinn/dependency-injection";
 
 export const registerProvidableConstructors: ProvidableLibrary["registerProvidableConstructors"] = (args) => {
 	const { domain, providers, addressProviderOverride } = args;
