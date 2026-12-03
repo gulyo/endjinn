@@ -8,7 +8,7 @@ import {
 	type SystemArgs,
 } from "@endjinn/interface";
 import { ProviderBase } from "./ProviderBase";
-import { ProviderMissingInstanceGeneratorError, UninitializedManagerError } from "../error";
+import { ProviderMissingInstanceGeneratorError } from "../error";
 import { resolveProvider } from "../util";
 import { DEFAULT_DOMAIN } from "@endjinn/util";
 
@@ -27,7 +27,13 @@ export abstract class RegistryBase<TItem extends Providable = Providable>
 
 	public get manager(): Manager<TItem> {
 		if (!this._manager) {
-			throw new UninitializedManagerError();
+			this._manager = resolveProvider<Manager<TItem>>({
+				containerProvider: this.sysArgs.providers,
+				providerName: ProviderName.MANAGER,
+			}).provide({
+				dto: this._dto.manager,
+				...this.translateAddressProvider({ provider: ProviderName.MANAGER }),
+			});
 		}
 		return this._manager;
 	}
@@ -38,7 +44,7 @@ export abstract class RegistryBase<TItem extends Providable = Providable>
 			throw new ProviderMissingInstanceGeneratorError();
 		}
 		const item = new constructorContainer[key](dto) as TItem;
-		this._manager?.addSafe({ uid: item.pUid, item });
+		this.manager.addSafe({ uid: item.pUid, item });
 		const args = this._domainArgsContainer[dto.domain ?? DEFAULT_DOMAIN];
 		if (args) {
 			item.domainArgs = args;
@@ -53,12 +59,5 @@ export abstract class RegistryBase<TItem extends Providable = Providable>
 
 	public override set sysArgs(value: SystemArgs) {
 		super.sysArgs = value;
-		this._manager = resolveProvider<Manager<TItem>>({
-			containerProvider: this.sysArgs.providers,
-			providerName: ProviderName.MANAGER,
-		}).provide({
-			dto: this._dto.manager,
-			...this.translateAddressProvider({ provider: ProviderName.MANAGER }),
-		});
 	}
 }

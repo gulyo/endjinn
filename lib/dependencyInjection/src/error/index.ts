@@ -6,7 +6,6 @@ export { ProvidersNotSetError } from "./ProvidersNotSetError";
 export { ReadOnlyObjectError } from "./ReadOnlyObjectError";
 export { TakenUidAccessInManagerError } from "./TakenUidAccessInManagerError";
 export { UninitializedItemError } from "./UninitializedItemError";
-export { UninitializedManagerError } from "./UninitializedManagerError";
 export { UninitializedProvidablePropertyError } from "./UninitializedProvidablePropertyError";
 export { UninitializedProviderAccessError } from "./UninitializedProviderAccessError";
 export { UnregisteredUidAccessInManagerError } from "./UnregisteredUidAccessInManagerError";
