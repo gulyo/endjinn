@@ -32,11 +32,11 @@ export abstract class ModuleBase<TContent extends object = object> extends Provi
 
 	public override set sysArgs(value: SystemArgs) {
 		super.sysArgs = value;
-		this.source = this.sysArgs.containerProvider[ProviderName.SOURCE].provide({
+		this.source = this.sysArgs.providers[ProviderName.SOURCE].provide({
 			dto: {},
 			...this.translateAddressProvider({ provider: ProviderName.SOURCE }),
 		});
-		this._tagged = this.sysArgs.containerProvider[ProviderName.TAGGED].provide({
+		this._tagged = this.sysArgs.providers[ProviderName.TAGGED].provide({
 			dto: this._dto.tagged ?? {},
 			...this.translateAddressProvider({ provider: ProviderName.TAGGED }),
 		});

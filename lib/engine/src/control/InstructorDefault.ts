@@ -77,7 +77,7 @@ export class InstructorDefault extends ProvidableBase implements Instructor {
 
 	public override set sysArgs(value: SystemArgs) {
 		super.sysArgs = value;
-		this._providerProcessor = this.sysArgs.containerProvider[ProviderName.PROCESSOR];
+		this._providerProcessor = this.sysArgs.providers[ProviderName.PROCESSOR];
 		this.addProcessor(this._dto.processorContainer);
 	}
 }

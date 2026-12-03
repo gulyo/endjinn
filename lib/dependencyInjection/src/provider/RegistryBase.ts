@@ -54,7 +54,7 @@ export abstract class RegistryBase<TItem extends Providable = Providable>
 	public override set sysArgs(value: SystemArgs) {
 		super.sysArgs = value;
 		this._manager = resolveProvider<Manager<TItem>>({
-			containerProvider: this.sysArgs.containerProvider,
+			containerProvider: this.sysArgs.providers,
 			providerName: ProviderName.MANAGER,
 		}).provide({
 			dto: this._dto.manager,

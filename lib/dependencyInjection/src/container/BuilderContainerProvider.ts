@@ -32,7 +32,7 @@ export class BuilderContainerProvider {
 		const containerProvider = new ContainerProvider();
 
 		const sysArgs: SystemArgs = {
-			containerProvider,
+			providers: containerProvider,
 		};
 
 		this.setManager(containerProvider, sysArgs);

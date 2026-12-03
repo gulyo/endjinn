@@ -17,6 +17,7 @@ import { commandHeader } from "@endjinn/util";
 export class BucketDefault extends ProvidableBase implements Bucket {
 	declare protected readonly _dto: Bucket[typeof DTO_TYPE];
 	protected _modules?: Manager<Module>;
+
 	protected _treeNode?: TreeNode<Bucket>;
 
 	declare public readonly [DTO_TYPE]: Bucket[typeof DTO_TYPE];
@@ -46,7 +47,7 @@ export class BucketDefault extends ProvidableBase implements Bucket {
 	public override set sysArgs(value: SystemArgs) {
 		super.sysArgs = value;
 		this._modules = resolveProvider<Manager<Module>>({
-			containerProvider: this.sysArgs.containerProvider,
+			containerProvider: this.sysArgs.providers,
 			providerName: ProviderName.MANAGER,
 		}).provide({
 			dto: this._dto.modules,
@@ -62,7 +63,7 @@ export class BucketDefault extends ProvidableBase implements Bucket {
 			} satisfies CommandCreateModuleDto);
 		});
 
-		const provider = this.sysArgs.containerProvider[ProviderName.TREE_NODE];
+		const provider = this.sysArgs.providers[ProviderName.TREE_NODE];
 		const address = this.translateAddressProvider();
 		this._treeNode = provider.provide({ dto: this._dto.treeNode, ...address }) as TreeNode<Bucket>;
 		this._treeNode.item = this;

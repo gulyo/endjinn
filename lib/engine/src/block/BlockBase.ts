@@ -15,6 +15,7 @@ export class BlockBase<TData extends object = object, TFnContainer extends Funct
 {
 	declare protected readonly _dto: Block[typeof DTO_TYPE];
 	protected _fnContainer: TFnContainer = {} as TFnContainer;
+
 	protected _treeNode?: TreeNode<Block<TData, TFnContainer>>;
 
 	declare public readonly [DTO_TYPE]: Block[typeof DTO_TYPE];
@@ -33,7 +34,7 @@ export class BlockBase<TData extends object = object, TFnContainer extends Funct
 
 	public override set sysArgs(value: SystemArgs) {
 		super.sysArgs = value;
-		const provider = this.sysArgs.containerProvider[ProviderName.TREE_NODE];
+		const provider = this.sysArgs.providers[ProviderName.TREE_NODE];
 		const address = this.translateAddressProvider();
 		this._treeNode = provider.provide({ dto: this._dto.treeNode, ...address }) as TreeNode<Block<TData, TFnContainer>>;
 		this._treeNode.item = this;

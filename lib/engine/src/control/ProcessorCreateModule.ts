@@ -13,7 +13,7 @@ export class ProcessorCreateModule extends ProcessorBase {
 
 		const bucket =
 			(bucketUid && this.sysArgs.engine?.buckets.getSafe(bucketUid)) ||
-			(bucketPUid && this.sysArgs.containerProvider[ProviderName.BUCKET].manager.getSafe(bucketPUid));
+			(bucketPUid && this.sysArgs.providers[ProviderName.BUCKET].manager.getSafe(bucketPUid));
 
 		if (!bucket) {
 			throw new MissingBucketIdentifierError();
@@ -24,7 +24,7 @@ export class ProcessorCreateModule extends ProcessorBase {
 			provider: ProviderName.MODULE,
 		});
 
-		const provider = this.sysArgs.containerProvider[ProviderName.MODULE];
+		const provider = this.sysArgs.providers[ProviderName.MODULE];
 
 		const module = provider.provide({ ...address, dto });
 
