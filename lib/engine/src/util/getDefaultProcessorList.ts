@@ -2,7 +2,7 @@ import type { ProcessorDto } from "@endjinn/interface";
 import { KeyProcessor } from "../enumerable";
 
 /**
- * A simple helper function that lists the Processors used by EndJinn by default.
+ * A simple helper function that lists the Processors used by EnDjinn by default.
  */
 export const getDefaultProcessorList = (args?: { debug?: boolean }): ProcessorDto[] => {
 	const weightStep = 10;
