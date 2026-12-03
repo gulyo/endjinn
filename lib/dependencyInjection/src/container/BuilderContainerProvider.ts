@@ -15,9 +15,6 @@ import {
 } from "../provider";
 import { ContainerProvider } from "./ContainerProvider";
 import { DEFAULT_DTO } from "./builderContainerProvider.constant";
-import { ManagerDefault, TreeNodeDefault } from "../structure";
-import { TaggedDefault } from "../providable";
-import { BucketDefault, ModuleDefault } from "../state";
 
 /**
  * Builds a ContainerProvider instance - meaning the instance will be initialized and will have all Providers set.
@@ -76,7 +73,6 @@ export class BuilderContainerProvider {
 		const provider = new RegistryBucket({ ...DEFAULT_DTO, pUid: generatePUid(), manager: {} });
 		provider.sysArgs = sysArgs;
 
-		provider.register({ constructorFn: BucketDefault });
 		containerProvider[ProviderName.BUCKET] = provider;
 	}
 
@@ -115,8 +111,6 @@ export class BuilderContainerProvider {
 		const provider = new ProviderManager({ ...DEFAULT_DTO, pUid: generatePUid() });
 		provider.sysArgs = sysArgs;
 
-		provider.register({ constructorFn: ManagerDefault });
-
 		containerProvider[ProviderName.MANAGER] = provider;
 	}
 
@@ -129,8 +123,6 @@ export class BuilderContainerProvider {
 	protected setModule(containerProvider: ContainerProvider, sysArgs: SystemArgs) {
 		const provider = new RegistryModule({ ...DEFAULT_DTO, pUid: generatePUid(), manager: {} });
 		provider.sysArgs = sysArgs;
-
-		provider.register({ constructorFn: ModuleDefault });
 
 		containerProvider[ProviderName.MODULE] = provider;
 	}
@@ -169,8 +161,6 @@ export class BuilderContainerProvider {
 		const provider = new ProviderTagged({ ...DEFAULT_DTO, pUid: generatePUid() });
 		provider.sysArgs = sysArgs;
 
-		provider.register({ constructorFn: TaggedDefault });
-
 		containerProvider[ProviderName.TAGGED] = provider;
 	}
 
@@ -195,7 +185,6 @@ export class BuilderContainerProvider {
 	protected setTreeNode(containerProvider: ContainerProvider, sysArgs: SystemArgs) {
 		const provider = new ProviderTreeNode({ ...DEFAULT_DTO, pUid: generatePUid() });
 		provider.sysArgs = sysArgs;
-		provider.register({ constructorFn: TreeNodeDefault });
 
 		containerProvider[ProviderName.TREE_NODE] = provider;
 	}
