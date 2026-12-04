@@ -14,3 +14,4 @@ Rules for working in `tool` packages: [`AGENTS.md`](./AGENTS.md).
 | [`@endjinn/prettier`](./prettier)                               | Shared Prettier configuration, as a TypeScript file that Prettier ≥ 3.6 loads natively.                                                |
 | [`@endjinn/typescript`](./typescript)                           | Shared strict tsconfig presets (`base`, `library`, `node`, `vite`, `react`, `angular`) written for TypeScript 7.                       |
 | [`@endjinn/vite-plugin-json-schema`](./vite-plugin-json-schema) | Vite plugin (raw TS) that generates JSON schemas from TypeScript files during `vite build`.                                            |
+| [`@endjinn/vite-plugin-publish-lib`](./vite-plugin-publish-lib) | Vite plugin (raw TS) that copies a workspace library's published `dist/` files into the host build output, with a `manifest.json`.    |

@@ -1,8 +1,8 @@
 # @endjinn/kit-block-essential
 
-Essential `Block` implementations for the Endjinn ecosystem.
+Essential `Block` implementations for the EnDjinn ecosystem.
 
-A kit implements frequently used Endjinn elements as concrete, specific
+A kit implements frequently used EnDjinn elements as concrete, specific
 implementations of the generic interfaces / base classes / default classes
 from `lib/`: the `Block` implementations in this package will descend from
 the generic `Block` base classes shipped by
@@ -34,8 +34,7 @@ import { /* kit */ } from "@endjinn/kit-block-essential";
 
 - source in `src/`, ESM output + `.d.ts` in `dist/`;
 - the JavaScript is packaged with Vite (library mode, workspace dependencies
-  kept external); the declarations are emitted by the repo's TypeScript 7
-  (`tsconfig.build.json`);
+  kept external); the declarations are emitted by the repo's TypeScript 7 (`tsconfig.build.json`);
 - dual Node.js / browser: no Node globals (`@endjinn/eslint/library` lints
   with `globals.browser` only);
 - the package is always kept ready to be published to npm.

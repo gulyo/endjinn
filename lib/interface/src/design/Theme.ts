@@ -1,6 +1,7 @@
 import type { Providable } from "../injection";
 import type { ThemeDto } from "./ThemeDto";
 import type { PUid } from "../PUid";
+import type { DataTransferObject } from "../communication";
 
 /**
  * A full set of CssVariables with values.
@@ -13,7 +14,11 @@ export interface Theme extends Providable, ThemeDto {
 	 * @param elem
 	 */
 	applyToDom(elem: HTMLElement): void;
-	readonly dto: ThemeDto;
+	readonly dto: Partial<ThemeDto> & DataTransferObject;
+	/**
+	 * Themes should be self-contained with the option of overriding the fallBack values
+	 */
+	readonly fallBackDto: ThemeDto;
 
 	readonly pUid: PUid;
 }

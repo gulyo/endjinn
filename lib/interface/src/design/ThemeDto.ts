@@ -5,9 +5,9 @@ import type { CssVariableNumeric } from "./CssVariableNumeric";
 /**
  * A full set of CssVariables with values.
  */
-export type ThemeDto = DataTransferObject & {
+export interface ThemeDto extends DataTransferObject {
 	/**
-	 * Full set of CSS variables and string values.
+	 * Set of CSS variables and string values.
 	 */
 	css: Record<CssVariable, string>;
 	/**
@@ -18,4 +18,4 @@ export type ThemeDto = DataTransferObject & {
 	 * E.g.: Durations.
 	 */
 	numeric: Record<CssVariableNumeric, number>;
-};
+}

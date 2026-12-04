@@ -1,6 +1,6 @@
 # @endjinn/prettier
 
-Shared Prettier configuration for the Endjinn Turborepo monorepo.
+Shared Prettier configuration for the EnDjinn Turborepo monorepo.
 The config is a TypeScript file (`index.ts`, `main` points at it) —
 Prettier ≥ 3.6 loads it natively.
 
@@ -32,7 +32,7 @@ prettier --config @endjinn/prettier .
 ## Options
 
 | Option          | Value    | Notes                      |
-| --------------- | -------- | -------------------------- |
+|-----------------|----------|----------------------------|
 | `printWidth`    | `120`    |                            |
 | `singleQuote`   | `false`  | double quotes              |
 | `useTabs`       | `true`   | tabs for indentation       |

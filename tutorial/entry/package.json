@@ -1,14 +1,14 @@
 {
 	"name": "@tutorial/entry",
 	"version": "0.1.0",
-	"description": "Tutorial entry point for the Endjinn ecosystem",
+	"description": "Tutorial entry point for the EnDjinn ecosystem",
 	"license": "MIT",
 	"type": "module",
 	"sideEffects": false,
 	"scripts": {
 		"build": "vite build",
 		"dev": "vite",
-		"check-types": "tsc -p tsconfig.json",
+		"check-types": "tsc -p tsconfig.json && tsc -p tsconfig.publish.json",
 		"lint": "eslint --fix ."
 	},
 	"repository": {
@@ -30,6 +30,7 @@
 		"@endjinn/eslint": "workspace:*",
 		"@endjinn/prettier": "workspace:*",
 		"@endjinn/typescript": "workspace:*",
+		"@endjinn/vite-plugin-publish-lib": "workspace:*",
 		"eslint": "catalog:",
 		"prettier": "catalog:",
 		"typescript": "catalog:",

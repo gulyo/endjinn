@@ -1,7 +1,7 @@
 {
 	"name": "@endjinn/interface",
 	"version": "0.1.0",
-	"description": "Shared TypeScript interfaces used by the Endjinn monorepo projects",
+	"description": "Shared TypeScript interfaces used by the EnDjinn monorepo projects",
 	"license": "MIT",
 	"type": "module",
 	"main": "dist/index.js",

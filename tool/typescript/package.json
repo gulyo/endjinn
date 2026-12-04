@@ -1,7 +1,7 @@
 {
 	"name": "@endjinn/typescript",
 	"version": "1.0.0",
-	"description": "Shared TypeScript compiler configurations for the Endjinn monorepo",
+	"description": "Shared TypeScript compiler configurations for the EnDjinn monorepo",
 	"main": "base.json",
 	"scripts": {
 		"lint": "exit 0;"

@@ -1,16 +1,16 @@
 # @endjinn/typescript
 
-Unified TypeScript compiler configurations for the Endjinn Turborepo monorepo.
+Unified TypeScript compiler configurations for the EnDjinn Turborepo monorepo.
 All configs are written for the latest TypeScript (7.x, the native compiler).
 
-| Config        | Extends | Purpose                                                        |
-| ------------- | ------- | -------------------------------------------------------------- |
-| `base.json`   | —       | Shared strict, ESM-first options for every project              |
-| `library.json`| base    | Pure TS libraries usable from **both** Node.js and browser apps |
-| `node.json`   | base    | Node.js runtime projects (Node 24 LTS)                           |
-| `vite.json`   | base    | The Node.js side of a Vite project (e.g. `vite.config.ts`)      |
-| `react.json`  | base    | Browser apps using React (built with Vite)                      |
-| `angular.json`| base    | Browser apps using Angular (built with the Angular CLI)         |
+| Config         | Extends | Purpose                                                         |
+|----------------|---------|-----------------------------------------------------------------|
+| `base.json`    | —       | Shared strict, ESM-first options for every project              |
+| `library.json` | base    | Pure TS libraries usable from **both** Node.js and browser apps |
+| `node.json`    | base    | Node.js runtime projects (Node 24 LTS)                          |
+| `vite.json`    | base    | The Node.js side of a Vite project (e.g. `vite.config.ts`)      |
+| `react.json`   | base    | Browser apps using React (built with Vite)                      |
+| `angular.json` | base    | Browser apps using Angular (built with the Angular CLI)         |
 
 ## Usage
 
@@ -99,8 +99,8 @@ does not work for projects outside this repository.
 - **`angular.json` — `useDefineForClassFields: false`**: required so Angular
   template bindings and DI keep working with ES2022 class-field semantics;
   `ng new` sets the same.
-- **`angular.json` — `angularCompilerOptions`**: strict Angular compiler checks
-  (the same set used by newly generated Angular workspaces).
+- **`angular.json` — `angularCompilerOptions`**: strict Angular compiler checks (the same set used by newly generated
+  Angular workspaces).
 
 ## TypeScript 7 notes
 

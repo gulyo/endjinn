@@ -1,6 +1,6 @@
 # @endjinn/design
 
-Design primitives for the Endjinn ecosystem.
+Design primitives for the EnDjinn ecosystem.
 
 ## Usage
 
@@ -24,7 +24,6 @@ import { /* ... */ } from "@endjinn/design";
 
 - source in `src/`, ESM output + `.d.ts` in `dist/`;
 - the JavaScript is packaged with Vite (library mode, runtime dependencies
-  kept external); the declarations are emitted by the repo's TypeScript 7
-  (`tsconfig.build.json`);
+  kept external); the declarations are emitted by the repo's TypeScript 7 (`tsconfig.build.json`);
 - dual Node.js / browser: no Node globals (`@endjinn/eslint/library` lints
   with `globals.browser` only).

@@ -3,7 +3,7 @@
 > This file is the repo's agent/developer guide. It replaced the legacy
 > dot-file (`.ai`); references to `.ai` in old documents are the same file.
 
-Global context and non-negotiable rules for the Endjinn monorepo. **Always** follow these in every change, without
+Global context and non-negotiable rules for the EnDjinn monorepo. **Always** follow these in every change, without
 exception.
 
 Section-level rules and all package detail live one level down: the source of truth for a folder is its own
@@ -14,7 +14,7 @@ Section-level rules and all package detail live one level down: the source of tr
 ```
 endjinn/
 ├── lib/                  # Reusable TypeScript libraries (dual Node/browser, published) — lib/AGENTS.md
-├── kit/                  # Concrete implementations of generic Endjinn elements — kit/AGENTS.md
+├── kit/                  # Concrete implementations of generic EnDjinn elements — kit/AGENTS.md
 ├── tool/                 # Shared tooling, the single source of truth — tool/AGENTS.md
 ├── tutorial/             # Tutorial apps demonstrating the ecosystem — tutorial/AGENTS.md
 ├── app/                  # Reserved for applications (no projects yet) — app-like projects
@@ -71,7 +71,8 @@ endjinn/
 8. Prefer classes to tons of functions, and follow SOLID principles
 9. Each exported class, exported interface, exported function has its own file. (named after the exported thing)
 10. Put constants into "<topic>.constant.ts" files
-11. **Providable implementations follow the `createX(baseClass)` pattern** — a factory that extends the resolved base class and implements the additional interface(s); full rules in `lib/AGENTS.md`.
+11. **Providable implementations follow the `createX(baseClass)` pattern** — a factory that extends the resolved base
+    class and implements the additional interface(s); full rules in `lib/AGENTS.md`.
 
 ### Css
 
@@ -89,7 +90,7 @@ Documentation is **hierarchical**: each repo level gives a high-level overview a
 more local and granular the information gets.
 
 | File        | Audience                 | Content                                                                  |
-| ----------- | ------------------------ | ------------------------------------------------------------------------ |
+|-------------|--------------------------|--------------------------------------------------------------------------|
 | `AGENTS.md` | AI agents and developers | **Rules** for working in that area: what must hold, gotchas, workflow    |
 | `README.md` | humans and agents        | **What it is**: what the folder/package is, its structure, how to use it |
 

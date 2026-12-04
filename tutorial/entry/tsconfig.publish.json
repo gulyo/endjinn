@@ -1,0 +1,11 @@
+{
+	"$schema": "https://json.schemastore.org/tsconfig",
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		// vite.config.ts imports @endjinn/vite-plugin-publish-lib, which ships raw .ts whose internal
+		// `.ts`-extension imports only type-check with this flag — so vite.config.ts is checked here,
+		// not in tsconfig.json (which stays flag-free for src/).
+		"allowImportingTsExtensions": true
+	},
+	"include": ["vite.config.ts"]
+}

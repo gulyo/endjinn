@@ -1,7 +1,7 @@
 import type { Config } from "prettier";
 
 /**
- * Shared Prettier configuration for the Endjinn monorepo.
+ * Shared Prettier configuration for the EnDjinn monorepo.
  *
  * @see https://prettier.io/docs/en/options
  */

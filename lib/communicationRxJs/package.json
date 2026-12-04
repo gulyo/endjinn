@@ -1,7 +1,7 @@
 {
 	"name": "@endjinn/communication-rxjs",
 	"version": "0.1.0",
-	"description": "RxJS-backed communication primitives for the Endjinn ecosystem",
+	"description": "RxJS-backed communication primitives for the EnDjinn ecosystem",
 	"license": "MIT",
 	"type": "module",
 	"main": "dist/index.js",

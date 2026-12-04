@@ -4,7 +4,7 @@ import { ColorBackground, ColorText, Duration, Font, Layer, Length, Shadow, type
  * A bright, playful "happy" theme: warm cream surfaces, sunny and candy
  * accents, warm brown ink text, slightly airier line-heights.
  */
-export const themeDtoHappy: ThemeDto = {
+export const themeHappyDto: ThemeDto = {
 	css: {
 		[ColorBackground.PRIMARY]: "40, 60%, 96%",
 		[ColorBackground.SECONDARY]: "40, 85%, 98%",

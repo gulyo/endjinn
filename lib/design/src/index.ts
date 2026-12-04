@@ -17,7 +17,6 @@
  *
  * @packageDocumentation
  */
-export * from "./Design";
 export * from "./registerProvidableConstructors";
 import type { ProvidableLibrary } from "@endjinn/interface";
 import { registerProvidableConstructors } from "./registerProvidableConstructors";

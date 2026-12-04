@@ -1,7 +1,7 @@
 {
 	"name": "@endjinn/design",
 	"version": "0.1.0",
-	"description": "Design primitives for the Endjinn ecosystem",
+	"description": "Design primitives for the EnDjinn ecosystem",
 	"license": "MIT",
 	"type": "module",
 	"main": "dist/index.js",

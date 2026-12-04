@@ -7,7 +7,7 @@
 
 ## What is a kit
 
-A `kit` is a project that implements frequently used Endjinn elements — like
+A `kit` is a project that implements frequently used EnDjinn elements — like
 `Block`, `Module`, and in the future `Renderer`, … — as the **specific
 implementations** of the more generic "interfaces" / "base classes" / "default
 classes", which live in `lib/`. For example `ModuleTextInput` will be a
@@ -22,7 +22,7 @@ The member list (which kits exist, what each implements) lives in the [`README.m
 The agent-relevant part — where each kit's implementations must register:
 
 | Project                | Registered into                            |
-| :--------------------- | :----------------------------------------- |
+|:-----------------------|:-------------------------------------------|
 | `kit-block-essential`  | `Registry<Block>` — `ProviderName.BLOCK`   |
 | `kit-module-essential` | `Registry<Module>` — `ProviderName.MODULE` |
 
@@ -31,11 +31,11 @@ The agent-relevant part — where each kit's implementations must register:
 1. **Kits count as libraries.** `eslint.config.ts` uses
    `@endjinn/eslint/library`; the tsconfigs extend
    `@endjinn/typescript/library.json`. Dual Node.js / browser: no Node globals.
-2. **Always Vite.** Every kit bundles with Vite in library mode
-   (`vite.config.ts` mirrors `lib/engine/vite.config.ts` — `es` format,
+2. **Always Vite.** Every kit bundles with Vite in library mode (`vite.config.ts` mirrors `lib/engine/vite.config.ts` —
+   `es` format,
    workspace runtime dependencies kept external via `package.json`, sourcemap).
-3. **Always npm-publishable.** Each kit's `package.json` must stay publish-ready
-   (see the current kits for the exact shape): `0.1.0`-style version, MIT
+3. **Always npm-publishable.** Each kit's `package.json` must stay publish-ready (see the current kits for the exact
+   shape): `0.1.0`-style version, MIT
    license, `type: module`, `exports` with the custom `@endjinn/source`
    condition, `files: ["dist"]`, `sideEffects: false`, `repository`,
    `private: false`.
@@ -139,8 +139,7 @@ providers[ProviderName.BLOCK].register({
   `registerProvidableConstructors` — they let loaders and downloaded kits
   re-address registrations;
 - consumers call the **named** export with the fully set up provider set —
-  see `tutorial/entry/src/index.ts` for every supported call shape
-  (`{ providers }`, `{ providers, domain }`,
+  see `tutorial/entry/src/index.ts` for every supported call shape (`{ providers }`, `{ providers, domain }`,
   `{ providers, libraryArgs }`).
 
 ## Current state

@@ -9,7 +9,7 @@ import unicorn from "eslint-plugin-unicorn";
 
 
 /**
- * Shared base ESLint configuration for the Endjinn monorepo.
+ * Shared base ESLint configuration for the EnDjinn monorepo.
  *
  * - strict, type-checked TypeScript (mirrors the strictness of `@endjinn/typescript`)
  * - Prettier runs as a lint rule (`prettier/prettier`) with the shared

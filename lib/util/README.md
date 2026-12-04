@@ -1,6 +1,6 @@
 # @endjinn/util
 
-Shared utility helpers for the Endjinn ecosystem.
+Shared utility helpers for the EnDjinn ecosystem.
 
 The package contains small, reusable utility functions used across the
 ecosystem. Shared types come from [`@endjinn/interface`](../interface).
@@ -27,7 +27,6 @@ import { /* utilities */ } from "@endjinn/util";
 
 - source in `src/`, ESM output + `.d.ts` in `dist/`;
 - the JavaScript is packaged with Vite (library mode, workspace dependencies
-  kept external); the declarations are emitted by the repo's TypeScript 7
-  (`tsconfig.build.json`);
+  kept external); the declarations are emitted by the repo's TypeScript 7 (`tsconfig.build.json`);
 - dual Node.js / browser: no Node globals (`@endjinn/eslint/library` lints
   with `globals.browser` only).

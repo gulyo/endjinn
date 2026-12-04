@@ -1,7 +1,7 @@
 {
 	"name": "@endjinn/state-redux",
 	"version": "0.1.0",
-	"description": "Redux-backed state management primitives for the Endjinn ecosystem",
+	"description": "Redux-backed state management primitives for the EnDjinn ecosystem",
 	"license": "MIT",
 	"type": "module",
 	"main": "dist/index.js",

@@ -1,6 +1,6 @@
 # @endjinn/interface
 
-Shared TypeScript interfaces used by the Endjinn monorepo projects.
+Shared TypeScript interfaces used by the EnDjinn monorepo projects.
 
 The package exists so application and tooling projects share one canonical
 source of types instead of duplicating them:

@@ -1,7 +1,7 @@
 {
 	"name": "@endjinn/kit-block-essential",
 	"version": "0.1.0",
-	"description": "Essential `Block` implementations for the Endjinn ecosystem",
+	"description": "Essential `Block` implementations for the EnDjinn ecosystem",
 	"license": "MIT",
 	"type": "module",
 	"main": "dist/index.js",

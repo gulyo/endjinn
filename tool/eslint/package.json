@@ -1,7 +1,7 @@
 {
 	"name": "@endjinn/eslint",
 	"version": "1.0.0",
-	"description": "Shared ESLint configurations for the Endjinn monorepo",
+	"description": "Shared ESLint configurations for the EnDjinn monorepo",
 	"main": "base.ts",
 	"type": "module",
 	"private": true,

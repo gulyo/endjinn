@@ -4,7 +4,7 @@ import { ColorBackground, ColorText, Duration, Font, Layer, Length, Shadow, type
  * A black-green "console" theme inspired by classic terminals:
  * dark green-tinted black surfaces, phosphor-green text, monospace fonts.
  */
-export const themeDtoConsole: ThemeDto = {
+export const themeConsoleDto: ThemeDto = {
 	css: {
 		[ColorBackground.PRIMARY]: "152, 28%, 5%",
 		[ColorBackground.SECONDARY]: "152, 24%, 9%",

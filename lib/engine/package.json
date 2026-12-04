@@ -1,7 +1,7 @@
 {
 	"name": "@endjinn/engine",
 	"version": "0.1.0",
-	"description": "Core engine logic for the Endjinn ecosystem",
+	"description": "Core engine logic for the EnDjinn ecosystem",
 	"license": "MIT",
 	"type": "module",
 	"main": "dist/index.js",

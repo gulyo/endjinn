@@ -1,7 +1,7 @@
 {
 	"name": "@endjinn/kit-module-essential",
 	"version": "0.1.0",
-	"description": "Essential `Module` implementations for the Endjinn ecosystem",
+	"description": "Essential `Module` implementations for the EnDjinn ecosystem",
 	"license": "MIT",
 	"type": "module",
 	"main": "dist/index.js",

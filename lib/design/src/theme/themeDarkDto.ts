@@ -1,27 +1,27 @@
 import { ColorBackground, ColorText, Duration, Font, Layer, Length, Shadow, type ThemeDto } from "@endjinn/interface";
 
 /**
- * A clean light theme: soft grey and white surfaces, near-black text,
+ * A modern, neutral dark theme: blue-grey surfaces, near-white text,
  * blue accent.
  */
-export const themeDtoLight: ThemeDto = {
+export const themeDarkDto: ThemeDto = {
 	css: {
-		[ColorBackground.PRIMARY]: "222, 22%, 96%",
-		[ColorBackground.SECONDARY]: "0, 0%, 100%",
-		[ColorBackground.HIGHLIGHT]: "222, 30%, 91%",
-		[ColorBackground.SUCCESS]: "145, 48%, 92%",
-		[ColorBackground.INFO]: "212, 45%, 92%",
-		[ColorBackground.WARNING]: "40, 70%, 90%",
-		[ColorBackground.ERROR]: "0, 70%, 93%",
+		[ColorBackground.PRIMARY]: "222, 14%, 11%",
+		[ColorBackground.SECONDARY]: "222, 13%, 16%",
+		[ColorBackground.HIGHLIGHT]: "222, 15%, 23%",
+		[ColorBackground.SUCCESS]: "145, 32%, 17%",
+		[ColorBackground.INFO]: "212, 36%, 18%",
+		[ColorBackground.WARNING]: "38, 40%, 18%",
+		[ColorBackground.ERROR]: "0, 40%, 18%",
 
-		[ColorText.PRIMARY]: "222, 35%, 14%",
-		[ColorText.SECONDARY]: "222, 14%, 40%",
-		[ColorText.HIGHLIGHT]: "212, 72%, 42%",
-		[ColorText.COMMENT]: "222, 10%, 55%",
-		[ColorText.SUCCESS]: "145, 58%, 30%",
-		[ColorText.INFO]: "212, 65%, 38%",
-		[ColorText.WARNING]: "34, 72%, 32%",
-		[ColorText.ERROR]: "0, 62%, 44%",
+		[ColorText.PRIMARY]: "222, 30%, 92%",
+		[ColorText.SECONDARY]: "222, 12%, 70%",
+		[ColorText.HIGHLIGHT]: "212, 85%, 68%",
+		[ColorText.COMMENT]: "222, 10%, 52%",
+		[ColorText.SUCCESS]: "145, 55%, 60%",
+		[ColorText.INFO]: "212, 75%, 62%",
+		[ColorText.WARNING]: "38, 80%, 60%",
+		[ColorText.ERROR]: "0, 70%, 70%",
 
 		[Duration.FANCY]: "1200ms",
 		[Duration.LONG]: "600ms",

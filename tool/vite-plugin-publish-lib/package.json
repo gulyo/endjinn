@@ -1,0 +1,29 @@
+{
+	"name": "@endjinn/vite-plugin-publish-lib",
+	"version": "1.0.0",
+	"description": "Vite plugin that copies the published dist files of workspace libraries into the host project's build output, with a manifest.json mapping each library to its exports.import files",
+	"main": "index.ts",
+	"exports": {
+		".": "./index.ts"
+	},
+	"scripts": {
+		"check-types": "tsc -p tsconfig.json",
+		"lint": "eslint --fix ."
+	},
+	"repository": {
+		"type": "git",
+		"url": "gitea@gitea.gulyo:gulyo/endjinn.git"
+	},
+	"private": true,
+	"type": "module",
+	"devDependencies": {
+		"@endjinn/eslint": "workspace:*",
+		"@endjinn/prettier": "workspace:*",
+		"@endjinn/typescript": "workspace:*",
+		"@types/node": "catalog:",
+		"eslint": "catalog:",
+		"prettier": "catalog:",
+		"typescript": "catalog:",
+		"vite": "catalog:"
+	}
+}

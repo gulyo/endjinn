@@ -1,7 +1,7 @@
 {
 	"name": "@endjinn/dependency-injection",
 	"version": "0.1.0",
-	"description": "Dependency injection implementation for the Endjinn ecosystem",
+	"description": "Dependency injection implementation for the EnDjinn ecosystem",
 	"license": "MIT",
 	"type": "module",
 	"main": "dist/index.js",

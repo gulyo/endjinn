@@ -1,6 +1,6 @@
 # @endjinn/eslint
 
-Shared ESLint (flat config) presets for the Endjinn Turborepo monorepo.
+Shared ESLint (flat config) presets for the EnDjinn Turborepo monorepo.
 Every preset is a TypeScript file and composes the shared base, which also:
 
 - runs **Prettier as a lint rule** (`prettier/prettier`) with the shared
@@ -13,7 +13,7 @@ Every preset is a TypeScript file and composes the shared base, which also:
   `@endjinn/typescript`).
 
 | Config       | Extends | Purpose                                                         |
-| ------------ | ------- | --------------------------------------------------------------- |
+|--------------|---------|-----------------------------------------------------------------|
 | `base.ts`    | —       | Shared ESLint + TS + Prettier rules for every project           |
 | `library.ts` | base    | Pure TS libraries usable from **both** Node.js and browser apps |
 | `node.ts`    | base    | Node.js runtime projects (Node 24 LTS)                          |
@@ -43,18 +43,22 @@ Then create the project's typed `eslint.config.ts` and point it at the preset:
 ```ts
 // lib/some-pkg/eslint.config.ts  (library)
 import base from "@endjinn/eslint/library";
+
 export default base;
 
 // app/api/eslint.config.ts  (Node.js)
 import base from "@endjinn/eslint/node";
+
 export default base;
 
 // app/web/eslint.config.ts  (React + Vite)
 import base from "@endjinn/eslint/react";
+
 export default base;
 
 // app/admin/eslint.config.ts  (Angular)
 import base from "@endjinn/eslint/angular";
+
 export default base;
 ```
 
@@ -68,8 +72,8 @@ pnpm exec eslint --fix .   # auto-fixes, including Prettier formatting
 
 ## Conventions the presets enforce
 
-- **Formatting**: Prettier with the shared `@endjinn/prettier` options
-  (double quotes, tabs, width 120, LF, trailing commas) — identical to a
+- **Formatting**: Prettier with the shared `@endjinn/prettier` options (double quotes, tabs, width 120, LF, trailing
+  commas) — identical to a
   direct `prettier --check` run. A project-local `.prettierrc` cannot
   override shared options (they are passed as explicit rule options), but it
   can still add Prettier-specific extras.
@@ -89,8 +93,8 @@ pnpm exec eslint --fix .   # auto-fixes, including Prettier formatting
 - **Magic numbers**: `conventions/no-magic-numbers` (base, error) flags bare
   numeric literals — except `−1,0,1,2`, array indexes, loop bounds,
   `.length` comparisons, default values, enum members and exported constants.
-- **Filename case**: `unicorn/filename-case` (base, error) enforces
-  **PascalCase** for class/interface files (named after the exported entity,
+- **Filename case**: `unicorn/filename-case` (base, error) enforces **PascalCase** for class/interface files (named
+  after the exported entity,
   e.g. `SourceRxJs.ts` for `class SourceRxJs`) and **camelCase** for
   function/constant files (e.g. `generatePUid.ts`); `index.*` barrels and the
   tool-fixed `vite-env.d.ts` are exempt.
@@ -100,11 +104,10 @@ pnpm exec eslint --fix .   # auto-fixes, including Prettier formatting
   so dual-environment libraries cannot silently depend on Node APIs.
 - **Node.js**: `globals.node` available; explicit `.js` extensions in
   imports are enforced by the TS presets, not here.
-- **React**: the `react` + `react-hooks` recommended rule sets
-  (React 17+ automatic JSX runtime) and Fast Refresh safety
+- **React**: the `react` + `react-hooks` recommended rule sets (React 17+ automatic JSX runtime) and Fast Refresh safety
   (`react-refresh/only-export-components`, warning level).
-- **Angular**: the `@angular-eslint` recommended rules for TypeScript
-  (`prefer-inject`, `prefer-standalone`, lifecycle rules, …), Angular
+- **Angular**: the `@angular-eslint` recommended rules for TypeScript (`prefer-inject`, `prefer-standalone`, lifecycle
+  rules, …), Angular
   template rules for `*.html` and for inline templates (extracted by the
   `extract-inline-html` processor), and explicit `parser: "angular"` for
   Prettier so templates are formatted as HTML. `class-methods-use-this` is
