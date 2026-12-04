@@ -1,2 +1,2 @@
-export { MissingDomainArgsError } from "./MissingDomainArgsError";
-export { MissingLibraryArgsError } from "./MissingLibraryArgsError";
+export * from "./MissingDomainArgsError";
+export * from "./MissingLibraryArgsError";

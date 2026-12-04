@@ -33,7 +33,8 @@
 import type { ProvidableLibrary } from "@endjinn/interface";
 import { registerProvidableConstructors } from "./registerProvidableConstructors";
 
-export { registerProvidableConstructors } from "./registerProvidableConstructors";
+export * from "./interface";
+export * from "./registerProvidableConstructors";
 
 const library: ProvidableLibrary = {
 	registerProvidableConstructors,

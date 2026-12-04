@@ -1,2 +1,2 @@
-export { getDefaultProcessorList } from "./getDefaultProcessorList";
-export { registerProcessorsConstructors } from "./registerProcessorsConstructors";
+export * from "./getDefaultProcessorList";
+export * from "./registerProcessorsConstructors";

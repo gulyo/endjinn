@@ -1,2 +1,2 @@
-export { ContainerProvider } from "./ContainerProvider";
-export { getAllProviders } from "./getAllProviders";
+export * from "./ContainerProvider";
+export * from "./getAllProviders";

@@ -1,4 +1,4 @@
-export type { Bucket } from "./Bucket";
-export type { BucketDto } from "./BucketDto";
-export type { Module } from "./Module";
-export type { ModuleDto } from "./ModuleDto";
+export type * from "./Bucket";
+export type * from "./BucketDto";
+export type * from "./Module";
+export type * from "./ModuleDto";

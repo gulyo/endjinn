@@ -24,7 +24,7 @@ export * from "./container";
 export * from "./error";
 export * from "./providable";
 export * from "./provider";
-export { registerProvidableConstructors } from "./registerProvidableConstructors";
+export * from "./registerProvidableConstructors";
 export * from "./state";
 export * from "./structure";
 export * from "./util";

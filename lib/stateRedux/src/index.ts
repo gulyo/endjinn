@@ -27,7 +27,7 @@ import { registerProvidableConstructors } from "./registerProvidableConstructors
 
 export * from "./interface";
 
-export { registerProvidableConstructors } from "./registerProvidableConstructors";
+export * from "./registerProvidableConstructors";
 export * from "./stateManagement";
 export * from "./util";
 

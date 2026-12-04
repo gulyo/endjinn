@@ -1,2 +1,2 @@
-export { ManagerDefault } from "./ManagerDefault";
-export { TreeNodeDefault } from "./TreeNodeDefault";
+export * from "./ManagerDefault";
+export * from "./TreeNodeDefault";

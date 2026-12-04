@@ -1,6 +1,6 @@
-export type { DataTransferObject } from "./DataTransferObject";
-export type { Observable } from "./Observable";
-export type { Observer } from "./Observer";
-export type { Serializable } from "./Serializable";
-export type { Source } from "./Source";
-export type { Subscription } from "./Subscription";
+export type * from "./DataTransferObject";
+export type * from "./Observable";
+export type * from "./Observer";
+export type * from "./Serializable";
+export type * from "./Source";
+export type * from "./Subscription";

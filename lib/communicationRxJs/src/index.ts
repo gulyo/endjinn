@@ -23,8 +23,8 @@
 import type { ProvidableLibrary } from "@endjinn/interface";
 import { registerProvidableConstructors } from "./registerProvidableConstructors";
 
-export { registerProvidableConstructors } from "./registerProvidableConstructors";
-export { SourceRxJs } from "./SourceRxJs";
+export * from "./registerProvidableConstructors";
+export * from "./SourceRxJs";
 
 const library: ProvidableLibrary = {
 	registerProvidableConstructors,

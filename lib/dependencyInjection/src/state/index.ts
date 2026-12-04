@@ -1,3 +1,3 @@
-export { createBucketDefault } from "./createBucketDefault";
-export { ModuleBase } from "./ModuleBase";
-export { ModuleDefault } from "./ModuleDefault";
+export * from "./createBucketDefault";
+export * from "./ModuleBase";
+export * from "./ModuleDefault";

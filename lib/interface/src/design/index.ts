@@ -1,4 +1,4 @@
-export type { CssVariable } from "./CssVariable";
-export type { CssVariableNumeric } from "./CssVariableNumeric";
-export type { Theme } from "./Theme";
-export type { ThemeDto } from "./ThemeDto";
+export type * from "./CssVariable";
+export type * from "./CssVariableNumeric";
+export type * from "./Theme";
+export type * from "./ThemeDto";

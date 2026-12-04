@@ -1,4 +1,4 @@
-export { BucketsIsUndefinedError } from "./BucketsIsUndefinedError";
-export { MissingBucketIdentifierError } from "./MissingBucketIdentifierError";
-export { ProviderProcessorIsUndefinedError } from "./ProviderProcessorIsUndefinedError";
-export { UninitializedInstructorError } from "./UninitializedInstructorError";
+export * from "./BucketsIsUndefinedError";
+export * from "./MissingBucketIdentifierError";
+export * from "./ProviderProcessorIsUndefinedError";
+export * from "./UninitializedInstructorError";

@@ -1,1 +1,1 @@
-export { changeThemeInit } from "./changeThemeInit";
+export * from "./changeThemeInit";

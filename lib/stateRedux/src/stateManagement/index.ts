@@ -1,1 +1,1 @@
-export { ModuleRedux } from "./ModuleRedux";
+export * from "./ModuleRedux";

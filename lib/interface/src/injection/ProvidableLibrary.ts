@@ -22,7 +22,7 @@ export interface ProvidableLibrary<TLibraryArgs = unknown> {
 	) => RegisterProvidableConstructorsArgs<TLibraryArgs>;
 }
 
-export interface RegisterProvidableConstructorsArgs<TLibraryArgs = unknown> {
+interface RegisterProvidableConstructorsArgs<TLibraryArgs = unknown> {
 	/**
 	 * Optional override for domains / keys used inside the ProvidableLibrary.
 	 */

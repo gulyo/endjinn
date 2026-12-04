@@ -1,1 +1,1 @@
-export { KeyProcessor } from "./KeyProcessor";
+export * from "./KeyProcessor";

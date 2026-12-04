@@ -9,6 +9,6 @@ export * from "./engine";
 export * from "./enumerable";
 export * from "./injection";
 export * from "./message";
-export type { PUid } from "./PUid";
+export type * from "./PUid";
 export * from "./stateManagement";
 export * from "./structure";
