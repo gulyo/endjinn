@@ -11,6 +11,13 @@ export interface PublishLibOptions {
 	libraries: string[];
 	/** The sub-directory (relative to the build `outDir`) the libraries are published into. Default: `lib`. */
 	outputDir?: string;
+	/**
+	 * Extra third-party packages to **bundle** into single browser ESM files (alongside the peers
+	 * auto-collected from the libraries' `peerDependencies`). Use this for a package your app
+	 * imports as an npm dependency that is neither a monorepo library nor a declared peer of one
+	 * (e.g. `"zone.js"`). These are bundled — not copied — so they are browser-ready.
+	 */
+	peers?: string[];
 }
 
 /** The `package.json` shape the plugin reads (only the `exports` field matters). */
@@ -28,8 +35,9 @@ const MIME_TYPES: Record<string, string> = {
 /**
  * Vite plugin that publishes a set of workspace libraries (and their transitive workspace
  * dependencies) into the host project's build output, under `<outputDir>/<name>/`, and bundles
- * their peer dependencies into single browser-ready ESM files under `peer/<name>@<version>.js`.
- * Writes a `manifest.json` and an `importmap.json` into the build output.
+ * their peer dependencies — plus any explicitly-listed `peers` — into single browser-ready ESM
+ * files under `peer/<name>@<version>.js`. Writes a `manifest.json` and an `importmap.json` into the
+ * build output.
  *
  * The plugin does **not** build the workspace libraries — it only copies their already-built
  * `dist/` files. Turbo (via `dependsOn: ["^build"]`) guarantees the libraries are built before the
@@ -85,7 +93,9 @@ export default function publishLib(options: PublishLibOptions): Plugin {
 			}
 			const projectRoot = process.cwd();
 			allLibraries = resolveDependencyClosure(options.libraries, projectRoot);
-			allPeers = collectPeerDeps(allLibraries, projectRoot);
+			// Peers = auto-collected from the libraries' peerDependencies, plus any explicitly-listed
+			// `peers` (third-party packages to bundle), deduplicated.
+			allPeers = [...new Set([...collectPeerDeps(allLibraries, projectRoot), ...(options.peers ?? [])])];
 			importMap = {};
 			for (const libName of allLibraries) {
 				const name = libName.split("/").pop() ?? libName;

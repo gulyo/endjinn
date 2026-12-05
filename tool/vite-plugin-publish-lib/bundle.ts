@@ -1,4 +1,5 @@
 import { build } from "vite";
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -25,6 +26,9 @@ const CACHE_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), "build
 /** The Vite `define` key for the runtime environment (a dotted global, not a camelCase identifier). */
 const NODE_ENV_DEFINE_KEY = "process.env.NODE_ENV";
 
+/** The number of hex characters to keep from the external-set hash (a short, stable cache key). */
+const HASH_PREFIX_LENGTH = 8;
+
 /** The `package.json` `exports` shape, compatible with {@link normalizeExports}. */
 type ExportsField = string | Record<string, string | Record<string, unknown> | undefined>;
 
@@ -41,11 +45,14 @@ type ExportsField = string | Record<string, string | Record<string, unknown> | u
  * @returns the absolute path of the (cached) bundle file.
  */
 export async function bundlePeer(peer: PeerBundle, external: string[]): Promise<string> {
-	const cacheFile = path.join(CACHE_DIR, peer.bundleName);
+	// The bundle content depends on the external set (which peers stay external), so key the cache
+	// by it too — a changed peer set invalidates the cache and forces a correct re-bundle.
+	const cacheDir = path.join(CACHE_DIR, externalHash(external));
+	const cacheFile = path.join(cacheDir, peer.bundleName);
 	if (fs.existsSync(cacheFile)) {
 		return cacheFile;
 	}
-	fs.mkdirSync(CACHE_DIR, { recursive: true });
+	fs.mkdirSync(cacheDir, { recursive: true });
 	await build({
 		configFile: false,
 		root: peer.pkgDir,
@@ -57,7 +64,7 @@ export async function bundlePeer(peer: PeerBundle, external: string[]): Promise<
 				formats: ["es"],
 				fileName: () => peer.bundleName,
 			},
-			outDir: CACHE_DIR,
+			outDir: cacheDir,
 			emptyOutDir: false,
 			target: "es2022",
 			minify: true,
@@ -100,6 +107,15 @@ export function resolvePeer(peerName: string, projectRoot: string): PeerBundle |
 		entryFile: resolveEntryFile(pkgDir, pkgJson.exports),
 		bundleName: `${safeName(peerName)}@${version}.js`,
 	};
+}
+
+/**
+ * A short, stable hash of the external set, used to key the bundle cache so a changed peer set
+ * (e.g. adding a package to the `peers` option) invalidates previously-bundled peers.
+ */
+function externalHash(external: string[]): string {
+	const canonical = [...new Set(external)].sort().join("\0");
+	return createHash("sha256").update(canonical).digest("hex").slice(0, HASH_PREFIX_LENGTH);
 }
 
 /** Resolve the peer's ESM entry file (absolute) from its `exports` field. */

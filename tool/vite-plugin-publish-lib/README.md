@@ -9,7 +9,8 @@ During `vite build` it:
 
 1. Resolves the **transitive workspace dependency closure** of the requested libraries (only
    `workspace:*` deps are followed; third-party deps are not).
-2. Collects the **peer dependencies** of every library in the closure.
+2. Collects the **peer dependencies** of every library in the closure, plus any explicitly-listed
+   `peers` (third-party packages to bundle).
 3. Copies, for every library, the files referenced by their `package.json` `exports` field (the
    public API) into `<outDir>/<outputDir>/<name>/`.
 4. **Bundles each peer dependency** into a single browser-ready ESM file (via Vite's programmatic
@@ -64,6 +65,13 @@ Peer dependencies of every library in the closure are **bundled** — not copied
 browser-ready ESM file each, using Vite's programmatic `build()` (lib mode, `es` format). The result
 is published to `<outDir>/peer/<name>@<version>.js` and mapped in the import map.
 
+There are two sources of peers, both routed through the same bundling path:
+
+- the `peerDependencies` declared by the published libraries (auto-collected), and
+- the `peers` option — explicit third-party packages you want bundled, e.g. `zone.js`. Use this for
+  a package your app imports as an npm dependency that is neither a monorepo library nor a declared
+  peer of one.
+
 Why bundle instead of copy: a raw `node_modules` package is not browser-loadable. `rxjs` ships
 extensionless relative imports (`from './Subscriber'`) that a browser cannot resolve, and
 `@reduxjs/toolkit` bare-imports its own transitive deps (`immer`, `redux-thunk`, `reselect`,
@@ -77,10 +85,11 @@ non-peer transitive dependencies are inlined. For example, the `@reduxjs/toolkit
 with `@endjinn/state-redux`).
 
 **Caching.** Bundling a peer is expensive, so the result is cached in this plugin's own `build/`
-folder (`tool/vite-plugin-publish-lib/build/`, which is git-ignored). The cache key is the peer's
-`name@version` — the version is baked into the file name — so a peer is bundled **once** and reused
-across every host build. A rebuild only re-bundles a peer whose version changed (a new file name
-means a new cache entry).
+folder (`tool/vite-plugin-publish-lib/build/`, which is git-ignored). The cache key is a short hash
+of the external set (which peers stay external) plus the peer's `name@version` — the version is
+baked into the file name — so a peer is bundled **once** and reused across every host build. A
+rebuild only re-bundles a peer whose version changed, or when the peer set changes (a new external
+set means a new cache sub-folder, so a now-shared peer is correctly re-bundled as external).
 
 **Optimization profile.** The bundle targets `es2022` ESM, matching the
 `@endjinn/typescript/library.json` preset (minified, `process.env.NODE_ENV` defined to
@@ -168,6 +177,7 @@ In a workspace package add the plugin to `devDependencies`:
 | Option      | Type       | Default | Notes                                                                              |
 | ----------- | ---------- | ------- | ---------------------------------------------------------------------------------- |
 | `libraries` | `string[]` | —       | **required** — package names to publish (e.g. `["@endjinn/design", "@endjinn/engine"]`) |
+| `peers`     | `string[]` | `[]`    | Extra third-party packages to **bundle** (not copy) into `peer/<name>@<version>.js`, alongside the auto-collected peers (e.g. `["zone.js"]`) |
 | `outputDir` | `string`   | `lib`   | Sub-directory (relative to the build `outDir`) the libraries are published into    |
 
 ## Dev-server serving
