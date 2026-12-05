@@ -1,22 +1,30 @@
 # @endjinn/vite-plugin-publish-lib
 
 Vite plugin (tool convention — raw `.ts`, `main` points at `index.ts`) that publishes a set of
-workspace libraries into the host project's build output, so a built app ships its design-system /
-library dependencies as a predictable, self-describing folder.
+workspace libraries (and their transitive workspace dependencies and peer dependencies) into the
+host project's build output, so a built app ships its design-system / library dependencies as a
+predictable, self-describing folder with a working import map for browser module resolution.
 
-During `vite build` it copies, for every library in `libraries`, the files referenced by that
-library's `package.json` `exports` field (the public API) into `<outDir>/<outputDir>/<name>/`, and
-writes a `manifest.json` into `<outDir>` mapping each library to its `exports.<section>.import`
-files.
+During `vite build` it:
+
+1. Resolves the **transitive workspace dependency closure** of the requested libraries (only
+   `workspace:*` deps are followed; third-party deps are not).
+2. Collects the **peer dependencies** of every library in the closure.
+3. Copies, for every library and peer, the files referenced by their `package.json` `exports` field
+   (the public API) into `<outDir>/<outputDir>/<name>/` or `<outDir>/peer/<name>/`.
+4. Writes a `manifest.json` and an `importmap.json` into `<outDir>`.
+5. Injects a `<script type="importmap">` into the built `index.html` so the browser can resolve bare
+   specifiers (e.g. `@endjinn/design`, `tslog`) to the published relative URLs.
 
 **It does not build the libraries.** It only copies their already-built `dist/` files. Turbo
 (`dependsOn: ["^build"]`) guarantees the libraries are built before the host project, so their
-`dist/` folders exist by the time this runs. Runtime dependencies are **not** inlined — the host
-app provides them (they are already in the host app's `dependencies`).
+`dist/` folders exist by the time this runs. Runtime dependencies are **not** inlined into the
+library code — they remain as bare specifiers, resolved at runtime via the import map.
 
 ## What it copies
 
-For each export section (`.`, `./sub`, …) of a library's `exports` field, the plugin starts from:
+For each export section (`.`, `./sub`, …) of a library's or peer's `exports` field, the plugin starts
+from:
 
 - the `import` file (the ESM entry, e.g. `dist/index.js`)
 - the `types` file (the declarations, e.g. `dist/index.d.ts`)
@@ -28,34 +36,77 @@ For each export section (`.`, `./sub`, …) of a library's `exports` field, the 
   (e.g. `Design.d.ts`, `theme/index.d.ts`, `theme/themeDto*.d.ts`)
 - any **code-split chunks** the `import` files depend on (e.g. `dist/chunk-abc.js`)
 
-This keeps the copy precise (only the public API and what it references — not a library's internal,
+This keeps the copy precise (only the public API and what it references — not a package's internal,
 non-exported files) while guaranteeing nothing the public API depends on is dropped, so the published
 folder is a complete, self-consistent module for both JS and TypeScript consumers.
 
-Everything lands under `<outDir>/<outputDir>/<name>/`, preserving each file's path relative to the
-deepest common directory of the copied set (the "dist root"), so a lib whose entries live in `dist/`
-is published as `<outputDir>/<name>/…` rather than `…/<name>/dist/…`. `<name>` is the package name
-without its scope (`@endjinn/design` → `design`).
+Workspace libraries land under `<outDir>/<outputDir>/<name>/`, and peer dependencies land under
+`<outDir>/peer/<name>/`, preserving each file's path relative to the deepest common directory of the
+copied set (the "dist root"). `<name>` is the package name without its scope
+(`@endjinn/design` → `design`).
+
+## Transitive workspace dependency closure
+
+When you request `["@endjinn/design"]`, the plugin follows every `workspace:*` entry in its
+`dependencies` field recursively, so it also publishes `@endjinn/dependency-injection`,
+`@endjinn/interface`, and `@endjinn/util` (and any further workspace deps they declare). Third-party
+dependencies (e.g. `catalog:` or fixed-version packages) are **not** followed — they are either
+bundled into the library or resolved via peer dependency publishing.
+
+## Peer dependencies
+
+Peer dependencies of every library in the closure are collected and published into
+`<outDir>/peer/<name>/`. This ensures that shared runtime dependencies (e.g. `tslog`, `react`,
+`@reduxjs/toolkit`) are available as separate ESM modules at a known URL, so the browser's module
+cache loads them exactly once and shares them across all libraries that import them.
+
+The consumer app does **not** need to do anything special — the plugin handles resolution and
+publishing automatically. The consumer should still list the peer dep in its own `dependencies`
+(e.g. `"tslog": "catalog:"` in `@tutorial/entry/package.json`) so that pnpm installs it and the
+monorepo's version governance applies.
 
 ## The `manifest.json`
 
-Written to `<outDir>/manifest.json`. It maps each library name to its export sections, and each
-section to its `import` file (relative to the build output):
+Written to `<outDir>/manifest.json`. It maps each library and peer name to its export sections, and
+each section to its `import` file (relative to the build output):
 
 ```json
 {
 	"@endjinn/design": {
 		".": "lib/design/index.js"
 	},
-	"@endjinn/engine": {
-		".": "lib/engine/index.js",
-		"./block": "lib/engine/block.js"
+	"@endjinn/util": {
+		".": "lib/util/index.js"
+	},
+	"tslog": {
+		".": "peer/tslog/esm/index.browser.js",
+		"./transports/file": "peer/tslog/esm/subpaths/transports/file.js"
 	}
 }
 ```
 
-A consumer can read the manifest to discover the published libraries and import the right entry
-without hard-coding paths.
+A consumer can read the manifest to discover the published libraries and peers and import the right
+entry without hard-coding paths.
+
+## The import map
+
+The plugin generates an import map (inline in `index.html` and as `<outDir>/importmap.json`) that
+maps every bare specifier to its published relative URL:
+
+```json
+{
+	"imports": {
+		"@endjinn/design": "./lib/design/index.js",
+		"@endjinn/util": "./lib/util/index.js",
+		"tslog": "./peer/tslog/esm/index.browser.js"
+	}
+}
+```
+
+This is injected as `<script type="importmap">` into the `<head>` of the built HTML (via Vite's
+`transformIndexHtml` hook). The browser uses it to resolve bare specifiers in the published ESM
+modules at runtime, without any bundler. The `./` prefix makes the URLs relative to the document's
+base URL, which works with `base: "./"` and any sub-path deployment.
 
 ## Usage
 
@@ -90,11 +141,30 @@ In a workspace package add the plugin to `devDependencies`:
 | `libraries` | `string[]` | —       | **required** — package names to publish (e.g. `["@endjinn/design", "@endjinn/engine"]`) |
 | `outputDir` | `string`   | `lib`   | Sub-directory (relative to the build `outDir`) the libraries are published into    |
 
+## Dev-server serving
+
+During `vite dev`, the plugin registers a middleware that serves `manifest.json`, `importmap.json`,
+the published libraries, and the published peers from the build `outDir`. This means
+`http://localhost:5173/manifest.json`, `http://localhost:5173/lib/<name>/…`, and
+`http://localhost:5173/peer/<name>/…` are accessible during development, even though the dev server
+normally only serves files from `root`.
+
+The middleware only exposes `manifest.json`, `importmap.json`, the `outputDir` sub-directory, and
+the `peer` sub-directory — not the app's own build artifacts in `dist/`.
+
 ## Notes
 
-- The plugin runs in the `writeBundle` hook, after the host app's own output is written, so it
-  does not interfere with (or get wiped by) `emptyOutDir`.
-- A library that cannot be resolved, has no `package.json`, or has no `exports` field is skipped
-  with a warning — the build still succeeds.
-- The copy is driven by the `exports` field, so a library's internal (non-exported) files are not
-  published. Add an export section to a library's `package.json` to publish more of it.
+- During build, the plugin runs in the `writeBundle` hook, after the host app's own output is
+  written, so it does not interfere with (or get wiped by) `emptyOutDir`.
+- During dev, the plugin runs in the `configureServer` hook and serves the published files via a
+  middleware.
+- A library or peer that cannot be resolved, has no `package.json`, or has no `exports` field is
+  skipped with a warning — the build still succeeds.
+- The copy is driven by the `exports` field, so a package's internal (non-exported) files are not
+  published. Add an export section to a package's `package.json` to publish more of it.
+- The import map is injected into `<head>` via Vite's `transformIndexHtml` hook. If your project
+  already has an import map, the plugin's entries are additive (the browser merges multiple import
+  maps, with earlier ones taking precedence for duplicate keys).
+- Peer dependencies are resolved via `node_modules` lookup first, then Node.js module resolution as
+  a fallback (handles pnpm's isolated layout where peers live in the consuming lib's
+  `node_modules` rather than the host project's).

@@ -5,9 +5,9 @@ import {
 	ProvidersNotSetError,
 	registerProvidableConstructors as registerProvidableConstructorsDI,
 } from "@endjinn/dependency-injection";
-import { registerProvidableConstructors as registerProvidableConstructorsDesign } from "@endjinn/design";
 import { registerProvidableConstructors as registerProvidableConstructorsSource } from "@endjinn/communication-rxjs";
 import { registerProvidableConstructors as registerProvidableConstructorsRedux } from "@endjinn/state-redux";
+import { registerProvidableConstructors as registerProvidableConstructorsDesign } from "@endjinn/design";
 import {
 	getDefaultProcessorList,
 	registerProvidableConstructors as registerProvidableConstructorsEngine,
@@ -16,6 +16,7 @@ import {
 	type CommandCreateBucketDto,
 	type CommandCreateModuleDto,
 	CommandType,
+	type ProvidableLibrary,
 	ProviderName,
 } from "@endjinn/interface";
 import { generatePUid, logger } from "@endjinn/util";
@@ -27,10 +28,8 @@ const init = async () => {
 	}
 	const providers = args.providers;
 
-	const manifest = await fetch("lib/design/index.js").catch((error: unknown) => logger.error(error as string));
-	if (manifest) {
-		logger.info(manifest);
-	}
+	((await import(/* @vite-ignore */ "@endjinn/design")) as ProvidableLibrary).registerProvidableConstructors(args);
+
 	registerProvidableConstructorsDesign(args);
 
 	registerProvidableConstructorsSource(args);
@@ -42,7 +41,7 @@ const init = async () => {
 	const engine = providers[ProviderName.ENGINE].provide({
 		dto: {
 			path: ["engine"],
-			instructor: { processorContainer: getDefaultProcessorList({ debug: true }) },
+			instructor: { processorContainer: getDefaultProcessorList({ debug: false }) },
 			buckets: {
 				itemContainer: [
 					{

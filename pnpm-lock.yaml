@@ -722,9 +722,6 @@ importers:
       '@endjinn/dependency-injection':
         specifier: workspace:*
         version: link:../../lib/dependencyInjection
-      '@endjinn/design':
-        specifier: workspace:*
-        version: link:../../lib/design
       '@endjinn/engine':
         specifier: workspace:*
         version: link:../../lib/engine
@@ -741,6 +738,9 @@ importers:
         specifier: 'catalog:'
         version: 2.15.0
     devDependencies:
+      '@endjinn/design':
+        specifier: workspace:*
+        version: link:../../lib/design
       '@endjinn/eslint':
         specifier: workspace:*
         version: link:../../tool/eslint

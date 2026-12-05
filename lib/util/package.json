@@ -27,9 +27,11 @@
 		"url": "gitea@gitea.gulyo:gulyo/endjinn.git"
 	},
 	"private": false,
-	"dependencies": {
-		"@endjinn/interface": "workspace:*",
+	"peerDependencies": {
 		"tslog": "catalog:"
+	},
+	"dependencies": {
+		"@endjinn/interface": "workspace:*"
 	},
 	"devDependencies": {
 		"@endjinn/eslint": "workspace:*",

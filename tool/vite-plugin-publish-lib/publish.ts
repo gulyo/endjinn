@@ -1,3 +1,4 @@
+import { createRequire } from "node:module";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -89,13 +90,40 @@ export function collectFiles(
 }
 
 /**
+ * Collect the unique set of peer dependencies across a set of workspace packages.
+ * @param libraries the workspace package names to inspect.
+ * @param projectRoot the directory that contains `node_modules`.
+ * @returns the deduplicated list of peer dependency package names.
+ */
+export function collectPeerDeps(libraries: string[], projectRoot: string): string[] {
+	const peers = new Set<string>();
+	for (const libName of libraries) {
+		const pkgDir = resolvePackageDir(libName, projectRoot);
+		if (pkgDir == null) {
+			continue;
+		}
+		try {
+			const pkgJson = JSON.parse(fs.readFileSync(path.join(pkgDir, "package.json"), "utf-8")) as {
+				peerDependencies?: Record<string, string>;
+			};
+			for (const depName of Object.keys(pkgJson.peerDependencies ?? {})) {
+				peers.add(depName);
+			}
+		} catch {
+			// Unreadable package.json — skip.
+		}
+	}
+	return [...peers];
+}
+
+/**
  * Normalize a `package.json` `exports` field into a map of section → `{ importFile, typesFile }`.
  * Handles both the simple string form (`"./dist/index.js"`) and the advanced conditions-object
  * form (`{ import: "./dist/index.js", types: "./dist/index.d.ts" }`).
  * @param exportsField the raw `exports` field of a `package.json`.
  */
 export function normalizeExports(
-	exportsField: string | Record<string, string | Record<string, string> | undefined>,
+	exportsField: string | Record<string, string | Record<string, string | undefined> | undefined>,
 ): Record<string, ExportSection> {
 	const sections: Record<string, ExportSection> = {};
 	if (typeof exportsField === "string") {
@@ -107,7 +135,7 @@ export function normalizeExports(
 			sections[section] = { importFile: value };
 		} else if (value != null && typeof value === "object") {
 			sections[section] = {
-				importFile: value["import"],
+				importFile: value["import"] ?? value["browser"] ?? value["default"],
 				typesFile: value["types"],
 			};
 		}
@@ -116,8 +144,52 @@ export function normalizeExports(
 }
 
 /**
+ * Compute the transitive closure of workspace dependencies for a set of packages.
+ *
+ * Starts from the given libraries and follows every `workspace:*` entry in their `dependencies`,
+ * recursively, until no new packages are found. Non-workspace dependencies (e.g. `catalog:` or
+ * fixed-version third-party packages) are ignored — they are provided by the host app.
+ * @param libraries the initial package names (e.g. `["@endjinn/design"]`).
+ * @param projectRoot the directory that contains `node_modules`.
+ * @returns the full set of workspace package names (including the initial ones), deduplicated.
+ */
+export function resolveDependencyClosure(libraries: string[], projectRoot: string): string[] {
+	const seen = new Set<string>();
+	const queue = [...libraries];
+
+	while (queue.length > 0) {
+		const name = queue.shift();
+		if (name == null || seen.has(name)) {
+			continue;
+		}
+		seen.add(name);
+
+		const pkgDir = resolvePackageDir(name, projectRoot);
+		if (pkgDir == null) {
+			continue;
+		}
+		try {
+			const pkgJson = JSON.parse(fs.readFileSync(path.join(pkgDir, "package.json"), "utf-8")) as {
+				dependencies?: Record<string, string>;
+			};
+			for (const [depName, depVersion] of Object.entries(pkgJson.dependencies ?? {})) {
+				if (depVersion.startsWith("workspace:") && !seen.has(depName)) {
+					queue.push(depName);
+				}
+			}
+		} catch {
+			// Unreadable package.json — skip its dependencies.
+		}
+	}
+
+	return [...seen];
+}
+
+/**
  * Resolve a package name to its real directory, following the pnpm `node_modules` symlink.
- * @param libName the package name (e.g. `@endjinn/design`).
+ * Tries a direct `node_modules` lookup first, then falls back to Node.js module resolution
+ * (which follows pnpm's symlink chain for peer dependencies).
+ * @param libName the package name (e.g. `@endjinn/design` or `tslog`).
  * @param projectRoot the directory that contains `node_modules` (the host project root).
  * @returns the absolute real path of the package directory, or `null` if it cannot be resolved.
  */
@@ -126,8 +198,23 @@ export function resolvePackageDir(libName: string, projectRoot: string): string 
 	try {
 		return fs.realpathSync(nodeModulesPath);
 	} catch {
-		return null;
+		// Fall through to Node.js resolution.
 	}
+	try {
+		const req = createRequire(path.join(projectRoot, "index.js"));
+		const resolvedMain = fs.realpathSync(req.resolve(libName));
+		let dir = path.dirname(resolvedMain);
+		const root = path.parse(dir).root;
+		while (dir !== root) {
+			if (fs.existsSync(path.join(dir, "package.json"))) {
+				return dir;
+			}
+			dir = path.dirname(dir);
+		}
+	} catch {
+		// Cannot resolve.
+	}
+	return null;
 }
 
 /** Extract the relative (`./…`) module specifiers a JS or declaration file references. */
