@@ -19,6 +19,13 @@
 			"persistent": true,
 			"cache": false
 		},
+		"preview": {
+			"dependsOn": [
+				"^build"
+			],
+			"persistent": true,
+			"cache": false
+		},
 		"lint": {
 			"dependsOn": [
 				"^build"

@@ -29,13 +29,13 @@
 	"private": false,
 	"dependencies": {
 		"@endjinn/dependency-injection": "workspace:*",
-		"@endjinn/interface": "workspace:*"
+		"@endjinn/interface": "workspace:*",
+		"@endjinn/util": "workspace:*"
 	},
 	"devDependencies": {
 		"@endjinn/eslint": "workspace:*",
 		"@endjinn/prettier": "workspace:*",
 		"@endjinn/typescript": "workspace:*",
-		"@endjinn/util": "workspace:*",
 		"eslint": "catalog:",
 		"prettier": "catalog:",
 		"typescript": "catalog:",

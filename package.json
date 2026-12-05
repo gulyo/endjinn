@@ -10,6 +10,7 @@
 		"build": "turbo run build",
 		"watch": "turbo watch build",
 		"dev": "turbo dev",
+		"preview": "turbo preview",
 		"lint": "turbo run lint"
 	},
 	"keywords": [],

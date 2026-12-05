@@ -8,6 +8,7 @@
 	"scripts": {
 		"build": "vite build",
 		"dev": "vite",
+		"preview": "vite preview",
 		"check-types": "tsc -p tsconfig.json && tsc -p tsconfig.publish.json",
 		"lint": "eslint --fix ."
 	},

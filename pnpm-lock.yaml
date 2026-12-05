@@ -464,6 +464,9 @@ importers:
       '@endjinn/interface':
         specifier: workspace:*
         version: link:../interface
+      '@endjinn/util':
+        specifier: workspace:*
+        version: link:../util
     devDependencies:
       '@endjinn/eslint':
         specifier: workspace:*
@@ -474,9 +477,6 @@ importers:
       '@endjinn/typescript':
         specifier: workspace:*
         version: link:../../tool/typescript
-      '@endjinn/util':
-        specifier: workspace:*
-        version: link:../util
       eslint:
         specifier: 'catalog:'
         version: 10.16.0(jiti@2.7.0)
