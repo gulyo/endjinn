@@ -1,9 +1,14 @@
 import { defineConfig } from "vite";
 import publishLib from "@endjinn/vite-plugin-publish-lib";
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
 	root: "src",
 	base: "./",
+	// In dev, resolve the workspace libraries to their TypeScript source via the `@endjinn/source`
+	// export condition (the same condition `@endjinn/typescript` uses for tsc), so error traces and
+	// the debugger show readable, unminified code. Production builds keep the built `dist` bundles,
+	// which stay external and are served through the importmap written by `publishLib`.
+	resolve: command === "serve" ? { conditions: ["@endjinn/source"] } : undefined,
 	build: {
 		outDir: "../dist",
 		emptyOutDir: true,
@@ -17,4 +22,4 @@ export default defineConfig({
 			libraries: ["@endjinn/design", "@endjinn/communication-rxjs", "@endjinn/state-redux", "@endjinn/engine"],
 		}),
 	],
-});
+}));

@@ -4,7 +4,7 @@
 	"description": "Tutorial entry point for the EnDjinn ecosystem",
 	"license": "MIT",
 	"type": "module",
-	"sideEffects": false,
+	"sideEffects": true,
 	"scripts": {
 		"build": "vite build",
 		"dev": "vite",

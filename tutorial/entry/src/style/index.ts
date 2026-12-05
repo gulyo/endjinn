@@ -1,1 +1,1 @@
-export * from "./index.css";
+import "./index.css";
