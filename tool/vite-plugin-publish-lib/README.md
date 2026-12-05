@@ -10,20 +10,25 @@ During `vite build` it:
 1. Resolves the **transitive workspace dependency closure** of the requested libraries (only
    `workspace:*` deps are followed; third-party deps are not).
 2. Collects the **peer dependencies** of every library in the closure.
-3. Copies, for every library and peer, the files referenced by their `package.json` `exports` field
-   (the public API) into `<outDir>/<outputDir>/<name>/` or `<outDir>/peer/<name>/`.
-4. Writes a `manifest.json` and an `importmap.json` into `<outDir>`.
-5. Injects a `<script type="importmap">` into the built `index.html` so the browser can resolve bare
-   specifiers (e.g. `@endjinn/design`, `tslog`) to the published relative URLs.
+3. Copies, for every library, the files referenced by their `package.json` `exports` field (the
+   public API) into `<outDir>/<outputDir>/<name>/`.
+4. **Bundles each peer dependency** into a single browser-ready ESM file (via Vite's programmatic
+   `build()`) into `<outDir>/peer/<name>@<version>.js`, reusing a cached bundle when one already
+   exists for that `name@version` (see [Peer bundling](#peer-bundling)).
+5. Writes a `manifest.json` and an `importmap.json` into `<outDir>`.
+6. Injects a `<script type="importmap">` into the built `index.html` so the browser can resolve bare
+   specifiers (e.g. `@endjinn/design`, `rxjs`) to the published relative URLs.
 
-**It does not build the libraries.** It only copies their already-built `dist/` files. Turbo
-(`dependsOn: ["^build"]`) guarantees the libraries are built before the host project, so their
-`dist/` folders exist by the time this runs. Runtime dependencies are **not** inlined into the
-library code — they remain as bare specifiers, resolved at runtime via the import map.
+**It does not build the workspace libraries.** It only copies their already-built `dist/` files.
+Turbo (`dependsOn: ["^build"]`) guarantees the libraries are built before the host project, so
+their `dist/` folders exist by the time this runs. Workspace libraries keep their runtime
+dependencies as bare specifiers, resolved at runtime via the import map. **Peer dependencies are
+different:** they are bundled into a single self-contained ESM file so the browser can load them
+without a bundler (see [Peer bundling](#peer-bundling)).
 
-## What it copies
+## What it copies (workspace libraries)
 
-For each export section (`.`, `./sub`, …) of a library's or peer's `exports` field, the plugin starts
+For each export section (`.`, `./sub`, …) of a workspace library's `exports` field, the plugin starts
 from:
 
 - the `import` file (the ESM entry, e.g. `dist/index.js`)
@@ -40,10 +45,10 @@ This keeps the copy precise (only the public API and what it references — not 
 non-exported files) while guaranteeing nothing the public API depends on is dropped, so the published
 folder is a complete, self-consistent module for both JS and TypeScript consumers.
 
-Workspace libraries land under `<outDir>/<outputDir>/<name>/`, and peer dependencies land under
-`<outDir>/peer/<name>/`, preserving each file's path relative to the deepest common directory of the
-copied set (the "dist root"). `<name>` is the package name without its scope
-(`@endjinn/design` → `design`).
+Workspace libraries land under `<outDir>/<outputDir>/<name>/`, preserving each file's path relative
+to the deepest common directory of the copied set (the "dist root"). `<name>` is the package name
+without its scope (`@endjinn/design` → `design`). Peer dependencies are **not** copied — they are
+bundled into a single file under `<outDir>/peer/` (see [Peer bundling](#peer-bundling)).
 
 ## Transitive workspace dependency closure
 
@@ -53,17 +58,41 @@ When you request `["@endjinn/design"]`, the plugin follows every `workspace:*` e
 dependencies (e.g. `catalog:` or fixed-version packages) are **not** followed — they are either
 bundled into the library or resolved via peer dependency publishing.
 
-## Peer dependencies
+## Peer bundling
 
-Peer dependencies of every library in the closure are collected and published into
-`<outDir>/peer/<name>/`. This ensures that shared runtime dependencies (e.g. `tslog`, `react`,
-`@reduxjs/toolkit`) are available as separate ESM modules at a known URL, so the browser's module
-cache loads them exactly once and shares them across all libraries that import them.
+Peer dependencies of every library in the closure are **bundled** — not copied — into a single
+browser-ready ESM file each, using Vite's programmatic `build()` (lib mode, `es` format). The result
+is published to `<outDir>/peer/<name>@<version>.js` and mapped in the import map.
 
-The consumer app does **not** need to do anything special — the plugin handles resolution and
-publishing automatically. The consumer should still list the peer dep in its own `dependencies`
-(e.g. `"tslog": "catalog:"` in `@tutorial/entry/package.json`) so that pnpm installs it and the
-monorepo's version governance applies.
+Why bundle instead of copy: a raw `node_modules` package is not browser-loadable. `rxjs` ships
+extensionless relative imports (`from './Subscriber'`) that a browser cannot resolve, and
+`@reduxjs/toolkit` bare-imports its own transitive deps (`immer`, `redux-thunk`, `reselect`,
+`@standard-schema/utils`) that the browser would also fail to resolve. Bundling rewrites every
+specifier and inlines the transitive deps into one self-contained file.
+
+**What stays external.** When bundling a peer, the plugin keeps **all workspace libraries and all
+peers** external (they are shared via the import map, so there is exactly one copy of each). Only
+non-peer transitive dependencies are inlined. For example, the `@reduxjs/toolkit` bundle inlines
+`immer` / `redux-thunk` / `reselect` but keeps `redux` as a bare import (it is itself a peer, shared
+with `@endjinn/state-redux`).
+
+**Caching.** Bundling a peer is expensive, so the result is cached in this plugin's own `build/`
+folder (`tool/vite-plugin-publish-lib/build/`, which is git-ignored). The cache key is the peer's
+`name@version` — the version is baked into the file name — so a peer is bundled **once** and reused
+across every host build. A rebuild only re-bundles a peer whose version changed (a new file name
+means a new cache entry).
+
+**Optimization profile.** The bundle targets `es2022` ESM, matching the
+`@endjinn/typescript/library.json` preset (minified, `process.env.NODE_ENV` defined to
+`"production"`). Peers whose preset differs would use that preset's target instead — `react` would
+use `react.json` (JSX runtime) and `@angular/*` would use `angular.json` (legacy decorators,
+`useDefineForClassFields: false`). Neither is used yet, so the shared `es2022` profile applies to
+every peer today.
+
+The consumer app does **not** need to do anything special — the plugin handles resolution, bundling,
+and publishing automatically. The consumer should still list the peer dep in its own `dependencies`
+(e.g. `"@reduxjs/toolkit": "catalog:"` in `@tutorial/entry/package.json`) so that pnpm installs it
+and the monorepo's version governance applies.
 
 ## The `manifest.json`
 
@@ -78,15 +107,15 @@ each section to its `import` file (relative to the build output):
 	"@endjinn/util": {
 		".": "lib/util/index.js"
 	},
-	"tslog": {
-		".": "peer/tslog/esm/index.browser.js",
-		"./transports/file": "peer/tslog/esm/subpaths/transports/file.js"
+	"rxjs": {
+		".": "peer/rxjs@7.8.2.js"
 	}
 }
 ```
 
 A consumer can read the manifest to discover the published libraries and peers and import the right
-entry without hard-coding paths.
+entry without hard-coding paths. Note that a peer maps to its single bundled file
+(`peer/<name>@<version>.js`), not to a folder of source files.
 
 ## The import map
 
@@ -98,7 +127,7 @@ maps every bare specifier to its published relative URL:
 	"imports": {
 		"@endjinn/design": "./lib/design/index.js",
 		"@endjinn/util": "./lib/util/index.js",
-		"tslog": "./peer/tslog/esm/index.browser.js"
+		"rxjs": "./peer/rxjs@7.8.2.js"
 	}
 }
 ```
@@ -144,10 +173,10 @@ In a workspace package add the plugin to `devDependencies`:
 ## Dev-server serving
 
 During `vite dev`, the plugin registers a middleware that serves `manifest.json`, `importmap.json`,
-the published libraries, and the published peers from the build `outDir`. This means
+the published libraries, and the bundled peers from the build `outDir`. This means
 `http://localhost:5173/manifest.json`, `http://localhost:5173/lib/<name>/…`, and
-`http://localhost:5173/peer/<name>/…` are accessible during development, even though the dev server
-normally only serves files from `root`.
+`http://localhost:5173/peer/<name>@<version>.js` are accessible during development, even though the
+dev server normally only serves files from `root`.
 
 The middleware only exposes `manifest.json`, `importmap.json`, the `outputDir` sub-directory, and
 the `peer` sub-directory — not the app's own build artifacts in `dist/`.
@@ -159,9 +188,14 @@ the `peer` sub-directory — not the app's own build artifacts in `dist/`.
 - During dev, the plugin runs in the `configureServer` hook and serves the published files via a
   middleware.
 - A library or peer that cannot be resolved, has no `package.json`, or has no `exports` field is
-  skipped with a warning — the build still succeeds.
-- The copy is driven by the `exports` field, so a package's internal (non-exported) files are not
-  published. Add an export section to a package's `package.json` to publish more of it.
+  skipped with a warning — the build still succeeds. A peer whose bundle fails is likewise skipped
+  with a warning.
+- The copy of workspace libraries is driven by their `exports` field, so a package's internal
+  (non-exported) files are not published. Add an export section to a package's `package.json` to
+  publish more of it.
+- Peer bundles are cached in `tool/vite-plugin-publish-lib/build/` (git-ignored), keyed by
+  `name@version`. To force a re-bundle, delete that folder (or the specific `<name>@<version>.js`
+  file). Bumping a peer's version automatically produces a new bundle under the new file name.
 - The import map is injected into `<head>` via Vite's `transformIndexHtml` hook. If your project
   already has an import map, the plugin's entries are additive (the browser merges multiple import
   maps, with earlier ones taking precedence for duplicate keys).

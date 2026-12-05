@@ -117,33 +117,6 @@ export function collectPeerDeps(libraries: string[], projectRoot: string): strin
 }
 
 /**
- * Normalize a `package.json` `exports` field into a map of section → `{ importFile, typesFile }`.
- * Handles both the simple string form (`"./dist/index.js"`) and the advanced conditions-object
- * form (`{ import: "./dist/index.js", types: "./dist/index.d.ts" }`).
- * @param exportsField the raw `exports` field of a `package.json`.
- */
-export function normalizeExports(
-	exportsField: string | Record<string, string | Record<string, string | undefined> | undefined>,
-): Record<string, ExportSection> {
-	const sections: Record<string, ExportSection> = {};
-	if (typeof exportsField === "string") {
-		sections["."] = { importFile: exportsField };
-		return sections;
-	}
-	for (const [section, value] of Object.entries(exportsField)) {
-		if (typeof value === "string") {
-			sections[section] = { importFile: value };
-		} else if (value != null && typeof value === "object") {
-			sections[section] = {
-				importFile: value["import"] ?? value["browser"] ?? value["default"],
-				typesFile: value["types"],
-			};
-		}
-	}
-	return sections;
-}
-
-/**
  * Compute the transitive closure of workspace dependencies for a set of packages.
  *
  * Starts from the given libraries and follows every `workspace:*` entry in their `dependencies`,

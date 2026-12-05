@@ -9,9 +9,12 @@ export default defineConfig({
 		emptyOutDir: true,
 	},
 	plugins: [
-		// Publish the design library (and, in the future, more) into dist/lib/<name>/,
-		// plus a dist/manifest.json mapping each library to its exports.import files.
-		// The libraries are built first by Turbo (dependsOn: ["^build"]); this only copies.
-		publishLib({ libraries: ["@endjinn/design"] }),
+		// Publish the workspace libraries into dist/lib/<name>/, bundle their npm peer
+		// dependencies into single browser ESM files into dist/peer/<name>@<version>.js,
+		// and write dist/manifest.json + dist/importmap.json. The libraries are built first
+		// by Turbo (dependsOn: ["^build"]); this copies the libs and bundles the peers.
+		publishLib({
+			libraries: ["@endjinn/design", "@endjinn/communication-rxjs", "@endjinn/state-redux", "@endjinn/engine"],
+		}),
 	],
 });

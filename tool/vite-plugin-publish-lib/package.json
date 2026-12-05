@@ -1,7 +1,7 @@
 {
 	"name": "@endjinn/vite-plugin-publish-lib",
 	"version": "1.0.0",
-	"description": "Vite plugin that copies the published dist files of workspace libraries into the host project's build output, with a manifest.json mapping each library to its exports.import files",
+	"description": "Vite plugin that publishes workspace libraries (copied from their built dist) and bundles their peer dependencies into single browser-ready ESM files, into the host project's build output, with a manifest.json and importmap.json for browser module resolution",
 	"main": "index.ts",
 	"exports": {
 		".": "./index.ts"

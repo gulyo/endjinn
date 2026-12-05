@@ -69,10 +69,15 @@ endjinn/
    When importing, use the highest level import possible.
 7. Use a bundler for projects by default. The default bundler for projects is Vite.
 8. Prefer classes to tons of functions, and follow SOLID principles
-9. Each exported class, exported interface, exported function has its own file. (named after the exported thing)
+9. Each exported class, exported interface, exported function has its own file. (named after the exported thing) In
+   other words: ONLY ONE export is allowed per file. (The barrels and ".constant.ts" files are an exception to this
+   rule).
 10. Put constants into "<topic>.constant.ts" files
 11. **Providable implementations follow the `createX(baseClass)` pattern** — a factory that extends the resolved base
     class and implements the additional interface(s); full rules in `lib/AGENTS.md`.
+12. Keep in mind you are working in a `pnpm`/`TurboRepo` monorepo with projects built with `Vite`. In case you need to
+    make project structure related changes (like writing a `Vite` plugin, or creating a new project), rely on these
+    tools as much as you can, keep custom code at minimum.
 
 ### Css
 

@@ -7,7 +7,6 @@ import {
 } from "@endjinn/dependency-injection";
 import { registerProvidableConstructors as registerProvidableConstructorsSource } from "@endjinn/communication-rxjs";
 import { registerProvidableConstructors as registerProvidableConstructorsRedux } from "@endjinn/state-redux";
-import { registerProvidableConstructors as registerProvidableConstructorsDesign } from "@endjinn/design";
 import {
 	getDefaultProcessorList,
 	registerProvidableConstructors as registerProvidableConstructorsEngine,
@@ -29,8 +28,6 @@ const init = async () => {
 	const providers = args.providers;
 
 	((await import(/* @vite-ignore */ "@endjinn/design")) as ProvidableLibrary).registerProvidableConstructors(args);
-
-	registerProvidableConstructorsDesign(args);
 
 	registerProvidableConstructorsSource(args);
 	registerProvidableConstructorsRedux({ ...args, libraryArgs: { name: "engine" } });

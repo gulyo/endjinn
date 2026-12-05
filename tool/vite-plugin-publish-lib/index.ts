@@ -1,13 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { HtmlTagDescriptor, Plugin } from "vite";
-import {
-	collectFiles,
-	collectPeerDeps,
-	normalizeExports,
-	resolveDependencyClosure,
-	resolvePackageDir,
-} from "./publish.ts";
+import { bundlePeer, resolvePeer } from "./bundle.ts";
+import { normalizeExports } from "./exports.ts";
+import { collectFiles, collectPeerDeps, resolveDependencyClosure, resolvePackageDir } from "./publish.ts";
 
 /** Options of the `@endjinn/vite-plugin-publish-lib` Vite plugin. */
 export interface PublishLibOptions {
@@ -30,18 +26,18 @@ const MIME_TYPES: Record<string, string> = {
 };
 
 /**
- * Vite plugin that copies the published `dist/` files of a set of workspace libraries (and their
- * transitive workspace dependencies) into the host project's build output, under
- * `<outputDir>/<name>/`, and copies peer dependencies into `peer/<name>/`. Writes a
- * `manifest.json` and an `importmap.json` into the build output.
+ * Vite plugin that publishes a set of workspace libraries (and their transitive workspace
+ * dependencies) into the host project's build output, under `<outputDir>/<name>/`, and bundles
+ * their peer dependencies into single browser-ready ESM files under `peer/<name>@<version>.js`.
+ * Writes a `manifest.json` and an `importmap.json` into the build output.
  *
- * The plugin does **not** build the libraries — it only copies their already-built `dist/`
- * files. Turbo (via `dependsOn: ["^build"]`) guarantees the libraries are built before the host
- * project, so their `dist/` folders exist by the time this runs.
+ * The plugin does **not** build the workspace libraries — it only copies their already-built
+ * `dist/` files. Turbo (via `dependsOn: ["^build"]`) guarantees the libraries are built before the
+ * host project, so their `dist/` folders exist by the time this runs.
  *
  * Only the files referenced by the `exports` field are copied (the public API), plus their
- * `.d.ts`/`.map` siblings and any relative chunks the import files depend on. Runtime
- * dependencies are **not** inlined — the host app provides them.
+ * `.d.ts`/`.map` siblings and any relative chunks the import files depend on. Peer dependencies
+ * are bundled (via Vite `build()`) into one self-contained ESM file each, cached by `name@version`.
  *
  * The plugin also injects a `<script type="importmap">` into the HTML so the browser can resolve
  * bare specifiers (workspace and peer) to the published URLs.
@@ -69,6 +65,19 @@ export default function publishLib(options: PublishLibOptions): Plugin {
 
 	return {
 		name: "@endjinn/vite-plugin-publish-lib",
+		config() {
+			return {
+				build: {
+					rolldownOptions: {
+						// Keep every published library (and its transitive workspace deps + peers) OUT of the
+						// host bundle so the browser resolves them via the importmap — one shared copy of each,
+						// no double-bundling. The `external` function is invoked by Rolldown during the build,
+						// i.e. after `configResolved` has populated `allLibraries` / `allPeers`.
+						external: (id: string) => allLibraries.includes(id) || allPeers.includes(id),
+					},
+				},
+			};
+		},
 		configResolved(config) {
 			outDir = config.build.outDir;
 			if (!path.isAbsolute(outDir)) {
@@ -83,8 +92,10 @@ export default function publishLib(options: PublishLibOptions): Plugin {
 				importMap[libName] = `./${outputDir}/${name}/index.js`;
 			}
 			for (const peerName of allPeers) {
-				const shortName = peerName.split("/").pop() ?? peerName;
-				importMap[peerName] = `./${peerDir}/${shortName}/${resolveEntryFile(peerName, projectRoot)}`;
+				const peer = resolvePeer(peerName, projectRoot);
+				if (peer != null) {
+					importMap[peerName] = `./${peerDir}/${peer.bundleName}`;
+				}
 			}
 		},
 		transformIndexHtml(): HtmlTagDescriptor[] {
@@ -100,8 +111,8 @@ export default function publishLib(options: PublishLibOptions): Plugin {
 				},
 			];
 		},
-		configureServer(server) {
-			runPublish(outDir, outputDir, peerDir, allLibraries, allPeers, importMap, (msg) => {
+		async configureServer(server) {
+			await runPublish(outDir, outputDir, peerDir, allLibraries, allPeers, importMap, (msg) => {
 				server.config.logger.warn(msg);
 			});
 			server.middlewares.use((req, res, next) => {
@@ -122,8 +133,8 @@ export default function publishLib(options: PublishLibOptions): Plugin {
 				next();
 			});
 		},
-		writeBundle() {
-			runPublish(outDir, outputDir, peerDir, allLibraries, allPeers, importMap, (msg) => {
+		async writeBundle() {
+			await runPublish(outDir, outputDir, peerDir, allLibraries, allPeers, importMap, (msg) => {
 				this.warn(msg);
 			});
 		},
@@ -188,39 +199,43 @@ function publishPackage(
 }
 
 /**
- * Determine the entry file's path relative to the package's "dist root" (commonDir).
- * Used to build the import map URL for a peer dependency.
- * @param peerName the peer dependency package name.
- * @param projectRoot the directory that contains `node_modules`.
- * @returns the relative entry file path (e.g. `index.js` or `index.browser.js`).
+ * Bundle a single peer dependency into one browser ESM file (via {@link bundlePeer}) and copy the
+ * result into the output directory. The bundle is cached by `peer@version`, so it is produced once
+ * and reused across every host build.
  */
-function resolveEntryFile(peerName: string, projectRoot: string): string {
-	const pkgDir = resolvePackageDir(peerName, projectRoot);
-	if (pkgDir == null) {
-		return "index.js";
+async function publishPeer(
+	peerName: string,
+	peerDir: string,
+	outDir: string,
+	manifest: Record<string, Record<string, string>>,
+	projectRoot: string,
+	external: string[],
+	warn: (msg: string) => void,
+): Promise<void> {
+	const peer = resolvePeer(peerName, projectRoot);
+	if (peer == null) {
+		warn(`@endjinn/vite-plugin-publish-lib: could not resolve peer "${peerName}".`);
+		return;
 	}
 	try {
-		const pkgJson = JSON.parse(fs.readFileSync(path.join(pkgDir, "package.json"), "utf-8")) as PackageJson;
-		if (pkgJson.exports == null) {
-			return "index.js";
-		}
-		const sections = normalizeExports(pkgJson.exports);
-		const importFile = "." in sections ? sections["."].importFile : undefined;
-		if (importFile == null) {
-			return "index.js";
-		}
-		const { commonDir } = collectFiles(pkgDir, sections, "/tmp", "placeholder", "placeholder");
-		return path.relative(commonDir, path.resolve(pkgDir, importFile)).split(path.sep).join("/");
-	} catch {
-		return "index.js";
+		const cacheFile = await bundlePeer(peer, external);
+		const dest = path.join(outDir, peerDir, peer.bundleName);
+		fs.mkdirSync(path.dirname(dest), { recursive: true });
+		fs.copyFileSync(cacheFile, dest);
+		const peerManifest: Record<string, string> = {};
+		peerManifest["."] = `${peerDir}/${peer.bundleName}`;
+		manifest[peerName] = peerManifest;
+	} catch (error) {
+		const message = error instanceof Error ? error.message : String(error);
+		warn(`@endjinn/vite-plugin-publish-lib: failed to bundle peer "${peerName}": ${message}`);
 	}
 }
 
 /**
- * Run the publish logic: copy library and peer dependency files, and write `manifest.json`
- * and `importmap.json` into the `outDir`.
+ * Run the publish logic: copy the workspace libraries, bundle the peer dependencies into single
+ * browser ESM files, and write `manifest.json` and `importmap.json` into the `outDir`.
  */
-function runPublish(
+async function runPublish(
 	outDir: string,
 	outputDir: string,
 	peerDir: string,
@@ -228,15 +243,16 @@ function runPublish(
 	allPeers: string[],
 	importMap: Record<string, string>,
 	warn: (msg: string) => void,
-): void {
+): Promise<void> {
 	const manifest: Record<string, Record<string, string>> = {};
 	const projectRoot = process.cwd();
+	const external = [...allLibraries, ...allPeers];
 
 	for (const libName of allLibraries) {
 		publishPackage(libName, outputDir, outDir, manifest, projectRoot, warn);
 	}
 	for (const peerName of allPeers) {
-		publishPackage(peerName, peerDir, outDir, manifest, projectRoot, warn);
+		await publishPeer(peerName, peerDir, outDir, manifest, projectRoot, external, warn);
 	}
 
 	fs.mkdirSync(outDir, { recursive: true });
