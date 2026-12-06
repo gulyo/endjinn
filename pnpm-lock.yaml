@@ -715,44 +715,43 @@ importers:
         version: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
 
   tutorial/entry:
-    dependencies:
+    devDependencies:
       '@endjinn/communication-rxjs':
         specifier: workspace:*
         version: link:../../lib/communicationRxJs
       '@endjinn/dependency-injection':
         specifier: workspace:*
         version: link:../../lib/dependencyInjection
-      '@endjinn/engine':
-        specifier: workspace:*
-        version: link:../../lib/engine
-      '@endjinn/interface':
-        specifier: workspace:*
-        version: link:../../lib/interface
-      '@endjinn/state-redux':
-        specifier: workspace:*
-        version: link:../../lib/stateRedux
-      '@endjinn/util':
-        specifier: workspace:*
-        version: link:../../lib/util
-      '@reduxjs/toolkit':
-        specifier: 'catalog:'
-        version: 2.15.0
-    devDependencies:
       '@endjinn/design':
         specifier: workspace:*
         version: link:../../lib/design
+      '@endjinn/engine':
+        specifier: workspace:*
+        version: link:../../lib/engine
       '@endjinn/eslint':
         specifier: workspace:*
         version: link:../../tool/eslint
+      '@endjinn/interface':
+        specifier: workspace:*
+        version: link:../../lib/interface
       '@endjinn/prettier':
         specifier: workspace:*
         version: link:../../tool/prettier
+      '@endjinn/state-redux':
+        specifier: workspace:*
+        version: link:../../lib/stateRedux
       '@endjinn/typescript':
         specifier: workspace:*
         version: link:../../tool/typescript
+      '@endjinn/util':
+        specifier: workspace:*
+        version: link:../../lib/util
       '@endjinn/vite-plugin-publish-lib':
         specifier: workspace:*
         version: link:../../tool/vite-plugin-publish-lib
+      '@reduxjs/toolkit':
+        specifier: 'catalog:'
+        version: 2.15.0
       eslint:
         specifier: 'catalog:'
         version: 10.16.0(jiti@2.7.0)

@@ -17,16 +17,14 @@
 		"url": "gitea@gitea.gulyo:gulyo/endjinn.git"
 	},
 	"private": true,
-	"dependencies": {
+	"devDependencies": {
 		"@endjinn/communication-rxjs": "workspace:*",
 		"@endjinn/dependency-injection": "workspace:*",
 		"@endjinn/engine": "workspace:*",
 		"@endjinn/interface": "workspace:*",
 		"@endjinn/state-redux": "workspace:*",
 		"@endjinn/util": "workspace:*",
-		"@reduxjs/toolkit": "catalog:"
-	},
-	"devDependencies": {
+		"@reduxjs/toolkit": "catalog:",
 		"@endjinn/design": "workspace:*",
 		"@endjinn/eslint": "workspace:*",
 		"@endjinn/prettier": "workspace:*",

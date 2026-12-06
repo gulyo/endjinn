@@ -7,10 +7,6 @@ body {
 	margin: 0;
 	min-block-size: 100vh;
 	background-color: hsl(var(--edj-color-bg-primary));
-	background-image: url("/image/endjinn_background.webp");
-	background-position: 50% 50%;
-	background-attachment: fixed;
-	background-size: contain;
 	color: hsl(var(--edj-color-text-primary));
 	font: var(--edj-font-default);
 }
@@ -23,6 +19,29 @@ body {
 	max-inline-size: var(--edj-length-x768);
 	margin: 0 auto;
 	padding: var(--edj-length-x64) var(--edj-length-x32);
+	background-image: url("/image/endjinn_background.webp");
+	background-position: 50% 50%;
+	background-attachment: fixed;
+	background-repeat: no-repeat;
+	background-size: 75vw;
+}
+
+/* Drift the backdrop in proportion to page scroll. */
+@supports (animation-timeline: scroll()) {
+	.page {
+		background-attachment: scroll;
+		animation: page-backdrop linear both;
+		animation-timeline: scroll(root block); /* root scroller, vertical axis */
+	}
+}
+
+@keyframes page-backdrop {
+	from {
+		background-position-y: 0;
+	}
+	to {
+		background-position-y: 100%;
+	}
 }
 
 .page__header {
@@ -112,7 +131,8 @@ body {
 	padding: var(--edj-length-x32);
 	border: var(--edj-length-x1) solid hsla(var(--edj-color-text-secondary), 0.35);
 	border-radius: var(--edj-border-radius);
-	background-color: hsla(var(--edj-color-bg-secondary), 0.9);
+	background-color: hsla(var(--edj-color-bg-secondary), 0.8);
+	backdrop-filter: blur(var(--edj-length-x16));
 }
 
 .board__title {
