@@ -4,6 +4,7 @@ import publishLib from "@endjinn/vite-plugin-publish-lib";
 export default defineConfig(({ command }) => ({
 	root: "src",
 	base: "./",
+	publicDir: "../resource",
 	// In dev, resolve the workspace libraries to their TypeScript source via the `@endjinn/source`
 	// export condition (the same condition `@endjinn/typescript` uses for tsc), so error traces and
 	// the debugger show readable, unminified code. Production builds keep the built `dist` bundles,

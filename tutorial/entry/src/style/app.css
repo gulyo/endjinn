@@ -7,6 +7,10 @@ body {
 	margin: 0;
 	min-block-size: 100vh;
 	background-color: hsl(var(--edj-color-bg-primary));
+	background-image: url("/image/endjinn_background.webp");
+	background-position: 50% 50%;
+	background-attachment: fixed;
+	background-size: contain;
 	color: hsl(var(--edj-color-text-primary));
 	font: var(--edj-font-default);
 }
@@ -99,7 +103,7 @@ body {
 	padding: var(--edj-length-x32);
 	border: var(--edj-length-x1) solid hsla(var(--edj-color-text-secondary), 0.4);
 	border-radius: var(--edj-border-radius);
-	background-color: hsl(var(--edj-color-bg-primary));
+	background-color: hsla(var(--edj-color-bg-primary), 0.4);
 }
 
 .board {
@@ -108,7 +112,7 @@ body {
 	padding: var(--edj-length-x32);
 	border: var(--edj-length-x1) solid hsla(var(--edj-color-text-secondary), 0.35);
 	border-radius: var(--edj-border-radius);
-	background-color: hsl(var(--edj-color-bg-secondary));
+	background-color: hsla(var(--edj-color-bg-secondary), 0.9);
 }
 
 .board__title {
