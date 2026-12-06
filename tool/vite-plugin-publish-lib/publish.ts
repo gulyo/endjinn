@@ -28,19 +28,19 @@ export interface PublishResult {
  * public API references is dropped.
  *
  * Files are laid out relative to their deepest common directory (the "dist root"), so a lib whose
- * entries live in `dist/` is published as `<outputDir>/<name>/…` rather than `…/<name>/dist/…`.
+ * entries live in `dist/` is published as `<outputDir>/<folderName>/…` rather than `…/<folderName>/dist/…`.
  * @param pkgDir the absolute path of the package directory.
  * @param sections the normalized export sections.
  * @param outDir the absolute path of the host project's build output directory.
  * @param outputDir the sub-directory (relative to `outDir`) the library is published into.
- * @param name the library's short name (package name without scope).
+ * @param folderName the published folder name (the library's short name plus the build's cache-busting id, e.g. `design_a1b2c3d4`).
  */
 export function collectFiles(
 	pkgDir: string,
 	sections: Record<string, ExportSection>,
 	outDir: string,
 	outputDir: string,
-	name: string,
+	folderName: string,
 ): PublishResult {
 	const srcs = new Set<string>();
 	const toScan: string[] = [];
@@ -84,7 +84,7 @@ export function collectFiles(
 	const commonDir = longestCommonDir([...srcs]);
 	const files = [...srcs].map((src) => ({
 		src,
-		dest: path.join(outDir, outputDir, name, path.relative(commonDir, src)),
+		dest: path.join(outDir, outputDir, folderName, path.relative(commonDir, src)),
 	}));
 	return { commonDir, files };
 }

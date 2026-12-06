@@ -103,7 +103,7 @@ const init = () => {
 
 	const module = engine.buckets.getSafe("test").modules.getSafe("main");
 	module.observable.subscribe((content) => (document.title = (content as { title: string }).title));
-	module.update({ title: "EnDjinn Tutorial" });
+	module.update({ title: "EnDjinn Tutorial!" });
 };
 
 init();

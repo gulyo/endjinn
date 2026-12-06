@@ -1,9 +1,10 @@
+import { randomBytes } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import type { HtmlTagDescriptor, Plugin } from "vite";
-import { bundlePeer, resolvePeer } from "./bundle.ts";
-import { normalizeExports } from "./exports.ts";
-import { collectFiles, collectPeerDeps, resolveDependencyClosure, resolvePackageDir } from "./publish.ts";
+import { resolvePeer } from "./bundle.ts";
+import { collectPeerDeps, resolveDependencyClosure } from "./publish.ts";
+import { runPublish } from "./runPublish.ts";
 
 /** Options of the `@endjinn/vite-plugin-publish-lib` Vite plugin. */
 export interface PublishLibOptions {
@@ -20,10 +21,8 @@ export interface PublishLibOptions {
 	peers?: string[];
 }
 
-/** The `package.json` shape the plugin reads (only the `exports` field matters). */
-interface PackageJson {
-	exports?: string | Record<string, string | Record<string, string> | undefined>;
-}
+/** The number of random bytes behind the per-build cache-busting id (4 bytes → 8 hex characters). */
+const BUILD_ID_BYTES = 4;
 
 /** MIME types keyed by extension (without the leading dot). */
 const MIME_TYPES: Record<string, string> = {
@@ -34,7 +33,7 @@ const MIME_TYPES: Record<string, string> = {
 
 /**
  * Vite plugin that publishes a set of workspace libraries (and their transitive workspace
- * dependencies) into the host project's build output, under `<outputDir>/<name>/`, and bundles
+ * dependencies) into the host project's build output, under `<outputDir>/<name>_<id>/`, and bundles
  * their peer dependencies — plus any explicitly-listed `peers` — into single browser-ready ESM
  * files under `peer/<name>@<version>.js`. Writes a `manifest.json` and an `importmap.json` into the
  * build output.
@@ -66,6 +65,9 @@ const MIME_TYPES: Record<string, string> = {
 export default function publishLib(options: PublishLibOptions): Plugin {
 	const outputDir = options.outputDir ?? "lib";
 	const peerDir = "peer";
+	// One shared cache-busting id per build (a short random hex token): every published library folder
+	// gets a fresh name on each build, so the browser never serves a stale copy of a rebuilt library.
+	const buildId = randomBytes(BUILD_ID_BYTES).toString("hex");
 	let outDir = "";
 	let allLibraries: string[] = [];
 	let allPeers: string[] = [];
@@ -99,7 +101,7 @@ export default function publishLib(options: PublishLibOptions): Plugin {
 			importMap = {};
 			for (const libName of allLibraries) {
 				const name = libName.split("/").pop() ?? libName;
-				importMap[libName] = `./${outputDir}/${name}/index.js`;
+				importMap[libName] = `./${outputDir}/${name}_${buildId}/index.js`;
 			}
 			for (const peerName of allPeers) {
 				const peer = resolvePeer(peerName, projectRoot);
@@ -122,7 +124,7 @@ export default function publishLib(options: PublishLibOptions): Plugin {
 			];
 		},
 		async configureServer(server) {
-			await runPublish(outDir, outputDir, peerDir, allLibraries, allPeers, importMap, (msg) => {
+			await runPublish(outDir, outputDir, peerDir, allLibraries, allPeers, importMap, buildId, (msg) => {
 				server.config.logger.warn(msg);
 			});
 			server.middlewares.use((req, res, next) => {
@@ -144,7 +146,7 @@ export default function publishLib(options: PublishLibOptions): Plugin {
 			});
 		},
 		async writeBundle() {
-			await runPublish(outDir, outputDir, peerDir, allLibraries, allPeers, importMap, (msg) => {
+			await runPublish(outDir, outputDir, peerDir, allLibraries, allPeers, importMap, buildId, (msg) => {
 				this.warn(msg);
 			});
 		},
@@ -157,115 +159,4 @@ function mimeFor(filePath: string): string {
 		return "text/plain";
 	}
 	return MIME_TYPES[path.extname(filePath).slice(1)] ?? "application/octet-stream";
-}
-
-/**
- * Publish a single package (workspace lib or peer dep) into the output directory.
- */
-function publishPackage(
-	pkgName: string,
-	subDir: string,
-	outDir: string,
-	manifest: Record<string, Record<string, string>>,
-	projectRoot: string,
-	warn: (msg: string) => void,
-): void {
-	const name = pkgName.split("/").pop() ?? pkgName;
-	const pkgDir = resolvePackageDir(pkgName, projectRoot);
-	if (pkgDir == null) {
-		warn(`@endjinn/vite-plugin-publish-lib: could not resolve package "${pkgName}".`);
-		return;
-	}
-
-	const pkgJsonPath = path.join(pkgDir, "package.json");
-	let pkgJson: PackageJson;
-	try {
-		pkgJson = JSON.parse(fs.readFileSync(pkgJsonPath, "utf-8")) as PackageJson;
-	} catch {
-		warn(`@endjinn/vite-plugin-publish-lib: could not read "${pkgJsonPath}".`);
-		return;
-	}
-
-	if (pkgJson.exports == null) {
-		warn(`@endjinn/vite-plugin-publish-lib: no "exports" field in "${pkgJsonPath}".`);
-		return;
-	}
-
-	const sections = normalizeExports(pkgJson.exports);
-	const { files, commonDir } = collectFiles(pkgDir, sections, outDir, subDir, name);
-	for (const { src, dest } of files) {
-		fs.mkdirSync(path.dirname(dest), { recursive: true });
-		fs.copyFileSync(src, dest);
-	}
-
-	const libManifest: Record<string, string> = {};
-	for (const [section, value] of Object.entries(sections)) {
-		if (value.importFile != null) {
-			const rel = path.relative(commonDir, path.resolve(pkgDir, value.importFile)).split(path.sep).join("/");
-			libManifest[section] = [subDir, name, rel].join("/");
-		}
-	}
-	manifest[pkgName] = libManifest;
-}
-
-/**
- * Bundle a single peer dependency into one browser ESM file (via {@link bundlePeer}) and copy the
- * result into the output directory. The bundle is cached by `peer@version`, so it is produced once
- * and reused across every host build.
- */
-async function publishPeer(
-	peerName: string,
-	peerDir: string,
-	outDir: string,
-	manifest: Record<string, Record<string, string>>,
-	projectRoot: string,
-	external: string[],
-	warn: (msg: string) => void,
-): Promise<void> {
-	const peer = resolvePeer(peerName, projectRoot);
-	if (peer == null) {
-		warn(`@endjinn/vite-plugin-publish-lib: could not resolve peer "${peerName}".`);
-		return;
-	}
-	try {
-		const cacheFile = await bundlePeer(peer, external);
-		const dest = path.join(outDir, peerDir, peer.bundleName);
-		fs.mkdirSync(path.dirname(dest), { recursive: true });
-		fs.copyFileSync(cacheFile, dest);
-		const peerManifest: Record<string, string> = {};
-		peerManifest["."] = `${peerDir}/${peer.bundleName}`;
-		manifest[peerName] = peerManifest;
-	} catch (error) {
-		const message = error instanceof Error ? error.message : String(error);
-		warn(`@endjinn/vite-plugin-publish-lib: failed to bundle peer "${peerName}": ${message}`);
-	}
-}
-
-/**
- * Run the publish logic: copy the workspace libraries, bundle the peer dependencies into single
- * browser ESM files, and write `manifest.json` and `importmap.json` into the `outDir`.
- */
-async function runPublish(
-	outDir: string,
-	outputDir: string,
-	peerDir: string,
-	allLibraries: string[],
-	allPeers: string[],
-	importMap: Record<string, string>,
-	warn: (msg: string) => void,
-): Promise<void> {
-	const manifest: Record<string, Record<string, string>> = {};
-	const projectRoot = process.cwd();
-	const external = [...allLibraries, ...allPeers];
-
-	for (const libName of allLibraries) {
-		publishPackage(libName, outputDir, outDir, manifest, projectRoot, warn);
-	}
-	for (const peerName of allPeers) {
-		await publishPeer(peerName, peerDir, outDir, manifest, projectRoot, external, warn);
-	}
-
-	fs.mkdirSync(outDir, { recursive: true });
-	fs.writeFileSync(path.join(outDir, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
-	fs.writeFileSync(path.join(outDir, "importmap.json"), `${JSON.stringify({ imports: importMap }, null, 2)}\n`);
 }

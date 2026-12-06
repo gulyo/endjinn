@@ -12,7 +12,7 @@ During `vite build` it:
 2. Collects the **peer dependencies** of every library in the closure, plus any explicitly-listed
    `peers` (third-party packages to bundle).
 3. Copies, for every library, the files referenced by their `package.json` `exports` field (the
-   public API) into `<outDir>/<outputDir>/<name>/`.
+   public API) into `<outDir>/<outputDir>/<name>_<id>/`.
 4. **Bundles each peer dependency** into a single browser-ready ESM file (via Vite's programmatic
    `build()`) into `<outDir>/peer/<name>@<version>.js`, reusing a cached bundle when one already
    exists for that `name@version` (see [Peer bundling](#peer-bundling)).
@@ -46,10 +46,28 @@ This keeps the copy precise (only the public API and what it references — not 
 non-exported files) while guaranteeing nothing the public API depends on is dropped, so the published
 folder is a complete, self-consistent module for both JS and TypeScript consumers.
 
-Workspace libraries land under `<outDir>/<outputDir>/<name>/`, preserving each file's path relative
-to the deepest common directory of the copied set (the "dist root"). `<name>` is the package name
-without its scope (`@endjinn/design` → `design`). Peer dependencies are **not** copied — they are
-bundled into a single file under `<outDir>/peer/` (see [Peer bundling](#peer-bundling)).
+Workspace libraries land under `<outDir>/<outputDir>/<name>_<id>/`, preserving each file's path
+relative to the deepest common directory of the copied set (the "dist root"). `<name>` is the package
+name without its scope (`@endjinn/design` → `design`), and `<id>` is a per-build cache-busting token
+(see [Cache-busting identifier](#cache-busting-identifier)). Peer dependencies are **not** copied —
+they are bundled into a single file under `<outDir>/peer/` (see [Peer bundling](#peer-bundling)).
+
+## Cache-busting identifier
+
+Every published library folder carries a **per-build cache-busting identifier**: `<name>_<id>/` instead
+of a bare `<name>/`. The `<id>` is a short random hex token (8 characters, from
+`crypto.randomBytes(4)`) generated **once per build**, so it is shared by all libraries in that build
+(e.g. `design_a1b2c3d4/`, `util_a1b2c3d4/`).
+
+The identifier changes on **every** `vite build`, so the published file URLs are fresh each time and the
+browser never serves a stale copy of a rebuilt library — no version bumps or manual cache clearing
+required. It is generated at plugin creation, so it is consistent across the import map, the
+`manifest.json`, and the copied files. Peer dependencies are **not** cache-busted this way — they keep
+their `<name>@<version>.js` names (see [Peer bundling](#peer-bundling)).
+
+Before publishing, the plugin removes any previously-published `lib/` and `peer/` folders from the build
+output, so stale folders from an earlier build never accumulate (even in a project that does not set
+`emptyOutDir: true`).
 
 ## Transitive workspace dependency closure
 
@@ -111,10 +129,10 @@ each section to its `import` file (relative to the build output):
 ```json
 {
 	"@endjinn/design": {
-		".": "lib/design/index.js"
+		".": "lib/design_a1b2c3d4/index.js"
 	},
 	"@endjinn/util": {
-		".": "lib/util/index.js"
+		".": "lib/util_a1b2c3d4/index.js"
 	},
 	"rxjs": {
 		".": "peer/rxjs@7.8.2.js"
@@ -134,8 +152,8 @@ maps every bare specifier to its published relative URL:
 ```json
 {
 	"imports": {
-		"@endjinn/design": "./lib/design/index.js",
-		"@endjinn/util": "./lib/util/index.js",
+		"@endjinn/design": "./lib/design_a1b2c3d4/index.js",
+		"@endjinn/util": "./lib/util_a1b2c3d4/index.js",
 		"rxjs": "./peer/rxjs@7.8.2.js"
 	}
 }
@@ -184,7 +202,7 @@ In a workspace package add the plugin to `devDependencies`:
 
 During `vite dev`, the plugin registers a middleware that serves `manifest.json`, `importmap.json`,
 the published libraries, and the bundled peers from the build `outDir`. This means
-`http://localhost:5173/manifest.json`, `http://localhost:5173/lib/<name>/…`, and
+`http://localhost:5173/manifest.json`, `http://localhost:5173/lib/<name>_<id>/…`, and
 `http://localhost:5173/peer/<name>@<version>.js` are accessible during development, even though the
 dev server normally only serves files from `root`.
 
