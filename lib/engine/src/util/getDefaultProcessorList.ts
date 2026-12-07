@@ -6,14 +6,10 @@ import { KeyProcessor } from "../enumerable";
  */
 export const getDefaultProcessorList = (args?: { debug?: boolean }): ProcessorDto[] => {
 	const weightStep = 10;
-	const processors: ProcessorDto[] = [
-		{
-			address: { key: KeyProcessor.CREATE_BUCKET },
-		},
-		{
-			address: { key: KeyProcessor.CREATE_MODULE },
-		},
-	].map((p, index) => ({ ...p, weight: (index + 1) * weightStep }));
+	const processors: ProcessorDto[] = ([] as ProcessorDto[]).map((p, index) => ({
+		...p,
+		weight: (index + 1) * weightStep,
+	}));
 
 	if (args?.debug) {
 		const debugWeight = -1000;

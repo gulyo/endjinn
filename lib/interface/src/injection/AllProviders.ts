@@ -2,7 +2,7 @@ import { ProviderName } from "../enumerable";
 import type { Provider } from "./Provider";
 import type { Registry } from "./Registry";
 import type { Block, Engine, Instructor, Processor } from "../engine";
-import type { Bucket, Module } from "../stateManagement";
+import type { Module } from "../stateManagement";
 import type { Theme } from "../design";
 import type { Manager, TreeNode } from "../structure";
 import type { Source } from "../communication";
@@ -21,7 +21,6 @@ type AllProvidersCheck = keyof AllProvidersShape extends ProviderName
 
 type AllProvidersShape = {
 	readonly [ProviderName.BLOCK]: Registry<Block>;
-	readonly [ProviderName.BUCKET]: Registry<Bucket>;
 	readonly [ProviderName.ENGINE]: Provider<Engine>;
 	readonly [ProviderName.INSTRUCTOR]: Provider<Instructor>;
 	readonly [ProviderName.MANAGER]: Provider<Manager>;

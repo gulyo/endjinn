@@ -3,7 +3,7 @@ import { addressProviderIdentical, DEFAULT_DOMAIN, DEFAULT_KEY } from "@endjinn/
 import { createBlockBase, createEngineDefault } from "./block";
 import { InstructorDefault } from "./control";
 import { registerProcessorsConstructors } from "./util";
-import { ProvidersNotSetError } from "@endjinn/dependency-injection";
+import { ProvidableBase, ProvidersNotSetError } from "@endjinn/dependency-injection";
 
 export const registerProvidableConstructors: ProvidableLibrary["registerProvidableConstructors"] = (args) => {
 	const { domain, providers, addressProviderOverride } = args;
@@ -46,7 +46,6 @@ export const registerProvidableConstructors: ProvidableLibrary["registerProvidab
 		...addressBlock,
 		constructorFn: createBlockBase(baseClassTreeNode),
 	});
-	const baseClassBlock = providers[ProviderName.BLOCK].resolve(addressBlock);
 
 	const addressEngine = override({
 		address: {
@@ -57,7 +56,7 @@ export const registerProvidableConstructors: ProvidableLibrary["registerProvidab
 	});
 	providers[ProviderName.ENGINE].register({
 		...addressEngine,
-		constructorFn: createEngineDefault(baseClassBlock),
+		constructorFn: createEngineDefault(ProvidableBase),
 	});
 
 	return registerProcessorsConstructors(args);

@@ -10,7 +10,6 @@ import {
 	ProviderTheme,
 	ProviderTreeNode,
 	RegistryBlock,
-	RegistryBucket,
 	RegistryModule,
 } from "../provider";
 import { ContainerProvider } from "./ContainerProvider";
@@ -38,7 +37,6 @@ export class BuilderContainerProvider {
 		this.setTheme(containerProvider, sysArgs);
 		this.setTreeNode(containerProvider, sysArgs);
 
-		this.setBucket(containerProvider, sysArgs);
 		this.setModule(containerProvider, sysArgs);
 
 		this.setInstructor(containerProvider, sysArgs);
@@ -61,19 +59,6 @@ export class BuilderContainerProvider {
 		provider.sysArgs = sysArgs;
 
 		containerProvider[ProviderName.BLOCK] = provider;
-	}
-
-	/**
-	 * Sets `ProviderName.BUCKET` in a ContainerProvider
-	 * @param containerProvider
-	 * @param sysArgs
-	 * @protected
-	 */
-	protected setBucket(containerProvider: ContainerProvider, sysArgs: SystemArgs) {
-		const provider = new RegistryBucket({ ...DEFAULT_DTO, pUid: generatePUid(), manager: {} });
-		provider.sysArgs = sysArgs;
-
-		containerProvider[ProviderName.BUCKET] = provider;
 	}
 
 	/**

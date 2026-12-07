@@ -14,14 +14,12 @@ import type { AddressProviderOverrideArgs } from "./AddressProviderOverrideArgs"
 export interface Providable extends Disposable, Serializable {
 	/**
 	 * Providers may set domain specific args on Providable instances
-	 * @param args
 	 */
-	set domainArgs(args: DomainArgs);
+	domainArgs?: DomainArgs;
 	/**
 	 * The DataTransferObject of the instance.
 	 */
 	readonly dto: ProvidableDto;
-
 	/**
 	 * Issue a command for the system.
 	 *

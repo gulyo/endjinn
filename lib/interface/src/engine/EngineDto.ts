@@ -1,6 +1,4 @@
 import type { BlockDto } from "./BlockDto";
-import type { Manager } from "../structure";
-import type { Bucket } from "../stateManagement";
 import type { Instructor } from "./Instructor";
 
 /**
@@ -10,6 +8,5 @@ import type { Instructor } from "./Instructor";
  * available in `itemContainer` and the registered Blocks in `blockContainer`.
  */
 export interface EngineDto extends BlockDto {
-	buckets?: Manager<Bucket>["dto"];
 	instructor: Instructor["dto"];
 }

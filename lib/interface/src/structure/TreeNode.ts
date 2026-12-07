@@ -1,19 +1,18 @@
 import type { TreeNodeDto } from "./TreeNodeDto";
 import type { PathTree } from "./PathTree";
 import type { Providable } from "../injection";
-import type { TreeNodeAddNodeArgs } from "./TreeNodeAddNodeArgs";
 
 /**
  * To support structures, certain items support naming.
  * The name is a human-readable identifier, which is unique inside the parent item.
  * This makes it possible to navigate a path of names inside a structure - a tree by definition.
  */
-export interface TreeNode<TItem extends Providable = Providable> extends Providable {
+export interface TreeNode extends Providable {
 	/**
 	 * Adds a TreeNode as a child node to this TreeNode
-	 * @param args
+	 * @param node
 	 */
-	addNode(args: TreeNodeAddNodeArgs): void;
+	addNode(node: TreeNode): void;
 
 	readonly dto: TreeNodeDto;
 
@@ -38,10 +37,5 @@ export interface TreeNode<TItem extends Providable = Providable> extends Provida
 	 * Retrieves an element from the hierarchy as current Manager was the
 	 * @param path
 	 */
-	getRelative(path: PathTree): TreeNode | undefined;
-
-	/**
-	 * The item this TreeNode represents in the structure.
-	 */
-	item: TItem;
+	getRelative(path: string[]): TreeNode | undefined;
 }

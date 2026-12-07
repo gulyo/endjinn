@@ -1,30 +1,11 @@
-import type { Providable, Tagged } from "../injection";
-import type { Observable } from "../communication";
 import type { ModuleDto } from "./ModuleDto";
+import type { Renderable } from "../render";
 
 /**
  * Represents a typed memory chunk handled by state management.
  */
-export interface Module<TContent extends object = object> extends Providable {
-	/**
-	 * The actual content of the Module
-	 */
-	get content(): TContent;
+export interface Module<TContent = unknown> extends Renderable<TContent> {
 	readonly dto: ModuleDto<TContent>;
-	/**
-	 * An observable reporting all changes of Module content
-	 */
-	readonly observable: Observable<TContent>;
 
-	/**
-	 * A Tag container
-	 */
-	readonly tagged: Tagged;
-
-	/**
-	 * Updates the provided portion of the content.
-	 *
-	 * @param content
-	 */
 	update(content: Partial<TContent>): void;
 }

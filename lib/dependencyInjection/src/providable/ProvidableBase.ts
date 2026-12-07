@@ -14,12 +14,10 @@ import { addressProviderIdentical, generatePUid } from "@endjinn/util";
 import { EngineIsNotSetError, MissingSystemArgsError } from "../error";
 
 export class ProvidableBase implements Providable, Serializable {
-	protected _domainArgs?: DomainArgs;
 	#disposeHandlerList: DisposeHandler[] = [];
+	#domainArgs?: DomainArgs;
 	#pUid: PUid;
-
 	#sysArgs?: SystemArgs;
-
 	public readonly dto: Providable["dto"];
 
 	public constructor(dto: Providable["dto"]) {
@@ -31,8 +29,12 @@ export class ProvidableBase implements Providable, Serializable {
 		this.#disposeHandlerList.push(handler);
 	}
 
-	public set domainArgs(args: DomainArgs) {
-		this._domainArgs = args;
+	public get domainArgs(): DomainArgs | undefined {
+		return this.#domainArgs;
+	}
+
+	public set domainArgs(args: DomainArgs | undefined) {
+		this.#domainArgs = args;
 	}
 
 	public get instruct(): InstructFn {
@@ -74,6 +76,6 @@ export class ProvidableBase implements Providable, Serializable {
 	}
 
 	public translateAddressProvider(args?: AddressProviderOverrideArgs): AddressProvider {
-		return (this._domainArgs?.addressProviderOverride ?? addressProviderIdentical)(args);
+		return (this.#domainArgs?.addressProviderOverride ?? addressProviderIdentical)(args);
 	}
 }

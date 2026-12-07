@@ -3,7 +3,7 @@ import { addressProviderIdentical, DEFAULT_DOMAIN, DEFAULT_KEY } from "@endjinn/
 import { getAllProviders } from "./container";
 import { ManagerDefault, TreeNodeDefault } from "./structure";
 import { TaggedDefault } from "./providable";
-import { createBucketDefault, ModuleDefault } from "./state";
+import { createModuleDefault } from "./state";
 
 /**
  * Bootstrap entry point for the dependency injection framework.
@@ -40,18 +40,12 @@ export const registerProvidableConstructors: ProvidableLibrary["registerProvidab
 	});
 	providers[ProviderName.TREE_NODE].register({ ...addressTreeNode, constructorFn: TreeNodeDefault });
 
-	const addressBucket = override({
-		address: { domain: domain ?? DEFAULT_DOMAIN, key: DEFAULT_KEY },
-		provider: ProviderName.BUCKET,
-	});
-	const baseClass = providers[ProviderName.TREE_NODE].resolve(addressTreeNode);
-	providers[ProviderName.BUCKET].register({ ...addressBucket, constructorFn: createBucketDefault(baseClass) });
-
 	const addressModule = override({
 		address: { domain: domain ?? DEFAULT_DOMAIN, key: DEFAULT_KEY },
 		provider: ProviderName.MODULE,
 	});
-	providers[ProviderName.MODULE].register({ ...addressModule, constructorFn: ModuleDefault });
+	const treeNodeClass = providers[ProviderName.TREE_NODE].resolve(override());
+	providers[ProviderName.MODULE].register({ ...addressModule, constructorFn: createModuleDefault(treeNodeClass) });
 
 	return { ...args, providers };
 };

@@ -5,7 +5,6 @@ export * from "./ProviderMissingInstanceGeneratorError";
 export * from "./ProvidersNotSetError";
 export * from "./ReadOnlyObjectError";
 export * from "./TakenUidAccessInManagerError";
-export * from "./UninitializedItemError";
 export * from "./UninitializedProvidablePropertyError";
 export * from "./UninitializedProviderAccessError";
 export * from "./UnregisteredUidAccessInManagerError";

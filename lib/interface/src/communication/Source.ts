@@ -1,11 +1,10 @@
 import type { Observable } from "./Observable";
-import type { DataTransferObject } from "./DataTransferObject";
 import type { Providable } from "../injection";
 
 /**
  * Observable source of information
  */
-export interface Source<TPayload extends DataTransferObject = DataTransferObject> extends Providable {
+export interface Source<TPayload = unknown> extends Providable {
 	/**
 	 * Feed next value to the event.
 	 * @param payload

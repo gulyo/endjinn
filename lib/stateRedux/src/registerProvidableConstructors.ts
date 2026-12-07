@@ -2,8 +2,8 @@ import { type ProvidableLibrary, ProviderName } from "@endjinn/interface";
 import { createDomainArgs } from "./util";
 import { MissingLibraryArgsError } from "./error";
 import type { LibraryArgs } from "./interface";
-import { ModuleRedux } from "./stateManagement";
-import { ProvidersNotSetError } from "@endjinn/dependency-injection";
+import { createModuleRedux } from "./stateManagement";
+import { createModuleBase, ProvidersNotSetError } from "@endjinn/dependency-injection";
 import { addressProviderIdentical, DEFAULT_DOMAIN, DEFAULT_KEY } from "@endjinn/util";
 
 export const registerProvidableConstructors: ProvidableLibrary<LibraryArgs>["registerProvidableConstructors"] = (
@@ -30,9 +30,10 @@ export const registerProvidableConstructors: ProvidableLibrary<LibraryArgs>["reg
 		address: { domain: DEFAULT_DOMAIN, key: DEFAULT_KEY },
 	});
 
+	const treeNodeClass = providers[ProviderName.TREE_NODE].resolve(override());
 	providers[ProviderName.MODULE].register({
 		...address,
-		constructorFn: ModuleRedux,
+		constructorFn: createModuleRedux(createModuleBase(treeNodeClass)),
 	});
 
 	return args;

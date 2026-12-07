@@ -1,10 +1,7 @@
-import type { TreeNodeAddNodeArgs } from "@endjinn/interface";
-import { type PathTree, type Providable, type TreeNode } from "@endjinn/interface";
+import { type PathTree, type TreeNode } from "@endjinn/interface";
 import { ProvidableBase } from "../providable";
-import { UninitializedItemError } from "../error";
 
-export class TreeNodeDefault<TItem extends Providable = Providable> extends ProvidableBase implements TreeNode<TItem> {
-	protected _item?: TItem;
+export class TreeNodeDefault extends ProvidableBase implements TreeNode {
 	protected readonly children: Map<string, TreeNode> = new Map();
 	declare public readonly dto: TreeNode["dto"];
 	protected readonly name: string;
@@ -17,7 +14,8 @@ export class TreeNodeDefault<TItem extends Providable = Providable> extends Prov
 		this.name = this.path.at(-1) ?? "";
 	}
 
-	public addNode({ uid, node }: TreeNodeAddNodeArgs): void {
+	public addNode(node: TreeNode): void {
+		const uid = node.dto.path[0];
 		this.children.set(uid, node);
 	}
 
@@ -29,21 +27,10 @@ export class TreeNodeDefault<TItem extends Providable = Providable> extends Prov
 		return uid === this.name ? this : undefined;
 	}
 
-	public getRelative(path: PathTree): TreeNode | undefined {
+	public getRelative(path: string[]): TreeNode | undefined {
 		if (path.length === 1) {
 			return path[0] === this.name ? this : undefined;
 		}
 		return this.children.get(path[1])?.getRelative(path.slice(1));
-	}
-
-	public get item(): TItem {
-		if (this._item === undefined) {
-			throw new UninitializedItemError();
-		}
-		return this._item;
-	}
-
-	public set item(value: TItem) {
-		this._item = value;
 	}
 }

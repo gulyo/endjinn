@@ -3,4 +3,4 @@
  *
  * Last element of the Path is the name of the instance, thus it is mandatory.
  */
-export type PathTree = string[];
+export type PathTree = [string, ...string[]];

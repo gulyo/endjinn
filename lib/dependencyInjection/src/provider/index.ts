@@ -8,5 +8,4 @@ export * from "./ProviderTagged";
 export * from "./ProviderTheme";
 export * from "./ProviderTreeNode";
 export * from "./RegistryBlock";
-export * from "./RegistryBucket";
 export * from "./RegistryModule";

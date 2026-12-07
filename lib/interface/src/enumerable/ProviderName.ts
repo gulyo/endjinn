@@ -1,6 +1,5 @@
 export enum ProviderName {
 	BLOCK = "registryBlock",
-	BUCKET = "registryBucket",
 	ENGINE = "providerEngine",
 	INSTRUCTOR = "providerInstructor",
 	MANAGER = "providerManager",

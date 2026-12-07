@@ -20,6 +20,7 @@
 import type { ProvidableLibrary } from "@endjinn/interface";
 import { registerProvidableConstructors } from "./registerProvidableConstructors";
 
+export * from "./communication";
 export * from "./container";
 export * from "./error";
 export * from "./providable";

@@ -1,3 +1,2 @@
-export * from "./createBucketDefault";
-export * from "./ModuleBase";
-export * from "./ModuleDefault";
+export * from "./createModuleBase";
+export * from "./createModuleDefault";

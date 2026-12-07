@@ -2,7 +2,7 @@ import { type Processor, type ProvidableLibrary, ProviderName, type ProviderRegi
 import { ProvidersNotSetError } from "@endjinn/dependency-injection";
 import { addressProviderIdentical } from "@endjinn/util";
 import { KeyProcessor } from "../enumerable";
-import { ProcessorCreateBucket, ProcessorCreateModule, ProcessorDebug } from "../control";
+import { ProcessorDebug } from "../control";
 
 export const registerProcessorsConstructors: ProvidableLibrary["registerProvidableConstructors"] = (args) => {
 	const { domain, providers, addressProviderOverride } = args;
@@ -15,14 +15,6 @@ export const registerProcessorsConstructors: ProvidableLibrary["registerProvidab
 	const override = addressProviderOverride ?? addressProviderIdentical;
 
 	const processors: ProviderRegisterArg<Processor>[] = [
-		{
-			key: KeyProcessor.CREATE_BUCKET,
-			constructorFn: ProcessorCreateBucket,
-		},
-		{
-			key: KeyProcessor.CREATE_MODULE,
-			constructorFn: ProcessorCreateModule,
-		},
 		{
 			key: KeyProcessor.DEBUG,
 			constructorFn: ProcessorDebug,
