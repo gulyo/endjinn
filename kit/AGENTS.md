@@ -22,7 +22,7 @@ The member list (which kits exist, what each implements) lives in the [`README.m
 The agent-relevant part — where each kit's implementations must register:
 
 | Project                | Registered into                            |
-|:-----------------------|:-------------------------------------------|
+| :--------------------- | :----------------------------------------- |
 | `kit-block-essential`  | `Registry<Block>` — `ProviderName.BLOCK`   |
 | `kit-module-essential` | `Registry<Module>` — `ProviderName.MODULE` |
 
@@ -103,7 +103,7 @@ Every kit implements the `ProvidableLibrary` interface from
 
 Each concrete kit class is built with the **Providable implementation pattern** (see
 [`../lib/AGENTS.md`](../lib/AGENTS.md) — canonical example
-`lib/dependencyInjection/src/state/createBucketDefault.ts`): a `createMyKitBlock` function that takes the
+`lib/dependencyInjection/src/state/createModuleDefault.ts`): a `createMyKitBlock` function that takes the
 resolved `TreeNode` base class and returns a constructor implementing `Block`. It is then registered in the
 kit's `registerProvidableConstructors` into the matching registry — follow
 `lib/engine/src/registerProvidableConstructors.ts`:
@@ -139,8 +139,8 @@ providers[ProviderName.BLOCK].register({
   `registerProvidableConstructors` — they let loaders and downloaded kits
   re-address registrations;
 - consumers call the **named** export with the fully set up provider set —
-  see `tutorial/entry/src/index.ts` for every supported call shape (`{ providers }`, `{ providers, domain }`,
-  `{ providers, libraryArgs }`).
+  see `tutorial/entry/src/logic/appInit.ts` for every supported call shape (`{ providers }`,
+  `{ providers, domain }`, `{ providers, libraryArgs }`).
 
 ## Current state
 

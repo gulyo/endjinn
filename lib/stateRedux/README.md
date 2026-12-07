@@ -26,21 +26,26 @@ each consuming project's `package.json`, add both workspace dependencies:
 }
 ```
 
-Then import the primitives:
+Then register the library. `registerProvidableConstructors` requires
+`libraryArgs` — `name` for the engine slice and, optionally, a
+`sliceInjectorFn` that plugs the slice into an existing Redux store (without
+it, the library creates its own store). The call sets up the Redux store and
+the domain args, and registers the Redux-backed `Module` implementation
+(`createModuleRedux`) into the provider set:
 
 ```ts
-import { StateStore } from "@endjinn/state-redux";
-import type { Reducer } from "redux";
+import { registerProvidableConstructors as registerRedux } from "@endjinn/state-redux";
+import { ProviderName } from "@endjinn/interface";
 
-type CounterAction = { type: "increment" } | { type: "decrement" };
+registerRedux({ ...args, libraryArgs: { name: "engine" } });
 
-const reducer: Reducer<{ count: number }, CounterAction> = (state = { count: 0 }, action) =>
-	action.type === "increment" ? { count: state.count + 1 } : state;
-
-const store = new StateStore({ pUid: undefined }, reducer);
-store.dispatch({ type: "increment" });
-console.log(store.state); // { count: 1 }
+const module = providers[ProviderName.MODULE].provide({ dto: { content: { count: 0 } } });
+module.update({ count: 1 });
 ```
+
+For the full wiring (bootstrap of the provider set, engine and source
+registration, …), see `tutorial/entry/src/logic/appInit.ts` — the repo's
+canonical consumer.
 
 ## Build
 

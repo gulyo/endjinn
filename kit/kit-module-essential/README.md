@@ -7,7 +7,7 @@ implementations of the generic interfaces / base classes / default classes
 from `lib/`: the `Module` implementations in this package will descend from
 the generic `Module` base classes shipped by
 [`@endjinn/dependency-injection`](../dependencyInjection) (e.g.
-`ModuleBase`, `ModuleDefault`), while shared types come from
+`createModuleBase`, `createModuleDefault`), while shared types come from
 [`@endjinn/interface`](../interface).
 
 No `Module` implementations are provided yet — the package barrel is
@@ -28,7 +28,7 @@ In each consuming project's `package.json`, add it as a workspace dependency:
 Then import the kit:
 
 ```ts
-import { /* kit */ } from "@endjinn/kit-module-essential";
+import {} from /* kit */ "@endjinn/kit-module-essential";
 ```
 
 ## Build

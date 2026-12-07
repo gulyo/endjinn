@@ -17,8 +17,9 @@
    lists). `entry` uses `@endjinn/eslint/base` precisely because it is a plain Vite web app.
 3. **`entry` is the living example.** `tutorial/entry` is the repo's canonical consumer of
    `@endjinn/design`, `@endjinn/communication-rxjs`, `@endjinn/state-redux`, `@endjinn/engine` on top of the
-   `@endjinn/dependency-injection` provider system. `kit/AGENTS.md` points to `tutorial/entry/src/index.ts` as
-   the reference for the supported `registerProvidableConstructors` call shapes
+   `@endjinn/dependency-injection` provider system. `kit/AGENTS.md` points to
+   `tutorial/entry/src/logic/appInit.ts` as the reference for the supported `registerProvidableConstructors`
+   call shapes
    (`{ providers }`, `{ providers, domain }`, `{ providers, libraryArgs }`). Whenever a calling convention in any
    `lib` or `kit` changes, update `entry` in the same change — it is documentation by running code.
 4. **Vite by default.** Per the root bundler rule, tutorial apps bundle with Vite (the Angular variant excepted,
