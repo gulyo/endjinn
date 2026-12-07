@@ -16,7 +16,7 @@ Every preset is a TypeScript file and composes the shared base, which also:
 |--------------|---------|-----------------------------------------------------------------|
 | `base.ts`    | —       | Shared ESLint + TS + Prettier rules for every project           |
 | `library.ts` | base    | Pure TS libraries usable from **both** Node.js and browser apps |
-| `node.ts`    | base    | Node.js runtime projects (Node 24 LTS)                          |
+| `node.ts`    | base    | Node.js runtime projects (Node latest LTS)                      |
 | `react.ts`   | base    | Browser apps using React (built with Vite)                      |
 | `angular.ts` | base    | Browser apps using Angular (built with the Angular CLI)         |
 

@@ -2,7 +2,7 @@ import base from "@endjinn/eslint/base";
 import globals from "globals";
 
 /**
- * Node.js runtime projects (Node 24 LTS), mirroring
+ * Node.js runtime projects (Node latest LTS), mirroring
  * `@endjinn/typescript/node.json`.
  *
  * `process`, `Buffer`, `require`, … are available globals.

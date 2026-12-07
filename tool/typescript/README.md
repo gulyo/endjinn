@@ -7,7 +7,7 @@ All configs are written for the latest TypeScript (7.x, the native compiler).
 |----------------|---------|-----------------------------------------------------------------|
 | `base.json`    | —       | Shared strict, ESM-first options for every project              |
 | `library.json` | base    | Pure TS libraries usable from **both** Node.js and browser apps |
-| `node.json`    | base    | Node.js runtime projects (Node 24 LTS)                          |
+| `node.json`    | base    | Node.js runtime projects (Node latest LTS)                      |
 | `vite.json`    | base    | The Node.js side of a Vite project (e.g. `vite.config.ts`)      |
 | `react.json`   | base    | Browser apps using React (built with Vite)                      |
 | `angular.json` | base    | Browser apps using Angular (built with the Angular CLI)         |
@@ -73,7 +73,7 @@ does not work for projects outside this repository.
   `node_modules/@types`; each preset lists exactly which `@types` packages the
   project gets (only `node.json` and `vite.json` add `"node"`). Add more in the
   project's own `tsconfig.json` (e.g. `"types": ["node", "vitest"]`).
-- **`base.json` — `target: es2022`**: lowest baseline supported by Node 24 LTS
+- **`base.json` — `target: es2022`**: lowest baseline supported by Node latest LTS
   and all evergreen browsers; the lowest target in TS 7 in any case.
 - **`library.json` — `module/moduleResolution: nodenext`** instead of the
   base `esnext`/`bundler`: forces explicit `.js` extensions on relative imports
@@ -88,7 +88,7 @@ does not work for projects outside this repository.
 - **`library.json` — no `rootDir` / `outDir`**: inherited relative paths
   resolve against the config that declares them, so they must be set in the
   project's own `tsconfig.json` (e.g. `"rootDir": "src"`, `"outDir": "dist"`).
-- **`node.json` / `vite.json` — `noEmit: true`**: Node 24 runs TypeScript
+- **`node.json` / `vite.json` — `noEmit: true`**: Node latest runs TypeScript
   natively via type stripping, and Vite bundles its config itself — tsc only
   type-checks. If a project wants tsc-emitted JS instead, set
   `"noEmit": false` locally.
