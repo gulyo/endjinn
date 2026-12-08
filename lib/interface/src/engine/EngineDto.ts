@@ -1,5 +1,7 @@
-import type { BlockDto } from "./BlockDto";
 import type { Instructor } from "./Instructor";
+import type { Manager } from "../structure";
+import type { Renderable } from "../render";
+import type { ProvidableDto } from "../injection";
 
 /**
  * Data Transfer Object for Engine.
@@ -7,6 +9,11 @@ import type { Instructor } from "./Instructor";
  * `layouts` carries the serialized data of the registered Layouts; the Engine's items are
  * available in `itemContainer` and the registered Blocks in `blockContainer`.
  */
-export interface EngineDto extends BlockDto {
+export interface EngineDto extends ProvidableDto {
 	instructor: Instructor["dto"];
+
+	/**
+	 * Renderable trees
+	 */
+	renderables: Manager<Renderable>["dto"];
 }

@@ -10,5 +10,6 @@ export * from "./enumerable";
 export * from "./injection";
 export * from "./message";
 export type * from "./PUid";
+export * from "./render";
 export * from "./stateManagement";
 export * from "./structure";

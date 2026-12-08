@@ -40,11 +40,11 @@ export abstract class ProviderBase<TItem extends Providable> extends ProvidableB
 			throw new ProviderMissingInstanceGeneratorError();
 		}
 		const item = new constructorContainer[key](dto);
+		item.sysArgs = this.sysArgs;
 		const args = this._domainArgsContainer[dto.domain ?? DEFAULT_DOMAIN];
 		if (args) {
 			item.domainArgs = args;
 		}
-		item.sysArgs = this.sysArgs;
 		return item;
 	}
 

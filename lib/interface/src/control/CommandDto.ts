@@ -1,7 +1,7 @@
-import type { CommandCreateModuleDto } from "./CommandCreateModuleDto";
+import type { CommandCreateRenderableDto } from "./CommandCreateRenderableDto";
 
 /**
  * A CommandDto is a JSON object with a specific structure.
  * The app is controlled through Commands.
  */
-export type CommandDto = CommandCreateModuleDto;
+export type CommandDto = CommandCreateRenderableDto;

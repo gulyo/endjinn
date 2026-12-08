@@ -43,11 +43,11 @@ export abstract class RegistryBase<TItem extends Providable = Providable>
 		}
 		const item = new constructorContainer[key](dto);
 		this.manager.addSafe({ uid: item.pUid, item });
+		item.sysArgs = this.sysArgs;
 		const args = this._domainArgsContainer[dto.domain ?? DEFAULT_DOMAIN];
 		if (args) {
 			item.domainArgs = args;
 		}
-		item.sysArgs = this.sysArgs;
 		return item;
 	}
 

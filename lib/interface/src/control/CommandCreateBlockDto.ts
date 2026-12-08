@@ -1,14 +1,11 @@
 import type { CommandFrame } from "./CommandFrame";
-import { CommandType } from "../enumerable";
 import type { Block } from "../engine";
+import { CommandType } from "../enumerable";
 
 /**
- * Creates a new Bucket
+ * Creates a Block instance in the Renderable forest of the Engine
  */
-export interface CommandCreateBlockDto extends CommandFrame {
-	/**
-	 * DTO of the new Bucket.
-	 */
-	dto: Block["dto"];
+export interface CommandCreateBlockDto<TData = unknown> extends CommandFrame {
+	dto: Block<TData>["dto"];
 	type: CommandType.CREATE_BLOCK;
 }

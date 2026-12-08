@@ -1,12 +1,14 @@
+import type { Renderable } from "@endjinn/interface";
 import {
 	type Engine,
 	type InstructFn,
 	type Instructor,
+	type Manager,
 	type ProvidableConstructor,
 	ProviderName,
 	type SystemArgs,
 } from "@endjinn/interface";
-import { UninitializedInstructorError } from "../error";
+import { RenderableManagerIsUndefinedError, UninitializedInstructorError } from "../error";
 
 /**
  * Creates an Engine constructor that extends the given TreeNode base class.
@@ -17,15 +19,27 @@ import { UninitializedInstructorError } from "../error";
  */
 export const createEngineDefault = (baseClass: ProvidableConstructor): ProvidableConstructor<Engine> =>
 	class EngineDefault extends baseClass implements Engine {
+		#renderables?: Manager<Renderable>;
 		declare public readonly dto: Engine["dto"];
-
 		protected instructor?: Instructor;
+
+		public addRenderable(renderable: Renderable) {
+			const uid = renderable.dto.path[0];
+			this.#renderables?.addSafe({ uid, item: renderable });
+		}
 
 		public override get instruct(): InstructFn {
 			if (!this.instructor) {
 				throw new UninitializedInstructorError();
 			}
 			return this.instructor.instruct;
+		}
+
+		public get renderables(): Manager<Renderable> {
+			if (!this.#renderables) {
+				throw new RenderableManagerIsUndefinedError();
+			}
+			return this.#renderables;
 		}
 
 		protected setUpInstructor(): void {

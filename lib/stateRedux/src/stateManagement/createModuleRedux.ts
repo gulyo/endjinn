@@ -1,4 +1,4 @@
-import { type Module, type ProvidableConstructor } from "@endjinn/interface";
+import { LifeCycleEventType, type Module, type ProvidableConstructor } from "@endjinn/interface";
 import { MissingDomainArgsError } from "../error";
 import type { DomainArgsRedux, FullState, State } from "../interface";
 import { createSelector, type Unsubscribe } from "@reduxjs/toolkit";
@@ -43,7 +43,7 @@ export const createModuleRedux = (baseClass: ProvidableConstructor<Module>): Pro
 				return;
 			}
 			this.unsubscribeStore = args.store.subscribe(() => {
-				this.next(this.data);
+				this.next(LifeCycleEventType.UPDATED);
 			});
 			this.selector = createSelector([args.selectorRoot], (state: State) => state[this.pUid] as unknown);
 

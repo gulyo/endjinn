@@ -21,7 +21,7 @@ import { UninitializedProvidablePropertyError } from "../error";
  *  restore the generic TBase for callers).
  *
  * ## Why this is safe and consistent
- * Runtime is unchanged — you still extends the actual baseClass; the casts are type-level only.
+ * Runtime is unchanged — you still extend the actual baseClass; the casts are type-level only.
  * It's the standard generic-mixin workaround (the "lie the compiler can't see but is structurally true" pattern).
  * Consistent with the repo — resolveProvider.ts and vite-plugin-json-schema/generate.ts already use as unknown as, so
  * it passes the existing ESLint config.

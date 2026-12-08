@@ -20,7 +20,7 @@ export class TreeNodeDefault extends ProvidableBase implements TreeNode {
 	}
 
 	public getAbsolute(path: PathTree): TreeNode | undefined {
-		return this.getRelative(path.slice(Math.max(this.path.length - 1)));
+		return this.getRelative(path.slice(path.length - this.path.length));
 	}
 
 	public getNode(uid: string): TreeNode | undefined {
@@ -28,8 +28,11 @@ export class TreeNodeDefault extends ProvidableBase implements TreeNode {
 	}
 
 	public getRelative(path: string[]): TreeNode | undefined {
+		if (path[0] !== this.name) {
+			return undefined;
+		}
 		if (path.length === 1) {
-			return path[0] === this.name ? this : undefined;
+			return this;
 		}
 		return this.children.get(path[1])?.getRelative(path.slice(1));
 	}

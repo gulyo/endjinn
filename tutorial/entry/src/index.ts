@@ -1,9 +1,18 @@
 import "./style";
 import { appInit } from "./logic";
+import { type CommandCreateModuleDto, CommandType, ProviderName } from "@endjinn/interface";
+import { commandHeader } from "@endjinn/util";
 
-const _engine = appInit();
+const engine = appInit();
 
-//
-// const module = engine.buckets.getSafe("main").modules.getSafe("test");
-// module.observable.subscribe((data) => (document.title = (data as { title: string }).title));
-// module.update({ title: "EnDjinn Tutorial!" });
+engine.instruct([
+	{
+		...commandHeader(),
+		type: CommandType.CREATE_MODULE,
+		dto: {
+			path: ["main"],
+			content: { a: 1 },
+			providerName: ProviderName.MODULE,
+		},
+	} satisfies CommandCreateModuleDto,
+]);

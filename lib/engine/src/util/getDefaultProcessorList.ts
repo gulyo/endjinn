@@ -6,7 +6,14 @@ import { KeyProcessor } from "../enumerable";
  */
 export const getDefaultProcessorList = (args?: { debug?: boolean }): ProcessorDto[] => {
 	const weightStep = 10;
-	const processors: ProcessorDto[] = ([] as ProcessorDto[]).map((p, index) => ({
+	const processors: ProcessorDto[] = (
+		[
+			{
+				address: { key: KeyProcessor.CREATE_RENDERABLE },
+				weight: 10,
+			},
+		] as ProcessorDto[]
+	).map((p, index) => ({
 		...p,
 		weight: (index + 1) * weightStep,
 	}));

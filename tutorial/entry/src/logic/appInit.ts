@@ -27,13 +27,10 @@ export const appInit = () => {
 
 	changeThemeInit(providers);
 
-	const engine = providers[ProviderName.ENGINE].provide({
+	return providers[ProviderName.ENGINE].provide({
 		dto: {
-			path: ["engine"],
-			instructor: { processorContainer: getDefaultProcessorList({ debug: false }) },
-			buckets: {},
+			instructor: { processorContainer: getDefaultProcessorList({ debug: true }) },
+			renderables: {},
 		},
 	});
-
-	return engine;
 };

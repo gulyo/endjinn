@@ -1,44 +1,11 @@
 import type { CommandFrame } from "./CommandFrame";
 import { CommandType } from "../enumerable";
 import type { Module } from "../stateManagement";
-import type { PUid } from "../PUid";
-import type { PathTree } from "../structure";
 
 /**
- * Creates a new Module
+ * Creates a Module instance in the Renderable forest of the Engine
  */
-export type CommandCreateModuleDto =
-	| (CommandCreateModuleBase & {
-			/**
-			 * Path of the Bucket to create the Module in.
-			 */
-			bucketPath: PathTree;
-			/**
-			 * PUid of the Bucket to create the Module in.
-			 */
-			bucketPUid?: never;
-	  })
-	| (CommandCreateModuleBase & {
-			/**
-			 * Path of the Bucket to create the Module in.
-			 */
-			bucketPath: never;
-			/**
-			 * PUid of the Bucket to create the Module in.
-			 */
-			bucketPUid?: PUid;
-	  });
-
-interface CommandCreateModuleBase extends CommandFrame {
-	/**
-	 * DTO of the new Module.
-	 */
-	dto: Module["dto"];
-
+export interface CommandCreateModuleDto<TData = unknown> extends CommandFrame {
+	dto: Module<TData>["dto"];
 	type: CommandType.CREATE_MODULE;
-
-	/**
-	 * Unique identifier of the new Model
-	 */
-	uid: string;
 }
