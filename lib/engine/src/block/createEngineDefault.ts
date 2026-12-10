@@ -1,4 +1,4 @@
-import type { Renderable } from "@endjinn/interface";
+import type { PathTree, Renderable } from "@endjinn/interface";
 import {
 	type Engine,
 	type InstructFn,
@@ -9,6 +9,7 @@ import {
 	type SystemArgs,
 } from "@endjinn/interface";
 import { RenderableManagerIsUndefinedError, UninitializedInstructorError } from "../error";
+import { resolveProvider } from "@endjinn/dependency-injection";
 
 /**
  * Creates an Engine constructor that extends the given TreeNode base class.
@@ -26,6 +27,14 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 		public addRenderable(renderable: Renderable) {
 			const uid = renderable.dto.path[0];
 			this.#renderables?.addSafe({ uid, item: renderable });
+		}
+
+		public getRenderable(path: PathTree): Renderable | undefined {
+			const renderableRoot = this.renderables.get(path[0]);
+			if (path.length === 1) {
+				return renderableRoot;
+			}
+			return renderableRoot?.getAbsolute(path) as Renderable | undefined;
 		}
 
 		public override get instruct(): InstructFn {
@@ -51,6 +60,18 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 			});
 		}
 
+		protected setUpRenderables(): void {
+			const providerManager = resolveProvider<Manager<Renderable>>({
+				providerName: ProviderName.MANAGER,
+				containerProvider: this.sysArgs.providers,
+			});
+			const addressManager = this.translateAddressProvider({ provider: ProviderName.MANAGER });
+			this.#renderables = providerManager.provide({
+				dto: this.dto.renderables,
+				...addressManager,
+			});
+		}
+
 		public override [Symbol.dispose]() {
 			super[Symbol.dispose]();
 		}
@@ -62,6 +83,7 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 		public override set sysArgs(value: SystemArgs) {
 			super.sysArgs = value;
 			this.sysArgs.engine = this;
+			this.setUpRenderables();
 			this.setUpInstructor();
 		}
 	};

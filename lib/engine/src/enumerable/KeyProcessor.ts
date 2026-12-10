@@ -3,5 +3,6 @@
  */
 export enum KeyProcessor {
 	CREATE_RENDERABLE = "createRenderable",
+	UPDATE_RENDERABLE = "updateRenderable",
 	DEBUG = "debug",
 }

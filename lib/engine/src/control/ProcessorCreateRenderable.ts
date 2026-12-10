@@ -1,5 +1,5 @@
 import { ProcessorBase } from "./ProcessorBase";
-import { type CommandDto, CommandType, type Renderable } from "@endjinn/interface";
+import { type CommandCreateRenderableDto, type CommandDto, CommandType, type Renderable } from "@endjinn/interface";
 import { resolveProvider } from "@endjinn/dependency-injection";
 
 /**
@@ -11,16 +11,18 @@ export class ProcessorCreateRenderable extends ProcessorBase {
 			return false;
 		}
 
+		const com = command as CommandCreateRenderableDto;
+
 		const provider = resolveProvider<Renderable>({
 			containerProvider: this.sysArgs.providers,
-			providerName: command.dto.providerName,
+			providerName: com.dto.providerName,
 		});
 		const address = this.translateAddressProvider({
-			address: { domain: command.dto.domain, key: command.dto.key },
-			provider: command.dto.providerName,
+			address: { domain: com.dto.domain, key: com.dto.key },
+			provider: com.dto.providerName,
 		});
 
-		const renderable = provider.provide({ ...address, dto: command.dto });
+		const renderable = provider.provide({ ...address, dto: com.dto });
 
 		if (renderable.dto.path.length === 1) {
 			this.sysArgs.engine?.addRenderable(renderable);
