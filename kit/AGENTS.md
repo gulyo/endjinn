@@ -21,11 +21,11 @@ concrete, ready-to-use implementations.
 The member list (which kits exist, what each implements) lives in the [`README.md`](./README.md) member table.
 The agent-relevant part — where each kit's implementations must register:
 
-| Project                          | Registered into                                   |
-| :------------------------------- | :------------------------------------------------ |
-| `kit-block-essential`            | `Registry<Block>` — `ProviderName.BLOCK`          |
-| `kit-module-essential`           | `Registry<Module>` — `ProviderName.MODULE`        |
-| `kit-renderable-essential-react` | none yet (empty `registerProvidableConstructors`) |
+| Project                        | Registered into                                   |
+| :----------------------------- | :------------------------------------------------ |
+| `kit-block-essential`          | `Registry<Block>` — `ProviderName.BLOCK`          |
+| `kit-module-essential`         | `Registry<Module>` — `ProviderName.MODULE`        |
+| `kit-renderer-essential-react` | none yet (empty `registerProvidableConstructors`) |
 
 ## Non-negotiables
 
@@ -43,7 +43,7 @@ The agent-relevant part — where each kit's implementations must register:
 
 ## React kits
 
-`kit-renderable-essential-react` is a React kit: `react` / `react-dom` are `peerDependencies` (`catalog:`, also in
+`kit-renderer-essential-react` is a React kit: `react` / `react-dom` are `peerDependencies` (`catalog:`, also in
 `devDependencies` for local checks), never bundled. Its `vite.config.ts` externalizes peers **and their subpaths**
 (`react/jsx-runtime`, `react-dom/client`); `tsconfig.json` extends `@endjinn/typescript/react.json` and
 `eslint.config.ts` uses `@endjinn/eslint/react`. Consuming apps must list the React peers (and subpaths) in

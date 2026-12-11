@@ -1,10 +1,10 @@
 /**
- * @endjinn/kit-renderable-essential-react — essential React `Renderable` implementations for the Endjinn ecosystem.
+ * @endjinn/kit-renderer-essential-react — essential React `Renderer` implementations for the Endjinn ecosystem.
  *
  * Other projects import the kit from here:
  *
  * ```ts
- * import { /* kit *\/ } from "@endjinn/kit-renderable-essential-react";
+ * import { /* kit *\/ } from "@endjinn/kit-renderer-essential-react";
  * ```
  *
  * Unlike the other kits this one is a React project: `react` and `react-dom` are peer dependencies,

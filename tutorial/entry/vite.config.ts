@@ -32,7 +32,7 @@ export default defineConfig(({ command }) => ({
 				"@endjinn/engine",
 				"@endjinn/kit-module-essential",
 				"@endjinn/kit-block-essential",
-				"@endjinn/kit-renderable-essential-react",
+				"@endjinn/kit-renderer-essential-react",
 			],
 		}),
 	],

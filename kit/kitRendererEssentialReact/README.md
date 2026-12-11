@@ -1,6 +1,6 @@
-# @endjinn/kit-renderable-essential-react
+# @endjinn/kit-renderer-essential-react
 
-Essential React `Renderable` implementations for the EnDjinn ecosystem.
+Essential React `Renderer` implementations for the EnDjinn ecosystem.
 
 A kit implements frequently used EnDjinn elements as concrete implementations of the generic interfaces / base
 classes from `lib/`; shared types come from [`@endjinn/interface`](../../lib/interface).
@@ -20,7 +20,7 @@ In each consuming project's `package.json`, add it as a workspace dependency:
 ```json
 {
 	"dependencies": {
-		"@endjinn/kit-renderable-essential-react": "workspace:*"
+		"@endjinn/kit-renderer-essential-react": "workspace:*"
 	}
 }
 ```
@@ -28,7 +28,7 @@ In each consuming project's `package.json`, add it as a workspace dependency:
 Then import the kit:
 
 ```ts
-import {} from /* kit */ "@endjinn/kit-renderable-essential-react";
+import {} from /* kit */ "@endjinn/kit-renderer-essential-react";
 ```
 
 ## Build

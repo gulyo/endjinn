@@ -1,7 +1,7 @@
 {
-	"name": "@endjinn/kit-renderable-essential-react",
+	"name": "@endjinn/kit-renderer-essential-react",
 	"version": "0.1.0",
-	"description": "Essential React `Renderable` implementations for the EnDjinn ecosystem",
+	"description": "Essential React `Renderer` implementations for the EnDjinn ecosystem",
 	"license": "MIT",
 	"type": "module",
 	"main": "dist/index.js",
