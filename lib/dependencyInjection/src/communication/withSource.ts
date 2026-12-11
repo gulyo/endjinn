@@ -8,6 +8,7 @@ import {
 	type SystemArgs,
 } from "@endjinn/interface";
 import { UninitializedProvidablePropertyError } from "../error";
+import { resolveProvider } from "../util";
 
 /**
  * Transforms a Providable class into a Source using the wrapper pattern
@@ -41,7 +42,7 @@ export const withSource = <TBase extends Providable = Providable>(
 	baseClass: ProvidableConstructor<TBase>,
 ): ProvidableConstructor<TBase & Source> =>
 	class extends (baseClass as unknown as ProvidableConstructor) implements Source {
-		#source?: Source;
+		#source?: Source<LifeCycleDto>;
 
 		public next(payload: LifeCycleDto): void {
 			if (!this.#source) {
@@ -68,7 +69,11 @@ export const withSource = <TBase extends Providable = Providable>(
 
 		public override set sysArgs(value: SystemArgs) {
 			super.sysArgs = value;
-			this.#source = this.sysArgs.providers[ProviderName.SOURCE].provide({
+			const provider = resolveProvider<Source<LifeCycleDto>>({
+				providerName: ProviderName.SOURCE,
+				containerProvider: this.sysArgs.providers,
+			});
+			this.#source = provider.provide({
 				dto: {},
 				...this.translateAddressProvider({ provider: ProviderName.SOURCE }),
 			});

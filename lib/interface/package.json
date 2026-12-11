@@ -40,6 +40,7 @@
 		"@endjinn/vite-plugin-json-schema": "workspace:*",
 		"eslint": "catalog:",
 		"prettier": "catalog:",
+		"rxjs": "catalog:",
 		"typescript": "catalog:",
 		"vite": "catalog:"
 	}

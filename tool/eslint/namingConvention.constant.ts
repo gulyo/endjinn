@@ -3,12 +3,12 @@
  * functions are camelCase, types are PascalCase, constants may be UPPER_CASE. `react.ts` derives its own
  * variant from this list (React components are PascalCase functions).
  */
-export const NAMING_CONVENTION_OPTIONS: Record<string, unknown>[] = [	{
-		selector: "memberLike",
-		modifiers: ["public"],
-		format: ["camelCase"],
-		leadingUnderscore: "allow",
-	},
+export const NAMING_CONVENTION_OPTIONS: Record<string, unknown>[] = [{
+	selector: "memberLike",
+	modifiers: ["public"],
+	format: ["camelCase"],
+	leadingUnderscore: "allow",
+},
 	{
 		selector: "memberLike",
 		modifiers: ["protected"],
@@ -69,7 +69,7 @@ export const NAMING_CONVENTION_OPTIONS: Record<string, unknown>[] = [	{
 
 	{
 		selector: ["variable"],
-		format: ["camelCase", "UPPER_CASE"],
+		format: ["camelCase", "UPPER_CASE", "PascalCase"],
 		leadingUnderscore: "allow",
-	}
+	},
 ];

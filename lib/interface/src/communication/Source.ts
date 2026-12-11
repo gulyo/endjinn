@@ -1,5 +1,5 @@
-import type { Observable } from "./Observable";
 import type { Providable } from "../injection";
+import type { Observable } from "./Observable";
 
 /**
  * Observable source of information

@@ -30,4 +30,4 @@ engine.instruct([
 	} satisfies CommandUpdateRenderableDto<ModuleOutletPayload>,
 ]);
 
-renderRoot();
+renderRoot({ elementId: "root", engine });

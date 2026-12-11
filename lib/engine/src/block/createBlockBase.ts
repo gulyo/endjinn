@@ -1,4 +1,11 @@
-import { type Block, type FunctionContainer, type ProvidableConstructor, type TreeNode } from "@endjinn/interface";
+import {
+	type Block,
+	type FunctionContainer,
+	type LifeCycleDto,
+	type Observable,
+	type ProvidableConstructor,
+	type TreeNode,
+} from "@endjinn/interface";
 import { withSource } from "@endjinn/dependency-injection";
 
 /**
@@ -11,8 +18,9 @@ import { withSource } from "@endjinn/dependency-injection";
 export const createBlockBase = (baseClass: ProvidableConstructor<TreeNode>): ProvidableConstructor<Block> =>
 	class BlockBase extends withSource(baseClass) implements Block {
 		protected _fnContainer: FunctionContainer = {};
-
 		declare public readonly dto: Block["dto"];
+
+		declare public readonly observable: Observable<LifeCycleDto>;
 
 		public data() {
 			return {};

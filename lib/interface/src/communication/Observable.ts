@@ -1,16 +1,6 @@
-import type { Observer } from "./Observer";
-import type { Subscription } from "./Subscription";
+import type { Observable as ObservableRxjs } from "rxjs";
 
 /**
- * High level event.
- *
- * See also: https://github.com/tc39/proposal-observable
+ * Observable following the Observable definition of rxjs.
  */
-export interface Observable<TPayload = unknown> {
-	/**
-	 * Ads an observer function to the event.
-	 * The returned function can be used to unsubscribe from the event.
-	 * @param observer
-	 */
-	subscribe(observer: Observer<TPayload>): Subscription;
-}
+export type Observable<TPayload = unknown> = ObservableRxjs<TPayload>;

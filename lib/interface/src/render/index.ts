@@ -1,2 +1,4 @@
 export type * from "./Renderable";
 export type * from "./RenderableDto";
+export type * from "./Renderer";
+export type * from "./RendererDto";
