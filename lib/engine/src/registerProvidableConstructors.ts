@@ -1,6 +1,7 @@
 import { type ProvidableLibrary, ProviderName } from "@endjinn/interface";
 import { addressProviderIdentical, DEFAULT_DOMAIN, DEFAULT_KEY } from "@endjinn/util";
 import { createBlockBase, createEngineDefault } from "./block";
+import { createRendererBase } from "./render";
 import { InstructorDefault } from "./control";
 import { registerProcessorsConstructors } from "./util";
 import { ProvidableBase, ProvidersNotSetError } from "@endjinn/dependency-injection";
@@ -45,6 +46,18 @@ export const registerProvidableConstructors: ProvidableLibrary["registerProvidab
 	providers[ProviderName.BLOCK].register({
 		...addressBlock,
 		constructorFn: createBlockBase(baseClassTreeNode),
+	});
+
+	const addressRenderer = override({
+		address: {
+			domain: domain ?? DEFAULT_DOMAIN,
+			key: DEFAULT_KEY,
+		},
+		provider: ProviderName.RENDERER,
+	});
+	providers[ProviderName.RENDERER].register({
+		...addressRenderer,
+		constructorFn: createRendererBase(baseClassTreeNode),
 	});
 
 	const addressEngine = override({

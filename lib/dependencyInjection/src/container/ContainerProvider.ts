@@ -9,6 +9,7 @@ import {
 	type Provider,
 	ProviderName,
 	type Registry,
+	type Renderer,
 	type Source,
 	type Tagged,
 	type Theme,
@@ -32,6 +33,7 @@ export class ContainerProvider implements AllProviders {
 	declare public [ProviderName.MANAGER]: Provider<Manager>;
 	declare public [ProviderName.MODULE]: Registry<Module>;
 	declare public [ProviderName.PROCESSOR]: Provider<Processor>;
+	declare public [ProviderName.RENDERER]: Registry<Renderer>;
 	declare public [ProviderName.SOURCE]: Provider<Source>;
 	declare public [ProviderName.TAGGED]: Provider<Tagged>;
 	declare public [ProviderName.THEME]: Provider<Theme>;

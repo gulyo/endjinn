@@ -5,6 +5,7 @@ import type { Block, Engine, Instructor, Processor } from "../engine";
 import type { Module } from "../stateManagement";
 import type { Theme } from "../design";
 import type { Manager, TreeNode } from "../structure";
+import type { Renderer } from "../render";
 import type { Source } from "../communication";
 import type { Tagged } from "./Tagged";
 
@@ -26,6 +27,7 @@ type AllProvidersShape = {
 	readonly [ProviderName.MANAGER]: Provider<Manager>;
 	readonly [ProviderName.MODULE]: Registry<Module>;
 	readonly [ProviderName.PROCESSOR]: Provider<Processor>;
+	readonly [ProviderName.RENDERER]: Registry<Renderer>;
 	readonly [ProviderName.SOURCE]: Provider<Source>;
 	readonly [ProviderName.TAGGED]: Provider<Tagged>;
 	readonly [ProviderName.THEME]: Provider<Theme>;

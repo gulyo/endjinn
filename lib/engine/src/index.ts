@@ -24,6 +24,7 @@ export * from "./control";
 export * from "./enumerable";
 export * from "./error";
 export * from "./registerProvidableConstructors";
+export * from "./render";
 export * from "./util";
 
 const library: ProvidableLibrary = {

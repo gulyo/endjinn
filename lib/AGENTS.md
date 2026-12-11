@@ -69,7 +69,7 @@ Rules:
   delegates to a `ProviderName.SOURCE` instance created from `sysArgs`.
 - The same declaration-emit rule applies as to `createX`: the class body relies on public `Providable` members
   only, and the returned constructor is typed with the public contract.
-- Every `createX` that must satisfy `Source` builds on it — `createModuleBase`, `createBlockBase`, and
+- Every `createX` that must satisfy `Source` builds on it — `createModuleBase`, `createBlockBase`, `createRendererBase`, and
   `createModuleRedux` are the current users.
 
 ## Project layout

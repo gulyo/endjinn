@@ -11,6 +11,7 @@ import {
 	ProviderTreeNode,
 	RegistryBlock,
 	RegistryModule,
+	RegistryRenderer,
 } from "../provider";
 import { ContainerProvider } from "./ContainerProvider";
 import { DEFAULT_DTO } from "./builderContainerProvider.constant";
@@ -43,6 +44,7 @@ export class BuilderContainerProvider {
 
 		this.setProcessor(containerProvider, sysArgs);
 		this.setBlock(containerProvider, sysArgs);
+		this.setRenderer(containerProvider, sysArgs);
 		this.setEngine(containerProvider, sysArgs);
 
 		return containerProvider;
@@ -122,6 +124,19 @@ export class BuilderContainerProvider {
 		const provider = new ProviderProcessor({ ...DEFAULT_DTO, pUid: generatePUid() });
 		provider.sysArgs = sysArgs;
 		containerProvider[ProviderName.PROCESSOR] = provider;
+	}
+
+	/**
+	 * Sets `ProviderName.RENDERER` in a ContainerProvider
+	 * @param containerProvider
+	 * @param sysArgs
+	 * @protected
+	 */
+	protected setRenderer(containerProvider: ContainerProvider, sysArgs: SystemArgs) {
+		const provider = new RegistryRenderer({ ...DEFAULT_DTO, pUid: generatePUid(), manager: {} });
+		provider.sysArgs = sysArgs;
+
+		containerProvider[ProviderName.RENDERER] = provider;
 	}
 
 	/**
