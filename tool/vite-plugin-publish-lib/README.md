@@ -111,10 +111,22 @@ set means a new cache sub-folder, so a now-shared peer is correctly re-bundled a
 
 **Optimization profile.** The bundle targets `es2022` ESM, matching the
 `@endjinn/typescript/library.json` preset (minified, `process.env.NODE_ENV` defined to
-`"production"`). Peers whose preset differs would use that preset's target instead — `react` would
-use `react.json` (JSX runtime) and `@angular/*` would use `angular.json` (legacy decorators,
-`useDefineForClassFields: false`). Neither is used yet, so the shared `es2022` profile applies to
-every peer today.
+`"production"`). Peers whose preset differs (e.g. `@angular/*` with `angular.json`: legacy decorators,
+`useDefineForClassFields: false`) are not used yet, so the shared `es2022` profile applies to every
+peer today.
+
+**Subpath peers.** A peer specifier may address a subpath of a package: `react/jsx-runtime`,
+`react-dom/client`. Each specifier is resolved through the package's `exports` section (`.`,
+`./jsx-runtime`, …), bundled into its own file (`peer/react-jsx-runtime@19.3.1.js`) and mapped in the
+import map under the specifier itself. List every subpath the app imports in the `peers` option — a
+subpath that is not listed is inlined into the host bundle instead of being shared.
+
+**CommonJS peers.** A CommonJS entry (such as `react`) bundles to `export default` only, which breaks
+`import { useState } from "react"`. For such an entry the plugin loads it in Node (production runtime),
+reads its export names and bundles a generated wrapper that re-exports the module as `default` **and** as
+one named export per key. ES module entries are bundled as they are. Inside the bundles, `require("<peer>")`
+calls for other peers (e.g. `react-dom` requiring `react`) are rewritten to imports of the shared peer, since
+a browser has no `require`.
 
 The consumer app does **not** need to do anything special — the plugin handles resolution, bundling,
 and publishing automatically. The consumer should still list the peer dep in its own `dependencies`
@@ -195,7 +207,7 @@ In a workspace package add the plugin to `devDependencies`:
 | Option      | Type       | Default | Notes                                                                              |
 | ----------- | ---------- | ------- | ---------------------------------------------------------------------------------- |
 | `libraries` | `string[]` | —       | **required** — package names to publish (e.g. `["@endjinn/design", "@endjinn/engine"]`) |
-| `peers`     | `string[]` | `[]`    | Extra third-party packages to **bundle** (not copy) into `peer/<name>@<version>.js`, alongside the auto-collected peers (e.g. `["zone.js"]`) |
+| `peers`     | `string[]` | `[]`    | Extra third-party packages to **bundle** (not copy) into `peer/<name>@<version>.js`, alongside the auto-collected peers (e.g. `["zone.js"]`). Subpath entries are allowed (e.g. `["react", "react/jsx-runtime", "react-dom", "react-dom/client"]`) |
 | `outputDir` | `string`   | `lib`   | Sub-directory (relative to the build `outDir`) the libraries are published into    |
 
 ## Dev-server serving

@@ -35,10 +35,10 @@
 	--edj-layer-popover: 300;
 	--edj-layer-toast: 400;
 
-	--edj-font-default: normal normal 400 100% 1rem/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-	--edj-font-header: normal normal 600 100% 1.25rem/1.4 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-	--edj-font-title: normal normal 700 100% 1.5rem/1.3 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-	--edj-font-subtitle: normal normal 500 100% 0.875rem/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+	--edj-font-default: normal normal 400 1rem/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+	--edj-font-header: normal normal 600 1.25rem/1.4 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+	--edj-font-title: normal normal 700 1.5rem/1.3 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+	--edj-font-subtitle: normal normal 500 0.875rem/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
 
 	--edj-length-x1: 0.0625rem;
 	--edj-length-x2: 0.125rem;

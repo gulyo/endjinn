@@ -1,4 +1,4 @@
-import Base from "@endjinn/eslint/base";
+import Base from "@endjinn/eslint/react";
 
 /**
  * `vite.config.ts` imports `@endjinn/vite-plugin-publish-lib`; that plugin ships raw `.ts` whose

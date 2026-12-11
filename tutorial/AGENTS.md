@@ -14,7 +14,7 @@
    actual runtime — plain browser/Vite app → `base` presets; Node.js → `node`; React → `react`; Angular →
    `angular` (there is deliberately **no `vite` preset**); the Node.js side of a Vite project uses
    `@endjinn/typescript/vite.json` (see `@endjinn/eslint` / `@endjinn/typescript` READMEs for the full preset
-   lists). `entry` uses `@endjinn/eslint/base` precisely because it is a plain Vite web app.
+   lists). `entry` uses `@endjinn/eslint/react` and `@endjinn/typescript/react.json` because it is a React app built with Vite.
 3. **`entry` is the living example.** `tutorial/entry` is the repo's canonical consumer of
    `@endjinn/design`, `@endjinn/communication-rxjs`, `@endjinn/state-redux`, `@endjinn/engine` on top of the
    `@endjinn/dependency-injection` provider system. `kit/AGENTS.md` points to

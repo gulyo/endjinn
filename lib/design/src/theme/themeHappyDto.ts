@@ -33,10 +33,10 @@ export const themeHappyDto: ThemeDto = {
 		[Layer.POPOVER]: "512",
 		[Layer.TOAST]: "1024",
 
-		[Font.DEFAULT]: "normal normal 400 100% 1rem/1.6 system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-		[Font.HEADER]: "normal normal 600 100% 1.25rem/1.45 system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-		[Font.TITLE]: "normal normal 700 100% 1.5rem/1.35 system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-		[Font.SUBTITLE]: "normal normal 500 100% 0.875rem/1.55 system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+		[Font.DEFAULT]: "normal normal 400 1rem/1.6 system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+		[Font.HEADER]: "normal normal 600 1.25rem/1.45 system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+		[Font.TITLE]: "normal normal 700 1.5rem/1.35 system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+		[Font.SUBTITLE]: "normal normal 500 0.875rem/1.55 system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
 
 		[Length.X1]: "0.0625rem",
 		[Length.X2]: "0.125rem",

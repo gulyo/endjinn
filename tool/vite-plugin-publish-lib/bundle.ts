@@ -3,7 +3,12 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { cjsExportNames } from "./cjsExportNames.ts";
+import { externalRequirePlugin } from "./externalRequirePlugin.ts";
 import { normalizeExports } from "./exports.ts";
+import { PEER_ENTRY_ID } from "./peerEntry.constant.ts";
+import { peerEntryPlugin } from "./peerEntryPlugin.ts";
+import { splitPeerSpecifier } from "./peerSpecifier.ts";
 import { resolvePackageDir } from "./publish.ts";
 
 /** A resolved npm peer, ready to be bundled into a single browser ESM file. */
@@ -37,9 +42,9 @@ type ExportsField = string | Record<string, string | Record<string, unknown> | u
  * for this peer's version. The cache lives in this plugin's `build/` folder (git-ignored), so each
  * `peer@version` is bundled once and reused across every host build.
  *
- * The bundle targets `es2022` ESM (the `@endjinn/typescript/library.json` preset). Peers that are
- * React (`react.json`) or Angular (`angular.json`) would use their preset's target instead — not used
- * yet, so the shared `es2022` target applies.
+ * The bundle targets `es2022` ESM (the `@endjinn/typescript/library.json` preset). Angular peers
+ * (`angular.json`) would use their preset's target instead — not used yet, so the shared `es2022`
+ * target applies. CommonJS peers (e.g. `react`) additionally get named exports generated.
  * @param peer the resolved peer.
  * @param external the bare specifiers to keep external (workspace libs + the other peers).
  * @returns the absolute path of the (cached) bundle file.
@@ -53,14 +58,17 @@ export async function bundlePeer(peer: PeerBundle, external: string[]): Promise<
 		return cacheFile;
 	}
 	fs.mkdirSync(cacheDir, { recursive: true });
+	// A CommonJS entry would bundle to `export default` only; a virtual wrapper adds its named exports.
+	const names = cjsExportNames(peer.entryFile);
 	await build({
 		configFile: false,
 		root: peer.pkgDir,
+		plugins: [externalRequirePlugin(external), ...(names == null ? [] : [peerEntryPlugin(peer.entryFile, names)])],
 		logLevel: "warn",
 		define: { [NODE_ENV_DEFINE_KEY]: JSON.stringify("production") },
 		build: {
 			lib: {
-				entry: peer.entryFile,
+				entry: names == null ? peer.entryFile : PEER_ENTRY_ID,
 				formats: ["es"],
 				fileName: () => peer.bundleName,
 			},
@@ -80,13 +88,15 @@ export async function bundlePeer(peer: PeerBundle, external: string[]): Promise<
 }
 
 /**
- * Resolve a peer dependency's version and ESM entry file.
- * @param peerName the peer package name (e.g. `rxjs` or `@reduxjs/toolkit`).
+ * Resolve a peer dependency's version and entry file.
+ * @param peerName the peer specifier: a package name (e.g. `rxjs`, `@reduxjs/toolkit`) or one of its
+ * subpath entries (e.g. `react/jsx-runtime`).
  * @param projectRoot the directory that contains `node_modules`.
  * @returns the resolved peer, or `null` if it cannot be resolved.
  */
 export function resolvePeer(peerName: string, projectRoot: string): PeerBundle | null {
-	const pkgDir = resolvePackageDir(peerName, projectRoot);
+	const { packageName, section } = splitPeerSpecifier(peerName);
+	const pkgDir = resolvePackageDir(packageName, projectRoot);
 	if (pkgDir == null) {
 		return null;
 	}
@@ -104,7 +114,7 @@ export function resolvePeer(peerName: string, projectRoot: string): PeerBundle |
 		name: peerName,
 		version,
 		pkgDir,
-		entryFile: resolveEntryFile(pkgDir, pkgJson.exports),
+		entryFile: resolveEntryFile(pkgDir, pkgJson.exports, section),
 		bundleName: `${safeName(peerName)}@${version}.js`,
 	};
 }
@@ -118,14 +128,15 @@ function externalHash(external: string[]): string {
 	return createHash("sha256").update(canonical).digest("hex").slice(0, HASH_PREFIX_LENGTH);
 }
 
-/** Resolve the peer's ESM entry file (absolute) from its `exports` field. */
-function resolveEntryFile(pkgDir: string, exportsField: ExportsField | undefined): string {
+/** Resolve the entry file (absolute) of a peer's `exports` section; `.` falls back to `index.js`. */
+function resolveEntryFile(pkgDir: string, exportsField: ExportsField | undefined, section: string): string {
+	const fallback = section === "." ? "index.js" : `${section}.js`;
 	if (exportsField == null) {
-		return path.join(pkgDir, "index.js");
+		return path.join(pkgDir, fallback);
 	}
 	const sections = normalizeExports(exportsField);
-	const importFile = "." in sections ? sections["."].importFile : undefined;
-	return importFile == null ? path.join(pkgDir, "index.js") : path.resolve(pkgDir, importFile);
+	const importFile = section in sections ? sections[section].importFile : undefined;
+	return importFile == null ? path.join(pkgDir, fallback) : path.resolve(pkgDir, importFile);
 }
 
 /** Sanitize a package name into a file-system-safe token (`@scope/name` -> `scope-name`). */

@@ -9,7 +9,6 @@ import {
 	getDefaultProcessorList,
 	registerProvidableConstructors as registerProvidableConstructorsEngine,
 } from "@endjinn/engine";
-import { changeThemeInit } from "../presentation";
 import { ProviderName } from "@endjinn/interface";
 
 export const appInit = () => {
@@ -24,8 +23,6 @@ export const appInit = () => {
 	registerProvidableConstructorsSource(args);
 	registerProvidableConstructorsRedux({ ...args, libraryArgs: { name: "engine" } });
 	registerProvidableConstructorsEngine(args);
-
-	changeThemeInit(providers);
 
 	return providers[ProviderName.ENGINE].provide({
 		dto: {

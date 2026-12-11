@@ -1,1 +1,1 @@
-export * from "./changeThemeInit";
+export * from "./renderRoot";

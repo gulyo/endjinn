@@ -6,6 +6,7 @@ import prettierOptions from "@endjinn/prettier";
 import perfectionist from "eslint-plugin-perfectionist";
 import conventions from "eslint-plugin-conventions";
 import unicorn from "eslint-plugin-unicorn";
+import { NAMING_CONVENTION_OPTIONS } from "./namingConvention.constant";
 
 
 /**
@@ -59,79 +60,7 @@ export default [
 		rules: {
 			"max-lines": ["error", { max: 200, skipBlankLines: true, skipComments: true }],
 			"@typescript-eslint/explicit-member-accessibility": "warn",
-			"@typescript-eslint/naming-convention": [
-				"error",
-
-				{
-					selector: "memberLike",
-					modifiers: ["public"],
-					format: ["camelCase"],
-					leadingUnderscore: "allow",
-				},
-				{
-					selector: "memberLike",
-					modifiers: ["protected"],
-					format: ["camelCase"],
-					leadingUnderscore: "allow",
-				},
-				{
-					selector: "memberLike",
-					modifiers: ["private"],
-					format: ["camelCase"],
-					leadingUnderscore: "allow",
-				},
-				{
-					selector: "memberLike",
-					modifiers: ["#private"],
-					format: ["camelCase"],
-					leadingUnderscore: "allow",
-				},
-
-				{
-					selector: "memberLike",
-					modifiers: ["static"],
-					format: ["UPPER_CASE"],
-					leadingUnderscore: "allow",
-				},
-
-				{
-					selector: "typeLike",
-					format: ["PascalCase"],
-				},
-
-				{
-					// PascalCase keeps type-paired constructs (e.g. `UserDtoSchema` for `UserDto`) aligned.
-					selector: ["function", "parameter"],
-					filter: {
-						regex: "Schema$",
-						match: true,
-					},
-					format: ["camelCase", "PascalCase"],
-					leadingUnderscore: "allow",
-				},
-
-				{
-					selector: ["function", "parameter"],
-					format: ["camelCase"],
-					leadingUnderscore: "allow",
-				},
-
-				{
-					selector: ["variable"],
-					filter: {
-						regex: "Schema$",
-						match: true,
-					},
-					format: ["PascalCase"],
-					leadingUnderscore: "allow",
-				},
-
-				{
-					selector: ["variable"],
-					format: ["camelCase", "UPPER_CASE"],
-					leadingUnderscore: "allow",
-				},
-			],
+			"@typescript-eslint/naming-convention": ["error", ...NAMING_CONVENTION_OPTIONS],
 			"@typescript-eslint/no-unused-vars": [
 				"error",
 				{

@@ -1,5 +1,6 @@
 import "./style";
 import { appInit } from "./logic";
+import { renderRoot } from "./presentation";
 import {
 	type CommandCreateModuleDto,
 	CommandType,
@@ -28,3 +29,5 @@ engine.instruct([
 		payload: { rendererLabelMap: { root: "Home" } },
 	} satisfies CommandUpdateRenderableDto<ModuleOutletPayload>,
 ]);
+
+renderRoot();

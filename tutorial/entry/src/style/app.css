@@ -1,50 +1,98 @@
 /*
- * index.css — page shell: body, brand header, theme switcher and the shared
- * section frames of the design-system demo.
+ * app.css — application shell: body, menu bar with its popover, the design-system
+ * showcase (brand header, theme switcher) and the shared section frames of the demo.
  */
 
 body {
 	margin: 0;
 	min-block-size: 100vh;
 	background-color: hsl(var(--edj-color-bg-primary));
-	color: hsl(var(--edj-color-text-primary));
-	font: var(--edj-font-default);
-}
-
-.page {
-	display: grid;
-	justify-items: stretch;
-	align-content: start;
-	gap: var(--edj-length-x32);
-	max-inline-size: var(--edj-length-x768);
-	margin: 0 auto;
-	padding: var(--edj-length-x64) var(--edj-length-x32);
 	background-image: url("/image/endjinn_background.webp");
 	background-position: 50% 50%;
 	background-attachment: fixed;
 	background-repeat: no-repeat;
 	background-size: 75vw;
+	color: hsl(var(--edj-color-text-primary));
+	font: var(--edj-font-default);
 }
 
-/* Drift the backdrop in proportion to page scroll. */
-@supports (animation-timeline: scroll()) {
-	.page {
-		background-attachment: scroll;
-		animation: page-backdrop linear both;
-		animation-timeline: scroll(root block); /* root scroller, vertical axis */
-	}
+/* Menu bar */
+
+.menubar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--edj-length-x16);
+	padding: var(--edj-length-x8) var(--edj-length-x16);
+	border-block-end: var(--edj-length-x1) solid hsla(var(--edj-color-text-secondary), 0.4);
+	background-color: hsl(var(--edj-color-bg-secondary));
+	color: hsl(var(--edj-color-text-secondary));
 }
 
-@keyframes page-backdrop {
-	from {
-		background-position-y: 0;
-	}
-	to {
-		background-position-y: 100%;
-	}
+.menubar__brand {
+	font: var(--edj-font-title);
 }
 
-.page__header {
+.menubar__nav {
+	display: flex;
+	gap: var(--edj-length-x8);
+}
+
+.menubar__button {
+	appearance: none;
+	border: var(--edj-length-x1) solid hsla(var(--edj-color-text-secondary), 0.6);
+	border-radius: var(--edj-border-radius);
+	padding: var(--edj-length-x4) var(--edj-length-x16);
+	background-color: transparent;
+	color: inherit;
+	font: var(--edj-font-subtitle);
+	cursor: pointer;
+	transition: background-color var(--edj-duration-short) ease;
+}
+
+.menubar__button:hover,
+.menubar__button:popover-open,
+.menubar__button:has(+ :popover-open) {
+	background-color: hsl(var(--edj-color-bg-highlight));
+}
+
+.menubar__button:focus-visible {
+	outline: var(--edj-length-x2) solid hsl(var(--edj-color-text-highlight));
+	outline-offset: var(--edj-length-x2);
+}
+
+/* Design-system popover: fixed under the menu bar, scrolls on its own. */
+
+.menubar__popover {
+	position: fixed;
+	inset: var(--edj-length-x64) var(--edj-length-x16) auto auto;
+	inline-size: min(95vw, var(--edj-length-x768));
+	max-block-size: calc(100vh - var(--edj-length-x64) - var(--edj-length-x16));
+	margin: 0;
+	padding: 0;
+	overflow: auto;
+	border: var(--edj-length-x1) solid hsla(var(--edj-color-text-secondary), 0.6);
+	border-radius: var(--edj-border-radius);
+	background-color: hsl(var(--edj-color-bg-primary));
+	box-shadow: var(--edj-shadow-prominent);
+	color: hsl(var(--edj-color-text-primary));
+}
+
+.menubar__popover:not(:popover-open) {
+	display: none;
+}
+
+/* Design-system showcase */
+
+.showcase {
+	display: grid;
+	justify-items: stretch;
+	align-content: start;
+	gap: var(--edj-length-x32);
+	padding: var(--edj-length-x32);
+}
+
+.showcase__header {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -53,7 +101,7 @@ body {
 	padding-block-end: var(--edj-length-x8);
 }
 
-.page__brand {
+.showcase__brand {
 	display: flex;
 	align-items: baseline;
 	gap: var(--edj-length-x16);
@@ -61,19 +109,19 @@ body {
 	font: var(--edj-font-title);
 }
 
-.page__brand span {
+.showcase__brand span {
 	font: var(--edj-font-subtitle);
 	color: hsl(var(--edj-color-text-secondary));
 }
 
-.page__footer {
+.showcase__footer {
 	padding-block-start: var(--edj-length-x2);
 	text-align: center;
 	font: var(--edj-font-subtitle);
 	color: hsl(var(--edj-color-text-comment));
 }
 
-.page__footer p {
+.showcase__footer p {
 	margin: 0;
 }
 

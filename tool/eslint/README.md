@@ -105,7 +105,10 @@ pnpm exec eslint --fix .   # auto-fixes, including Prettier formatting
 - **Node.js**: `globals.node` available; explicit `.js` extensions in
   imports are enforced by the TS presets, not here.
 - **React**: the `react` + `react-hooks` recommended rule sets (React 17+ automatic JSX runtime) and Fast Refresh safety
-  (`react-refresh/only-export-components`, warning level).
+  (`react-refresh/only-export-components`, warning level). The React version is pinned (`settings.react.version`)
+  because `eslint-plugin-react@7` cannot auto-detect it under ESLint 10; keep it in sync with the `react` catalog
+  entry. In `*.tsx` / `*.jsx` files functions may also be PascalCase (function components); the shared options live in
+  `namingConvention.constant.ts`, the React variant in `reactNamingConvention.constant.ts`.
 - **Angular**: the `@angular-eslint` recommended rules for TypeScript (`prefer-inject`, `prefer-standalone`, lifecycle
   rules, …), Angular
   template rules for `*.html` and for inline templates (extracted by the

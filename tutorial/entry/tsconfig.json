@@ -1,6 +1,6 @@
 {
 	"$schema": "https://json.schemastore.org/tsconfig",
-	"extends": "@endjinn/typescript/base.json",
+	"extends": "@endjinn/typescript/react.json",
 	"compilerOptions": {
 		"module": "esnext",
 		"moduleResolution": "bundler",
