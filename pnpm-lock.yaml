@@ -734,6 +734,12 @@ importers:
       '@endjinn/interface':
         specifier: workspace:*
         version: link:../../lib/interface
+      '@endjinn/kit-block-essential':
+        specifier: workspace:*
+        version: link:../../kit/kit-block-essential
+      '@endjinn/kit-module-essential':
+        specifier: workspace:*
+        version: link:../../kit/kit-module-essential
       '@endjinn/prettier':
         specifier: workspace:*
         version: link:../../tool/prettier

@@ -1,4 +1,4 @@
-import type { ModuleDto } from "@endjinn/interface";
-import type { ModuleOutletContent } from "./ModuleOutletContent";
+import type { Module } from "@endjinn/interface";
+import type { ModuleOutletPayload } from "./ModuleOutletPayload";
 
-export type ModuleOutletDto = ModuleDto<ModuleOutletContent>;
+export type ModuleOutletDto = Module<ModuleOutletPayload>["dto"];

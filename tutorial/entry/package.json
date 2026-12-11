@@ -18,6 +18,8 @@
 	},
 	"private": true,
 	"devDependencies": {
+		"@endjinn/kit-block-essential": "workspace:*",
+		"@endjinn/kit-module-essential": "workspace:*",
 		"@endjinn/communication-rxjs": "workspace:*",
 		"@endjinn/dependency-injection": "workspace:*",
 		"@endjinn/engine": "workspace:*",

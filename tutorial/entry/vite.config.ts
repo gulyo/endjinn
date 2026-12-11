@@ -20,7 +20,14 @@ export default defineConfig(({ command }) => ({
 		// and write dist/manifest.json + dist/importmap.json. The libraries are built first
 		// by Turbo (dependsOn: ["^build"]); this copies the libs and bundles the peers.
 		publishLib({
-			libraries: ["@endjinn/design", "@endjinn/communication-rxjs", "@endjinn/state-redux", "@endjinn/engine"],
+			libraries: [
+				"@endjinn/design",
+				"@endjinn/communication-rxjs",
+				"@endjinn/state-redux",
+				"@endjinn/engine",
+				"@endjinn/kit-module-essential",
+				"@endjinn/kit-block-essential",
+			],
 		}),
 	],
 }));
