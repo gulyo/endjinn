@@ -10,7 +10,8 @@ packages. Rules for working in kits: [`AGENTS.md`](./AGENTS.md).
 
 ## Members
 
-| Project                                        | Package                         | Implements                                                                                                            |
-| ---------------------------------------------- | ------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| [kit-block-essential](./kit-block-essential)   | `@endjinn/kit-block-essential`  | the generic `Block`-es — base classes `createBlockBase`, `createEngineDefault` from `@endjinn/engine`                 |
-| [kit-module-essential](./kit-module-essential) | `@endjinn/kit-module-essential` | the generic `Module`-es — base classes `createModuleBase`, `createModuleDefault` from `@endjinn/dependency-injection` |
+| Project                                                            | Package                                   | Implements                                                                                                            |
+| ------------------------------------------------------------------ | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| [kit-block-essential](./kit-block-essential)                       | `@endjinn/kit-block-essential`            | the generic `Block`-es — base classes `createBlockBase`, `createEngineDefault` from `@endjinn/engine`                 |
+| [kit-module-essential](./kit-module-essential)                     | `@endjinn/kit-module-essential`           | the generic `Module`-es — base classes `createModuleBase`, `createModuleDefault` from `@endjinn/dependency-injection` |
+| [kit-renderable-essential-react](./kit-renderable-essential-react) | `@endjinn/kit-renderable-essential-react` | the generic React `Renderable` implementations — a React kit: `react` / `react-dom` are peer dependencies             |

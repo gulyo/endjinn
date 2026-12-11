@@ -20,6 +20,7 @@
 	"devDependencies": {
 		"@endjinn/kit-block-essential": "workspace:*",
 		"@endjinn/kit-module-essential": "workspace:*",
+		"@endjinn/kit-renderable-essential-react": "workspace:*",
 		"@endjinn/communication-rxjs": "workspace:*",
 		"@endjinn/dependency-injection": "workspace:*",
 		"@endjinn/engine": "workspace:*",
