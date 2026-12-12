@@ -1,4 +1,4 @@
-import type { PathTree, Renderable } from "@endjinn/interface";
+import type { PathTree, Renderable, Renderer } from "@endjinn/interface";
 import {
 	type Engine,
 	type InstructFn,
@@ -8,7 +8,11 @@ import {
 	ProviderName,
 	type SystemArgs,
 } from "@endjinn/interface";
-import { RenderableManagerIsUndefinedError, UninitializedInstructorError } from "../error";
+import {
+	RenderableManagerIsUndefinedError,
+	RendererManagerIsUndefinedError,
+	UninitializedInstructorError,
+} from "../error";
 import { resolveProvider } from "@endjinn/dependency-injection";
 
 /**
@@ -21,6 +25,7 @@ import { resolveProvider } from "@endjinn/dependency-injection";
 export const createEngineDefault = (baseClass: ProvidableConstructor): ProvidableConstructor<Engine> =>
 	class EngineDefault extends baseClass implements Engine {
 		#renderables?: Manager<Renderable>;
+		#renderers?: Manager<Renderer>;
 		declare public readonly dto: Engine["dto"];
 		protected instructor?: Instructor;
 
@@ -29,12 +34,25 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 			this.#renderables?.addSafe({ uid, item: renderable });
 		}
 
+		public addRenderer(renderer: Renderer) {
+			const uid = renderer.dto.path[0];
+			this.#renderers?.addSafe({ uid, item: renderer });
+		}
+
 		public getRenderable(path: PathTree): Renderable | undefined {
 			const renderableRoot = this.renderables.get(path[0]);
 			if (path.length === 1) {
 				return renderableRoot;
 			}
 			return renderableRoot?.getAbsolute(path) as Renderable | undefined;
+		}
+
+		public getRenderer(path: PathTree): Renderer | undefined {
+			const rendererRoot = this.renderers.get(path[0]);
+			if (path.length === 1) {
+				return rendererRoot;
+			}
+			return rendererRoot?.getAbsolute(path) as Renderer | undefined;
 		}
 
 		public override get instruct(): InstructFn {
@@ -49,6 +67,13 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 				throw new RenderableManagerIsUndefinedError();
 			}
 			return this.#renderables;
+		}
+
+		public get renderers(): Manager<Renderer> {
+			if (!this.#renderers) {
+				throw new RendererManagerIsUndefinedError();
+			}
+			return this.#renderers;
 		}
 
 		protected setUpInstructor(): void {
@@ -72,6 +97,18 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 			});
 		}
 
+		protected setUpRenderers(): void {
+			const providerManager = resolveProvider<Manager<Renderer>>({
+				providerName: ProviderName.MANAGER,
+				containerProvider: this.sysArgs.providers,
+			});
+			const addressManager = this.translateAddressProvider({ provider: ProviderName.MANAGER });
+			this.#renderers = providerManager.provide({
+				dto: this.dto.renderers,
+				...addressManager,
+			});
+		}
+
 		public override [Symbol.dispose]() {
 			super[Symbol.dispose]();
 		}
@@ -84,6 +121,7 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 			super.sysArgs = value;
 			this.sysArgs.engine = this;
 			this.setUpRenderables();
+			this.setUpRenderers();
 			this.setUpInstructor();
 		}
 	};

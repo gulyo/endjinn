@@ -1,6 +1,6 @@
 import type { Instructor } from "./Instructor";
 import type { Manager } from "../structure";
-import type { Renderable } from "../render";
+import type { Renderable, Renderer } from "../render";
 import type { ProvidableDto } from "../injection";
 
 /**
@@ -16,4 +16,9 @@ export interface EngineDto extends ProvidableDto {
 	 * Renderable trees
 	 */
 	renderables: Manager<Renderable>["dto"];
+
+	/**
+	 * Renderer trees
+	 */
+	renderers: Manager<Renderer>["dto"];
 }

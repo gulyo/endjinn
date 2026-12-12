@@ -28,6 +28,7 @@ export const appInit = () => {
 		dto: {
 			instructor: { processorContainer: getDefaultProcessorList({ debug: true }) },
 			renderables: {},
+			renderers: {},
 		},
 	});
 };
