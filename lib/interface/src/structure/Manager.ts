@@ -1,6 +1,7 @@
 import type { Providable } from "../injection";
 import type { ManagerDto } from "./ManagerDto";
 import type { ManagerAddArgs } from "./ManagerAddArgs";
+import type { Alias } from "./Alias";
 
 /**
  * A helper for keeping track and accessing Providable instances.
@@ -10,7 +11,7 @@ import type { ManagerAddArgs } from "./ManagerAddArgs";
  * `TItem` is the entity type the Manager keeps, `TItemDto` is the serialized (DTO) type of an item,
  * so the declared DTO carries data, not entities.
  */
-export interface Manager<TItem extends Providable = Providable, TUid extends string = string>
+export interface Manager<TItem extends Providable = Providable, TUid extends Alias = Alias>
 	extends Providable, Iterable<[TUid, TItem]> {
 	/**
 	 * Add a new item

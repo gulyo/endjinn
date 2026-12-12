@@ -1,4 +1,4 @@
 export interface ModuleOutletPayload {
-	activeRenderer: string;
+	activeRenderer?: string;
 	rendererLabelMap?: { [key: string]: string };
 }

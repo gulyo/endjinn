@@ -1,7 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
-import { RendererWrapperComponent } from "@endjinn/kit-renderer-essential-react";
+import { RendererOutletComponent } from "@endjinn/kit-renderer-essential-react";
 import type { Engine } from "@endjinn/interface";
 
 /**
@@ -16,7 +16,7 @@ export function renderRoot({ elementId, engine }: { elementId: string; engine: E
 	createRoot(host).render(
 		<StrictMode>
 			<App />
-			<RendererWrapperComponent engine={engine} path={["main"]} />
+			<RendererOutletComponent engine={engine} path={["main"]} />
 		</StrictMode>,
 	);
 }

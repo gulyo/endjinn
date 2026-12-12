@@ -1,4 +1,5 @@
 import type { Providable, ProvidableDto } from "../injection";
+import type { Alias } from "./Alias";
 
 /**
  * Standard structure of serializing Managers.
@@ -10,5 +11,5 @@ export interface ManagerDto<TItem extends Providable = Providable> extends Provi
 	/**
 	 * Container of the serialized items.
 	 */
-	itemContainer?: { uid: string; dto: TItem["dto"] }[];
+	itemContainer?: { uid: Alias; dto: TItem["dto"] }[];
 }

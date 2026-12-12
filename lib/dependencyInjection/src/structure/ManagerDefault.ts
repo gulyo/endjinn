@@ -1,11 +1,11 @@
-import { type Manager, type ManagerAddArgs, type Providable } from "@endjinn/interface";
+import { type Alias, type Manager, type ManagerAddArgs, type Providable } from "@endjinn/interface";
 import { ProvidableBase } from "../providable";
 import { TakenUidAccessInManagerError, UnregisteredUidAccessInManagerError } from "../error";
 
 /**
  * Default Manager for Providable instances
  */
-export class ManagerDefault<TItem extends Providable = Providable, TUid extends string = string>
+export class ManagerDefault<TItem extends Providable = Providable, TUid extends Alias = Alias>
 	extends ProvidableBase
 	implements Manager<TItem, TUid>
 {

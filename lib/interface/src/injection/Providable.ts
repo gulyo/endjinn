@@ -27,7 +27,6 @@ export interface Providable extends Disposable, Serializable {
 	 * must be set properly. (Preferably an arrow function.)
 	 */
 	get instruct(): InstructFn;
-
 	/**
 	 * Universal unique identifier of the instance
 	 */
@@ -36,9 +35,8 @@ export interface Providable extends Disposable, Serializable {
 	/**
 	 * System manipulating tool.
 	 * For example Providers or Engine
-	 * @param args
 	 */
-	set sysArgs(args: SystemArgs);
+	sysArgs: SystemArgs;
 
 	/**
 	 * Translates AddressProviderOverrideArgs to an AddressProvider,
