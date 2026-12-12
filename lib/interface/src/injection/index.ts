@@ -5,6 +5,7 @@ export type * from "./AllProviders";
 export type * from "./Disposable";
 export type * from "./DisposeHandler";
 export type * from "./DomainArgs";
+export type * from "./LogicLibrary";
 export type * from "./Providable";
 export type * from "./ProvidableConstructor";
 export type * from "./ProvidableDto";

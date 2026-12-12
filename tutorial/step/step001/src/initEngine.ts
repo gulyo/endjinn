@@ -1,0 +1,44 @@
+import {
+	ProvidersNotSetError,
+	registerProvidableConstructors as registerProvidableConstructorsDI,
+} from "@endjinn/dependency-injection";
+import { registerProvidableConstructors as registerProvidableConstructorsSource } from "@endjinn/communication-rxjs";
+import { registerProvidableConstructors as registerProvidableConstructorsRedux } from "@endjinn/state-redux";
+import { registerProvidableConstructors as registerProvidableConstructorsDesign } from "@endjinn/design";
+import {
+	getDefaultProcessorList,
+	registerProvidableConstructors as registerProvidableConstructorsEngine,
+} from "@endjinn/engine";
+import { registerProvidableConstructors as registerProvidableConstructorsRendererReact } from "@endjinn/kit-renderer-essential-react";
+import { type Engine, ProviderName } from "@endjinn/interface";
+
+/**
+ * Creates the Engine, with every library of this step registered.
+ * @param engine When set, it is returned immediately and unchanged (the very same instance).
+ */
+export const initEngine = (engine?: Engine): Engine => {
+	if (engine) {
+		return engine;
+	}
+
+	const args = registerProvidableConstructorsDI({});
+	if (!args.providers) {
+		throw new ProvidersNotSetError();
+	}
+	const providers = args.providers;
+
+	registerProvidableConstructorsDesign(args);
+
+	registerProvidableConstructorsSource(args);
+	registerProvidableConstructorsRedux({ ...args, libraryArgs: { name: "engine" } });
+	registerProvidableConstructorsEngine(args);
+	registerProvidableConstructorsRendererReact(args);
+
+	return providers[ProviderName.ENGINE].provide({
+		dto: {
+			instructor: { processorContainer: getDefaultProcessorList({ debug: true }) },
+			renderables: {},
+			renderers: {},
+		},
+	});
+};

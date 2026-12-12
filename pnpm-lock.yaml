@@ -831,6 +831,9 @@ importers:
       '@reduxjs/toolkit':
         specifier: 'catalog:'
         version: 2.15.0(@types/react@19.3.3)(react@19.3.1)
+      '@tutorial/step001':
+        specifier: workspace:*
+        version: link:../step/step001
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.3
@@ -852,6 +855,52 @@ importers:
       react-dom:
         specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vite:
+        specifier: 'catalog:'
+        version: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
+
+  tutorial/step/step001:
+    dependencies:
+      '@endjinn/communication-rxjs':
+        specifier: workspace:*
+        version: link:../../../lib/communicationRxJs
+      '@endjinn/dependency-injection':
+        specifier: workspace:*
+        version: link:../../../lib/dependencyInjection
+      '@endjinn/design':
+        specifier: workspace:*
+        version: link:../../../lib/design
+      '@endjinn/engine':
+        specifier: workspace:*
+        version: link:../../../lib/engine
+      '@endjinn/interface':
+        specifier: workspace:*
+        version: link:../../../lib/interface
+      '@endjinn/kit-renderer-essential-react':
+        specifier: workspace:*
+        version: link:../../../kit/kitRendererEssentialReact
+      '@endjinn/state-redux':
+        specifier: workspace:*
+        version: link:../../../lib/stateRedux
+    devDependencies:
+      '@endjinn/eslint':
+        specifier: workspace:*
+        version: link:../../../tool/eslint
+      '@endjinn/prettier':
+        specifier: workspace:*
+        version: link:../../../tool/prettier
+      '@endjinn/typescript':
+        specifier: workspace:*
+        version: link:../../../tool/typescript
+      eslint:
+        specifier: 'catalog:'
+        version: 10.16.0(jiti@2.7.0)
+      prettier:
+        specifier: 'catalog:'
+        version: 3.10.1
       typescript:
         specifier: 'catalog:'
         version: 7.0.2

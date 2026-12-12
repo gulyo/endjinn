@@ -45,7 +45,7 @@ The agent-relevant part — where each kit's implementations must register:
 
 `kit-renderer-essential-react` is a React kit: `react` / `react-dom` are `peerDependencies` (`catalog:`, also in
 `devDependencies` for local checks), never bundled. Its `vite.config.ts` externalizes peers **and their subpaths**
-(`react/jsx-runtime`, `react-dom/client`); `tsconfig.json` extends `@endjinn/typescript/react.json` and
+(`react/jsx-runtime`, `react-dom/client`); `tsconfig.json` extends `@endjinn/typescript/library-react.json` and
 `eslint.config.ts` uses `@endjinn/eslint/react`. Consuming apps must list the React peers (and subpaths) in
 `publishLib`'s `peers`.
 

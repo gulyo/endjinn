@@ -5,6 +5,7 @@ packages:
   - "test/*"
   - "tool/*"
   - "tutorial/*"
+  - "tutorial/step/*"
 
 # All versions in the monorepo come from the "catalog:" set below.
 catalog:

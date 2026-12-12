@@ -37,6 +37,6 @@ import {} from /* kit */ "@endjinn/kit-renderer-essential-react";
 - the JavaScript is packaged with Vite (library mode, workspace dependencies and React peers — including subpaths
   like `react/jsx-runtime` — kept external); the declarations are emitted by the repo's TypeScript 7
   (`tsconfig.build.json`);
-- `tsconfig.json` extends `@endjinn/typescript/react.json` (`jsx: react-jsx`), `eslint.config.ts` uses
+- `tsconfig.json` extends `@endjinn/typescript/library-react.json` (`jsx: react-jsx`), `eslint.config.ts` uses
   `@endjinn/eslint/react`;
 - the package is always kept ready to be published to npm.

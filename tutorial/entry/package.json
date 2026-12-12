@@ -27,6 +27,7 @@
 		"@endjinn/interface": "workspace:*",
 		"@endjinn/state-redux": "workspace:*",
 		"@endjinn/util": "workspace:*",
+		"@tutorial/step001": "workspace:*",
 		"@reduxjs/toolkit": "catalog:",
 		"@types/react": "catalog:",
 		"@types/react-dom": "catalog:",

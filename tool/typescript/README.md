@@ -7,6 +7,8 @@ All configs are written for the latest TypeScript (7.x, the native compiler).
 |----------------|---------|-----------------------------------------------------------------|
 | `base.json`    | —       | Shared strict, ESM-first options for every project              |
 | `library.json` | base    | Pure TS libraries usable from **both** Node.js and browser apps |
+| `library-react.json` | library | Libraries that ship or consume React `.tsx` source (e.g. tutorial steps using the React renderer kit) |
+| `library-angular.json` | library | Libraries that ship or consume Angular source (e.g. tutorial steps using the Angular renderer kit) |
 | `node.json`    | base    | Node.js runtime projects (Node latest LTS)                      |
 | `vite.json`    | base    | The Node.js side of a Vite project (e.g. `vite.config.ts`)      |
 | `react.json`   | base    | Browser apps using React (built with Vite)                      |
@@ -92,6 +94,10 @@ does not work for projects outside this repository.
   natively via type stripping, and Vite bundles its config itself — tsc only
   type-checks. If a project wants tsc-emitted JS instead, set
   `"noEmit": false` locally.
+- **`react.json` / `angular.json` — `module: esnext`, `moduleResolution: bundler`**: browser apps are bundled, so
+  imports resolve the way the bundler does; projects need no local override.
+- **`library-react.json` — `jsx: react-jsx`**: `library.json` plus the React JSX runtime.
+- **`library-angular.json`**: `library.json` plus the decorator options and `angularCompilerOptions` of `angular.json`.
 - **`react.json` — `jsx: react-jsx`**: React 17+ automatic JSX runtime, no
   `React` import needed per file.
 - **`angular.json` — `experimentalDecorators`**: Angular DI still uses
