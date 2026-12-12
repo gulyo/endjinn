@@ -1,3 +1,4 @@
+export * from "./AskRendererAction";
 export * from "./ColorBackground";
 export * from "./ColorText";
 export * from "./CommandType";

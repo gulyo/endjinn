@@ -1,3 +1,4 @@
+export type * from "./askRenderer";
 export type * from "./CommandCreateBlockDto";
 export type * from "./CommandCreateModuleDto";
 export type * from "./CommandCreateRenderableDto";
