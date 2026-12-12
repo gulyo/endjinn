@@ -13,8 +13,12 @@ export const getDefaultProcessorList = (args?: { debug?: boolean }): ProcessorDt
 				weight: 10,
 			},
 			{
-				address: { key: KeyProcessor.UPDATE_RENDERABLE },
+				address: { key: KeyProcessor.CREATE_RENDERER },
 				weight: 20,
+			},
+			{
+				address: { key: KeyProcessor.UPDATE_RENDERABLE },
+				weight: 30,
 			},
 		] as ProcessorDto[]
 	).map((p, index) => ({
