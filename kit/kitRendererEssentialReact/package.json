@@ -46,6 +46,7 @@
 		"prettier": "catalog:",
 		"react": "catalog:",
 		"react-dom": "catalog:",
+		"rxjs": "catalog:",
 		"typescript": "catalog:",
 		"vite": "catalog:"
 	}

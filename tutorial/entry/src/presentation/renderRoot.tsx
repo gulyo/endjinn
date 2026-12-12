@@ -1,12 +1,12 @@
-import { StrictMode } from "react";
+import { type ReactNode, StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
-import { RendererOutletComponent } from "@endjinn/kit-renderer-essential-react";
 import type { Engine } from "@endjinn/interface";
 
 /**
  * Create the React root in the element with the given id and render the application into it.
  * @param elementId the id of the host element (`root` in `index.html`).
+ * @param engine
  */
 export function renderRoot({ elementId, engine }: { elementId: string; engine: Engine }): void {
 	const host = document.getElementById(elementId);
@@ -16,7 +16,7 @@ export function renderRoot({ elementId, engine }: { elementId: string; engine: E
 	createRoot(host).render(
 		<StrictMode>
 			<App />
-			<RendererOutletComponent engine={engine} path={["main"]} />
+			{engine.getRenderer(["main"])?.render() as ReactNode}
 		</StrictMode>,
 	);
 }

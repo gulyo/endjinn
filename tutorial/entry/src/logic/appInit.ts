@@ -9,6 +9,7 @@ import {
 	getDefaultProcessorList,
 	registerProvidableConstructors as registerProvidableConstructorsEngine,
 } from "@endjinn/engine";
+import { registerProvidableConstructors as registerProvidableConstructorsRendererReact } from "@endjinn/kit-renderer-essential-react";
 import { ProviderName } from "@endjinn/interface";
 
 export const appInit = () => {
@@ -23,6 +24,7 @@ export const appInit = () => {
 	registerProvidableConstructorsSource(args);
 	registerProvidableConstructorsRedux({ ...args, libraryArgs: { name: "engine" } });
 	registerProvidableConstructorsEngine(args);
+	registerProvidableConstructorsRendererReact(args);
 
 	return providers[ProviderName.ENGINE].provide({
 		dto: {

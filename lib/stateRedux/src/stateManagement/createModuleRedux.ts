@@ -61,6 +61,7 @@ export const createModuleRedux = (baseClass: ProvidableConstructor<Module>): Pro
 				store: { dispatch },
 			} = this.domainArgs;
 			dispatch(erase({ pUid: this.pUid }));
+			this.next({ type: LifeCycleEventType.DISPOSING });
 			super[Symbol.dispose]();
 		}
 
@@ -73,5 +74,6 @@ export const createModuleRedux = (baseClass: ProvidableConstructor<Module>): Pro
 				store: { dispatch },
 			} = this.domainArgs;
 			dispatch(update({ pUid: this.pUid, data: content }));
+			this.next({ type: LifeCycleEventType.UPDATED });
 		}
 	};

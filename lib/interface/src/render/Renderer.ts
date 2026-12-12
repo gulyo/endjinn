@@ -20,7 +20,7 @@ export interface Renderer extends TreeNode, Source<LifeCycleDto> {
 	/**
 	 * A reference stable object that changes only when the Renderer needs update.
 	 */
-	getSnapshot(): object;
+	readonly getSnapshot: () => object;
 
 	/**
 	 * Passable function that triggers a re-render
@@ -30,5 +30,5 @@ export interface Renderer extends TreeNode, Source<LifeCycleDto> {
 	/**
 	 * Updates the snapshot inside the Renderer
 	 */
-	updateSnapshot(): void;
+	readonly updateSnapshot: () => void;
 }
