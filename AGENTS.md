@@ -97,6 +97,7 @@ more local and granular the information gets.
 | File        | Audience                 | Content                                                                  |
 |-------------|--------------------------|--------------------------------------------------------------------------|
 | `AGENTS.md` | AI agents and developers | **Rules** for working in that area: what must hold, gotchas, workflow    |
+| `CLAUDE.md` | Claude Code agent        | **Link** for the AGENTS.md in the actual folder: `@AGENTS.md`            |
 | `README.md` | humans and agents        | **What it is**: what the folder/package is, its structure, how to use it |
 
 Three levels:
@@ -119,3 +120,5 @@ Three levels:
    pair as part of the same change.
 4. **Docs are part of "done".** A change that adds a package, changes a rule, or changes a package's purpose is
    incomplete until the owning folder's `AGENTS.md` / `README.md` (and the parent member table, rule 1) reflects it.
+5. **Claude Code alias.** Whenever creating an `AGENTS.md` file, create a `CLAUDE.md` file next to it with the following
+   content: `@AGENTS.md`. Add a new line at the end of the new file.
