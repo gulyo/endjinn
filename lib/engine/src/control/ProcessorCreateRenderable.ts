@@ -1,5 +1,11 @@
 import { ProcessorBase } from "./ProcessorBase";
-import { type CommandCreateRenderableDto, type CommandDto, CommandType, type Renderable } from "@endjinn/interface";
+import {
+	type CommandCreateRenderableDto,
+	type CommandDto,
+	CommandType,
+	type PathTree,
+	type Renderable,
+} from "@endjinn/interface";
 import { resolveProvider } from "@endjinn/dependency-injection";
 
 /**
@@ -30,7 +36,10 @@ export class ProcessorCreateRenderable extends ProcessorBase {
 		}
 
 		const path = renderable.dto.path;
-		this.sysArgs.engine?.renderables.getSafe(path[0]).getRelative(path.slice(0, -1))?.addNode(renderable);
+		this.sysArgs.engine?.renderables
+			.getSafe(path[0])
+			.getRelative(path.slice(0, -1) as PathTree)
+			?.addNode(renderable);
 
 		return true;
 	}

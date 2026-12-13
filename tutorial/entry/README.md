@@ -1,7 +1,7 @@
 # @tutorial/entry
 
 The canonical consumer of the EnDjinn ecosystem: a React + Vite app that wires the provider system,
-communication, state, design and engine libraries together (`src/logic/appInit.ts`) and presents them in a UI.
+communication, state, design and engine libraries together (`src/logic/initEntry.ts`) and presents them in a UI.
 
 ## Structure
 

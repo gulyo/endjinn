@@ -29,7 +29,8 @@
 	"private": false,
 	"dependencies": {
 		"@endjinn/interface": "workspace:*",
-		"@endjinn/kit-module-essential": "workspace:*"
+		"@endjinn/kit-module-essential": "workspace:*",
+		"@endjinn/dependency-injection": "workspace:*"
 	},
 	"peerDependencies": {
 		"react": "catalog:",

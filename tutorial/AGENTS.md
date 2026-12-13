@@ -14,13 +14,14 @@
    actual runtime — plain browser/Vite app → `base` presets; Node.js → `node`; React → `react`; Angular →
    `angular` (there is deliberately **no `vite` preset**); the Node.js side of a Vite project uses
    `@endjinn/typescript/vite.json` (see `@endjinn/eslint` / `@endjinn/typescript` READMEs for the full preset
-   lists). `entry` uses `@endjinn/eslint/react` and `@endjinn/typescript/react.json` because it is a React app built with Vite.
+   lists). `entry` uses `@endjinn/eslint/react` and `@endjinn/typescript/react.json` because it is a React app built
+   with Vite.
 3. **`entry` is the living example.** `tutorial/entry` is the repo's canonical consumer of
    `@endjinn/design`, `@endjinn/communication-rxjs`, `@endjinn/state-redux`, `@endjinn/engine` on top of the
    `@endjinn/dependency-injection` provider system. `kit/AGENTS.md` points to
-   `tutorial/entry/src/logic/appInit.ts` as the reference for the supported `registerProvidableConstructors`
-   call shapes
-   (`{ providers }`, `{ providers, domain }`, `{ providers, libraryArgs }`). Whenever a calling convention in any
+   `entry/src/logic/initEntry.ts` as the reference for the supported `registerProvidableConstructors`
+   call shapes (`{ providers }`, `{ providers, domain }`, `{ providers, libraryArgs }`). Whenever a calling convention
+   in any
    `lib` or `kit` changes, update `entry` in the same change — it is documentation by running code.
 4. **Vite by default.** Per the root bundler rule, tutorial apps bundle with Vite (the Angular variant excepted,
    which uses the Angular CLI per the `@endjinn/eslint/angular` preset documentation).

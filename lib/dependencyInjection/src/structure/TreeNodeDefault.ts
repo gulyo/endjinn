@@ -1,10 +1,10 @@
-import { type PathTree, type TreeNode } from "@endjinn/interface";
+import { type Alias, type PathTree, type TreeNode } from "@endjinn/interface";
 import { ProvidableBase } from "../providable";
 
 export class TreeNodeDefault extends ProvidableBase implements TreeNode {
-	protected readonly children: Map<string, TreeNode> = new Map();
+	protected readonly children: Map<Alias, TreeNode> = new Map();
 	declare public readonly dto: TreeNode["dto"];
-	protected readonly name: string;
+	protected readonly name: Alias;
 
 	protected readonly path: PathTree;
 
@@ -20,20 +20,20 @@ export class TreeNodeDefault extends ProvidableBase implements TreeNode {
 	}
 
 	public getAbsolute(path: PathTree): TreeNode | undefined {
-		return this.getRelative(path.slice(path.length - this.path.length));
+		return this.getRelative(path.slice(path.length - this.path.length) as PathTree);
 	}
 
-	public getNode(uid: string): TreeNode | undefined {
+	public getNode(uid: Alias): TreeNode | undefined {
 		return uid === this.name ? this : undefined;
 	}
 
-	public getRelative(path: string[]): TreeNode | undefined {
+	public getRelative(path: PathTree): TreeNode | undefined {
 		if (path[0] !== this.name) {
 			return undefined;
 		}
 		if (path.length === 1) {
 			return this;
 		}
-		return this.children.get(path[1])?.getRelative(path.slice(1));
+		return this.children.get(path[1])?.getRelative(path.slice(1) as PathTree);
 	}
 }

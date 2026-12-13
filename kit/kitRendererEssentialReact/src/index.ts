@@ -24,6 +24,7 @@
 
 import type { ProvidableLibrary } from "@endjinn/interface";
 import { registerProvidableConstructors } from "./registerProvidableConstructors";
+import type { LibraryArgs } from "./interface/LibraryArgs";
 
 export * from "./enumerable";
 export * from "./error";
@@ -31,7 +32,7 @@ export * from "./interface";
 export * from "./registerProvidableConstructors";
 export * from "./renderer";
 
-const library: ProvidableLibrary = {
+const library: ProvidableLibrary<LibraryArgs> = {
 	registerProvidableConstructors,
 };
 

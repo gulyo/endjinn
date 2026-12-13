@@ -30,8 +30,7 @@ Then register the library. `registerProvidableConstructors` requires
 `libraryArgs` — `name` for the engine slice and, optionally, a
 `sliceInjectorFn` that plugs the slice into an existing Redux store (without
 it, the library creates its own store). The call sets up the Redux store and
-the domain args, and registers the Redux-backed `Module` implementation
-(`createModuleRedux`) into the provider set:
+the domain args, and registers the Redux-backed `Module` implementation (`createModuleRedux`) into the provider set:
 
 ```ts
 import { registerProvidableConstructors as registerRedux } from "@endjinn/state-redux";
@@ -44,7 +43,7 @@ module.update({ count: 1 });
 ```
 
 For the full wiring (bootstrap of the provider set, engine and source
-registration, …), see `tutorial/entry/src/logic/appInit.ts` — the repo's
+registration, …), see `../../tutorial/entry/src/logic/initEntry.ts` — the repo's
 canonical consumer.
 
 ## Build

@@ -22,7 +22,7 @@ The member list (which kits exist, what each implements) lives in the [`README.m
 The agent-relevant part — where each kit's implementations must register:
 
 | Project                        | Registered into                                   |
-| :----------------------------- | :------------------------------------------------ |
+|:-------------------------------|:--------------------------------------------------|
 | `kit-block-essential`          | `Registry<Block>` — `ProviderName.BLOCK`          |
 | `kit-module-essential`         | `Registry<Module>` — `ProviderName.MODULE`        |
 | `kit-renderer-essential-react` | none yet (empty `registerProvidableConstructors`) |
@@ -148,7 +148,7 @@ providers[ProviderName.BLOCK].register({
   `registerProvidableConstructors` — they let loaders and downloaded kits
   re-address registrations;
 - consumers call the **named** export with the fully set up provider set —
-  see `tutorial/entry/src/logic/appInit.ts` for every supported call shape (`{ providers }`,
+  see `../tutorial/entry/src/logic/initEntry.ts` for every supported call shape (`{ providers }`,
   `{ providers, domain }`, `{ providers, libraryArgs }`).
 
 ## Current state

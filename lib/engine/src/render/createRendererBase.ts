@@ -28,13 +28,11 @@ export const createRendererBase = (baseClass: ProvidableConstructor<TreeNode>): 
 		readonly #aliasMap: { [alias: Alias]: Renderable } = {};
 		readonly #subscriptions = new Set<Subscription>();
 		declare public readonly dto: Renderer["dto"];
-		public readonly getSnapshot = (): object => ({});
-
 		declare public readonly observable: Observable<LifeCycleDto>;
 
-		public readonly render = (): unknown => undefined;
+		public readonly onRendererUpdate: (args: { renderable: Renderable; alias: Alias }) => void = () => undefined;
 
-		public readonly updateSnapshot = () => ({});
+		public readonly render = (): unknown => undefined;
 
 		public get aliasMap(): { [alias: Alias]: Renderable } {
 			return this.#aliasMap;
@@ -51,7 +49,6 @@ export const createRendererBase = (baseClass: ProvidableConstructor<TreeNode>): 
 		public override set sysArgs(value: SystemArgs) {
 			super.sysArgs = value;
 			this.initRenderables();
-			this.updateSnapshot();
 		}
 
 		private initRenderables() {
@@ -64,11 +61,11 @@ export const createRendererBase = (baseClass: ProvidableConstructor<TreeNode>): 
 					throw new UninitializedRendererError();
 				}
 				this.#aliasMap[alias] = renderable;
-				this.subscribeToRenderable(renderable);
+				this.subscribeToRenderable({ renderable, alias });
 			});
 		}
 
-		private subscribeToRenderable(renderable: Renderable) {
+		private subscribeToRenderable({ renderable, alias }: { renderable: Renderable; alias: Alias }) {
 			this.#subscriptions.add(
 				renderable.observable
 					.pipe(filter(({ type }) => type === LifeCycleEventType.DISPOSING))
@@ -76,7 +73,7 @@ export const createRendererBase = (baseClass: ProvidableConstructor<TreeNode>): 
 			);
 			this.#subscriptions.add(
 				renderable.observable.pipe(filter(({ type }) => type === LifeCycleEventType.UPDATED)).subscribe(() => {
-					this.updateSnapshot();
+					this.onRendererUpdate({ renderable, alias });
 					this.next({ type: LifeCycleEventType.UPDATED });
 				}),
 			);

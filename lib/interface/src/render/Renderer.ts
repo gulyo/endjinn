@@ -17,18 +17,14 @@ export interface Renderer extends TreeNode, Source<LifeCycleDto> {
 	 */
 	readonly aliasMap: { [alias: Alias]: Renderable };
 	readonly dto: RendererDto;
+
 	/**
-	 * A reference stable object that changes only when the Renderer needs update.
+	 * Additional action injected in the observer of Renderers
 	 */
-	readonly getSnapshot: () => object;
+	readonly onRendererUpdate: (args: { renderable: Renderable; alias: Alias }) => void;
 
 	/**
 	 * Passable function that triggers a re-render
 	 */
 	readonly render: () => unknown;
-
-	/**
-	 * Updates the snapshot inside the Renderer
-	 */
-	readonly updateSnapshot: () => void;
 }

@@ -371,6 +371,9 @@ importers:
 
   kit/kitRendererEssentialReact:
     dependencies:
+      '@endjinn/dependency-injection':
+        specifier: workspace:*
+        version: link:../../lib/dependencyInjection
       '@endjinn/interface':
         specifier: workspace:*
         version: link:../../lib/interface

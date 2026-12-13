@@ -1,6 +1,7 @@
 import type { TreeNodeDto } from "./TreeNodeDto";
 import type { PathTree } from "./PathTree";
 import type { Providable } from "../injection";
+import type { Alias } from "./Alias";
 
 /**
  * To support structures, certain items support naming.
@@ -31,11 +32,11 @@ export interface TreeNode extends Providable {
 	 * Gets a directly contained item
 	 * @param uid
 	 */
-	getNode(uid: string): TreeNode | undefined;
+	getNode(uid: Alias): TreeNode | undefined;
 
 	/**
 	 * Retrieves an element from the hierarchy as current Manager was the
 	 * @param path
 	 */
-	getRelative(path: string[]): TreeNode | undefined;
+	getRelative(path: PathTree): TreeNode | undefined;
 }

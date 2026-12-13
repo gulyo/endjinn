@@ -3,6 +3,8 @@ import { addressProviderIdentical, DEFAULT_KEY } from "@endjinn/util";
 import { ProvidersNotSetError } from "./error";
 import { KeyRendererEssential } from "./enumerable";
 import { createRendererOutlet } from "./renderer";
+import type { LibraryArgs } from "./interface/LibraryArgs";
+import type { DomainArgsReact } from "./interface";
 
 /**
  * Entry point for the loader, or for manually registering the kit's React `Renderer`
@@ -13,8 +15,10 @@ import { createRendererOutlet } from "./renderer";
  *
  * @param args
  */
-export const registerProvidableConstructors: ProvidableLibrary["registerProvidableConstructors"] = (args) => {
-	const { domain, providers, addressProviderOverride } = args;
+export const registerProvidableConstructors: ProvidableLibrary<LibraryArgs>["registerProvidableConstructors"] = (
+	args,
+) => {
+	const { domain, providers, addressProviderOverride, libraryArgs } = args;
 
 	if (!providers) {
 		throw new ProvidersNotSetError();
@@ -22,6 +26,10 @@ export const registerProvidableConstructors: ProvidableLibrary["registerProvidab
 
 	const override = addressProviderOverride ?? addressProviderIdentical;
 	const provider = providers[ProviderName.RENDERER];
+	provider.setDomainSpecificArgs({
+		domain: override({ address: { domain }, provider: ProviderName.RENDERER }).domain,
+		args: libraryArgs,
+	} satisfies { domain?: string; args?: DomainArgsReact });
 	const baseRenderer = provider.resolve(
 		override({
 			provider: ProviderName.RENDERER,
@@ -33,7 +41,10 @@ export const registerProvidableConstructors: ProvidableLibrary["registerProvidab
 		provider: ProviderName.RENDERER,
 		address: { domain, key: KeyRendererEssential.OUTLET },
 	});
-	provider.register({ ...addressOutlet, constructorFn: createRendererOutlet(baseRenderer) });
+	provider.register({
+		...addressOutlet,
+		constructorFn: createRendererOutlet(baseRenderer),
+	});
 
 	return args;
 };

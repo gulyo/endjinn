@@ -1,6 +1,9 @@
 import type { Store } from "redux";
 import { createEngineSlice } from "../util";
 
+/**
+ * Library level arguments provided by the consumer
+ */
 export interface LibraryArgs {
 	/**
 	 * Name of the slice in the Store

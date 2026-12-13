@@ -1,25 +1,23 @@
-import { LifeCycleEventType, type ProvidableConstructor, type Renderable, type Renderer } from "@endjinn/interface";
+import { type ProvidableConstructor, type Renderable, type Renderer } from "@endjinn/interface";
 import type { RendererOutletComponentProps } from "./RendererOutletComponentProps";
 import { RendererOutletComponent } from "./RendererOutletComponent";
-import { filter } from "rxjs";
+import type { EnDjinnComponentProps } from "../../interface";
+import { createRendererReactBase } from "../default";
+import { RendererSelectorFnNotSetInDomainArgsError } from "../../error";
 
 export const createRendererOutlet = (baseClass: ProvidableConstructor<Renderer>): ProvidableConstructor<Renderer> =>
-	class RendererOutlet extends baseClass {
-		#snapshot: RendererOutletComponentProps = {};
+	class RendererOutlet extends createRendererReactBase(baseClass) {
 		declare public aliasMap: { outlet: Renderable<RendererOutletComponentProps> };
+		declare public readonly getProps: () => EnDjinnComponentProps<RendererOutletComponentProps>;
 
-		public override readonly getSnapshot = (): RendererOutletComponentProps => this.#snapshot;
+		public override readonly getPropsExtra = () => ({ rendererSelectorFn: this.domainArgs?.rendererSelectorFn });
 
-		public override readonly render = () => (
-			<RendererOutletComponent
-				getSnapshot={this.getSnapshot}
-				observable={this.observable.pipe(filter(({ type }) => type === LifeCycleEventType.UPDATED))}
-				{...this.getSnapshot()}
-				id={this.pUid}
-			/>
-		);
-
-		public override readonly updateSnapshot = () => {
-			this.#snapshot = this.aliasMap.outlet.data;
+		public override readonly render = () => {
+			const props = this.getProps();
+			const { useRendererSelector, rendererSelectorFn } = props;
+			if (useRendererSelector && !rendererSelectorFn) {
+				throw new RendererSelectorFnNotSetInDomainArgsError();
+			}
+			return <RendererOutletComponent {...props} />;
 		};
 	};
