@@ -3,16 +3,16 @@
 Unified TypeScript compiler configurations for the EnDjinn Turborepo monorepo.
 All configs are written for the latest TypeScript (7.x, the native compiler).
 
-| Config         | Extends | Purpose                                                         |
-|----------------|---------|-----------------------------------------------------------------|
-| `base.json`    | —       | Shared strict, ESM-first options for every project              |
-| `library.json` | base    | Pure TS libraries usable from **both** Node.js and browser apps |
-| `library-react.json` | library | Libraries that ship or consume React `.tsx` source (e.g. tutorial steps using the React renderer kit) |
-| `library-angular.json` | library | Libraries that ship or consume Angular source (e.g. tutorial steps using the Angular renderer kit) |
-| `node.json`    | base    | Node.js runtime projects (Node latest LTS)                      |
-| `vite.json`    | base    | The Node.js side of a Vite project (e.g. `vite.config.ts`)      |
-| `react.json`   | base    | Browser apps using React (built with Vite)                      |
-| `angular.json` | base    | Browser apps using Angular (built with the Angular CLI)         |
+| Config                 | Extends | Purpose                                                                                               |
+| ---------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
+| `base.json`            | —       | Shared strict, ESM-first options for every project                                                    |
+| `library.json`         | base    | Pure TS libraries usable from **both** Node.js and browser apps                                       |
+| `library-react.json`   | library | Libraries that ship or consume React `.tsx` source (e.g. tutorial steps using the React renderer kit) |
+| `library-angular.json` | library | Libraries that ship or consume Angular source (e.g. tutorial steps using the Angular renderer kit)    |
+| `node.json`            | base    | Node.js runtime projects (Node latest LTS)                                                            |
+| `vite.json`            | base    | The Node.js side of a Vite project (e.g. `vite.config.ts`)                                            |
+| `react.json`           | base    | Browser apps using React (built with Vite)                                                            |
+| `angular.json`         | base    | Browser apps using Angular (built with the Angular CLI)                                               |
 
 ## Usage
 
@@ -20,9 +20,9 @@ In each project's `package.json`, add the shared configs as a workspace dependen
 
 ```json
 {
-  "devDependencies": {
-    "@endjinn/typescript": "workspace:*"
-  }
+	"devDependencies": {
+		"@endjinn/typescript": "workspace:*"
+	}
 }
 ```
 
@@ -96,6 +96,8 @@ does not work for projects outside this repository.
   `"noEmit": false` locally.
 - **`react.json` / `angular.json` — `module: esnext`, `moduleResolution: bundler`**: browser apps are bundled, so
   imports resolve the way the bundler does; projects need no local override.
+- **`library.json` / `react.json` — `allowImportingTsExtensions`**: the tool packages (`@endjinn/vite-config`, `@endjinn/vite-plugin-publish-lib`) ship raw `.ts` with `.ts`-extension imports, and every project type-checks its `vite.config.ts` against them. Safe because these projects only type-check (`noEmit`) or emit declarations.
+- **`library-react.json` / `react.json` — `css-modules.d.ts`**: declares `*.module.css` imports (a `files` entry, inherited by the project), so CSS modules type-check without `vite/client`.
 - **`library-react.json` — `jsx: react-jsx`**: `library.json` plus the React JSX runtime.
 - **`library-angular.json`**: `library.json` plus the decorator options and `angularCompilerOptions` of `angular.json`.
 - **`react.json` — `jsx: react-jsx`**: React 17+ automatic JSX runtime, no

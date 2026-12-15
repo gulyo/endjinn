@@ -3,5 +3,6 @@
 	"extends": "./library.json",
 	"compilerOptions": {
 		"jsx": "react-jsx"
-	}
+	},
+	"files": ["./css-modules.d.ts"]
 }

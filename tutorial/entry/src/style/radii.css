@@ -52,5 +52,5 @@
 
 .radii__card:hover {
 	box-shadow: var(--edj-shadow-prominent);
-	translate: 0 calc(0px - var(--edj-length-x2));
+	translate: 0 calc(-1 * var(--edj-length-x2));
 }

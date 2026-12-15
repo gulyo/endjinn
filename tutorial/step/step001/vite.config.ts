@@ -1,25 +1,5 @@
+import { defineLibraryConfig } from "@endjinn/vite-config";
 import { defineConfig } from "vite";
 import packageJson from "./package.json" with { type: "json" };
 
-const { dependencies, name } = packageJson;
-const deps = { ...dependencies };
-
-/**
- * Keep runtime dependencies external — only the step's own code is bundled.
- * @param id
- */
-const external = (id: string): boolean => id === name || !!Object.keys(deps).find((pkgName) => pkgName === id);
-
-export default defineConfig({
-	build: {
-		lib: {
-			entry: "src/index.ts",
-			formats: ["es"],
-			fileName: () => "index.js",
-		},
-		rolldownOptions: {
-			external,
-		},
-		sourcemap: true,
-	},
-});
+export default defineConfig(defineLibraryConfig({ packageJson }));

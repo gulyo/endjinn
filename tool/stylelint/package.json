@@ -1,0 +1,24 @@
+{
+	"name": "@endjinn/stylelint",
+	"version": "1.0.0",
+	"description": "Shared Stylelint configuration for the EnDjinn monorepo",
+	"main": "index.ts",
+	"exports": {
+		".": "./index.ts",
+		"./vite": "./vitePluginOptions.constant.ts"
+	},
+	"scripts": {
+		"lint": "exit 0;"
+	},
+	"repository": {
+		"type": "git",
+		"url": "gitea@gitea.gulyo:gulyo/endjinn.git"
+	},
+	"private": true,
+	"type": "module",
+	"dependencies": {
+		"stylelint": "catalog:",
+		"stylelint-config-standard": "catalog:",
+		"stylelint-declaration-strict-value": "catalog:"
+	}
+}

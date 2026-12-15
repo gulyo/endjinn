@@ -1,0 +1,26 @@
+{
+	"name": "@endjinn/vite-config",
+	"version": "1.0.0",
+	"description": "Shared Vite configuration presets for the EnDjinn monorepo",
+	"main": "index.ts",
+	"exports": {
+		".": "./index.ts"
+	},
+	"scripts": {
+		"lint": "exit 0;"
+	},
+	"repository": {
+		"type": "git",
+		"url": "gitea@gitea.gulyo:gulyo/endjinn.git"
+	},
+	"private": true,
+	"type": "module",
+	"dependencies": {
+		"@endjinn/stylelint": "workspace:*",
+		"@vitejs/plugin-react": "catalog:",
+		"stylelint": "catalog:",
+		"vite": "catalog:",
+		"vite-plugin-css-injected-by-js": "catalog:",
+		"vite-plugin-stylelint": "catalog:"
+	}
+}

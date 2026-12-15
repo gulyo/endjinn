@@ -32,6 +32,7 @@
 
 .stage__card:hover {
 	opacity: 1;
+	/* stylelint-disable-next-line scale-unlimited/declaration-strict-value -- hovered card must top every themed layer */
 	z-index: 65536;
 }
 
@@ -52,20 +53,20 @@
 
 .stage__card--elevated {
 	z-index: var(--edj-layer-elevated);
-	translate: calc(0px - var(--edj-length-x64)) var(--edj-length-x32);
+	translate: calc(-1 * var(--edj-length-x64)) var(--edj-length-x32);
 }
 
 .stage__card--backdrop {
 	z-index: var(--edj-layer-backdrop);
-	translate: calc(0px - var(--edj-length-x16)) var(--edj-length-x8);
+	translate: calc(-1 * var(--edj-length-x16)) var(--edj-length-x8);
 }
 
 .stage__card--popover {
 	z-index: var(--edj-layer-popover);
-	translate: var(--edj-length-x16) calc(0px - var(--edj-length-x8));
+	translate: var(--edj-length-x16) calc(-1 * var(--edj-length-x8));
 }
 
 .stage__card--toast {
 	z-index: var(--edj-layer-toast);
-	translate: var(--edj-length-x64) calc(0px - var(--edj-length-x32));
+	translate: var(--edj-length-x64) calc(-1 * var(--edj-length-x32));
 }

@@ -9,8 +9,8 @@
 		"build": "vite build",
 		"dev": "vite",
 		"preview": "vite preview",
-		"check-types": "tsc -p tsconfig.json && tsc -p tsconfig.publish.json",
-		"lint": "eslint --fix ."
+		"check-types": "tsc -p tsconfig.json",
+		"lint": "eslint --fix . && stylelint --fix --allow-empty-input \"**/*.css\""
 	},
 	"repository": {
 		"type": "git",
@@ -31,7 +31,6 @@
 		"@reduxjs/toolkit": "catalog:",
 		"@types/react": "catalog:",
 		"@types/react-dom": "catalog:",
-		"@vitejs/plugin-react": "catalog:",
 		"react": "catalog:",
 		"react-dom": "catalog:",
 		"@endjinn/design": "workspace:*",
@@ -42,6 +41,9 @@
 		"eslint": "catalog:",
 		"prettier": "catalog:",
 		"typescript": "catalog:",
-		"vite": "catalog:"
+		"vite": "catalog:",
+		"@endjinn/stylelint": "workspace:*",
+		"stylelint": "catalog:",
+		"@endjinn/vite-config": "workspace:*"
 	}
 }

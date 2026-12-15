@@ -4,12 +4,9 @@
 	"compilerOptions": {
 		"module": "esnext",
 		"moduleResolution": "bundler",
-		"lib": [
-			"es2022",
-			"ESNext.Disposable",
-			"dom"
-		],
+		"lib": ["es2022", "ESNext.Disposable", "dom"],
 		"declaration": true,
-		"declarationMap": true
+		"declarationMap": true,
+		"allowImportingTsExtensions": true
 	}
 }

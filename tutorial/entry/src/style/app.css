@@ -190,7 +190,7 @@ body {
 }
 
 .board__hint {
-	margin-block-start: calc(0px - var(--edj-length-x8));
+	margin-block-start: calc(-1 * var(--edj-length-x8));
 	font: var(--edj-font-subtitle);
 	color: hsl(var(--edj-color-text-secondary));
 }

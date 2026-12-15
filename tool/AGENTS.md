@@ -12,7 +12,7 @@ tsconfig preset around one.
 ## Non-negotiables
 
 1. **Single source of truth.** Each package in this folder is the one place its domain's rules are defined:
-   formatting in `@endjinn/prettier`, linting in `@endjinn/eslint`, compilation in `@endjinn/typescript`. A change
+   formatting in `@endjinn/prettier`, linting in `@endjinn/eslint`, stylesheet linting in `@endjinn/stylelint`, Vite builds in `@endjinn/vite-config`, compilation in `@endjinn/typescript`. A change
    that "fixes" one package's behavior for a single consumer by changing the shared preset must also update every
    consumer it impacts (and the section member table if scope changed).
 2. **Typed configs.** Shared tooling configs are TypeScript files (`tool/eslint/*.ts`, `tool/prettier/index.ts`)

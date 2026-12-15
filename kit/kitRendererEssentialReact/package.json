@@ -20,7 +20,7 @@
 	"scripts": {
 		"build": "vite build && tsc -p tsconfig.build.json",
 		"check-types": "tsc -p tsconfig.json",
-		"lint": "eslint --fix ."
+		"lint": "eslint --fix . && stylelint --fix --allow-empty-input \"**/*.css\""
 	},
 	"repository": {
 		"type": "git",
@@ -39,8 +39,10 @@
 	"devDependencies": {
 		"@endjinn/eslint": "workspace:*",
 		"@endjinn/prettier": "workspace:*",
+		"@endjinn/stylelint": "workspace:*",
 		"@endjinn/typescript": "workspace:*",
 		"@endjinn/util": "workspace:*",
+		"@endjinn/vite-config": "workspace:*",
 		"@types/react": "catalog:",
 		"@types/react-dom": "catalog:",
 		"eslint": "catalog:",
@@ -48,6 +50,7 @@
 		"react": "catalog:",
 		"react-dom": "catalog:",
 		"rxjs": "catalog:",
+		"stylelint": "catalog:",
 		"typescript": "catalog:",
 		"vite": "catalog:"
 	}

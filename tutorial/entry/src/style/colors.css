@@ -67,7 +67,7 @@
 }
 
 .tile:hover {
-	translate: 0 calc(0px - var(--edj-length-x4));
+	translate: 0 calc(-1 * var(--edj-length-x4));
 }
 
 .tile__sample {

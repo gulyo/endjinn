@@ -38,10 +38,11 @@
 		"redux": "catalog:"
 	},
 	"devDependencies": {
-		"@reduxjs/toolkit": "catalog:",
 		"@endjinn/eslint": "workspace:*",
 		"@endjinn/prettier": "workspace:*",
 		"@endjinn/typescript": "workspace:*",
+		"@endjinn/vite-config": "workspace:*",
+		"@reduxjs/toolkit": "catalog:",
 		"eslint": "catalog:",
 		"prettier": "catalog:",
 		"redux": "catalog:",
