@@ -1,6 +1,6 @@
-import type { ModuleOutletPayload } from "@endjinn/kit-module-essential";
 import type { Alias, Renderer } from "@endjinn/interface";
+import type { RendererOutletSnapshot } from "./RendererOutletSnapshot";
 
-export interface RendererOutletComponentProps extends ModuleOutletPayload {
+export interface RendererOutletComponentProps extends RendererOutletSnapshot {
 	rendererSelectorFn?: (alias: Alias) => Renderer;
 }

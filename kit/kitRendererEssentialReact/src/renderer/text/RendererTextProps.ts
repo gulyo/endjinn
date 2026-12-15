@@ -1,3 +1,7 @@
-import type { ModulePrimitivePayload } from "@endjinn/kit-module-essential";
+import type { RendererTextSnapshot } from "./RendererTextSnapshot";
 
-export type RendererTextProps = ModulePrimitivePayload;
+/**
+ * Props of the text Renderer component - the snapshot holds the payload of a `ModulePrimitive` (optional label +
+ * primitive value) under the `text` alias.
+ */
+export type RendererTextProps = RendererTextSnapshot;

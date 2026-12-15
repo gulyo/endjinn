@@ -20,7 +20,7 @@ engine.instruct([
 		type: CommandType.CREATE_MODULE,
 		dto: {
 			path: ["mainOutlet"],
-			content: { activeRenderer: "someRenderer" },
+			content: { activeRenderer: "step1" },
 			providerName: ProviderName.MODULE,
 		},
 	} satisfies CommandCreateModuleDto<ModuleOutletPayload>,
@@ -28,7 +28,7 @@ engine.instruct([
 		...commandHeader(),
 		type: CommandType.UPDATE_RENDERABLE,
 		path: ["mainOutlet"],
-		payload: { rendererLabelMap: { someRenderer: "Home" } },
+		payload: { rendererLabelMap: { step1: "Step 1 - Simple values" }, useRendererSelector: true },
 	} satisfies CommandUpdateRenderableDto<ModuleOutletPayload>,
 	{
 		...commandHeader(),
@@ -39,12 +39,6 @@ engine.instruct([
 			aliasMap: { outlet: ["mainOutlet"] },
 		},
 	} satisfies CommandCreateRendererDto,
-	{
-		...commandHeader(),
-		type: CommandType.UPDATE_RENDERABLE,
-		path: ["mainOutlet"],
-		payload: { activeRenderer: "Another Renderer" },
-	} satisfies CommandUpdateRenderableDto<ModuleOutletPayload>,
 ]);
 
 renderRoot({ elementId: "root", engine });

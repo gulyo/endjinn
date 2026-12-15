@@ -1,5 +1,6 @@
 import {
 	type Alias,
+	type AliasRenderableMap,
 	type LifeCycleDto,
 	LifeCycleEventType,
 	type Observable,
@@ -34,7 +35,7 @@ export const createRendererBase = (baseClass: ProvidableConstructor<TreeNode>): 
 
 		public readonly render = (): unknown => undefined;
 
-		public get aliasMap(): { [alias: Alias]: Renderable } {
+		public get aliasMap(): AliasRenderableMap {
 			return this.#aliasMap;
 		}
 

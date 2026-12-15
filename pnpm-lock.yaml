@@ -882,12 +882,18 @@ importers:
       '@endjinn/interface':
         specifier: workspace:*
         version: link:../../../lib/interface
+      '@endjinn/kit-module-essential':
+        specifier: workspace:*
+        version: link:../../../kit/kitModuleEssential
       '@endjinn/kit-renderer-essential-react':
         specifier: workspace:*
         version: link:../../../kit/kitRendererEssentialReact
       '@endjinn/state-redux':
         specifier: workspace:*
         version: link:../../../lib/stateRedux
+      '@endjinn/util':
+        specifier: workspace:*
+        version: link:../../../lib/util
     devDependencies:
       '@endjinn/eslint':
         specifier: workspace:*

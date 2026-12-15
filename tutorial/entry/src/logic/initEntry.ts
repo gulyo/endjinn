@@ -12,6 +12,7 @@ import {
 import type { LibraryArgs } from "@endjinn/kit-renderer-essential-react";
 import { registerProvidableConstructors as registerProvidableConstructorsRendererReact } from "@endjinn/kit-renderer-essential-react";
 import { ProviderName } from "@endjinn/interface";
+import { rendererSelectorFn } from "./rendererSelectorFn";
 
 export const initEntry = () => {
 	const args = registerProvidableConstructorsDI({});
@@ -25,7 +26,7 @@ export const initEntry = () => {
 	registerProvidableConstructorsSource(args);
 	registerProvidableConstructorsRedux({ ...args, libraryArgs: { name: "tutorialEntry" } });
 	registerProvidableConstructorsEngine(args);
-	registerProvidableConstructorsRendererReact({ ...args, libraryArgs: {} satisfies LibraryArgs });
+	registerProvidableConstructorsRendererReact({ ...args, libraryArgs: { rendererSelectorFn } satisfies LibraryArgs });
 
 	return providers[ProviderName.ENGINE].provide({
 		dto: {

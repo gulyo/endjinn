@@ -10,8 +10,11 @@ dependencies** (versions from the pnpm catalog). The consuming app provides them
 libraries, via the importmap written by `@endjinn/vite-plugin-publish-lib` (list `react`, `react/jsx-runtime`,
 `react-dom`, `react-dom/client` in its `peers`).
 
-No implementations are provided yet — `registerProvidableConstructors` is an empty entry point (returns its
-args unchanged).
+Implementations (registered by `registerProvidableConstructors` under `KeyRendererEssential`):
+
+- `outlet` — renders null or one of the Renderers managed by it (`ModuleOutletPayload`);
+- `text` — displays the primitive of a `ModulePrimitive` Module as text, with its optional label. The Module is
+  bound through the `text` alias (`aliasMap: { text: [...path] }`).
 
 ## Usage
 

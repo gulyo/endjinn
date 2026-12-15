@@ -1,12 +1,13 @@
 import type { EnDjinnComponentProps } from "./EnDjinnComponentProps";
-import type { Renderer } from "@endjinn/interface";
+import type { Alias, Renderer } from "@endjinn/interface";
 import type { DomainArgsReact } from "./DomainArgsReact";
 import type { ReactNode } from "react";
+import type { Snapshot } from "./Snapshot";
 
 /**
  * Extra properties of Renderers using React
  */
-export interface RendererReact extends Renderer {
+export interface RendererReact<TAlias extends Alias = Alias> extends Renderer<TAlias> {
 	domainArgs?: DomainArgsReact;
 
 	/**
@@ -22,7 +23,7 @@ export interface RendererReact extends Renderer {
 	/**
 	 * A reference stable object that changes only when the Renderer needs update.
 	 */
-	readonly getSnapshot: () => object;
+	readonly getSnapshot: () => Snapshot<TAlias>;
 
 	readonly render: () => ReactNode;
 }

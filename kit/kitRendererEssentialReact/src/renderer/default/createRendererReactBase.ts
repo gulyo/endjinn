@@ -8,36 +8,22 @@ import {
 	type Renderer,
 	type SystemArgs,
 } from "@endjinn/interface";
-import type { DomainArgsReact, EnDjinnComponentProps, RendererReact } from "../../interface";
+import type { DomainArgsReact, EnDjinnComponentProps, RendererReact, Snapshot } from "../../interface";
 import { filter } from "rxjs";
-import { PropsNotSetInRendererError, UpdateObservableIsNotSetError } from "../../error";
+import { PropsNotSetInRendererError, SnapshotNotSetInRendererError, UpdateObservableIsNotSetError } from "../../error";
 import type { ReactNode } from "react";
 
-export const createRendererReactBase = (
-	baseClass: ProvidableConstructor<Renderer>,
-): ProvidableConstructor<RendererReact> =>
-	class RendererReactBase extends baseClass implements RendererReact {
+export const createRendererReactBase = <TAlias extends Alias = Alias>(
+	baseClass: ProvidableConstructor<Renderer<TAlias>>,
+): ProvidableConstructor<RendererReact<TAlias>> =>
+	class RendererReactBase extends baseClass implements RendererReact<TAlias> {
 		#props?: EnDjinnComponentProps;
-		#snapshot: object = {};
+		#snapshot?: Snapshot<TAlias>;
 		#updateObservable?: Observable<LifeCycleDto>;
-		declare public domainArgs?: DomainArgsReact;
-		public getProps: () => EnDjinnComponentProps = () => {
-			if (!this.#props) {
-				throw new PropsNotSetInRendererError();
-			}
-			return this.#props;
-		};
-		public readonly getPropsExtra = () => ({});
-
-		public getSnapshot: () => object = () => this.#snapshot;
-
-		declare public readonly observable: Observable<LifeCycleDto>;
-
-		public override onRendererUpdate = ({ renderable, alias }: { renderable: Renderable; alias: Alias }) => {
+		#updateProps = () => {
 			if (!this.#updateObservable) {
 				throw new UpdateObservableIsNotSetError();
 			}
-			this.#snapshot = { ...this.#snapshot, [alias]: renderable.data };
 			this.#props = {
 				...this.#props,
 				...this.getSnapshot(),
@@ -46,8 +32,41 @@ export const createRendererReactBase = (
 				...this.getPropsExtra(),
 			};
 		};
+		public getProps: () => EnDjinnComponentProps = () => {
+			if (!this.#props) {
+				throw new PropsNotSetInRendererError();
+			}
+			return this.#props;
+		};
+
+		public readonly getPropsExtra = () => ({});
+
+		public getSnapshot = () => {
+			if (!this.#snapshot) {
+				throw new SnapshotNotSetInRendererError();
+			}
+			return this.#snapshot;
+		};
+
+		declare public readonly observable: Observable<LifeCycleDto>;
+
+		public override onRendererUpdate = ({ renderable, alias }: { renderable: Renderable; alias: TAlias }) => {
+			this.#snapshot = { ...this.#snapshot, [alias]: renderable.data } as Snapshot<TAlias>;
+			this.#updateProps();
+		};
 
 		declare public readonly render: () => ReactNode;
+
+		public override get domainArgs(): DomainArgsReact | undefined {
+			return super.domainArgs;
+		}
+
+		public override set domainArgs(args: DomainArgsReact | undefined) {
+			super.domainArgs = args;
+			if (this.#updateObservable) {
+				this.#updateProps();
+			}
+		}
 
 		public override get sysArgs(): SystemArgs {
 			return super.sysArgs;
@@ -56,5 +75,12 @@ export const createRendererReactBase = (
 		public override set sysArgs(value: SystemArgs) {
 			super.sysArgs = value;
 			this.#updateObservable = this.observable.pipe(filter(({ type }) => type === LifeCycleEventType.UPDATED));
+			this.#snapshot = Object.entries(this.aliasMap).reduce(
+				(res, [alias, renderable]) => ({
+					...res,
+					[alias]: (renderable as Renderable).data,
+				}),
+				{} as Snapshot<TAlias>,
+			);
 		}
 	};

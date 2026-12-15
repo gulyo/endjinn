@@ -3,16 +3,15 @@ import type { EnDjinnComponent, RendererReact } from "../../interface";
 import { useSyncExternalStore } from "react";
 
 export const RendererOutletComponent: EnDjinnComponent<RendererOutletComponentProps> = ({
-	activeRenderer,
+	outlet: { activeRenderer, useRendererSelector },
 	observable,
 	renderer,
 	rendererSelectorFn,
-	useRendererSelector,
 }) => {
 	useSyncExternalStore((callBack: () => void) => {
-		const unsubscribe = observable.subscribe(callBack).unsubscribe.bind(observable);
+		const subscription = observable.subscribe(callBack);
 		return () => {
-			unsubscribe();
+			subscription.unsubscribe();
 		};
 	}, renderer.getSnapshot);
 	if (useRendererSelector && !rendererSelectorFn) {

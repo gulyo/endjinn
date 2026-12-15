@@ -11,7 +11,7 @@ body {
 	background-position: 50% 50%;
 	background-attachment: fixed;
 	background-repeat: no-repeat;
-	background-size: 75vw;
+	background-size: contain;
 	color: hsl(var(--edj-color-text-primary));
 	font: var(--edj-font-default);
 }
