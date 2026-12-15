@@ -49,6 +49,12 @@ The agent-relevant part — where each kit's implementations must register:
 `eslint.config.ts` uses `@endjinn/eslint/react`. Consuming apps must list the React peers (and subpaths) in
 `publishLib`'s `peers`.
 
+### Styling of Renderers
+
+Renderers in kits use **CSS modules** (`<Component>.module.css`) and the design-system `--edj-*` variables. Global CSS
+must be avoided: a kit never relies on, or ships, global stylesheets. Class names are accessed with bracket notation
+(`styles["name"]`, required by `noPropertyAccessFromIndexSignature`).
+
 ## Project layout
 
 Every kit mirrors `lib/engine` exactly:

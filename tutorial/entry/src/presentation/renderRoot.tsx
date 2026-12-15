@@ -15,8 +15,10 @@ export function renderRoot({ elementId, engine }: { elementId: string; engine: E
 	}
 	createRoot(host).render(
 		<StrictMode>
-			<App />
-			{engine.getRenderer(["main"])?.render() as ReactNode}
+			<div className="app">
+				<App />
+				<div className="app__content">{engine.getRenderer(["main"])?.render() as ReactNode}</div>
+			</div>
 		</StrictMode>,
 	);
 }

@@ -12,7 +12,9 @@ libraries, via the importmap written by `@endjinn/vite-plugin-publish-lib` (list
 
 Implementations (registered by `registerProvidableConstructors` under `KeyRendererEssential`):
 
-- `outlet` — renders null or one of the Renderers managed by it (`ModuleOutletPayload`);
+- `outlet` — renders null or one of the Renderers managed by it (`ModuleOutletPayload`). When the payload's
+  `rendererLabelMap` is non-empty, a column of buttons (one per label, `RendererOutletSelector`) is shown beside the
+  content; the click handler is still a placeholder;
 - `text` — displays the primitive of a `ModulePrimitive` Module as text, with its optional label. The Module is
   bound through the `text` alias (`aliasMap: { text: [...path] }`).
 
@@ -33,6 +35,12 @@ Then import the kit:
 ```ts
 import {} from /* kit */ "@endjinn/kit-renderer-essential-react";
 ```
+
+## Styling
+
+Renderers style themselves with **CSS modules** (`<Component>.module.css`, imported as `styles`), using the
+design-system `--edj-*` variables. Avoid global CSS: the shared Vite preset scopes the class names and injects the
+styles into the bundle, so a Renderer needs nothing from the consuming app.
 
 ## Build
 

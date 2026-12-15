@@ -1,0 +1,10 @@
+.outlet {
+	display: flex;
+	align-items: stretch;
+	block-size: 100%;
+}
+
+.content {
+	flex: 1;
+	min-inline-size: 0;
+}
