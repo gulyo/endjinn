@@ -8,7 +8,7 @@ import {
 import { initEngine } from "./initEngine";
 import { commandHeader } from "@endjinn/util";
 import type { ModulePrimitivePayload } from "@endjinn/kit-module-essential";
-import { KeyRendererEssential } from "@endjinn/kit-renderer-essential-react";
+import { KeyRendererEssential, type RendererTextAlias } from "@endjinn/kit-renderer-essential-react";
 
 /**
  * `LogicLibrary.initLogic` of this step: returns the passed Engine, or creates one. This step has no further logic.
@@ -35,7 +35,7 @@ export const initLogic = (engine?: Engine): Engine => {
 				key: KeyRendererEssential.TEXT,
 				aliasMap: { text: ["hello"] },
 			},
-		} satisfies CommandCreateRendererDto,
+		} satisfies CommandCreateRendererDto<RendererTextAlias>,
 	]);
 
 	return engineActual;

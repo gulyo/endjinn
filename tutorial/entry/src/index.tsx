@@ -10,7 +10,7 @@ import {
 } from "@endjinn/interface";
 import { commandHeader } from "@endjinn/util";
 import type { ModuleOutletPayload } from "@endjinn/kit-module-essential";
-import { KeyRendererEssential } from "@endjinn/kit-renderer-essential-react";
+import { KeyRendererEssential, type RendererOutletAlias } from "@endjinn/kit-renderer-essential-react";
 
 const engine = initEntry();
 
@@ -38,7 +38,7 @@ engine.instruct([
 			key: KeyRendererEssential.OUTLET,
 			aliasMap: { outlet: ["mainOutlet"] },
 		},
-	} satisfies CommandCreateRendererDto,
+	} satisfies CommandCreateRendererDto<RendererOutletAlias>,
 ]);
 
 renderRoot({ elementId: "root", engine });

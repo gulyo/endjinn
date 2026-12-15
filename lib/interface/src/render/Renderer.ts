@@ -17,8 +17,7 @@ export interface Renderer<TAlias extends Alias = Alias> extends TreeNode, Source
 	 * Alias based map of Renderables associated with the Renderer
 	 */
 	readonly aliasMap: AliasRenderableMap<TAlias>;
-	readonly dto: RendererDto;
-
+	readonly dto: RendererDto<TAlias>;
 	/**
 	 * Additional action injected in the observer of Renderers
 	 */
