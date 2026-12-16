@@ -2,7 +2,7 @@ import { type ProvidableLibrary, ProviderName } from "@endjinn/interface";
 import { addressProviderIdentical, DEFAULT_KEY } from "@endjinn/util";
 import { ProvidersNotSetError } from "./error";
 import { KeyRendererEssential } from "./enumerable";
-import { createRendererOutlet, createRendererText } from "./renderer";
+import { createRendererOutlet, createRendererReactBase, createRendererText } from "./renderer";
 import type { LibraryArgs } from "./interface/LibraryArgs";
 import type { DomainArgsReact } from "./interface";
 
@@ -43,7 +43,7 @@ export const registerProvidableConstructors: ProvidableLibrary<LibraryArgs>["reg
 	});
 	provider.register({
 		...addressOutlet,
-		constructorFn: createRendererOutlet(baseRenderer),
+		constructorFn: createRendererOutlet(createRendererReactBase(baseRenderer)),
 	});
 
 	const addressText = override({
@@ -52,7 +52,7 @@ export const registerProvidableConstructors: ProvidableLibrary<LibraryArgs>["reg
 	});
 	provider.register({
 		...addressText,
-		constructorFn: createRendererText(baseRenderer),
+		constructorFn: createRendererText(createRendererReactBase(baseRenderer)),
 	});
 
 	return args;

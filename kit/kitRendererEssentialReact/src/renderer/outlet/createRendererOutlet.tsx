@@ -1,16 +1,13 @@
 import { type ProvidableConstructor, type Renderable, type Renderer } from "@endjinn/interface";
 import type { RendererOutletComponentProps } from "./RendererOutletComponentProps";
 import { RendererOutletComponent } from "./RendererOutletComponent";
-import type { EnDjinnComponentProps } from "../../interface";
-import { createRendererReactBase } from "../default";
+import type { EnDjinnComponentProps, RendererReactBase } from "../../interface";
 import { RendererSelectorFnNotSetInDomainArgsError } from "../../error";
 
 type Keys = "outlet";
 
-export const createRendererOutlet = (
-	baseClass: ProvidableConstructor<Renderer<Keys>>,
-): ProvidableConstructor<Renderer<Keys>> =>
-	class RendererOutlet extends createRendererReactBase(baseClass) {
+export const createRendererOutlet = (baseClass: RendererReactBase<Keys>): ProvidableConstructor<Renderer<Keys>> =>
+	class RendererOutlet extends baseClass {
 		declare public readonly aliasMap: { outlet: Renderable<RendererOutletComponentProps> };
 		declare public readonly getProps: () => EnDjinnComponentProps<RendererOutletComponentProps>;
 		public override readonly getPropsExtra = () => ({ rendererSelectorFn: this.domainArgs?.rendererSelectorFn });
