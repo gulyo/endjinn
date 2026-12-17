@@ -1,0 +1,60 @@
+import type { Alias, Area, AreaEntry, PUid, Renderer } from "@endjinn/interface";
+import { ProvidableBase } from "@endjinn/dependency-injection";
+import { MissingRendererInAreaError } from "../error";
+import { DEFAULT_RENDERER_WEIGHT } from "@endjinn/util";
+
+export class AreaDefault<TAlias extends Alias = Alias> extends ProvidableBase implements Area<TAlias> {
+	#disposeHandlerIds: Map<TAlias, PUid> = new Map();
+	#entries: Map<TAlias, AreaEntry<TAlias>> = new Map();
+	#renderers: Renderer[] = [];
+
+	public deleteEntry(alias: TAlias): void {
+		this.#entries.delete(alias);
+		this.#disposeHandlerIds.delete(alias);
+		this.updateRenderers();
+	}
+
+	public getRenderer(alias: TAlias): Renderer {
+		const renderer = this.#entries.get(alias)?.renderer;
+		if (!renderer) {
+			throw new MissingRendererInAreaError();
+		}
+		return renderer;
+	}
+
+	public setEntry(entry: AreaEntry<TAlias>): void {
+		const { alias, renderer } = entry;
+		if (!this.#entries.has(alias)) {
+			const pUid = renderer.addDisposeHandler(() => {
+				this.deleteEntry(alias);
+			});
+			this.#disposeHandlerIds.set(alias, pUid);
+		}
+		this.#entries.set(alias, entry);
+		this.updateRenderers();
+	}
+
+	public override [Symbol.dispose]() {
+		this.#entries.forEach(({ alias, renderer }) => {
+			const pUid = this.#disposeHandlerIds.get(alias);
+			if (!pUid) {
+				return;
+			}
+			renderer.removeDisposeHandler(pUid);
+			this.#disposeHandlerIds.delete(alias);
+		});
+		this.#renderers = [];
+		this.#entries.clear();
+		super[Symbol.dispose]();
+	}
+
+	public [Symbol.iterator](): Iterator<Renderer<TAlias>> {
+		return this.#renderers[Symbol.iterator]();
+	}
+
+	private updateRenderers() {
+		this.#renderers = Array.from(this.#entries.values())
+			.sort(({ weight: a }, { weight: b }) => (a ?? DEFAULT_RENDERER_WEIGHT) - (b ?? DEFAULT_RENDERER_WEIGHT))
+			.map(({ renderer }) => renderer);
+	}
+}

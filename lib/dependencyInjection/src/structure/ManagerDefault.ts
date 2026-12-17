@@ -1,4 +1,4 @@
-import { type Alias, type Manager, type ManagerAddArgs, type Providable } from "@endjinn/interface";
+import { type Alias, type Manager, type ManagerAddArgs, type Providable, type PUid } from "@endjinn/interface";
 import { ProvidableBase } from "../providable";
 import { TakenUidAccessInManagerError, UnregisteredUidAccessInManagerError } from "../error";
 
@@ -9,22 +9,24 @@ export class ManagerDefault<TItem extends Providable = Providable, TUid extends 
 	extends ProvidableBase
 	implements Manager<TItem, TUid>
 {
-	protected _onAddHandler?: (uid: TUid, item: TItem) => void;
+	#disposeHandlerIds: Map<TUid, PUid> = new Map();
+	#itemContainer: Map<TUid, TItem> = new Map();
+	#onAddHandler?: (uid: TUid, item: TItem) => void;
 	declare public readonly dto: Manager<TItem>["dto"];
-	protected readonly itemContainer: Map<TUid, TItem> = new Map();
 
 	public constructor(dto: Manager["dto"]) {
 		super(dto);
 	}
 
 	public add({ uid, item }: ManagerAddArgs<TItem, TUid>): void {
-		this.itemContainer.set(uid, item);
-		this._onAddHandler?.(uid, item);
-		item.addDisposeHandler(() => this.remove(uid));
+		this.#itemContainer.set(uid, item);
+		this.#onAddHandler?.(uid, item);
+		const pUid = item.addDisposeHandler(() => this.remove(uid));
+		this.#disposeHandlerIds.set(uid, pUid);
 	}
 
 	public addSafe(args: ManagerAddArgs<TItem, TUid>) {
-		if (this.itemContainer.has(args.uid)) {
+		if (this.#itemContainer.has(args.uid)) {
 			throw new TakenUidAccessInManagerError();
 		}
 		this.add(args);
@@ -32,7 +34,7 @@ export class ManagerDefault<TItem extends Providable = Providable, TUid extends 
 
 	public filter(fn: (item: TItem) => boolean): Iterable<TItem> {
 		const result: TItem[] = [];
-		this.itemContainer.forEach((item) => {
+		this.#itemContainer.forEach((item) => {
 			if (fn(item)) {
 				result.push(item);
 			}
@@ -41,7 +43,7 @@ export class ManagerDefault<TItem extends Providable = Providable, TUid extends 
 	}
 
 	public get(uid: TUid): TItem | undefined {
-		return this.itemContainer.get(uid);
+		return this.#itemContainer.get(uid);
 	}
 
 	public getSafe(uid: TUid): TItem {
@@ -53,14 +55,33 @@ export class ManagerDefault<TItem extends Providable = Providable, TUid extends 
 	}
 
 	public remove(uid: TUid): boolean {
-		return this.itemContainer.delete(uid);
+		const pUid = this.#disposeHandlerIds.get(uid);
+		if (pUid) {
+			this.#itemContainer.get(uid)?.removeDisposeHandler(pUid);
+			this.#disposeHandlerIds.delete(uid);
+		}
+		return this.#itemContainer.delete(uid);
 	}
 
 	public setOnAddHandler(value: (uid: TUid, item: TItem) => void): void {
-		this._onAddHandler = value;
+		this.#onAddHandler = value;
+	}
+
+	public override [Symbol.dispose]() {
+		this.#itemContainer.forEach((item, uid) => {
+			const pUid = this.#disposeHandlerIds.get(uid);
+			if (!pUid) {
+				return;
+			}
+			item.removeDisposeHandler(pUid);
+			this.#disposeHandlerIds.delete(uid);
+		});
+		this.#itemContainer.clear();
+
+		super[Symbol.dispose]();
 	}
 
 	public [Symbol.iterator](): Iterator<[TUid, TItem]> {
-		return this.itemContainer[Symbol.iterator]();
+		return this.#itemContainer[Symbol.iterator]();
 	}
 }

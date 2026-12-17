@@ -1,6 +1,7 @@
 import { ProviderName, type SystemArgs } from "@endjinn/interface";
 import { generatePUid } from "@endjinn/util";
 import {
+	ProviderArea,
 	ProviderEngine,
 	ProviderInstructor,
 	ProviderManager,
@@ -44,10 +45,24 @@ export class BuilderContainerProvider {
 
 		this.setProcessor(containerProvider, sysArgs);
 		this.setBlock(containerProvider, sysArgs);
+		this.setArea(containerProvider, sysArgs);
 		this.setRenderer(containerProvider, sysArgs);
 		this.setEngine(containerProvider, sysArgs);
 
 		return containerProvider;
+	}
+
+	/**
+	 * Sets `ProviderName.AREA` in a ContainerProvider
+	 * @param containerProvider
+	 * @param sysArgs
+	 * @protected
+	 */
+	protected setArea(containerProvider: ContainerProvider, sysArgs: SystemArgs) {
+		const provider = new ProviderArea({ ...DEFAULT_DTO, pUid: generatePUid() });
+		provider.sysArgs = sysArgs;
+
+		containerProvider[ProviderName.AREA] = provider;
 	}
 
 	/**

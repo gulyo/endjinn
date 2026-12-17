@@ -14,7 +14,7 @@ import { addressProviderIdentical, generatePUid } from "@endjinn/util";
 import { EngineIsNotSetError, MissingSystemArgsError } from "../error";
 
 export class ProvidableBase implements Providable, Serializable {
-	#disposeHandlerList: DisposeHandler[] = [];
+	#disposeHandlers: Map<PUid, DisposeHandler> = new Map();
 	#domainArgs?: DomainArgs;
 	#pUid: PUid;
 	#sysArgs?: SystemArgs;
@@ -25,8 +25,10 @@ export class ProvidableBase implements Providable, Serializable {
 		this.#pUid = this.dto.pUid ?? generatePUid();
 	}
 
-	public addDisposeHandler(handler: DisposeHandler): void {
-		this.#disposeHandlerList.push(handler);
+	public addDisposeHandler(handler: DisposeHandler): PUid {
+		const pUid = generatePUid();
+		this.#disposeHandlers.set(pUid, handler);
+		return pUid;
 	}
 
 	public get domainArgs(): DomainArgs | undefined {
@@ -48,6 +50,10 @@ export class ProvidableBase implements Providable, Serializable {
 		return this.#pUid;
 	}
 
+	public removeDisposeHandler(pUid: PUid) {
+		this.#disposeHandlers.delete(pUid);
+	}
+
 	public serialize(): DataTransferObject {
 		return {
 			pUid: this.pUid,
@@ -55,7 +61,7 @@ export class ProvidableBase implements Providable, Serializable {
 	}
 
 	public [Symbol.dispose]() {
-		this.#disposeHandlerList.forEach((dh) => {
+		this.#disposeHandlers.forEach((dh) => {
 			dh();
 		});
 	}

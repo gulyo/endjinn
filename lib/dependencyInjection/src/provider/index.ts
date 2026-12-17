@@ -1,3 +1,4 @@
+export * from "./ProviderArea";
 export * from "./ProviderBase";
 export * from "./ProviderEngine";
 export * from "./ProviderInstructor";

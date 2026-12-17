@@ -3,8 +3,7 @@ import { addressProviderIdentical, DEFAULT_KEY } from "@endjinn/util";
 import { ProvidersNotSetError } from "./error";
 import { KeyRendererEssential } from "./enumerable";
 import { createRendererOutlet, createRendererReactBase, createRendererText } from "./renderer";
-import type { LibraryArgs } from "./interface/LibraryArgs";
-import type { DomainArgsReact } from "./interface";
+import type { DomainArgsReact, LibraryArgs } from "./interface";
 
 /**
  * Entry point for the loader, or for manually registering the kit's React `Renderer`

@@ -1,5 +1,6 @@
 import {
 	type AllProviders,
+	type Area,
 	type Block,
 	type Engine,
 	type Instructor,
@@ -27,6 +28,7 @@ import { UninitializedProviderAccessError } from "../error";
  *
  */
 export class ContainerProvider implements AllProviders {
+	declare public [ProviderName.AREA]: Provider<Area>;
 	declare public [ProviderName.BLOCK]: Registry<Block>;
 	declare public [ProviderName.ENGINE]: Provider<Engine>;
 	declare public [ProviderName.INSTRUCTOR]: Provider<Instructor>;
