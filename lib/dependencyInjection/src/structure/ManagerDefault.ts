@@ -42,11 +42,14 @@ export class ManagerDefault<TItem extends Providable = Providable, TUid extends 
 		return result;
 	}
 
-	public get(uid: TUid): TItem | undefined {
+	public get(uid?: TUid): TItem | undefined {
+		if (uid === undefined) {
+			return undefined;
+		}
 		return this.#itemContainer.get(uid);
 	}
 
-	public getSafe(uid: TUid): TItem {
+	public getSafe(uid?: TUid): TItem {
 		const item = this.get(uid);
 		if (!item) {
 			throw new UnregisteredUidAccessInManagerError();

@@ -24,7 +24,8 @@ export class AreaDefault<TAlias extends Alias = Alias> extends ProvidableBase im
 
 	public setEntry(entry: AreaEntry<TAlias>): void {
 		const { alias, renderer } = entry;
-		if (!this.#entries.has(alias)) {
+		const currentEntry = this.#entries.get(alias);
+		if (!currentEntry) {
 			const pUid = renderer.addDisposeHandler(() => {
 				this.deleteEntry(alias);
 			});

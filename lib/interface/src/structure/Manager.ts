@@ -38,14 +38,14 @@ export interface Manager<TItem extends Providable = Providable, TUid extends Ali
 	 * Retrieves a managed item. An unregistered `uid` will produce `undefined`.
 	 * @param uid
 	 */
-	get(uid: TUid): TItem | undefined;
+	get(uid?: TUid): TItem | undefined;
 
 	/**
 	 * Safely retrieves a managed item.
 	 * Throws Error on unregistered `uid`
 	 * @param uid
 	 */
-	getSafe(uid: TUid): TItem;
+	getSafe(uid?: TUid): TItem;
 
 	/**
 	 * Removes an item from the Manager.

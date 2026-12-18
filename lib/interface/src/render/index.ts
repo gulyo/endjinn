@@ -1,5 +1,7 @@
 export type * from "./Area";
 export type * from "./AreaEntry";
+export type * from "./AssignRendererToAreaArgs";
+export type * from "./Layout";
 export type * from "./LocationRenderable";
 export type * from "./Renderable";
 export type * from "./RenderableDto";
