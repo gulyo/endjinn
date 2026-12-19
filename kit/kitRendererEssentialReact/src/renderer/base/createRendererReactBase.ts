@@ -12,6 +12,7 @@ import type { DomainArgsReact, EnDjinnComponentProps, RendererReact, Snapshot } 
 import { filter } from "rxjs";
 import { PropsNotSetInRendererError, SnapshotNotSetInRendererError, UpdateObservableIsNotSetError } from "../../error";
 import type { ReactNode } from "react";
+import { createHostedRender } from "./createHostedRender";
 
 export const createRendererReactBase = <TAlias extends Alias = Alias>(
 	baseClass: ProvidableConstructor<Renderer<TAlias>>,
@@ -60,7 +61,9 @@ export const createRendererReactBase = <TAlias extends Alias = Alias>(
 			this.#updateProps();
 		};
 
-		declare public readonly render: () => ReactNode;
+		public override readonly render = createHostedRender(this);
+
+		declare public readonly renderContent: () => ReactNode;
 
 		public override get domainArgs(): DomainArgsReact | undefined {
 			return super.domainArgs;

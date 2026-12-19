@@ -28,6 +28,7 @@
 		"@endjinn/state-redux": "workspace:*",
 		"@endjinn/util": "workspace:*",
 		"@tutorial/step001": "workspace:*",
+		"@tutorial/step002": "workspace:*",
 		"@reduxjs/toolkit": "catalog:",
 		"@types/react": "catalog:",
 		"@types/react-dom": "catalog:",
@@ -44,6 +45,9 @@
 		"vite": "catalog:",
 		"@endjinn/stylelint": "workspace:*",
 		"stylelint": "catalog:",
-		"@endjinn/vite-config": "workspace:*"
+		"@endjinn/vite-config": "workspace:*",
+		"react-markdown": "catalog:",
+		"remark-gfm": "catalog:",
+		"remend": "catalog:"
 	}
 }

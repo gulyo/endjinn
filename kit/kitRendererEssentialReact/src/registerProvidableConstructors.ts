@@ -6,6 +6,7 @@ import {
 	createLayoutReactBase,
 	createRendererImage,
 	createRendererLayoutSingle,
+	createRendererMarkdown,
 	createRendererOutlet,
 	createRendererReactBase,
 	createRendererText,
@@ -61,6 +62,15 @@ export const registerProvidableConstructors: ProvidableLibrary<LibraryArgs>["reg
 		constructorFn: createRendererLayoutSingle(
 			createLayoutReactBase<RendererLayoutSingleAlias, RendererLayoutSingleArea>(createRendererReactBase(baseRenderer)),
 		),
+	});
+
+	const addressMarkdown = override({
+		provider: ProviderName.RENDERER,
+		address: { domain, key: KeyRendererEssential.MARKDOWN },
+	});
+	provider.register({
+		...addressMarkdown,
+		constructorFn: createRendererMarkdown(createRendererReactBase(baseRenderer)),
 	});
 
 	const addressOutlet = override({

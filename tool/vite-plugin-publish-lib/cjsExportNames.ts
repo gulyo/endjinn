@@ -1,8 +1,12 @@
 import fs from "node:fs";
 import { createRequire } from "node:module";
 
-/** Matches a line that starts an ES module statement, which marks the entry file as ESM. */
-const ESM_SYNTAX = /^\s*(?:import|export)\s/m;
+/**
+ * Matches a line that starts an ES module statement, which marks the entry file as ESM. The statement may follow a
+ * `;` or `}` on the same line, and the keyword may be followed directly by `{` or `*` (minified code:
+ * `...;export{a as b}`).
+ */
+const ESM_SYNTAX = /(?:^|[;}])\s*(?:import|export)[\s{*]/m;
 
 /** The names that never become named exports of a generated wrapper. */
 const EXCLUDED_NAMES = new Set(["default", "__esModule"]);

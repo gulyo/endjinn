@@ -1,19 +1,11 @@
-import type { Alias } from "@endjinn/interface";
 import type { ReactElement } from "react";
 import type { RendererOutletSelectorProps } from "./RendererOutletSelectorProps";
 import styles from "./RendererOutletSelector.module.css";
 
-/**
- * Placeholder click handler of the selector buttons; switching the active Renderer is not implemented yet.
- * @param _alias alias of the Renderer whose button was clicked.
- */
-const handleSelect = (_alias: Alias): void => {
-	return;
-};
-
 /** A column of buttons, one per entry of the Renderer label map. */
 export function RendererOutletSelector({
 	activeRenderer,
+	onSelect,
 	rendererLabelMap,
 }: RendererOutletSelectorProps): ReactElement {
 	return (
@@ -25,7 +17,7 @@ export function RendererOutletSelector({
 					className={styles["button"]}
 					aria-pressed={alias === activeRenderer}
 					onClick={() => {
-						handleSelect(alias);
+						onSelect?.(alias);
 					}}
 				>
 					{label}

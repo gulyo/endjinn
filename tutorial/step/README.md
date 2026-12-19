@@ -16,6 +16,7 @@ library that carries one piece of application logic and exposes it through `init
 | Project                | Package             | Purpose                                                  |
 |------------------------|---------------------|----------------------------------------------------------|
 | [step001](./step001)   | `@tutorial/step001` | Sets up the `Engine` (`initEngine`); exposes `initLogic`. |
+| [step002](./step002)   | `@tutorial/step002` | Builds on step001; streams Markdown chunk by chunk into a `markdown` Renderer (typing + fade-in). |
 
 ## Creating a new step
 

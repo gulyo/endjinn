@@ -61,7 +61,9 @@ export class ProvidableBase implements Providable, Serializable {
 	}
 
 	public [Symbol.dispose]() {
-		this.#disposeHandlers.forEach((dh) => {
+		const handlers = Array.from(this.#disposeHandlers.values());
+		this.#disposeHandlers.clear();
+		handlers.forEach((dh) => {
 			dh();
 		});
 	}

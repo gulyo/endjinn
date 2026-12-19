@@ -84,6 +84,10 @@ endjinn/
     updating that kit's `README.md` implementation list (and the `KeyRendererEssential`-style key enum and
     `registerProvidableConstructors` for Renderers) in the same change. The `kit-docs-sync` skill
     (`.agents/skills/kit-docs-sync/SKILL.md`) automates the checklist.
+15. **State lives in Module payloads.** Blocks, Module class implementations and Renderers keep as little local state as
+    possible (preferably none): the full state is stored in the payloads of Modules, behind the state management.
+    Only unserializable mechanics (timer handles, subscriptions, disposed flags) may stay local. The
+    `state-in-modules` skill (`.agents/skills/state-in-modules/SKILL.md`) has the details.
 
 ### Css
 

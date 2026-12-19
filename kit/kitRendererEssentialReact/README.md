@@ -5,7 +5,8 @@ Essential React `Renderer` implementations for the EnDjinn ecosystem.
 A kit implements frequently used EnDjinn elements as concrete implementations of the generic interfaces / base
 classes from `lib/`; shared types come from [`@endjinn/interface`](../../lib/interface).
 
-This kit differs from the other kits in being a **React** project: `react` and `react-dom` are **peer
+This kit differs from the other kits in being a **React** project (the Markdown Renderer also needs `react-markdown`,
+`remark-gfm` and `remend`, peer dependencies the consuming app lists in its `devDependencies` too): `react` and `react-dom` are **peer
 dependencies** (versions from the pnpm catalog). The consuming app provides them — the same way it provides the
 libraries, via the importmap written by `@endjinn/vite-plugin-publish-lib` (list `react`, `react/jsx-runtime`,
 `react-dom`, `react-dom/client` in its `peers`).
@@ -20,6 +21,17 @@ Implementations (registered by `registerProvidableConstructors` under `KeyRender
 - `image` — displays a `ModuleImage` Module (`ModuleImagePayload`) as an `img` element, bound through the `image`
   alias (`aliasMap: { image: [...path] }`). The `base64` data url wins over `url`; `objectFit` is a CSS-module class,
   `objectPosition` / `aspectRatio` reach the stylesheet as CSS custom properties;
+- `markdown` — displays the primitive of a `ModuleMarkdown` (or a plain `ModulePrimitive` with a string) as Markdown
+  (GitHub flavoured, via `react-markdown` + `remark-gfm`), with its optional label. Bound through the `markdown` alias
+  (`aliasMap: { markdown: [...path] }`). Raw HTML is not rendered and unsafe urls are stripped. Streaming: the source
+  is split into top level blocks (`splitMarkdownBlocks`), finished blocks are memoized and the last block is completed by
+  `remend` (unterminated `**`, inline code, links, fences). Bound to a `ModuleMarkdown`, the Renderer also types the
+  stream: a `MarkdownChunkDrainer` commits the Module's waiting `chunks` one by one on a timer (30 ms, faster for a
+  big backlog so the text never lags more than ~1 s; long chunks word by word), never blocking, and stops on dispose.
+  While streaming, the words of the last block fade in (a rehype plugin wraps them in spans with a CSS animation;
+  `prefers-reduced-motion` turns it off). `fadingDisabled` in the payload commits chunks at once and renders plain.
+  One Renderer per Module: two Renderers on the same streaming Module would compete for the chunks - set
+  `fadingDisabled` then.
 - `layoutSingle` — a Layout (`LayoutReact`) with one Area, `main`. Its `ModuleLayout` Module (`ModuleLayoutPayload`) is
   bound through the `layout` alias (`aliasMap: { layout: [...path] }`) and sets the Area's `displayFormat`:
   `row` (horizontal scroll), `column` (default, vertical scroll) or `grid` (vertical scroll). It fills its parent and

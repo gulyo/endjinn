@@ -46,6 +46,9 @@ catalog:
   "@types/react": ^19.3.3
   "@types/react-dom": ^19.3.0
   "@vitejs/plugin-react": ^6.3.1
+  react-markdown: ^10.1.0
+  remark-gfm: ^4.0.1
+  remend: ^1.5.2
 
 # TreeNode catalogs: "typescript-classic" (reference: "catalog:typescript-classic")
 # gives the lint toolchain the classic TypeScript 6 API, because

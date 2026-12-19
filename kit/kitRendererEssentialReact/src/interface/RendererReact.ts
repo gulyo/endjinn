@@ -31,5 +31,15 @@ export interface RendererReact<TAlias extends Alias = Alias> extends Renderer<TA
 	 */
 	readonly refreshSnapshot: () => void;
 
+	/**
+	 * The element to display: hosts `renderContent`, which re-renders on every update of the Renderer, so components
+	 * need no subscription of their own. Implemented by `createRendererReactBase`.
+	 */
 	readonly render: () => ReactNode;
+
+	/**
+	 * The output of the Renderer, hosted by `render`: it always reads the current `getProps()`. Implemented by the
+	 * concrete Renderers; call `render` (not this) to display a Renderer.
+	 */
+	readonly renderContent: () => ReactNode;
 }

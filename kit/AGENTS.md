@@ -49,6 +49,18 @@ The agent-relevant part — where each kit's implementations must register:
 `eslint.config.ts` uses `@endjinn/eslint/react`. Consuming apps must list the React peers (and subpaths) in
 `publishLib`'s `peers`.
 
+The same holds for the other third-party runtimes of a kit (`react-markdown`, `remark-gfm`, `remend` in the React
+kit): they are `peerDependencies` (+ `devDependencies`), every consuming app lists them in its `devDependencies`, and
+`publishLib` bundles them into `dist/peer/` and the import map. The plugin needs each peer to resolve from the app (CommonJS and ESM-only packages both work).
+
+### Keeping Renderer components current
+
+`createRendererReactBase` owns `render`: it returns a `RendererReactHost` (keyed by the Renderer), which subscribes to
+the Renderer's update observable and calls `renderContent()` on every update, so the component always gets the
+**current** `getProps()` - nothing re-renders a parent Layout when only a child's Module changes. A concrete Renderer
+therefore implements **`renderContent`** (never `render`), and its component reads its data from props with **no**
+`useSyncExternalStore` of its own. Parents display a child with `child.render()`.
+
 ### Styling of Renderers
 
 Renderers in kits use **CSS modules** (`<Component>.module.css`) and the design-system `--edj-*` variables. Global CSS
@@ -184,9 +196,13 @@ providers[ProviderName.BLOCK].register({
 
 ## Current state
 
-- **No `Block` / `Module` implementations yet** in either kit. The barrels
-  export only `registerProvidableConstructors`, and that function is the
-  prepped no-op shown above — ready to receive the first registrations.
+- `kit-module-essential` has its first Module **class**, `markdown` (`createModuleMarkdown`, key
+  `KeyModuleEssential.MARKDOWN`): it extends the `Module` registered under the default key, so its
+  `registerProvidableConstructors` must run after the state library's (see `tutorial/step/step001/src/initEngine.ts`).
+- `kit-block-essential` has no implementations yet; its `registerProvidableConstructors` is the prepped no-op shown
+  above.
+- **State:** kit classes and Renderers keep (almost) no local state - the state lives in Module payloads. See the
+  `state-in-modules` skill (`.agents/skills/state-in-modules/SKILL.md`).
 
 ## Verification (repo root)
 

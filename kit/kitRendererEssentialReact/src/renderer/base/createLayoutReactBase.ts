@@ -55,6 +55,12 @@ export const createLayoutReactBase = <TAlias extends Alias = Alias, TArea extend
 				subscription.unsubscribe();
 			});
 			this.#areaSubscriptions = [];
+			if (this.#areas) {
+				Array.from(this.#areas).forEach(([, area]) => {
+					area[Symbol.dispose]();
+				});
+				this.#areas[Symbol.dispose]();
+			}
 			super[Symbol.dispose]();
 		}
 

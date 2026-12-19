@@ -28,7 +28,7 @@ export const createRendererLayoutSingle = (
 
 		declare public readonly getSnapshot: () => { layout: RendererLayoutSingleComponentProps["layout"] };
 
-		public override readonly render = () => <RendererLayoutSingleComponent {...this.getProps()} />;
+		public override readonly renderContent = () => <RendererLayoutSingleComponent {...this.getProps()} />;
 
 		public override setUpAreas(): void {
 			super.setUpAreas();

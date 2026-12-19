@@ -7,6 +7,7 @@ import {
 	ProviderName,
 } from "@endjinn/interface";
 import { initEngine } from "./initEngine";
+import jokes from "./resource/jokes.md?raw";
 import { commandHeader, DEFAULT_RENDERER_WEIGHT } from "@endjinn/util";
 import type { ModuleImagePayload, ModuleLayoutPayload, ModulePrimitivePayload } from "@endjinn/kit-module-essential";
 import {
@@ -14,15 +15,17 @@ import {
 	type RendererImageAlias,
 	type RendererLayoutSingleAlias,
 	type RendererLayoutSingleArea,
+	type RendererMarkdownAlias,
 	type RendererTextAlias,
 } from "@endjinn/kit-renderer-essential-react";
 
 const GREETING_OFFSET = 10;
 const IMAGE_OFFSET = 20;
-const YODA_URL = "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Yoda_Sculpt.jpg/500px-Yoda_Sculpt.jpg";
+const JOKES_OFFSET = 30;
+const YODA_URL = "https://lumiere-a.akamaihd.net/v1/images/Yoda-Retina_2a7ecc26.jpeg";
 
 /**
- * `LogicLibrary.initLogic` of this step: returns the passed Engine, or creates one. It sets up one `layoutSingle` Layout ("main") that displays a text Renderer.
+ * `LogicLibrary.initLogic` of this step: returns the passed Engine, or creates one. It sets up one `layoutSingle` Layout ("main") that displays text, image and markdown Renderers.
  * @param engine
  */
 export const initLogic = (engine?: Engine): Engine => {
@@ -106,6 +109,26 @@ export const initLogic = (engine?: Engine): Engine => {
 			area: "main",
 			weight: DEFAULT_RENDERER_WEIGHT + IMAGE_OFFSET,
 		} satisfies CommandCreateRendererDto<RendererImageAlias, RendererLayoutSingleArea>,
+		{
+			...commandHeader(),
+			type: CommandType.CREATE_MODULE,
+			dto: {
+				path: ["jokes"],
+				content: { primitive: jokes },
+				providerName: ProviderName.MODULE,
+			},
+		} satisfies CommandCreateModuleDto<ModulePrimitivePayload>,
+		{
+			...commandHeader(),
+			type: CommandType.CREATE_RENDERER,
+			dto: {
+				path: ["main", "jokes"],
+				key: KeyRendererEssential.MARKDOWN,
+				aliasMap: { markdown: ["jokes"] },
+			},
+			area: "main",
+			weight: DEFAULT_RENDERER_WEIGHT + JOKES_OFFSET,
+		} satisfies CommandCreateRendererDto<RendererMarkdownAlias, RendererLayoutSingleArea>,
 	]);
 
 	return engineActual;

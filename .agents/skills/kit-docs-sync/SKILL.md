@@ -15,7 +15,9 @@ end of the change, before reporting completion.
 2. `src/interface/index.ts` exports `./<name>` (alphabetical).
 3. `README.md` — add / fix / remove the bullet in the **Modules** list: folder name, `Module<Name>`, one sentence of
    purpose. Mention notable payload properties only.
-4. If the Module gets a concrete class, also register it in `src/registerProvidableConstructors.ts`.
+4. If the Module gets a concrete class (`src/module/<name>/createModule<Name>.ts`), add its key to
+   `src/enumerable/KeyModuleEssential.ts` and register it in `src/registerProvidableConstructors.ts`. Keep its state in
+   the payload (`state-in-modules` skill).
 
 ## Renderer (`kit/kitRendererEssentialReact`)
 

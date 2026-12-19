@@ -1,8 +1,8 @@
-import { LifeCycleEventType, type Module, type ProvidableConstructor } from "@endjinn/interface";
+import { LifeCycleEventType, type Module, type ProvidableConstructor, type PUid } from "@endjinn/interface";
 import { MissingDomainArgsError } from "../error";
 import type { DomainArgsRedux, FullState, State } from "../interface";
-import { createSelector, type Unsubscribe } from "@reduxjs/toolkit";
-import { withSource } from "@endjinn/dependency-injection";
+import { createSelector } from "@reduxjs/toolkit";
+import { announceDisposing, withSource } from "@endjinn/dependency-injection";
 
 /**
  * This is a default Module implementation.
@@ -16,12 +16,13 @@ import { withSource } from "@endjinn/dependency-injection";
  */
 export const createModuleRedux = (baseClass: ProvidableConstructor<Module>): ProvidableConstructor<Module> =>
 	class ModuleRedux extends withSource(baseClass) implements Module {
+		#moduleUid: PUid;
 		declare public readonly dto: Module["dto"];
 		protected selector?: (state: FullState) => unknown;
-		protected unsubscribeStore?: Unsubscribe;
 
 		public constructor(dto: Module["dto"]) {
 			super(dto);
+			this.#moduleUid = this.dto.path.join(" -> ") as PUid;
 		}
 
 		public override get data(): unknown {
@@ -37,21 +38,17 @@ export const createModuleRedux = (baseClass: ProvidableConstructor<Module>): Pro
 
 		public override set domainArgs(args: DomainArgsRedux | undefined) {
 			super.domainArgs = args;
-			this.unsubscribeStore?.();
 			this.selector = undefined;
 			if (!args) {
 				return;
 			}
-			this.unsubscribeStore = args.store.subscribe(() => {
-				this.next(LifeCycleEventType.UPDATED);
-			});
-			this.selector = createSelector([args.selectorRoot], (state: State) => state[this.pUid] as unknown);
+			this.selector = createSelector([args.selectorRoot], (state: State) => state[this.#moduleUid] as unknown);
 
 			this.update(this.dto.content as object);
 		}
 
 		public override [Symbol.dispose]() {
-			this.unsubscribeStore?.();
+			announceDisposing(this);
 			if (!this.domainArgs) {
 				super[Symbol.dispose]();
 				return;
@@ -60,8 +57,7 @@ export const createModuleRedux = (baseClass: ProvidableConstructor<Module>): Pro
 				erase,
 				store: { dispatch },
 			} = this.domainArgs;
-			dispatch(erase({ pUid: this.pUid }));
-			this.next({ type: LifeCycleEventType.DISPOSING });
+			dispatch(erase({ pUid: this.#moduleUid }));
 			super[Symbol.dispose]();
 		}
 
@@ -73,7 +69,7 @@ export const createModuleRedux = (baseClass: ProvidableConstructor<Module>): Pro
 				update,
 				store: { dispatch },
 			} = this.domainArgs;
-			dispatch(update({ pUid: this.pUid, data: content }));
+			dispatch(update({ pUid: this.#moduleUid, data: content }));
 			this.next({ type: LifeCycleEventType.UPDATED });
 		}
 	};

@@ -13,5 +13,5 @@ export const createRendererText = (
 
 		declare public readonly getSnapshot: () => { text: RendererTextProps["text"] };
 
-		public override readonly render = () => <RendererTextComponent {...this.getProps()} />;
+		public override readonly renderContent = () => <RendererTextComponent {...this.getProps()} />;
 	};

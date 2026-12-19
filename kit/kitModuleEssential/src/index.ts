@@ -9,7 +9,7 @@
  *
  * A kit implements frequently used Endjinn elements as concrete descendants
  * of the generic interfaces / base classes / default classes from `lib/`:
- * the `Module` implementations in this package will extend the generic
+ * the `Module` implementations in this package extend the generic
  * `Module` base classes shipped by `@endjinn/dependency-injection`
  * (e.g. `ModuleBase`, `ModuleDefault`), while shared types come from
  * `@endjinn/interface`.
@@ -32,7 +32,9 @@
 import type { ProvidableLibrary } from "@endjinn/interface";
 import { registerProvidableConstructors } from "./registerProvidableConstructors";
 
+export * from "./enumerable";
 export * from "./interface";
+export * from "./module";
 export * from "./registerProvidableConstructors";
 
 const library: ProvidableLibrary = {

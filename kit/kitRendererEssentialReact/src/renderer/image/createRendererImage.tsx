@@ -13,5 +13,5 @@ export const createRendererImage = (
 
 		declare public readonly getSnapshot: () => { image: RendererImageProps["image"] };
 
-		public override readonly render = () => <RendererImageComponent {...this.getProps()} />;
+		public override readonly renderContent = () => <RendererImageComponent {...this.getProps()} />;
 	};

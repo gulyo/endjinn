@@ -1,6 +1,5 @@
 import type { RendererImageProps } from "./RendererImageProps";
 import type { EnDjinnComponent } from "../../interface";
-import { useSyncExternalStore } from "react";
 import { IMAGE_CSS_VARIABLE_ASPECT_RATIO, IMAGE_CSS_VARIABLE_OBJECT_POSITION } from "./image.constant";
 import { setCssVariable } from "./setCssVariable";
 import styles from "./RendererImageComponent.module.css";
@@ -34,16 +33,8 @@ export const RendererImageComponent: EnDjinnComponent<RendererImageProps> = ({
 		objectPosition,
 		aspectRatio,
 	},
-	observable,
 	renderer,
 }) => {
-	useSyncExternalStore((callBack: () => void) => {
-		const subscription = observable.subscribe(callBack);
-		return () => {
-			subscription.unsubscribe();
-		};
-	}, renderer.getSnapshot);
-
 	const src = base64 ?? url;
 	if (!src) {
 		return null;

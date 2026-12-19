@@ -27,6 +27,7 @@ import { filter } from "rxjs";
 export const createRendererBase = (baseClass: ProvidableConstructor<TreeNode>): ProvidableConstructor<Renderer> =>
 	class RendererBase extends withSource(baseClass) implements Renderer {
 		readonly #aliasMap: { [alias: Alias]: Renderable } = {};
+		#disposed = false;
 		readonly #subscriptions = new Set<Subscription>();
 		declare public readonly dto: Renderer["dto"];
 		declare public readonly observable: Observable<LifeCycleDto>;
@@ -41,6 +42,22 @@ export const createRendererBase = (baseClass: ProvidableConstructor<TreeNode>): 
 
 		public override next(payload: LifeCycleDto): void {
 			super.next(payload);
+		}
+
+		/**
+		 * Idempotent: releases every Renderable subscription first, so a Renderable announcing `DISPOSING` (or
+		 * updating) can no longer reach a disposed Renderer.
+		 */
+		public override [Symbol.dispose](): void {
+			if (this.#disposed) {
+				return;
+			}
+			this.#disposed = true;
+			this.#subscriptions.forEach((subscription) => {
+				subscription.unsubscribe();
+			});
+			this.#subscriptions.clear();
+			super[Symbol.dispose]();
 		}
 
 		public override get sysArgs(): SystemArgs {
@@ -68,9 +85,9 @@ export const createRendererBase = (baseClass: ProvidableConstructor<TreeNode>): 
 
 		private subscribeToRenderable({ renderable, alias }: { renderable: Renderable; alias: Alias }) {
 			this.#subscriptions.add(
-				renderable.observable
-					.pipe(filter(({ type }) => type === LifeCycleEventType.DISPOSING))
-					.subscribe(() => this[Symbol.dispose]),
+				renderable.observable.pipe(filter(({ type }) => type === LifeCycleEventType.DISPOSING)).subscribe(() => {
+					this[Symbol.dispose]();
+				}),
 			);
 			this.#subscriptions.add(
 				renderable.observable.pipe(filter(({ type }) => type === LifeCycleEventType.UPDATED)).subscribe(() => {

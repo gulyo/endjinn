@@ -3,7 +3,6 @@ import type { RendererLayoutSingleAlias } from "./RendererLayoutSingleAlias";
 import type { RendererLayoutSingleArea } from "./RendererLayoutSingleArea";
 import type { EnDjinnComponent, LayoutReact, RendererReact } from "../../interface";
 import { DEFAULT_LAYOUT_SINGLE_DISPLAY_FORMAT, LAYOUT_SINGLE_AREA_MAIN } from "./layoutSingle.constant";
-import { useSyncExternalStore } from "react";
 import styles from "./RendererLayoutSingleComponent.module.css";
 
 /**
@@ -12,16 +11,8 @@ import styles from "./RendererLayoutSingleComponent.module.css";
  */
 export const RendererLayoutSingleComponent: EnDjinnComponent<RendererLayoutSingleComponentProps> = ({
 	layout,
-	observable,
 	renderer,
 }) => {
-	useSyncExternalStore((callBack: () => void) => {
-		const subscription = observable.subscribe(callBack);
-		return () => {
-			subscription.unsubscribe();
-		};
-	}, renderer.getSnapshot);
-
 	const { areas } = renderer as LayoutReact<RendererLayoutSingleAlias, RendererLayoutSingleArea>;
 	const displayFormat = layout[LAYOUT_SINGLE_AREA_MAIN]?.displayFormat ?? DEFAULT_LAYOUT_SINGLE_DISPLAY_FORMAT;
 	const area = areas.getSafe(LAYOUT_SINGLE_AREA_MAIN);

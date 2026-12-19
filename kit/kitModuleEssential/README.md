@@ -17,8 +17,19 @@ Modules (payload interfaces, exported from `src/interface/<name>/`; each has `Mo
   HTML `img` element (`alt`, `width`, `loading`, `srcSet`, …) and CSS fit properties (`objectFit`, `objectPosition`,
   `aspectRatio`);
 - `layout` — `ModuleLayout`: per-Area state of a Layout (`displayFormat`);
+- `markdown` — `ModuleMarkdown` (registered under `KeyModuleEssential.MARKDOWN`, a **class**, not only interfaces):
+  streamed Markdown. The payload holds the committed text (`primitive`), the waiting `chunks` (keys: `Date.now()`
+  timestamps, made strictly increasing), `complete` (`undefined` static, `false` streaming, `true` ended) and
+  `fadingDisabled` (bypasses typing and fade-in). Two operations, both computed from the current state in one
+  synchronous step: `update({ chunk })` (an `UPDATE_RENDERABLE` payload) appends a chunk, `commitChunk(maxLength)` moves
+  the earliest chunk - or, when longer than `maxLength` (20), its first word - from `chunks` to `primitive`. The
+  `markdown` Renderer calls `commitChunk` on a timer to type the text;
 - `outlet` — `ModuleOutlet`: active Renderer, labels and selector flag of an outlet Renderer;
 - `primitive` — `ModulePrimitive`: a primitive value with an optional label.
+
+`registerProvidableConstructors` registers the Module classes under `ProviderName.MODULE`. They extend the `Module`
+registered under the default key (e.g. the Redux one of `@endjinn/state-redux`), so register this kit **after** the
+state management library.
 
 ## Usage
 

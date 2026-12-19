@@ -1,0 +1,96 @@
+.markdown {
+	box-sizing: border-box;
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+	font: var(--edj-font-default);
+	color: hsla(var(--edj-color-text-primary), 1);
+}
+
+.label {
+	margin-block-end: var(--edj-length-x8);
+	color: hsla(var(--edj-color-text-secondary), 1);
+}
+
+.markdown :is(h1, h2, h3, h4, h5, h6) {
+	margin-block: 1em 0.5em;
+	line-height: 1.25;
+}
+
+.markdown :is(p, ul, ol, blockquote, pre, table) {
+	margin-block: 0 1em;
+}
+
+.markdown :is(ul, ol) {
+	padding-inline-start: 2em;
+}
+
+.markdown a {
+	color: hsla(var(--edj-color-text-highlight), 1);
+}
+
+.markdown blockquote {
+	margin-inline: 0;
+	padding-inline-start: 1em;
+	border-inline-start: var(--edj-length-x4) solid hsla(var(--edj-color-text-secondary), 0.6);
+	color: hsla(var(--edj-color-text-secondary), 1);
+}
+
+.markdown :is(code, pre) {
+	background-color: hsla(var(--edj-color-bg-secondary), 0.8);
+	border-radius: var(--edj-border-radius);
+}
+
+.markdown code {
+	padding: 0.1em 0.3em;
+}
+
+.markdown pre {
+	padding: 1em;
+	overflow-x: auto;
+}
+
+.markdown pre code {
+	padding: 0;
+	background: none;
+}
+
+.markdown table {
+	border-collapse: collapse;
+	display: block;
+	overflow-x: auto;
+}
+
+.markdown :is(th, td) {
+	padding: 0.25em 0.75em;
+	border: var(--edj-length-x1) solid hsla(var(--edj-color-text-secondary), 0.4);
+}
+
+.markdown img {
+	max-inline-size: 100%;
+	block-size: auto;
+}
+
+.markdown hr {
+	border: none;
+	border-block-start: var(--edj-length-x1) solid hsla(var(--edj-color-text-secondary), 0.4);
+}
+
+.fade {
+	animation: fade-in var(--edj-duration-medium) ease-out both;
+}
+
+@keyframes fade-in {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fade {
+		animation: none;
+	}
+}
