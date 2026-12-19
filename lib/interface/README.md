@@ -43,7 +43,7 @@ A [`Layout`](./src/render/Layout.ts) is a `Renderer` that displays its child Ren
 
 Children get into Areas through Commands: `CommandCreateRendererDto` carries the optional `area` / `weight`
 (`LocationRendererOutput`), and `CommandAssignRendererToAreaDto` (`CommandType.ASSIGN_RENDERER_TO_AREA`) re-assigns an
-existing child. Implementation guide: [`kit/AGENTS.md`](../../kit/AGENTS.md#layouts).
+existing child. Implementation guide: the `create-layout` skill (`.agents/skills/create-layout/SKILL.md`).
 
 ## Domain args and `onEngine`
 

@@ -22,22 +22,7 @@ library that carries one piece of application logic and exposes it through `init
 
 ## Creating a new step
 
-Steps are **library projects** (`@endjinn/eslint/library`, and the `library-react.json` / `library-angular.json` presets of `@endjinn/typescript`), not
-apps: no HTML, no UI of their own.
-
-1. **Ask which Renderer framework the step uses — React or Angular — if it was not stated.** Never guess: the
-   framework decides the `tsconfig` preset. Extend `@endjinn/typescript/library-react.json` for React or
-   `@endjinn/typescript/library-angular.json` for Angular (add only `noEmit: true` locally, no further overrides),
-   and depend on the matching renderer kit (`@endjinn/kit-renderer-essential-react` for React).
-2. Copy an existing step (e.g. `step001`) to `tutorial/step/stepNNN` and rename the package to `@tutorial/stepNNN`
-   (`package.json` `name`, `description`, README). Keep `private: true`.
-3. Keep the layout: `package.json`, `eslint.config.ts`, `tsconfig.json`, `tsconfig.build.json`, `vite.config.ts`,
-   `README.md`, `src/index.ts` barrel. Workspace runtime dependencies are `workspace:*`, everything else `catalog:`.
-4. Do **not** depend on any other step. Export an `initLogic(engine?: Engine): Engine` that returns the passed `Engine`
-   (or creates one with the step's own `initEngine`), applies this step's complete logic on it - including the
-   Layout it needs - and returns it. Give the step's Redux slice its package name (`@tutorial/stepNNN`).
-5. One export per file; keep helper functions in their own files.
-6. Run `pnpm install` at the repo root, then `lint`, `check-types` and `build` for the new project.
-7. Register the step in the consumer, `tutorial/entry`: add it to `devDependencies` in `package.json` and to the
-   `libraries` list of `publishLib` in `vite.config.ts`.
-8. Add the step to the member tables of this README and of [`../README.md`](../README.md).
+Steps are **library projects**, not apps (no HTML, no UI of their own). The procedure (framework question, scaffolding,
+registration in `tutorial/entry`, docs) lives in the `create-tutorial-step` skill
+(`.agents/skills/create-tutorial-step/SKILL.md`); add each new step to the member tables of this README and of
+[`../README.md`](../README.md).

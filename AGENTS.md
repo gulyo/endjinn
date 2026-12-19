@@ -74,7 +74,7 @@ endjinn/
    rule).
 10. Put constants into "<topic>.constant.ts" files
 11. **Providable implementations follow the `createX(baseClass)` pattern** — a factory that extends the resolved base
-    class and implements the additional interface(s); full rules in `lib/AGENTS.md`.
+    class and implements the additional interface(s); full rules in the `providable-implementation` skill.
 12. Keep in mind you are working in a `pnpm`/`TurboRepo` monorepo with projects built with `Vite`. In case you need to
     make project structure related changes (like writing a `Vite` plugin, or creating a new project), rely on these
     tools as much as you can, keep custom code at minimum.
@@ -98,6 +98,22 @@ endjinn/
    the @lib/interface/src/design folder. If you think introducing a new variable was necessary, consult with the user.
 3. **Prefer relative units** ALWAYS use relative size and length units, like `em`, `rem`, or `vh`, `vw`. You may use `%`
    as well.
+
+## Skills (`.agents/skills/`, symlinked as `.claude/skills`)
+
+Procedures live in skills, not in the docs - load the matching skill before starting that kind of task:
+
+| Skill                         | Use for                                                                          |
+|-------------------------------|----------------------------------------------------------------------------------|
+| `create-lib-or-kit-project`   | New `lib/` or `kit/` package: file shapes, `ProvidableLibrary` entry, docs       |
+| `providable-implementation`   | `createX(baseClass)` factories, `withSource`, registering in a Registry           |
+| `create-react-renderer`       | React Renderers in the kit: `renderContent`, CSS modules, registration           |
+| `create-layout`               | Layouts / Areas                                                                  |
+| `create-tutorial-step`        | New `tutorial/step/stepNNN`                                                      |
+| `kit-docs-sync`               | Catalogue sync after any kit Module / Renderer change                            |
+| `state-in-modules`            | Where state lives (Module payloads)                                              |
+
+Project skills are tracked in git; the Redux Toolkit skills in that folder are gitignored symlinks into `node_modules`.
 
 ## Documentation policy
 
