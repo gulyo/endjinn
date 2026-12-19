@@ -8,15 +8,18 @@ import {
 } from "@endjinn/interface";
 import { initEngine } from "./initEngine";
 import { commandHeader, DEFAULT_RENDERER_WEIGHT } from "@endjinn/util";
-import type { ModuleLayoutPayload, ModulePrimitivePayload } from "@endjinn/kit-module-essential";
+import type { ModuleImagePayload, ModuleLayoutPayload, ModulePrimitivePayload } from "@endjinn/kit-module-essential";
 import {
 	KeyRendererEssential,
+	type RendererImageAlias,
 	type RendererLayoutSingleAlias,
 	type RendererLayoutSingleArea,
 	type RendererTextAlias,
 } from "@endjinn/kit-renderer-essential-react";
 
 const GREETING_OFFSET = 10;
+const IMAGE_OFFSET = 20;
+const YODA_URL = "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Yoda_Sculpt.jpg/500px-Yoda_Sculpt.jpg";
 
 /**
  * `LogicLibrary.initLogic` of this step: returns the passed Engine, or creates one. It sets up one `layoutSingle` Layout ("main") that displays a text Renderer.
@@ -83,6 +86,26 @@ export const initLogic = (engine?: Engine): Engine => {
 			area: "main",
 			weight: DEFAULT_RENDERER_WEIGHT + GREETING_OFFSET,
 		} satisfies CommandCreateRendererDto<RendererTextAlias, RendererLayoutSingleArea>,
+		{
+			...commandHeader(),
+			type: CommandType.CREATE_MODULE,
+			dto: {
+				path: ["yoda"],
+				content: { url: YODA_URL, alt: "Master Yoda (sculpt by Lawrence Noble, CC BY 2.0)", objectFit: "contain" },
+				providerName: ProviderName.MODULE,
+			},
+		} satisfies CommandCreateModuleDto<ModuleImagePayload>,
+		{
+			...commandHeader(),
+			type: CommandType.CREATE_RENDERER,
+			dto: {
+				path: ["main", "yoda"],
+				key: KeyRendererEssential.IMAGE,
+				aliasMap: { image: ["yoda"] },
+			},
+			area: "main",
+			weight: DEFAULT_RENDERER_WEIGHT + IMAGE_OFFSET,
+		} satisfies CommandCreateRendererDto<RendererImageAlias, RendererLayoutSingleArea>,
 	]);
 
 	return engineActual;

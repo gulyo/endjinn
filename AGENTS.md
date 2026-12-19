@@ -78,6 +78,12 @@ endjinn/
 12. Keep in mind you are working in a `pnpm`/`TurboRepo` monorepo with projects built with `Vite`. In case you need to
     make project structure related changes (like writing a `Vite` plugin, or creating a new project), rely on these
     tools as much as you can, keep custom code at minimum.
+13. **Ask when unclear.** If a request is ambiguous, or something is missing that materially affects the result, ask the
+    user clarifying questions before implementing. Do not guess silently.
+14. **Keep kit catalogues in sync.** Adding, renaming or removing a Module or Renderer in a `kit/` project requires
+    updating that kit's `README.md` implementation list (and the `KeyRendererEssential`-style key enum and
+    `registerProvidableConstructors` for Renderers) in the same change. The `kit-docs-sync` skill
+    (`.agents/skills/kit-docs-sync/SKILL.md`) automates the checklist.
 
 ### Css
 

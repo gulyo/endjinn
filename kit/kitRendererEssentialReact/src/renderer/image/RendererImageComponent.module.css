@@ -1,0 +1,27 @@
+.image {
+	box-sizing: border-box;
+	max-inline-size: 100%;
+	block-size: auto;
+	object-position: var(--edj-image-object-position, 50% 50%);
+	aspect-ratio: var(--edj-image-aspect-ratio, auto);
+}
+
+.fill {
+	object-fit: fill;
+}
+
+.contain {
+	object-fit: contain;
+}
+
+.cover {
+	object-fit: cover;
+}
+
+.none {
+	object-fit: none;
+}
+
+.scale-down {
+	object-fit: scale-down;
+}

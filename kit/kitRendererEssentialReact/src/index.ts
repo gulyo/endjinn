@@ -18,8 +18,6 @@
  * - npm-publishable: workspace dependencies and the React peers are kept external by the Vite config;
  * - `ProvidableLibrary` contract (`@endjinn/interface`): the kit exposes `registerProvidableConstructors`
  *   so the loader can register the kit's implementations into a set of Providers.
- *
- * NOTE: no implementations are provided yet.
  */
 
 import type { ProvidableLibrary } from "@endjinn/interface";

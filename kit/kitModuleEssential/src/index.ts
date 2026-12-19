@@ -27,7 +27,6 @@
  *   `registerProvidableConstructors` so the loader can register the kit's
  *   `Module`-es into a set of Providers.
  *
- * NOTE: no `Module` implementations are provided yet.
  */
 
 import type { ProvidableLibrary } from "@endjinn/interface";

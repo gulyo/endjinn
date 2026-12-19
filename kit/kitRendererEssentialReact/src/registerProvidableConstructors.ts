@@ -4,6 +4,7 @@ import { ProvidersNotSetError } from "./error";
 import { KeyRendererEssential } from "./enumerable";
 import {
 	createLayoutReactBase,
+	createRendererImage,
 	createRendererLayoutSingle,
 	createRendererOutlet,
 	createRendererReactBase,
@@ -41,6 +42,15 @@ export const registerProvidableConstructors: ProvidableLibrary<LibraryArgs>["reg
 			address: { domain, key: DEFAULT_KEY },
 		}),
 	);
+
+	const addressImage = override({
+		provider: ProviderName.RENDERER,
+		address: { domain, key: KeyRendererEssential.IMAGE },
+	});
+	provider.register({
+		...addressImage,
+		constructorFn: createRendererImage(createRendererReactBase(baseRenderer)),
+	});
 
 	const addressLayoutSingle = override({
 		provider: ProviderName.RENDERER,

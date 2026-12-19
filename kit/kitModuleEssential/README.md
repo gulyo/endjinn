@@ -10,8 +10,15 @@ the generic `Module` base classes shipped by
 `createModuleBase`, `createModuleDefault`), while shared types come from
 [`@endjinn/interface`](../interface).
 
-No `Module` implementations are provided yet — the package barrel is
-intentionally empty.
+Modules (payload interfaces, exported from `src/interface/<name>/`; each has `Module<name>`, `Module<name>Dto` and
+`Module<name>Payload`):
+
+- `image` — `ModuleImage`: an image as an url **or** a base64 data url (`url` / `base64`), plus the attributes of an
+  HTML `img` element (`alt`, `width`, `loading`, `srcSet`, …) and CSS fit properties (`objectFit`, `objectPosition`,
+  `aspectRatio`);
+- `layout` — `ModuleLayout`: per-Area state of a Layout (`displayFormat`);
+- `outlet` — `ModuleOutlet`: active Renderer, labels and selector flag of an outlet Renderer;
+- `primitive` — `ModulePrimitive`: a primitive value with an optional label.
 
 ## Usage
 

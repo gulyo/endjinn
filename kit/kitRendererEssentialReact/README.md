@@ -17,6 +17,9 @@ Implementations (registered by `registerProvidableConstructors` under `KeyRender
   content; the click handler is still a placeholder;
 - `text` — displays the primitive of a `ModulePrimitive` Module as text, with its optional label. The Module is
   bound through the `text` alias (`aliasMap: { text: [...path] }`);
+- `image` — displays a `ModuleImage` Module (`ModuleImagePayload`) as an `img` element, bound through the `image`
+  alias (`aliasMap: { image: [...path] }`). The `base64` data url wins over `url`; `objectFit` is a CSS-module class,
+  `objectPosition` / `aspectRatio` reach the stylesheet as CSS custom properties;
 - `layoutSingle` — a Layout (`LayoutReact`) with one Area, `main`. Its `ModuleLayout` Module (`ModuleLayoutPayload`) is
   bound through the `layout` alias (`aliasMap: { layout: [...path] }`) and sets the Area's `displayFormat`:
   `row` (horizontal scroll), `column` (default, vertical scroll) or `grid` (vertical scroll). It fills its parent and
