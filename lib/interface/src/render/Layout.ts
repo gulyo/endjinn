@@ -1,5 +1,5 @@
 import type { Alias, Manager } from "../structure";
-import type { LocationRendererOutput } from "./LocationRenderable";
+import type { AssignRendererToAreaArgs } from "./AssignRendererToAreaArgs";
 import type { Area } from "./Area";
 
 /**
@@ -14,15 +14,10 @@ export interface Layout<TAlias extends Alias = Alias, TArea extends Alias = Alia
 	readonly areas: Manager<Area<TAlias>, TArea>;
 
 	/**
-	 * Assign a child Renderer to an Area of the Layout
+	 * Assign a child Renderer to an Area of the Layout.
+	 *
+	 * Omitting `area` keeps the Renderer in the Area it is already assigned to (e.g. to change only its `weight`).
 	 * @param args
 	 */
 	assignRendererToArea(args: AssignRendererToAreaArgs<TAlias, TArea>): void;
-}
-
-interface AssignRendererToAreaArgs<
-	TAlias extends Alias = Alias,
-	TArea extends Alias = Alias,
-> extends LocationRendererOutput<TArea> {
-	alias: TAlias;
 }

@@ -1,12 +1,22 @@
-import type { Alias, Area, AreaEntry, PUid, Renderer } from "@endjinn/interface";
-import { ProvidableBase } from "@endjinn/dependency-injection";
+import {
+	type Alias,
+	type Area,
+	type AreaEntry,
+	type LifeCycleDto,
+	LifeCycleEventType,
+	type Observable,
+	type PUid,
+	type Renderer,
+} from "@endjinn/interface";
+import { ProvidableBase, withSource } from "@endjinn/dependency-injection";
 import { MissingRendererInAreaError } from "../error";
 import { DEFAULT_RENDERER_WEIGHT } from "@endjinn/util";
 
-export class AreaDefault<TAlias extends Alias = Alias> extends ProvidableBase implements Area<TAlias> {
+export class AreaDefault<TAlias extends Alias = Alias> extends withSource(ProvidableBase) implements Area<TAlias> {
 	#disposeHandlerIds: Map<TAlias, PUid> = new Map();
 	#entries: Map<TAlias, AreaEntry<TAlias>> = new Map();
 	#renderers: Renderer[] = [];
+	declare public readonly observable: Observable<LifeCycleDto>;
 
 	public deleteEntry(alias: TAlias): void {
 		this.#entries.delete(alias);
@@ -57,5 +67,6 @@ export class AreaDefault<TAlias extends Alias = Alias> extends ProvidableBase im
 		this.#renderers = Array.from(this.#entries.values())
 			.sort(({ weight: a }, { weight: b }) => (a ?? DEFAULT_RENDERER_WEIGHT) - (b ?? DEFAULT_RENDERER_WEIGHT))
 			.map(({ renderer }) => renderer);
+		this.next({ type: LifeCycleEventType.UPDATED });
 	}
 }

@@ -55,6 +55,11 @@ export const createRendererReactBase = <TAlias extends Alias = Alias>(
 			this.#updateProps();
 		};
 
+		public readonly refreshSnapshot = () => {
+			this.#snapshot = { ...this.getSnapshot() };
+			this.#updateProps();
+		};
+
 		declare public readonly render: () => ReactNode;
 
 		public override get domainArgs(): DomainArgsReact | undefined {

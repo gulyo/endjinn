@@ -25,7 +25,7 @@ The agent-relevant part — where each kit's implementations must register:
 |:-------------------------------|:--------------------------------------------------|
 | `kit-block-essential`          | `Registry<Block>` — `ProviderName.BLOCK`          |
 | `kit-module-essential`         | `Registry<Module>` — `ProviderName.MODULE`        |
-| `kit-renderer-essential-react` | none yet (empty `registerProvidableConstructors`) |
+| `kit-renderer-essential-react` | `Registry<Renderer>` — `ProviderName.RENDERER`     |
 
 ## Non-negotiables
 
@@ -54,6 +54,31 @@ The agent-relevant part — where each kit's implementations must register:
 Renderers in kits use **CSS modules** (`<Component>.module.css`) and the design-system `--edj-*` variables. Global CSS
 must be avoided: a kit never relies on, or ships, global stylesheets. Class names are accessed with bracket notation
 (`styles["name"]`, required by `noPropertyAccessFromIndexSignature`).
+
+## Layouts
+
+A Layout is a Renderer implementing `Layout` (`lib/interface/src/render/Layout.ts`) and owning
+`Area`-s (`lib/interface/src/render/Area.ts`). Concept: [`lib/interface/README.md`](../lib/interface/README.md).
+Implement one in two steps, following the Providable implementation pattern:
+
+1. **Base** — `createLayoutReactBase(baseClass)` (React kit, `renderer/base`) adds the `areas` Manager (created in the
+   `sysArgs` setter), `assignRendererToArea` and the `setUpAreas()` hook. Never re-implement these.
+2. **Concrete Layout** (`createRendererX(layoutBase)`, see `renderer/layoutSingle`):
+   - override `setUpAreas()`: call `super.setUpAreas()`, then for each Area get an instance from
+     `this.sysArgs.providers[ProviderName.AREA]` (address via `translateAddressProvider`) and add it with
+     `this.areas.addSafe({ uid, item })`;
+   - bind its configuration Module through an alias (e.g. `layout`); Area configuration (like `AreaDisplayFormat`) lives
+     in the Module payload, not in the Renderer;
+   - the component renders `Array.from(area)` — each child through `child.render()` — and must not leak outside its
+     parent: fill it (`100%`), never grow over it, and scroll its content (`row`: horizontally, `column` / `grid`:
+     vertically);
+   - register it with `createX(createLayoutReactBase<TAlias, TArea>(createRendererReactBase(baseRenderer)))`.
+3. **Usage** — create child Renderers below the Layout's path (`path: [...layoutPath, alias]`) with `area` (and
+   optionally `weight`) in the `CREATE_RENDERER` Command; the engine assigns them to the Area.
+
+Areas are Sources: `createLayoutReactBase` subscribes to every Area added to `areas` and, on each `UPDATED` event,
+calls `refreshSnapshot()` (new snapshot object) and emits `UPDATED` itself — so the component re-renders when children
+are assigned, moved or disposed. A concrete Layout needs no extra wiring.
 
 ## Project layout
 

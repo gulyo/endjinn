@@ -3,13 +3,16 @@ import {
 	type Area,
 	type AssignRendererToAreaArgs,
 	type Manager,
+	LifeCycleEventType,
 	type ProvidableConstructor,
 	ProviderName,
 	type Renderer,
+	type Subscription,
 	type SystemArgs,
 } from "@endjinn/interface";
 import type { LayoutReact, RendererReact } from "../../interface";
 import { resolveProvider } from "@endjinn/dependency-injection";
+import { filter } from "rxjs";
 import { AreasNotSetInLayoutError, RendererNotFoundInLayoutError } from "../../error";
 
 export const createLayoutReactBase = <TAlias extends Alias = Alias, TArea extends Alias = Alias>(
@@ -17,6 +20,7 @@ export const createLayoutReactBase = <TAlias extends Alias = Alias, TArea extend
 ): ProvidableConstructor<LayoutReact<TAlias, TArea>> =>
 	class LayoutReactBase extends baseClass implements LayoutReact<TAlias, TArea> {
 		#areas?: Manager<Area<TAlias>, TArea>;
+		#areaSubscriptions: Subscription[] = [];
 		#rendererAreaMap: Map<TAlias, TArea> = new Map();
 
 		public get areas() {
@@ -28,8 +32,9 @@ export const createLayoutReactBase = <TAlias extends Alias = Alias, TArea extend
 
 		public assignRendererToArea(args: AssignRendererToAreaArgs<TAlias, TArea>): void {
 			const { alias, area, weight } = args;
+			const areaKeyTo = area ?? this.#rendererAreaMap.get(alias);
 			const areaFrom = this.areas.get(this.#rendererAreaMap.get(alias));
-			const areaTo = this.areas.getSafe(area);
+			const areaTo = this.areas.getSafe(areaKeyTo);
 			const renderer = this.getNode(alias) as Renderer | undefined;
 			if (!renderer) {
 				throw new RendererNotFoundInLayoutError();
@@ -38,9 +43,20 @@ export const createLayoutReactBase = <TAlias extends Alias = Alias, TArea extend
 				areaFrom?.deleteEntry(alias);
 			}
 			areaTo.setEntry({ alias, renderer, weight });
+			if (areaKeyTo !== undefined) {
+				this.#rendererAreaMap.set(alias, areaKeyTo);
+			}
 		}
 
 		public setUpAreas(): void {}
+
+		public override [Symbol.dispose]() {
+			this.#areaSubscriptions.forEach((subscription) => {
+				subscription.unsubscribe();
+			});
+			this.#areaSubscriptions = [];
+			super[Symbol.dispose]();
+		}
 
 		public override get sysArgs() {
 			return super.sysArgs;
@@ -58,6 +74,14 @@ export const createLayoutReactBase = <TAlias extends Alias = Alias, TArea extend
 					address: {},
 				}),
 				dto: {},
+			});
+			this.#areas.setOnAddHandler((_uid, area) => {
+				this.#areaSubscriptions.push(
+					area.observable.pipe(filter(({ type }) => type === LifeCycleEventType.UPDATED)).subscribe(() => {
+						this.refreshSnapshot();
+						this.next({ type: LifeCycleEventType.UPDATED });
+					}),
+				);
 			});
 			this.setUpAreas();
 		}

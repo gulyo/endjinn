@@ -1,3 +1,4 @@
+export * from "./AreaDisplayFormat";
 export * from "./AskRendererAction";
 export * from "./ColorBackground";
 export * from "./ColorText";

@@ -1,5 +1,9 @@
 export enum CommandType {
 	/**
+	 * Assigns a child Renderer to an Area of its parent Layout
+	 */
+	ASSIGN_RENDERER_TO_AREA = "assignRendererToArea",
+	/**
 	 * Asks a specific Renderer to take a specific action
 	 */
 	ASK_RENDERER = "askRenderer",

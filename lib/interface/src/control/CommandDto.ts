@@ -1,3 +1,4 @@
+import type { CommandAssignRendererToAreaDto } from "./CommandAssignRendererToAreaDto";
 import type { CommandCreateRenderableDto } from "./CommandCreateRenderableDto";
 import type { CommandCreateRendererDto } from "./CommandCreateRendererDto";
 import type { CommandUpdateRenderableDto } from "./CommandUpdateRenderableDto";
@@ -8,4 +9,8 @@ import type { CommandAskRendererDto } from "./askRenderer";
  * The app is controlled through Commands.
  */
 export type CommandDto =
-	CommandCreateRenderableDto | CommandCreateRendererDto | CommandUpdateRenderableDto | CommandAskRendererDto;
+	| CommandAssignRendererToAreaDto
+	| CommandCreateRenderableDto
+	| CommandCreateRendererDto
+	| CommandUpdateRenderableDto
+	| CommandAskRendererDto;

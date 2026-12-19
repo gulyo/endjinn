@@ -3,6 +3,7 @@ import { ProvidersNotSetError } from "@endjinn/dependency-injection";
 import { addressProviderIdentical } from "@endjinn/util";
 import { KeyProcessor } from "../enumerable";
 import {
+	ProcessorAssignRendererToArea,
 	ProcessorCreateRenderable,
 	ProcessorCreateRenderer,
 	ProcessorDebug,
@@ -31,6 +32,10 @@ export const registerProcessorsConstructors: ProvidableLibrary["registerProvidab
 		{
 			key: KeyProcessor.CREATE_RENDERER,
 			constructorFn: ProcessorCreateRenderer,
+		},
+		{
+			key: KeyProcessor.ASSIGN_RENDERER_TO_AREA,
+			constructorFn: ProcessorAssignRendererToArea,
 		},
 		{
 			key: KeyProcessor.UPDATE_RENDERABLE,

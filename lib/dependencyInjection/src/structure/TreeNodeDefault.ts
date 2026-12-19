@@ -15,16 +15,19 @@ export class TreeNodeDefault extends ProvidableBase implements TreeNode {
 	}
 
 	public addNode(node: TreeNode): void {
-		const uid = node.dto.path[0];
+		const uid = node.dto.path.at(-1);
+		if (uid === undefined) {
+			return;
+		}
 		this.children.set(uid, node);
 	}
 
 	public getAbsolute(path: PathTree): TreeNode | undefined {
-		return this.getRelative(path.slice(path.length - this.path.length) as PathTree);
+		return this.getRelative(path.slice(this.path.length - 1) as PathTree);
 	}
 
 	public getNode(uid: Alias): TreeNode | undefined {
-		return uid === this.name ? this : undefined;
+		return this.children.get(uid);
 	}
 
 	public getRelative(path: PathTree): TreeNode | undefined {

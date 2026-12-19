@@ -23,6 +23,26 @@ In each consuming project's `package.json`, add it as a workspace dependency:
 
 Then import the types.
 
+## Layouts and Areas
+
+A [`Layout`](./src/render/Layout.ts) is a `Renderer` that displays its child Renderers (the nodes reachable with
+`getNode`). It groups them into named [`Area`](./src/render/Area.ts)-s:
+
+- `Layout.areas` is a `Manager` of its Areas, keyed by Area name;
+- `Layout.assignRendererToArea({ alias, area?, weight? })` places the child Renderer known as `alias` into an Area
+  (moving it out of its previous one); omitting `area` keeps the current Area, which allows changing only the `weight`;
+- an `Area` is an ordered `Iterable` of Renderers (ordered by `weight`, lower first; the default weight is
+  `DEFAULT_RENDERER_WEIGHT` from `@endjinn/util`) with `setEntry`, `deleteEntry` and `getRenderer`;
+- an `Area` is a `Source`: it emits `LifeCycleEventType.UPDATED` whenever its entries change, which Layouts use to
+  refresh themselves;
+- Areas are created by the `ProviderName.AREA` Provider; a Renderer disposed while in an Area leaves it automatically;
+- how an Area is displayed is the Layout's concern — `AreaDisplayFormat` (`row`, `column`, `grid`) is the shared
+  vocabulary, typically stored in the Layout's Module.
+
+Children get into Areas through Commands: `CommandCreateRendererDto` carries the optional `area` / `weight`
+(`LocationRendererOutput`), and `CommandAssignRendererToAreaDto` (`CommandType.ASSIGN_RENDERER_TO_AREA`) re-assigns an
+existing child. Implementation guide: [`kit/AGENTS.md`](../../kit/AGENTS.md#layouts).
+
 ## JSON schemas
 
 The package publishes its DTO types as JSON schemas, generated at build time by

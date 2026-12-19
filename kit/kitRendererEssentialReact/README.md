@@ -16,7 +16,12 @@ Implementations (registered by `registerProvidableConstructors` under `KeyRender
   `rendererLabelMap` is non-empty, a column of buttons (one per label, `RendererOutletSelector`) is shown beside the
   content; the click handler is still a placeholder;
 - `text` — displays the primitive of a `ModulePrimitive` Module as text, with its optional label. The Module is
-  bound through the `text` alias (`aliasMap: { text: [...path] }`).
+  bound through the `text` alias (`aliasMap: { text: [...path] }`);
+- `layoutSingle` — a Layout (`LayoutReact`) with one Area, `main`. Its `ModuleLayout` Module (`ModuleLayoutPayload`) is
+  bound through the `layout` alias (`aliasMap: { layout: [...path] }`) and sets the Area's `displayFormat`:
+  `row` (horizontal scroll), `column` (default, vertical scroll) or `grid` (vertical scroll). It fills its parent and
+  scrolls instead of growing. Child Renderers join the Area through `area: "main"` in their `CREATE_RENDERER` Command.
+  See [`kit/AGENTS.md`](../AGENTS.md#layouts) for how Layouts are built.
 
 ## Usage
 

@@ -2,15 +2,21 @@ import { type ProvidableLibrary, ProviderName } from "@endjinn/interface";
 import { addressProviderIdentical, DEFAULT_KEY } from "@endjinn/util";
 import { ProvidersNotSetError } from "./error";
 import { KeyRendererEssential } from "./enumerable";
-import { createRendererOutlet, createRendererReactBase, createRendererText } from "./renderer";
+import {
+	createLayoutReactBase,
+	createRendererLayoutSingle,
+	createRendererOutlet,
+	createRendererReactBase,
+	createRendererText,
+} from "./renderer";
 import type { DomainArgsReact, LibraryArgs } from "./interface";
+import type { RendererLayoutSingleAlias, RendererLayoutSingleArea } from "./renderer";
 
 /**
  * Entry point for the loader, or for manually registering the kit's React `Renderer`
  * constructors into a fully set up set of providers.
  *
- * No `Renderer` implementations are provided yet — each concrete implementation added
- * to this kit will be registered here.
+ * Registers every Renderer of the kit under its `KeyRendererEssential` key.
  *
  * @param args
  */
@@ -35,6 +41,17 @@ export const registerProvidableConstructors: ProvidableLibrary<LibraryArgs>["reg
 			address: { domain, key: DEFAULT_KEY },
 		}),
 	);
+
+	const addressLayoutSingle = override({
+		provider: ProviderName.RENDERER,
+		address: { domain, key: KeyRendererEssential.LAYOUT_SINGLE },
+	});
+	provider.register({
+		...addressLayoutSingle,
+		constructorFn: createRendererLayoutSingle(
+			createLayoutReactBase<RendererLayoutSingleAlias, RendererLayoutSingleArea>(createRendererReactBase(baseRenderer)),
+		),
+	});
 
 	const addressOutlet = override({
 		provider: ProviderName.RENDERER,

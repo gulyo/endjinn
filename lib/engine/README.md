@@ -23,6 +23,19 @@ Then import the engine:
 import { /* engine */ } from "@endjinn/engine";
 ```
 
+## Processors
+
+Commands are handled by Processors, registered by `registerProvidableConstructors` under `KeyProcessor` and listed
+by `getDefaultProcessorList`:
+
+- `createRenderable` — `CREATE_BLOCK` / `CREATE_MODULE`;
+- `createRenderer` — `CREATE_RENDERER`. When the parent Renderer is a Layout (`isLayout` type guard in
+  `control/typeguard`) and the Command specifies `area` or `weight`, it instructs an `ASSIGN_RENDERER_TO_AREA` Command;
+- `assignRendererToArea` — `ASSIGN_RENDERER_TO_AREA`: finds the parent Layout of `path` and calls its
+  `assignRendererToArea`; ignored when the parent is not a Layout;
+- `updateRenderable` — `UPDATE_RENDERABLE`;
+- `debug` — logs every Command.
+
 ## Build
 
 - source in `src/`, ESM output + `.d.ts` in `dist/`;
