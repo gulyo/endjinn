@@ -1,4 +1,5 @@
 import {
+	AreaDisplayFormat,
 	type CommandCreateModuleDto,
 	type CommandCreateRendererDto,
 	CommandType,
@@ -6,28 +7,49 @@ import {
 	ProviderName,
 } from "@endjinn/interface";
 import { commandHeader, DEFAULT_RENDERER_WEIGHT } from "@endjinn/util";
-import { KeyModuleEssential, type ModuleMarkdownPayload } from "@endjinn/kit-module-essential";
+import {
+	KeyModuleEssential,
+	type ModuleLayoutPayload,
+	type ModuleMarkdownPayload,
+} from "@endjinn/kit-module-essential";
 import {
 	KeyRendererEssential,
+	type RendererLayoutSingleAlias,
 	type RendererLayoutSingleArea,
 	type RendererMarkdownAlias,
 } from "@endjinn/kit-renderer-essential-react";
-import { initLogic as initLogicStep001 } from "@tutorial/step001";
+import { initEngine } from "./initEngine";
 import { MarkdownStreamer } from "./MarkdownStreamer";
 import stream from "./resource/stream.md?raw";
 
-const STREAM_OFFSET = 40;
-
 /**
- * `LogicLibrary.initLogic` of this step: applies step 001 on the passed Engine (or on a new one), then adds a
- * `markdown` Renderer bound to a `ModuleMarkdown` below the `main` Layout, and streams `resource/stream.md` into it
- * chunk by chunk. The Renderer types the text onto the screen and fades the new words in.
+ * `LogicLibrary.initLogic` of this step: returns the passed Engine, or creates one. It sets up a `layoutSingle` Layout
+ * ("main") holding one `markdown` Renderer bound to a `ModuleMarkdown`, and streams `resource/stream.md` into it chunk
+ * by chunk. The step is standalone: it uses nothing from other steps. The Renderer types the text onto the screen and fades the new words in.
  * @param engine
  */
 export const initLogic = (engine?: Engine): Engine => {
-	const engineActual = initLogicStep001(engine);
+	const engineActual = initEngine(engine);
 
 	engineActual.instruct([
+		{
+			...commandHeader(),
+			type: CommandType.CREATE_MODULE,
+			dto: {
+				path: ["layout"],
+				content: { main: { displayFormat: AreaDisplayFormat.COLUMN } },
+				providerName: ProviderName.MODULE,
+			},
+		} satisfies CommandCreateModuleDto<ModuleLayoutPayload<RendererLayoutSingleArea>>,
+		{
+			...commandHeader(),
+			type: CommandType.CREATE_RENDERER,
+			dto: {
+				path: ["main"],
+				key: KeyRendererEssential.LAYOUT_SINGLE,
+				aliasMap: { layout: ["layout"] },
+			},
+		} satisfies CommandCreateRendererDto<RendererLayoutSingleAlias, RendererLayoutSingleArea>,
 		{
 			...commandHeader(),
 			type: CommandType.CREATE_MODULE,
@@ -47,11 +69,15 @@ export const initLogic = (engine?: Engine): Engine => {
 				aliasMap: { markdown: ["stream"] },
 			},
 			area: "main",
-			weight: DEFAULT_RENDERER_WEIGHT + STREAM_OFFSET,
+			weight: DEFAULT_RENDERER_WEIGHT,
 		} satisfies CommandCreateRendererDto<RendererMarkdownAlias, RendererLayoutSingleArea>,
 	]);
 
-	new MarkdownStreamer({ engine: engineActual, path: ["stream"], source: stream }).start();
+	const streamer = new MarkdownStreamer({ engine: engineActual, path: ["stream"], source: stream });
+	streamer.start();
+	engineActual.addDisposeHandler(() => {
+		streamer.stop();
+	});
 
 	return engineActual;
 };

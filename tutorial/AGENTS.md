@@ -27,6 +27,8 @@
    which uses the Angular CLI per the `@endjinn/eslint/angular` preset documentation).
 5. **`step` holds `LogicLibrary` steps.** Every step in `tutorial/step` implements `LogicLibrary`
    (`lib/interface/src/injection/LogicLibrary.ts`): `initLogic(engine?)` takes or creates an `Engine`, applies the
-   step's logic on it and returns it, so steps stay chainable. Add each new step to the member table of `README.md`.
+   step's logic on it and returns it. **Steps are standalone**: they are independent projects that know nothing of
+   other steps, never use logic from them (no dependency on another step, no shared code) and are never chained. Each
+   step sets up everything it needs itself, even where that duplicates another step. Add each new step to the member table of `README.md`.
    Steps are libraries that use a Renderer kit, so their `tsconfig` extends `library-react.json` (React) or
    `library-angular.json` (Angular). If the framework is not stated when a step is requested, ask before creating it.

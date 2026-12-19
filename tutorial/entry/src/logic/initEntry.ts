@@ -24,7 +24,7 @@ export const initEntry = () => {
 	registerProvidableConstructorsDesign(args);
 
 	registerProvidableConstructorsSource(args);
-	registerProvidableConstructorsRedux({ ...args, libraryArgs: { name: "tutorialEntry" } });
+	registerProvidableConstructorsRedux({ ...args, libraryArgs: { name: "@tutorial/entry" } });
 	registerProvidableConstructorsEngine(args);
 	registerProvidableConstructorsRendererReact({ ...args, libraryArgs: { rendererSelectorFn } satisfies LibraryArgs });
 

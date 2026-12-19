@@ -1,5 +1,5 @@
 import "./style";
-import { initEntry } from "./logic";
+import { entryEngine as engine } from "./logic";
 import { renderRoot } from "./presentation";
 import {
 	type CommandCreateModuleDto,
@@ -11,8 +11,6 @@ import {
 import { commandHeader } from "@endjinn/util";
 import type { ModuleOutletPayload } from "@endjinn/kit-module-essential";
 import { KeyRendererEssential, type RendererOutletAlias } from "@endjinn/kit-renderer-essential-react";
-
-const engine = initEntry();
 
 engine.instruct([
 	{

@@ -1075,9 +1075,6 @@ importers:
       '@endjinn/util':
         specifier: workspace:*
         version: link:../../../lib/util
-      '@tutorial/step001':
-        specifier: workspace:*
-        version: link:../step001
     devDependencies:
       '@endjinn/eslint':
         specifier: workspace:*

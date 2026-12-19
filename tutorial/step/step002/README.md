@@ -1,11 +1,11 @@
 # @tutorial/step002
 
-Tutorial step 002, a [`LogicLibrary`](../../../lib/interface/src/injection/LogicLibrary.ts). It builds on
-[step001](../step001) and has no UI of its own: it demonstrates **streamed Markdown**.
+Tutorial step 002, a [`LogicLibrary`](../../../lib/interface/src/injection/LogicLibrary.ts). It is
+standalone (it uses nothing from other steps) and has no UI of its own: it demonstrates **streamed Markdown**.
 
 | Export      | Purpose                                                                                                                                                                                                                  |
 |-------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `initLogic` | Applies `step001`, then creates a `ModuleMarkdown` (`["stream"]`) and a `markdown` Renderer for it in the `main` Layout, and starts a `MarkdownStreamer` that sends `resource/stream.md` as chunks (`UPDATE_RENDERABLE` `{ chunk }`). |
+| `initLogic` | Sets up a `layoutSingle` Layout (`main`), then creates a `ModuleMarkdown` (`["stream"]`) and a `markdown` Renderer for it in the Layout, and starts a `MarkdownStreamer` that sends `resource/stream.md` as chunks (`UPDATE_RENDERABLE` `{ chunk }`). |
 
 How it works: each chunk lands in the Module's `chunks`; the Renderer commits them to the text one by one (the
 "typing" effect) and fades the new words in; the last Command sets `complete: true`. See

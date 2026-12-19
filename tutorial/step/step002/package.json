@@ -36,8 +36,7 @@
 		"@endjinn/kit-module-essential": "workspace:*",
 		"@endjinn/kit-renderer-essential-react": "workspace:*",
 		"@endjinn/state-redux": "workspace:*",
-		"@endjinn/util": "workspace:*",
-		"@tutorial/step001": "workspace:*"
+		"@endjinn/util": "workspace:*"
 	},
 	"devDependencies": {
 		"@endjinn/eslint": "workspace:*",

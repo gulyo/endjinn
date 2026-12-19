@@ -2,30 +2,54 @@ import type { Alias, Engine, Renderer } from "@endjinn/interface";
 import { initLogic as step1Logic } from "@tutorial/step001";
 import { initLogic as step2Logic } from "@tutorial/step002";
 import { InvalidRendererAliasError } from "../error";
+import type { ActiveStep } from "./ActiveStep";
 
 const stepEngines: { [alias: Alias]: () => Engine } = {
 	step1: () => step1Logic(),
 	step2: () => step2Logic(),
 };
 
-const renderers = new Map<Alias, Renderer>();
+let active: ActiveStep | undefined;
 
 /**
- * Returns the `main` Renderer of the step behind the alias. A step's Engine is created once per alias: the function is
- * called on every render of the outlet, and a second Engine would run the step's logic (e.g. the Markdown stream) a
- * second time on top of the shared store.
+ * Disposes an unused step: its Renderers first (they unsubscribe from the Modules), then its Renderables, then the
+ * Engine itself. Deferred to a microtask, because the selector runs while the outlet renders and the old Renderer must
+ * not be torn down in the middle of that render.
+ * @param step
+ */
+const disposeStep = ({ engine }: ActiveStep): void => {
+	queueMicrotask(() => {
+		engine.renderers[Symbol.dispose]();
+		engine.renderables[Symbol.dispose]();
+		engine[Symbol.dispose]();
+	});
+};
+
+/**
+ * Returns the `main` Renderer of the step behind the alias.
  *
+ * - A step's Engine is created only when its alias is requested for the first time.
+ * - Requesting the alias of the active step returns the same Renderer - no new Engine is created (the function is called
+ *   on every render of the outlet).
+ * - Requesting another alias disposes the previously active step and creates the Engine of the new one.
  * @param alias
  */
 export const rendererSelectorFn = (alias: Alias): Renderer => {
-	const cached = renderers.get(alias);
-	if (cached) {
-		return cached;
+	if (active?.alias === alias) {
+		return active.renderer;
 	}
-	const r = stepEngines[alias]().getRenderer(["main"]);
-	if (!r) {
+	const createEngine = stepEngines[alias] as (() => Engine) | undefined;
+	if (!createEngine) {
 		throw new InvalidRendererAliasError();
 	}
-	renderers.set(alias, r);
-	return r;
+	const engine = createEngine();
+	const renderer = engine.getRenderer(["main"]);
+	if (!renderer) {
+		throw new InvalidRendererAliasError();
+	}
+	if (active) {
+		disposeStep(active);
+	}
+	active = { alias, engine, renderer };
+	return renderer;
 };

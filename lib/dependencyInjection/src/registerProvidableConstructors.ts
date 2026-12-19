@@ -1,6 +1,6 @@
 import { type ProvidableLibrary, ProviderName } from "@endjinn/interface";
 import { addressProviderIdentical, DEFAULT_DOMAIN, DEFAULT_KEY } from "@endjinn/util";
-import { getAllProviders } from "./container";
+import { BuilderContainerProvider } from "./container";
 import { ManagerDefault, TreeNodeDefault } from "./structure";
 import { TaggedDefault } from "./providable";
 import { createModuleDefault } from "./state";
@@ -10,7 +10,7 @@ import { createModuleDefault } from "./state";
  *
  * Unlike the other Providable Libraries, this one does not rely on the `providers`
  * member of its args — it creates it. It builds the fully set up provider container
- * (via `getAllProviders()`), registers the default Providable constructors shipped
+ * (a new one on every call, via `BuilderContainerProvider`), registers the default Providable constructors shipped
  * with the framework, and hands the args on down the chain with `providers` set,
  * so the next `registerProvidableConstructors` in the chain can register into it.
  *
@@ -18,7 +18,7 @@ import { createModuleDefault } from "./state";
  */
 export const registerProvidableConstructors: ProvidableLibrary["registerProvidableConstructors"] = (args) => {
 	const { domain, addressProviderOverride } = args;
-	const providers = getAllProviders();
+	const providers = new BuilderContainerProvider().build();
 
 	const override = addressProviderOverride ?? addressProviderIdentical;
 

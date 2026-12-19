@@ -21,5 +21,5 @@ the app imports must be listed in `peers`.
 
 ## Theming
 
-`ThemeSelector` applies the selected theme through the `ThemeProvider` obtained from `getAllProviders()` onto
+`ThemeSelector` applies the selected theme through the `ThemeProvider` of the app Engine's Providers (`entryEngine.sysArgs.providers`) onto
 `document.body`. The popover content stays mounted while the popover is closed, so the theme stays applied.

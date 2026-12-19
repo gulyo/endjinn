@@ -34,7 +34,7 @@ export const initEngine = (engine?: Engine): Engine => {
 	registerProvidableConstructorsDesign(args);
 
 	registerProvidableConstructorsSource(args);
-	registerProvidableConstructorsRedux({ ...args, libraryArgs: { name: "step001" } });
+	registerProvidableConstructorsRedux({ ...args, libraryArgs: { name: "@tutorial/step001" } });
 	registerProvidableConstructorsModuleEssential(args);
 	registerProvidableConstructorsEngine(args);
 	registerProvidableConstructorsRendererReact({ ...args, libraryArgs: {} satisfies LibraryArgs });
