@@ -11,6 +11,8 @@
 	min-inline-size: 0;
 	min-block-size: 0;
 	gap: var(--edj-length-x8);
+	background-color: hsla(var(--edj-color-bg-primary), 0.85);
+	backdrop-filter: blur(var(--edj-length-x4));
 }
 
 .row {

@@ -53,6 +53,7 @@ export const createRendererBase = (baseClass: ProvidableConstructor<TreeNode>): 
 				return;
 			}
 			this.#disposed = true;
+			this.next({ type: LifeCycleEventType.DISPOSING });
 			this.#subscriptions.forEach((subscription) => {
 				subscription.unsubscribe();
 			});

@@ -24,6 +24,7 @@ export const createEngineSlice = ({ name }: CreateEngineSliceArgs) =>
 					...data,
 				},
 			}),
+			clear: () => createInitialState(),
 			erase: (state, { payload: { pUid } }: PayloadAction<ReducerArg>) => {
 				const { [pUid]: _, ...newState } = state;
 				return newState;

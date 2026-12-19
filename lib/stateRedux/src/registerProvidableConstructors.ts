@@ -22,6 +22,7 @@ export const registerProvidableConstructors: ProvidableLibrary<LibraryArgs>["reg
 	const domainArgs = createDomainArgs({ sliceInjectorFn, name, addressProviderOverride });
 
 	providers[ProviderName.MODULE].setDomainSpecificArgs({ args: domainArgs, domain });
+	providers[ProviderName.ENGINE].setDomainSpecificArgs({ args: domainArgs, domain });
 
 	const override = addressProviderOverride ?? addressProviderIdentical;
 

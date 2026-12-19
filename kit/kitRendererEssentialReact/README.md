@@ -35,7 +35,7 @@ Implementations (registered by `registerProvidableConstructors` under `KeyRender
 - `layoutSingle` — a Layout (`LayoutReact`) with one Area, `main`. Its `ModuleLayout` Module (`ModuleLayoutPayload`) is
   bound through the `layout` alias (`aliasMap: { layout: [...path] }`) and sets the Area's `displayFormat`:
   `row` (horizontal scroll), `column` (default, vertical scroll) or `grid` (vertical scroll). It fills its parent and
-  scrolls instead of growing. Child Renderers join the Area through `area: "main"` in their `CREATE_RENDERER` Command.
+  scrolls instead of growing, and its Area blurs the elements underneath it (light backdrop blur on a mostly opaque primary background). Child Renderers join the Area through `area: "main"` in their `CREATE_RENDERER` Command.
   See [`kit/AGENTS.md`](../AGENTS.md#layouts) for how Layouts are built.
 
 ## Usage

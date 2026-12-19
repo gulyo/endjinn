@@ -1,5 +1,6 @@
 import type { PathTree, Renderable, Renderer } from "@endjinn/interface";
 import {
+	type DomainArgs,
 	type Engine,
 	type InstructFn,
 	type Instructor,
@@ -24,6 +25,7 @@ import { resolveProvider } from "@endjinn/dependency-injection";
  */
 export const createEngineDefault = (baseClass: ProvidableConstructor): ProvidableConstructor<Engine> =>
 	class EngineDefault extends baseClass implements Engine {
+		#disposed = false;
 		#renderables?: Manager<Renderable>;
 		#renderers?: Manager<Renderer>;
 		declare public readonly dto: Engine["dto"];
@@ -37,6 +39,15 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 		public addRenderer(renderer: Renderer) {
 			const uid = renderer.dto.path[0];
 			this.#renderers?.addSafe({ uid, item: renderer });
+		}
+
+		public override get domainArgs(): DomainArgs | undefined {
+			return super.domainArgs;
+		}
+
+		public override set domainArgs(args: DomainArgs | undefined) {
+			super.domainArgs = args;
+			args?.onEngine?.(this);
 		}
 
 		public getRenderable(path: PathTree): Renderable | undefined {
@@ -109,7 +120,22 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 			});
 		}
 
+		/**
+		 * Idempotent cascade: Renderers go first (they subscribe to Renderables), then the Renderables, then the
+		 * Managers holding them and the Instructor, and finally the base class. Items are snapshotted before disposal
+		 * because their dispose handlers remove them from the Managers.
+		 */
 		public override [Symbol.dispose]() {
+			if (this.#disposed) {
+				return;
+			}
+			this.#disposed = true;
+			this.#disposeManager(this.#renderers);
+			this.#disposeManager(this.#renderables);
+			this.#renderers = undefined;
+			this.#renderables = undefined;
+			this.instructor?.[Symbol.dispose]();
+			this.instructor = undefined;
 			super[Symbol.dispose]();
 		}
 
@@ -123,5 +149,15 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 			this.setUpRenderables();
 			this.setUpRenderers();
 			this.setUpInstructor();
+		}
+
+		#disposeManager(manager?: Manager): void {
+			if (!manager) {
+				return;
+			}
+			Array.from(manager).forEach(([, item]) => {
+				item[Symbol.dispose]();
+			});
+			manager[Symbol.dispose]();
 		}
 	};

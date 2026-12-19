@@ -42,6 +42,12 @@ const module = providers[ProviderName.MODULE].provide({ dto: { content: { count:
 module.update({ count: 1 });
 ```
 
+A store the library creates itself appears in the Redux DevTools under the instance name `<name>_store` (`name` being
+the slice name, `_engine_` by default).
+
+When the Engine is disposed, the library empties its slice (the `clear` reducer) in every case; a store the library
+created itself is additionally disposed (`disposeStore`) after that, while an injected store is left otherwise untouched.
+
 For the full wiring (bootstrap of the provider set, engine and source
 registration, …), see `../../tutorial/entry/src/logic/initEntry.ts` — the repo's
 canonical consumer.

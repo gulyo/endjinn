@@ -84,6 +84,9 @@ Implement one in two steps, following the Providable implementation pattern:
    - the component renders `Array.from(area)` — each child through `child.render()` — and must not leak outside its
      parent: fill it (`100%`), never grow over it, and scroll its content (`row`: horizontally, `column` / `grid`:
      vertically);
+   - the Area element blurs whatever is rendered underneath it by default, on a mostly opaque primary background
+     (`background-color: hsla(var(--edj-color-bg-primary), 0.85)` + `backdrop-filter: blur(var(--edj-length-x4))`, the
+     same frosted look as the Outlet selector); keep that in the Area's stylesheet and deviate only deliberately;
    - register it with `createX(createLayoutReactBase<TAlias, TArea>(createRendererReactBase(baseRenderer)))`.
 3. **Usage** — create child Renderers below the Layout's path (`path: [...layoutPath, alias]`) with `area` (and
    optionally `weight`) in the `CREATE_RENDERER` Command; the engine assigns them to the Area.

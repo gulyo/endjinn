@@ -36,12 +36,29 @@ A [`Layout`](./src/render/Layout.ts) is a `Renderer` that displays its child Ren
 - an `Area` is a `Source`: it emits `LifeCycleEventType.UPDATED` whenever its entries change, which Layouts use to
   refresh themselves;
 - Areas are created by the `ProviderName.AREA` Provider; a Renderer disposed while in an Area leaves it automatically;
+- by default, a Layout's Area blurs the elements underneath it (CSS `backdrop-filter`) on a mostly opaque primary
+  background, so content behind an Area stays out of focus while the Area's own children remain sharp;
 - how an Area is displayed is the Layout's concern — `AreaDisplayFormat` (`row`, `column`, `grid`) is the shared
   vocabulary, typically stored in the Layout's Module.
 
 Children get into Areas through Commands: `CommandCreateRendererDto` carries the optional `area` / `weight`
 (`LocationRendererOutput`), and `CommandAssignRendererToAreaDto` (`CommandType.ASSIGN_RENDERER_TO_AREA`) re-assigns an
 existing child. Implementation guide: [`kit/AGENTS.md`](../../kit/AGENTS.md#layouts).
+
+## Domain args and `onEngine`
+
+[`DomainArgs`](./src/injection/DomainArgs.ts) are optional, domain specific arguments a library registers on a
+Provider (`setDomainSpecificArgs`); the Provider hands them to every Providable it creates in that domain.
+
+- `addressProviderOverride` overrides the inner AddressProviders;
+- `onEngine(engine)` is called by an Engine as soon as it receives the domain args. It lets a library bind resources it
+  created for the domain to that Engine's lifecycle — typically `engine.addDisposeHandler(...)`. A library
+  registers the same domain args on the `ProviderName.ENGINE` Provider (besides the one it targets, e.g.
+  `ProviderName.MODULE`) to make the Engine receive them. Registration code runs before any Engine exists, which is why
+  the Engine calls back instead of the library calling the Engine.
+
+Example: `@endjinn/state-redux` uses it to empty its slice on Engine disposal and, when it created the Redux store
+itself, to dispose that store too (a store injected through `sliceInjectorFn` is otherwise left alone).
 
 ## JSON schemas
 
