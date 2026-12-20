@@ -1,0 +1,41 @@
+.input {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: var(--edj-length-x4);
+	color: hsl(var(--edj-color-text-primary));
+}
+
+.input label {
+	order: -1;
+	color: hsl(var(--edj-color-text-secondary));
+	font: var(--edj-font-subtitle);
+}
+
+.input input:not([type="checkbox"], [type="range"], [type="color"]) {
+	box-sizing: border-box;
+	border: var(--edj-length-x1) solid hsla(var(--edj-color-text-secondary), 0.6);
+	border-radius: var(--edj-border-radius);
+	padding: var(--edj-length-x8) var(--edj-length-x16);
+	background-color: transparent;
+	color: inherit;
+	font: var(--edj-font-subtitle);
+}
+
+.input input:focus-visible {
+	outline: var(--edj-length-x2) solid hsl(var(--edj-color-text-highlight));
+	outline-offset: var(--edj-length-x2);
+}
+
+.input input:disabled {
+	opacity: 0.5;
+}
+
+.boolean {
+	flex-direction: row;
+	align-items: center;
+}
+
+.boolean label {
+	order: 0;
+}

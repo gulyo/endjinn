@@ -27,7 +27,11 @@ engine.instruct([
 		type: CommandType.UPDATE_RENDERABLE,
 		path: ["mainOutlet"],
 		payload: {
-			rendererLabelMap: { step1: "Step 1 - Simple values", step2: "Step 2 - Streamed Markdown" },
+			rendererLabelMap: {
+				step1: "Step 1 - Simple values",
+				step2: "Step 2 - Streamed Markdown",
+				step3: "Step 3 - Input fields",
+			},
 			useRendererSelector: true,
 		},
 	} satisfies CommandUpdateRenderableDto<ModuleOutletPayload>,

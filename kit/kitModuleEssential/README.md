@@ -16,6 +16,9 @@ Modules (payload interfaces, exported from `src/interface/<name>/`; each has `Mo
 - `image` — `ModuleImage`: an image as an url **or** a base64 data url (`url` / `base64`), plus the attributes of an
   HTML `img` element (`alt`, `width`, `loading`, `srcSet`, …) and CSS fit properties (`objectFit`, `objectPosition`,
   `aspectRatio`);
+- `input` — `ModuleInput`: an input field. Extends the `primitive` payload (`primitive` is the value, `label` the
+  label) with the optional attributes of an HTML 5 `input` element (`type`, `placeholder`, `min`, `max`, `step`,
+  `required`, …). The value is JSON serializable: `boolean` (checkbox), `number | null` (number, range), `string`;
 - `layout` — `ModuleLayout`: per-Area state of a Layout (`displayFormat`);
 - `markdown` — `ModuleMarkdown` (registered under `KeyModuleEssential.MARKDOWN`, a **class**, not only interfaces):
   streamed Markdown. The payload holds the committed text (`primitive`), the waiting `chunks` (keys: `Date.now()`

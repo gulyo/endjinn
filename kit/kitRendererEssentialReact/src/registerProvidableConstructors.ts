@@ -5,6 +5,7 @@ import { KeyRendererEssential } from "./enumerable";
 import {
 	createLayoutReactBase,
 	createRendererImage,
+	createRendererInput,
 	createRendererLayoutSingle,
 	createRendererMarkdown,
 	createRendererOutlet,
@@ -51,6 +52,15 @@ export const registerProvidableConstructors: ProvidableLibrary<LibraryArgs>["reg
 	provider.register({
 		...addressImage,
 		constructorFn: createRendererImage(createRendererReactBase(baseRenderer)),
+	});
+
+	const addressInput = override({
+		provider: ProviderName.RENDERER,
+		address: { domain, key: KeyRendererEssential.INPUT },
+	});
+	provider.register({
+		...addressInput,
+		constructorFn: createRendererInput(createRendererReactBase(baseRenderer)),
 	});
 
 	const addressLayoutSingle = override({

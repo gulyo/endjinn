@@ -1,4 +1,5 @@
 export * from "./image";
+export * from "./input";
 export * from "./layout";
 export * from "./markdown";
 export * from "./outlet";

@@ -23,6 +23,7 @@ export default defineConfig(
 					"@endjinn/kit-renderer-essential-react",
 					"@tutorial/step001",
 					"@tutorial/step002",
+					"@tutorial/step003",
 				],
 			}),
 		],

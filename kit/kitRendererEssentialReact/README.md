@@ -13,6 +13,10 @@ libraries, via the importmap written by `@endjinn/vite-plugin-publish-lib` (list
 
 Implementations (registered by `registerProvidableConstructors` under `KeyRendererEssential`):
 
+- `input` — displays a `ModuleInput` Module (a `ModulePrimitive` extended with the optional attributes of an HTML 5
+  `input`) as an `<input>` with an optional `<label>`. Missing attributes get defaults (`type` `text`, `id` / `name` from
+  the Renderer's `pUid`); `onChange` writes the typed value (`boolean` / `number | null` / `string`) into `primitive`
+  of the Module. Bound through the `input` alias (`aliasMap: { input: [...path] }`);
 - `outlet` — renders null or one of the Renderers managed by it (`ModuleOutletPayload`). When the payload's
   `rendererLabelMap` is non-empty, a column of buttons (one per label, `RendererOutletSelector`) is shown beside the
   content; the click handler is still a placeholder;
