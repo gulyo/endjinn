@@ -10,6 +10,8 @@ end of the change, before reporting completion.
 
 ## Module (`kit/kitModuleEssential`)
 
+New Module shapes: `create-module` skill.
+
 1. Files live in `src/interface/<name>/`: `Module<Name>.ts`, `Module<Name>Dto.ts`, `Module<Name>Payload.ts`, `index.ts`
    (`export type *` for each).
 2. `src/interface/index.ts` exports `./<name>` (alphabetical).

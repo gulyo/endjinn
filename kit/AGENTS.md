@@ -53,6 +53,11 @@ The same holds for the other third-party runtimes of a kit (`react-markdown`, `r
 kit): they are `peerDependencies` (+ `devDependencies`), every consuming app lists them in its `devDependencies`, and
 `publishLib` bundles them into `dist/peer/` and the import map. The plugin needs each peer to resolve from the app (CommonJS and ESM-only packages both work).
 
+### Modules
+
+New Module types (payload / Module / Dto trio, optional `createModuleX` class): **`create-module`** skill
+(`.agents/skills/create-module/SKILL.md`).
+
 ### Renderers and Layouts
 
 Renderers implement `renderContent` (never `render`), style with CSS modules and the `--edj-*` variables (no global CSS),

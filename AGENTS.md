@@ -112,6 +112,7 @@ Procedures live in skills, not in the docs - load the matching skill before star
 |-------------------------------|----------------------------------------------------------------------------------|
 | `create-lib-or-kit-project`   | New `lib/` or `kit/` package: file shapes, `ProvidableLibrary` entry, docs       |
 | `providable-implementation`   | `createX(baseClass)` factories, `withSource`, registering in a Registry           |
+| `create-module`               | New Module type in `kit/kitModuleEssential`: payload / Module / Dto shapes       |
 | `create-react-renderer`       | React Renderers in the kit: `renderContent`, CSS modules, registration           |
 | `create-layout`               | Layouts / Areas                                                                  |
 | `create-tutorial-step`        | New `tutorial/step/stepNNN`                                                      |

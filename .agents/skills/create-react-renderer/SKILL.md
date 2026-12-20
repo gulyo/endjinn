@@ -26,6 +26,18 @@ Renderer's update observable and calls `renderContent()` on every update, so the
 - Parents display a child with `child.render()`.
 - The Module is bound through an alias (`aliasMap: { text: [...path] }`); the alias name comes from `Renderer<Name>Alias`.
 
+## Renderers that write back (input style)
+
+Model: `src/renderer/input/`. A Renderer never mutates a Module itself; it instructs a Command:
+
+- an instance method (`changeValue`) builds `{ ...commandHeader(), type: CommandType.UPDATE_RENDERABLE, path, payload }`
+  (`satisfies CommandUpdateRenderableDto<ModuleXPayload>`) from `this.dto.aliasMap?.<alias>` and calls `this.instruct`;
+  return early when the alias is not bound;
+- the method reaches the component through **`getPropsExtra`** (`() => ({ changeValue: this.changeValue })`); the
+  optional callback is declared in `Renderer<Name>Props`;
+- DOM-to-state conversion (e.g. `readInputValue`) lives in its own file; the stored value stays JSON serializable;
+- no local state: the update re-renders the component through the Module (`state-in-modules`).
+
 ## Styling
 
 - **CSS modules** (`<Component>.module.css`, imported as `styles`) and the design-system `--edj-*` variables

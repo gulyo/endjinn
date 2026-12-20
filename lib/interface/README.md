@@ -45,6 +45,11 @@ Children get into Areas through Commands: `CommandCreateRendererDto` carries the
 (`LocationRendererOutput`), and `CommandAssignRendererToAreaDto` (`CommandType.ASSIGN_RENDERER_TO_AREA`) re-assigns an
 existing child. Implementation guide: the `create-layout` skill (`.agents/skills/create-layout/SKILL.md`).
 
+## Messaging
+
+The Engine → logic direction (`Courier`, `Transmitter`, `MessageFrame`, `MessageType`) is described in
+[`src/messaging/README.md`](./src/messaging/README.md). Source map of every folder: [`src/README.md`](./src/README.md).
+
 ## Domain args and `onEngine`
 
 [`DomainArgs`](./src/injection/DomainArgs.ts) are optional, domain specific arguments a library registers on a

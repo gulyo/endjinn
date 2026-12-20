@@ -2,8 +2,18 @@
 
 Shared utility helpers for the EnDjinn ecosystem.
 
-The package contains small, reusable utility functions used across the
-ecosystem. Shared types come from [`@endjinn/interface`](../interface).
+The package contains small, reusable helpers used across the ecosystem. Shared types come from
+[`@endjinn/interface`](../interface).
+
+| Export (`src/`)                                                          | Purpose                                                                                                       |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| `tool/Counter`                                                           | Integer counter with a `step`; `next()`, `value`, infinite consuming (async) iteration. For message ordering. |
+| `tool/commandHeader`                                                     | `pUid` + `timestamp` header every Command needs: spread it into a Command DTO.                                |
+| `tool/generatePUid`                                                      | Default PUid (UUID v4) generator.                                                                             |
+| `tool/ErrorBase`                                                         | Abstract base of the ecosystem's errors (`name` and `message` default to the class name).                     |
+| `tool/addressProviderIdentical`                                          | Default `AddressProviderOverride`: returns the address, filling in the default domain / key.                  |
+| `tool/logger`                                                            | Shared `tslog` logger.                                                                                        |
+| `constant/` (`DEFAULT_DOMAIN`, `DEFAULT_KEY`, `DEFAULT_RENDERER_WEIGHT`) | Defaults for Providers and the Renderer ordering in Areas.                                                    |
 
 ## Usage
 
@@ -20,7 +30,7 @@ In each consuming project's `package.json`, add it as a workspace dependency:
 Then import the utilities:
 
 ```ts
-import { /* utilities */ } from "@endjinn/util";
+import {} from /* utilities */ "@endjinn/util";
 ```
 
 ## Build
