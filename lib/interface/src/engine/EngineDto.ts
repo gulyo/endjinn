@@ -1,4 +1,5 @@
 import type { Instructor } from "./Instructor";
+import type { Courier } from "../messaging";
 import type { Manager } from "../structure";
 import type { Renderable, Renderer } from "../render";
 import type { ProvidableDto } from "../injection";
@@ -10,6 +11,11 @@ import type { ProvidableDto } from "../injection";
  * available in `itemContainer` and the registered Blocks in `blockContainer`.
  */
 export interface EngineDto extends ProvidableDto {
+	/**
+	 * Couriers
+	 */
+	couriers: Manager<Courier>["dto"];
+
 	instructor: Instructor["dto"];
 
 	/**

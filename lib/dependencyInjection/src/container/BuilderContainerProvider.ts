@@ -2,6 +2,7 @@ import { ProviderName, type SystemArgs } from "@endjinn/interface";
 import { generatePUid } from "@endjinn/util";
 import {
 	ProviderArea,
+	ProviderCourier,
 	ProviderEngine,
 	ProviderInstructor,
 	ProviderManager,
@@ -35,6 +36,7 @@ export class BuilderContainerProvider {
 
 		this.setManager(containerProvider, sysArgs);
 		this.setSource(containerProvider, sysArgs);
+		this.setCourier(containerProvider, sysArgs);
 		this.setTagged(containerProvider, sysArgs);
 		this.setTheme(containerProvider, sysArgs);
 		this.setTreeNode(containerProvider, sysArgs);
@@ -76,6 +78,19 @@ export class BuilderContainerProvider {
 		provider.sysArgs = sysArgs;
 
 		containerProvider[ProviderName.BLOCK] = provider;
+	}
+
+	/**
+	 * Sets `ProviderName.COURIER` in a ContainerProvider
+	 * @param containerProvider
+	 * @param sysArgs
+	 * @protected
+	 */
+	protected setCourier(containerProvider: ContainerProvider, sysArgs: SystemArgs) {
+		const provider = new ProviderCourier({ ...DEFAULT_DTO, pUid: generatePUid() });
+		provider.sysArgs = sysArgs;
+
+		containerProvider[ProviderName.COURIER] = provider;
 	}
 
 	/**

@@ -1,6 +1,7 @@
 export enum ProviderName {
 	AREA = "providerArea",
 	BLOCK = "registryBlock",
+	COURIER = "providerCourier",
 	ENGINE = "providerEngine",
 	INSTRUCTOR = "providerInstructor",
 	MANAGER = "providerManager",

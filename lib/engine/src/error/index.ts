@@ -1,3 +1,4 @@
+export * from "./CourierManagerIsUndefinedError";
 export * from "./MissingRendererInAreaError";
 export * from "./ProviderProcessorIsUndefinedError";
 export * from "./RenderableManagerIsUndefinedError";

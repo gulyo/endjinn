@@ -1,4 +1,4 @@
-import type { PathTree, Renderable, Renderer } from "@endjinn/interface";
+import type { Courier, PathTree, Renderable, Renderer, Transmitter } from "@endjinn/interface";
 import {
 	type DomainArgs,
 	type Engine,
@@ -10,6 +10,7 @@ import {
 	type SystemArgs,
 } from "@endjinn/interface";
 import {
+	CourierManagerIsUndefinedError,
 	RenderableManagerIsUndefinedError,
 	RendererManagerIsUndefinedError,
 	UninitializedInstructorError,
@@ -25,11 +26,20 @@ import { resolveProvider } from "@endjinn/dependency-injection";
  */
 export const createEngineDefault = (baseClass: ProvidableConstructor): ProvidableConstructor<Engine> =>
 	class EngineDefault extends baseClass implements Engine {
+		#couriers?: Manager<Courier>;
 		#disposed = false;
 		#renderables?: Manager<Renderable>;
 		#renderers?: Manager<Renderer>;
 		declare public readonly dto: Engine["dto"];
 		protected instructor?: Instructor;
+
+		public readonly transmit: Transmitter = async (message) => {
+			await Promise.allSettled(Array.from(this.couriers, ([, courier]) => courier.transmit(message)));
+		};
+
+		public addCourier(courier: Courier) {
+			this.#couriers?.addSafe({ uid: courier.pUid, item: courier });
+		}
 
 		public addRenderable(renderable: Renderable) {
 			const uid = renderable.dto.path[0];
@@ -39,6 +49,13 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 		public addRenderer(renderer: Renderer) {
 			const uid = renderer.dto.path[0];
 			this.#renderers?.addSafe({ uid, item: renderer });
+		}
+
+		public get couriers(): Manager<Courier> {
+			if (!this.#couriers) {
+				throw new CourierManagerIsUndefinedError();
+			}
+			return this.#couriers;
 		}
 
 		public override get domainArgs(): DomainArgs | undefined {
@@ -87,6 +104,18 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 			return this.#renderers;
 		}
 
+		protected setUpCouriers(): void {
+			const providerManager = resolveProvider<Manager<Courier>>({
+				providerName: ProviderName.MANAGER,
+				containerProvider: this.sysArgs.providers,
+			});
+			const addressManager = this.translateAddressProvider({ provider: ProviderName.MANAGER });
+			this.#couriers = providerManager.provide({
+				dto: this.dto.couriers,
+				...addressManager,
+			});
+		}
+
 		protected setUpInstructor(): void {
 			const providerInstructor = this.sysArgs.providers[ProviderName.INSTRUCTOR];
 			const addressInstructor = this.translateAddressProvider({ provider: ProviderName.INSTRUCTOR });
@@ -121,7 +150,7 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 		}
 
 		/**
-		 * Idempotent cascade: Renderers go first (they subscribe to Renderables), then the Renderables, then the
+		 * Idempotent cascade: Couriers go first, then Renderers (they subscribe to Renderables), then the Renderables, then the
 		 * Managers holding them and the Instructor, and finally the base class. Items are snapshotted before disposal
 		 * because their dispose handlers remove them from the Managers.
 		 */
@@ -130,8 +159,10 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 				return;
 			}
 			this.#disposed = true;
+			this.#disposeManager(this.#couriers);
 			this.#disposeManager(this.#renderers);
 			this.#disposeManager(this.#renderables);
+			this.#couriers = undefined;
 			this.#renderers = undefined;
 			this.#renderables = undefined;
 			this.instructor?.[Symbol.dispose]();
@@ -148,6 +179,7 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 			this.sysArgs.engine = this;
 			this.setUpRenderables();
 			this.setUpRenderers();
+			this.setUpCouriers();
 			this.setUpInstructor();
 		}
 

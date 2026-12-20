@@ -43,3 +43,18 @@ by `getDefaultProcessorList`:
   kept external); the declarations are emitted by the repo's TypeScript 7 (`tsconfig.build.json`);
 - dual Node.js / browser: no Node globals (`@endjinn/eslint/library` lints
   with `globals.browser` only).
+
+## Messaging
+
+`createCourierBase(baseClass)` (in [`src/messaging`](./src/messaging)) builds the base `Courier` constructor on top of
+`withSource`. Its `transmit` defaults to forwarding the Message to `next`, so `observable` subscribers receive it.
+
+`registerProvidableConstructors` registers two Couriers under `ProviderName.COURIER`, keyed by `KeyCourier`:
+
+- `KeyCourier.DEBUG` (`createCourierDebug`) — logs every Message with `logger.debug`; forwards nothing.
+- `KeyCourier.DIRECT` (`createCourierDirect`) — transmits nowhere, only feeds the Message to its own Source (`next`).
+
+The Engine keeps its Couriers in a `Manager<Courier>` (`engine.couriers`, filled with `engine.addCourier`; `EngineDto`
+has a matching `couriers` dto). `engine.transmit(message)` is async and calls `transmit` of every registered Courier;
+a failing Courier does not affect the others. The tutorial entry and steps add a `DEBUG` and a `DIRECT` Courier when
+they create their Engine.

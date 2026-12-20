@@ -3,7 +3,7 @@ import { addressProviderIdentical, DEFAULT_DOMAIN, DEFAULT_KEY } from "@endjinn/
 import { createBlockBase, createEngineDefault } from "./block";
 import { AreaDefault, createRendererBase } from "./render";
 import { InstructorDefault } from "./control";
-import { registerProcessorsConstructors } from "./util";
+import { registerCouriersConstructors, registerProcessorsConstructors } from "./util";
 import { ProvidableBase, ProvidersNotSetError } from "@endjinn/dependency-injection";
 
 export const registerProvidableConstructors: ProvidableLibrary["registerProvidableConstructors"] = (args) => {
@@ -80,6 +80,8 @@ export const registerProvidableConstructors: ProvidableLibrary["registerProvidab
 		...addressEngine,
 		constructorFn: createEngineDefault(ProvidableBase),
 	});
+
+	registerCouriersConstructors(args);
 
 	return registerProcessorsConstructors(args);
 };

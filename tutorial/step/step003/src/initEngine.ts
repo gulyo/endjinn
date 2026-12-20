@@ -7,6 +7,7 @@ import { registerProvidableConstructors as registerProvidableConstructorsRedux }
 import { registerProvidableConstructors as registerProvidableConstructorsDesign } from "@endjinn/design";
 import {
 	getDefaultProcessorList,
+	KeyCourier,
 	registerProvidableConstructors as registerProvidableConstructorsEngine,
 } from "@endjinn/engine";
 import { registerProvidableConstructors as registerProvidableConstructorsModuleEssential } from "@endjinn/kit-module-essential";
@@ -39,11 +40,17 @@ export const initEngine = (engine?: Engine): Engine => {
 	registerProvidableConstructorsEngine(args);
 	registerProvidableConstructorsRendererReact({ ...args, libraryArgs: {} satisfies LibraryArgs });
 
-	return providers[ProviderName.ENGINE].provide({
+	const created = providers[ProviderName.ENGINE].provide({
 		dto: {
 			instructor: { processorContainer: getDefaultProcessorList({ debug: true }) },
+			couriers: {},
 			renderables: {},
 			renderers: {},
 		},
 	});
+	const providerCourier = providers[ProviderName.COURIER];
+	created.addCourier(providerCourier.provide({ dto: {}, key: KeyCourier.DEBUG }));
+	created.addCourier(providerCourier.provide({ dto: {}, key: KeyCourier.DIRECT }));
+
+	return created;
 };
