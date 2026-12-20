@@ -88,6 +88,11 @@ endjinn/
     possible (preferably none): the full state is stored in the payloads of Modules, behind the state management.
     Only unserializable mechanics (timer handles, subscriptions, disposed flags) may stay local. The
     `state-in-modules` skill (`.agents/skills/state-in-modules/SKILL.md`) has the details.
+16. **Real privates.** Use ECMAScript private members (`#name`) instead of the TypeScript `private` keyword for private
+    fields and methods.
+17. **Prefer skills over documentation.** Wherever a skill would make sense (a repeatable procedure, a checklist,
+    exact file shapes), write it as a skill in `.agents/skills/` and only link to it from the docs, instead of
+    expanding the `AGENTS.md` / `README.md` text.
 
 ### Css
 

@@ -8,5 +8,6 @@ export * from "./Font";
 export * from "./Layer";
 export * from "./Length";
 export * from "./LifeCycleEventType";
+export * from "./MessageType";
 export * from "./ProviderName";
 export * from "./Shadow";

@@ -8,7 +8,7 @@ export * from "./design";
 export * from "./engine";
 export * from "./enumerable";
 export * from "./injection";
-export * from "./message";
+export * from "./messaging";
 export type * from "./PUid";
 export * from "./render";
 export * from "./stateManagement";
