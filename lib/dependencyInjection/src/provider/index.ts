@@ -9,6 +9,7 @@ export * from "./ProviderSource";
 export * from "./ProviderTagged";
 export * from "./ProviderTheme";
 export * from "./ProviderTreeNode";
+export * from "./ProviderTrigger";
 export * from "./RegistryBlock";
 export * from "./RegistryModule";
 export * from "./RegistryRenderer";

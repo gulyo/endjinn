@@ -35,6 +35,7 @@
 		"@endjinn/interface": "workspace:*",
 		"@endjinn/kit-module-essential": "workspace:*",
 		"@endjinn/kit-renderer-essential-react": "workspace:*",
+		"@endjinn/kit-trigger-essential": "workspace:*",
 		"@endjinn/state-redux": "workspace:*",
 		"@endjinn/util": "workspace:*"
 	},

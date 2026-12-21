@@ -26,6 +26,7 @@ The agent-relevant part — where each kit's implementations must register:
 | `kit-block-essential`          | `Registry<Block>` — `ProviderName.BLOCK`          |
 | `kit-module-essential`         | `Registry<Module>` — `ProviderName.MODULE`        |
 | `kit-renderer-essential-react` | `Registry<Renderer>` — `ProviderName.RENDERER`     |
+| `kit-trigger-essential`        | `Provider<Trigger>` — `ProviderName.TRIGGER`      |
 
 ## Non-negotiables
 

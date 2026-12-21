@@ -11,5 +11,6 @@ export enum ProviderName {
 	SOURCE = "providerSource",
 	TAGGED = "providerTagged",
 	THEME = "providerTheme",
+	TRIGGER = "providerTrigger",
 	TREE_NODE = "providerTreeNode",
 }

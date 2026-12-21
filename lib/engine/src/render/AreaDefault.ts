@@ -8,7 +8,7 @@ import {
 	type PUid,
 	type Renderer,
 } from "@endjinn/interface";
-import { ProvidableBase, withSource } from "@endjinn/dependency-injection";
+import { announceDisposing, ProvidableBase, withSource } from "@endjinn/dependency-injection";
 import { MissingRendererInAreaError } from "../error";
 import { DEFAULT_RENDERER_WEIGHT } from "@endjinn/util";
 
@@ -46,6 +46,7 @@ export class AreaDefault<TAlias extends Alias = Alias> extends withSource(Provid
 	}
 
 	public override [Symbol.dispose]() {
+		announceDisposing(this);
 		this.#entries.forEach(({ alias, renderer }) => {
 			const pUid = this.#disposeHandlerIds.get(alias);
 			if (!pUid) {

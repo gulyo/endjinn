@@ -39,4 +39,17 @@ export class TreeNodeDefault extends ProvidableBase implements TreeNode {
 		}
 		return this.children.get(path[1])?.getRelative(path.slice(1) as PathTree);
 	}
+
+	/**
+	 * Disposes the whole sub-tree (children first, depth first) before disposing the node itself.
+	 * The children are snapshotted and detached first, so dispose handlers reaching back into the tree are harmless.
+	 */
+	public override [Symbol.dispose](): void {
+		const children = Array.from(this.children.values());
+		this.children.clear();
+		children.forEach((child) => {
+			child[Symbol.dispose]();
+		});
+		super[Symbol.dispose]();
+	}
 }

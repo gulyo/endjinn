@@ -8,3 +8,6 @@ export type * from "./Instructor";
 export type * from "./InstructorDto";
 export type * from "./Processor";
 export type * from "./ProcessorDto";
+export type * from "./Trigger";
+export type * from "./Watcher";
+export type * from "./WatcherDto";

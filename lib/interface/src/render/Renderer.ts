@@ -1,8 +1,7 @@
 import type { RendererDto } from "./RendererDto";
-import type { Alias, TreeNode } from "../structure";
-import type { LifeCycleDto, Source } from "../communication";
+import type { Alias } from "../structure";
+import type { Watcher } from "../engine";
 import type { Renderable } from "./Renderable";
-import type { AliasRenderableMap } from "../util";
 
 /**
  * A Renderer displays the `data` of Renderables and handles user interactions.
@@ -12,11 +11,7 @@ import type { AliasRenderableMap } from "../util";
  *  - Renderers should be as stateless as possible - data should be stored in the state
  *  - Renderers trigger no actions directly, they use the functions provided by Modules and Blocks
  */
-export interface Renderer<TAlias extends Alias = Alias> extends TreeNode, Source<LifeCycleDto> {
-	/**
-	 * Alias based map of Renderables associated with the Renderer
-	 */
-	readonly aliasMap: AliasRenderableMap<TAlias>;
+export interface Renderer<TAlias extends Alias = Alias> extends Watcher<TAlias> {
 	readonly dto: RendererDto<TAlias>;
 	/**
 	 * Additional action injected in the observer of Renderers

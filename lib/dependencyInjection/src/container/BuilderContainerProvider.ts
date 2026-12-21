@@ -11,6 +11,7 @@ import {
 	ProviderTagged,
 	ProviderTheme,
 	ProviderTreeNode,
+	ProviderTrigger,
 	RegistryBlock,
 	RegistryModule,
 	RegistryRenderer,
@@ -46,6 +47,7 @@ export class BuilderContainerProvider {
 		this.setInstructor(containerProvider, sysArgs);
 
 		this.setProcessor(containerProvider, sysArgs);
+		this.setTrigger(containerProvider, sysArgs);
 		this.setBlock(containerProvider, sysArgs);
 		this.setArea(containerProvider, sysArgs);
 		this.setRenderer(containerProvider, sysArgs);
@@ -217,5 +219,18 @@ export class BuilderContainerProvider {
 		provider.sysArgs = sysArgs;
 
 		containerProvider[ProviderName.TREE_NODE] = provider;
+	}
+
+	/**
+	 * Sets `ProviderName.TRIGGER` in a ContainerProvider
+	 * @param containerProvider
+	 * @param sysArgs
+	 * @protected
+	 */
+	protected setTrigger(containerProvider: ContainerProvider, sysArgs: SystemArgs) {
+		const provider = new ProviderTrigger({ ...DEFAULT_DTO, pUid: generatePUid() });
+		provider.sysArgs = sysArgs;
+
+		containerProvider[ProviderName.TRIGGER] = provider;
 	}
 }

@@ -14,6 +14,7 @@ import {
 	type RendererLayoutSingleArea,
 } from "@endjinn/kit-renderer-essential-react";
 import { initEngine } from "./initEngine";
+import { createDataRelay } from "./createDataRelay";
 import { createInputCommands } from "./createInputCommands";
 import { INPUT_DEMO_ENTRIES } from "./inputDemo.constant";
 
@@ -49,6 +50,7 @@ export const initLogic = (engine?: Engine): Engine => {
 		} satisfies CommandCreateRendererDto<RendererLayoutSingleAlias, RendererLayoutSingleArea>,
 		...INPUT_DEMO_ENTRIES.flatMap((entry, index) => createInputCommands(entry, index)),
 	]);
+	createDataRelay(engineActual);
 
 	return engineActual;
 };

@@ -15,6 +15,7 @@ import {
 	type LibraryArgs,
 	registerProvidableConstructors as registerProvidableConstructorsRendererReact,
 } from "@endjinn/kit-renderer-essential-react";
+import { registerProvidableConstructors as registerProvidableConstructorsTriggerEssential } from "@endjinn/kit-trigger-essential";
 import { type Engine, ProviderName } from "@endjinn/interface";
 
 /**
@@ -38,6 +39,7 @@ export const initEngine = (engine?: Engine): Engine => {
 	registerProvidableConstructorsRedux({ ...args, libraryArgs: { name: "@tutorial/step003" } });
 	registerProvidableConstructorsModuleEssential(args);
 	registerProvidableConstructorsEngine(args);
+	registerProvidableConstructorsTriggerEssential(args);
 	registerProvidableConstructorsRendererReact({ ...args, libraryArgs: {} satisfies LibraryArgs });
 
 	const created = providers[ProviderName.ENGINE].provide({

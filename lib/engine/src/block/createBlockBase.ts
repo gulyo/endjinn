@@ -6,7 +6,7 @@ import {
 	type ProvidableConstructor,
 	type TreeNode,
 } from "@endjinn/interface";
-import { withSource } from "@endjinn/dependency-injection";
+import { announceDisposing, withSource } from "@endjinn/dependency-injection";
 
 /**
  * Creates a Block constructor that extends the given TreeNode base class.
@@ -28,5 +28,14 @@ export const createBlockBase = (baseClass: ProvidableConstructor<TreeNode>): Pro
 
 		public get fnContainer(): FunctionContainer {
 			return this._fnContainer;
+		}
+
+		/**
+		 * Announces `LifeCycleEventType.DISPOSING` before anything is torn down, so subscribed Renderers can dispose
+		 * themselves while the Block is still intact.
+		 */
+		public override [Symbol.dispose](): void {
+			announceDisposing(this);
+			super[Symbol.dispose]();
 		}
 	};

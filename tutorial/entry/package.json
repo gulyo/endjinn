@@ -21,6 +21,7 @@
 		"@endjinn/kit-block-essential": "workspace:*",
 		"@endjinn/kit-module-essential": "workspace:*",
 		"@endjinn/kit-renderer-essential-react": "workspace:*",
+		"@endjinn/kit-trigger-essential": "workspace:*",
 		"@endjinn/communication-rxjs": "workspace:*",
 		"@endjinn/dependency-injection": "workspace:*",
 		"@endjinn/engine": "workspace:*",

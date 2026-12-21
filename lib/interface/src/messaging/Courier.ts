@@ -1,11 +1,14 @@
 import type { Transmitter } from "./Transmitter";
 import type { MessageDto } from "./MessageDto";
 import type { Source } from "../communication";
+import type { Providable } from "../injection";
 
 /**
  * The logic lives outside the Engine, a Courier transmits Messages from the Engine to the logic.
  */
 export interface Courier extends Source<MessageDto> {
+	readonly dto: Providable["dto"];
+
 	/**
 	 * Transmits a Message over the channel the Courier implements.
 	 * Transmission is not guaranteed by design - a Courier may decide dropping specific Messages.

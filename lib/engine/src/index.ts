@@ -26,7 +26,9 @@ export * from "./error";
 export * from "./messaging";
 export * from "./registerProvidableConstructors";
 export * from "./render";
+export * from "./trigger";
 export * from "./util";
+export * from "./watcher";
 
 const library: ProvidableLibrary = {
 	registerProvidableConstructors,

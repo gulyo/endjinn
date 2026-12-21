@@ -16,6 +16,7 @@ import {
 	type Tagged,
 	type Theme,
 	type TreeNode,
+	type Trigger,
 } from "@endjinn/interface";
 import { UninitializedProviderAccessError } from "../error";
 
@@ -42,6 +43,7 @@ export class ContainerProvider implements AllProviders {
 	declare public [ProviderName.TAGGED]: Provider<Tagged>;
 	declare public [ProviderName.THEME]: Provider<Theme>;
 	declare public [ProviderName.TREE_NODE]: Provider<TreeNode>;
+	declare public [ProviderName.TRIGGER]: Provider<Trigger>;
 
 	public constructor() {
 		return new Proxy<ContainerProvider>(this, {

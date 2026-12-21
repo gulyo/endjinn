@@ -1,11 +1,7 @@
-import type { Alias, AliasPathMap, TreeNodeDto } from "../structure";
+import type { Alias } from "../structure";
+import type { WatcherDto } from "../engine";
 
 /**
  * Data Transfer Object for a Renderer
  */
-export interface RendererDto<TAlias extends Alias = Alias> extends TreeNodeDto {
-	/**
-	 * Map of Renderable paths for bindings
-	 */
-	aliasMap?: AliasPathMap<TAlias>;
-}
+export type RendererDto<TAlias extends Alias = Alias> = WatcherDto<TAlias>;

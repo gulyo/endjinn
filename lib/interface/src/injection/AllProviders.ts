@@ -1,7 +1,7 @@
 import { ProviderName } from "../enumerable";
 import type { Provider } from "./Provider";
 import type { Registry } from "./Registry";
-import type { Block, Engine, Instructor, Processor } from "../engine";
+import type { Block, Engine, Instructor, Processor, Trigger } from "../engine";
 import type { Module } from "../stateManagement";
 import type { Theme } from "../design";
 import type { Manager, TreeNode } from "../structure";
@@ -35,6 +35,7 @@ type AllProvidersShape = {
 	readonly [ProviderName.TAGGED]: Provider<Tagged>;
 	readonly [ProviderName.THEME]: Provider<Theme>;
 	readonly [ProviderName.TREE_NODE]: Provider<TreeNode>;
+	readonly [ProviderName.TRIGGER]: Provider<Trigger>;
 };
 
 /**

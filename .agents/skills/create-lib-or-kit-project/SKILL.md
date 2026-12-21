@@ -142,6 +142,7 @@ Adding concrete classes and registering them: `providable-implementation` skill.
 | `kit-block-essential`          | `Registry<Block>` - `ProviderName.BLOCK`       |
 | `kit-module-essential`         | `Registry<Module>` - `ProviderName.MODULE`     |
 | `kit-renderer-essential-react` | `Registry<Renderer>` - `ProviderName.RENDERER` |
+| `kit-trigger-essential`        | `Provider<Trigger>` - `ProviderName.TRIGGER`   |
 
 Consumers call the **named** export with the fully set up provider set; every supported call shape (`{ providers }`,
 `{ providers, domain }`, `{ providers, libraryArgs }`) is shown in `tutorial/entry/src/logic/initEntry.ts`.

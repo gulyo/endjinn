@@ -58,3 +58,13 @@ The Engine keeps its Couriers in a `Manager<Courier>` (`engine.couriers`, filled
 has a matching `couriers` dto). `engine.transmit(message)` is async and calls `transmit` of every registered Courier;
 a failing Courier does not affect the others. The tutorial entry and steps add a `DEBUG` and a `DIRECT` Courier when
 they create their Engine.
+
+## Watchers and Triggers
+
+`createWatcherBase(baseClass)` (in [`src/watcher`](./src/watcher)) holds what Renderers and Triggers share: it resolves
+the Renderables of `dto.aliasMap` through the Engine, subscribes to them (a disposing Renderable disposes the Watcher,
+an updated one calls `onRenderableUpdate`) and releases the subscriptions on dispose.
+
+- `createRendererBase` — `onRenderableUpdate` calls `onRendererUpdate`, then emits `UPDATED` on its own Source.
+- `createTriggerDefault` — `onRenderableUpdate` calls `onActivateAction`, which does nothing by default; registered
+  under `ProviderName.TRIGGER` with the default key.
