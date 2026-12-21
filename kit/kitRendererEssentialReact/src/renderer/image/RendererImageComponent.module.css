@@ -1,6 +1,8 @@
 .image {
 	box-sizing: border-box;
-	max-inline-size: 100%;
+	max-inline-size: calc(100% - 2 * var(--edj-length-x8));
+	margin: var(--edj-length-x8);
+	animation: appear var(--edj-duration-long) ease-out both;
 	block-size: auto;
 	object-position: var(--edj-image-object-position, 50% 50%);
 	aspect-ratio: var(--edj-image-aspect-ratio, auto);
@@ -24,4 +26,22 @@
 
 .scale-down {
 	object-fit: scale-down;
+}
+
+@keyframes appear {
+	from {
+		opacity: 0;
+		transform: translateY(var(--edj-length-x8));
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.image {
+		animation: none;
+	}
 }

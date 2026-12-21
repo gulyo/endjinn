@@ -2,7 +2,11 @@
 	display: flex;
 	flex-direction: column;
 	align-items: stretch;
-	gap: var(--edj-length-x4);
+	gap: var(--edj-length-x8);
+	margin: var(--edj-length-x8);
+	padding: var(--edj-length-x8) var(--edj-length-x16);
+	min-inline-size: 0;
+	animation: appear var(--edj-duration-long) ease-out both;
 	color: hsl(var(--edj-color-text-primary));
 }
 
@@ -10,6 +14,10 @@
 	order: -1;
 	color: hsl(var(--edj-color-text-secondary));
 	font: var(--edj-font-subtitle);
+}
+
+.input input {
+	max-inline-size: 100%;
 }
 
 .input input:not([type="checkbox"], [type="range"], [type="color"]) {
@@ -38,4 +46,22 @@
 
 .boolean label {
 	order: 0;
+}
+
+@keyframes appear {
+	from {
+		opacity: 0;
+		transform: translateY(var(--edj-length-x8));
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.input {
+		animation: none;
+	}
 }

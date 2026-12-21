@@ -1,5 +1,13 @@
 .item {
+	box-sizing: border-box;
+	display: flow-root;
 	min-inline-size: 0;
+	overflow: clip;
+	border-radius: var(--edj-border-radius);
+	box-shadow:
+		inset 0 0 var(--edj-length-x16) hsla(var(--edj-color-text-secondary), 0.05),
+		var(--edj-length-x2) var(--edj-length-x4) var(--edj-length-x8) hsla(var(--edj-color-text-secondary), 0.08);
+	backdrop-filter: brightness(1.05);
 }
 
 .layout {
@@ -11,8 +19,8 @@
 	min-inline-size: 0;
 	min-block-size: 0;
 	gap: var(--edj-length-x8);
+	padding: var(--edj-length-x8);
 	background-color: hsla(var(--edj-color-bg-primary), 0.85);
-	backdrop-filter: blur(var(--edj-length-x4));
 }
 
 .row {

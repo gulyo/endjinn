@@ -66,6 +66,18 @@ Renderers style themselves with **CSS modules** (`<Component>.module.css`, impor
 design-system `--edj-*` variables. Avoid global CSS: the shared Vite preset scopes the class names and injects the
 styles into the bundle, so a Renderer needs nothing from the consuming app.
 
+Content Renderers (text, image, input, markdown) share an airy look: an outer margin (`--edj-length-x8`), inner padding
+where they hold text, and a fade-in with a slight upward slide on mount (`--edj-duration-long`, disabled under
+`prefers-reduced-motion`). Layouts and the Outlet are intentionally unstyled in this respect. The exception is LayoutSingle: it wraps each child in a glass-like container `div` (no borders, no blur: the underlying page
+stays sharp; a slight `brightness` backdrop lift, a feathered inner glow and a soft drop shadow, all derived from
+existing design-system colors, mark the plane very subtly) marked with `data-container-renderer="<pUid>"`, a stable hook for
+scrolling to a Renderer.
+
+**Size containment.** A Renderer component must never exceed the size of its container DOM element (usually an Area).
+Use `box-sizing: border-box`, `min-inline-size: 0` and `max-inline-size: 100%` (for elements with a margin:
+`calc(100% - 2 * <margin>)`), wrap long text (`overflow-wrap`) and scroll wide content (`overflow-x: auto`) instead of
+letting it overflow.
+
 ## Build
 
 - source in `src/`, ESM output + `.d.ts` in `dist/`;

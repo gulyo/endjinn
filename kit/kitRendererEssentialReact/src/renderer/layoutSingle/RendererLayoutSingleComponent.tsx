@@ -7,7 +7,8 @@ import styles from "./RendererLayoutSingleComponent.module.css";
 
 /**
  * Displays every Renderer of the "main" Area, in the display format of the layout Module
- * (`row`: horizontal scroll, `column` and `grid`: vertical scroll).
+ * (`row`: horizontal scroll, `column` and `grid`: vertical scroll). Every Renderer sits in a glass-like container
+ * `div` carrying its `pUid` in the `data-container-renderer` attribute (a hook for scrolling to a Renderer).
  */
 export const RendererLayoutSingleComponent: EnDjinnComponent<RendererLayoutSingleComponentProps> = ({
 	layout,
@@ -20,7 +21,7 @@ export const RendererLayoutSingleComponent: EnDjinnComponent<RendererLayoutSingl
 	return (
 		<div id={renderer.pUid} className={`${styles["layout"]} ${styles[displayFormat]}`}>
 			{Array.from(area, (child) => (
-				<div key={child.pUid} className={styles["item"]}>
+				<div key={child.pUid} className={styles["item"]} data-container-renderer={child.pUid}>
 					{(child as RendererReact).render()}
 				</div>
 			))}

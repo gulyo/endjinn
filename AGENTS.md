@@ -101,6 +101,10 @@ endjinn/
 2. **Use css variables from the design system.** When writing or modifying style sheet, use variables. The accessible
    variables are defined in
    the @lib/interface/src/design folder. If you think introducing a new variable was necessary, consult with the user.
+   **HARD RULE: never create new colors, color variables, lengths or length variables, and never hardcode literal
+   colors or lengths** (no `#fff`, `hsl(0 0% 100%)`, `black`, ad-hoc `rem`/`px` values for spacing). The only exception
+   is a value derived from existing variables through a CSS function (`hsla(var(--edj-color-…), 0.3)`,
+   `calc(2 * var(--edj-length-x8))`, `color-mix(...)`). The design system must never be broken.
 3. **Prefer relative units** ALWAYS use relative size and length units, like `em`, `rem`, or `vh`, `vw`. You may use `%`
    as well.
 

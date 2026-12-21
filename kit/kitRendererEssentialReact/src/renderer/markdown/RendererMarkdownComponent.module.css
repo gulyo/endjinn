@@ -1,6 +1,9 @@
 .markdown {
 	box-sizing: border-box;
 	min-inline-size: 0;
+	margin: var(--edj-length-x8);
+	padding: var(--edj-length-x8) var(--edj-length-x16);
+	animation: appear var(--edj-duration-long) ease-out both;
 	overflow-wrap: anywhere;
 	font: var(--edj-font-default);
 	color: hsla(var(--edj-color-text-primary), 1);
@@ -89,7 +92,20 @@
 	}
 }
 
+@keyframes appear {
+	from {
+		opacity: 0;
+		transform: translateY(var(--edj-length-x8));
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
+	.markdown,
 	.fade {
 		animation: none;
 	}

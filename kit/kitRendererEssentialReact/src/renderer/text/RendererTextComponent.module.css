@@ -1,0 +1,35 @@
+.text {
+	box-sizing: border-box;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--edj-length-x16);
+	margin: var(--edj-length-x8);
+	padding: var(--edj-length-x8) var(--edj-length-x16);
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+	font: var(--edj-font-default);
+	color: hsl(var(--edj-color-text-primary));
+	animation: appear var(--edj-duration-long) ease-out both;
+}
+
+.label {
+	color: hsl(var(--edj-color-text-secondary));
+}
+
+@keyframes appear {
+	from {
+		opacity: 0;
+		transform: translateY(var(--edj-length-x8));
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.text {
+		animation: none;
+	}
+}

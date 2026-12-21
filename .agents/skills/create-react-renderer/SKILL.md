@@ -43,7 +43,14 @@ Model: `src/renderer/input/`. A Renderer never mutates a Module itself; it instr
 - **CSS modules** (`<Component>.module.css`, imported as `styles`) and the design-system `--edj-*` variables
   (definitions: `lib/design`, `lib/interface/src/design`). Never inline style, never global CSS: a kit neither relies on
   nor ships global stylesheets. If a new variable seems necessary, ask the user.
+- **HARD RULE: no new colors, color variables, lengths or length variables, no hardcoded literals** - only existing
+  `--edj-*` variables, optionally altered through a CSS function (`hsla(var(--edj-color-…), 0.3)`, `calc(...)`).
 - Relative units only (`em`, `rem`, `vh`, `vw`, `%`).
+- **Respect the container size.** A component never overflows its container DOM element (usually an Area):
+  `box-sizing: border-box`, `min-inline-size: 0`, `max-inline-size: 100%` (with a margin:
+  `calc(100% - 2 * <margin>)`), wrap long text, scroll wide content.
+- Content Renderers use the shared airy look: `--edj-length-x8` margin, `appear` fade-in keyframes
+  (`--edj-duration-long`), disabled under `prefers-reduced-motion`.
 - Class names via bracket notation: `styles["name"]` (`noPropertyAccessFromIndexSignature`).
 - Dynamic values (e.g. `objectPosition`) reach the stylesheet as CSS custom properties.
 - Lint with `stylelint` too.
