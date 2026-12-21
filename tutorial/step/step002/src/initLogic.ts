@@ -79,5 +79,7 @@ export const initLogic = (engine?: Engine): Engine => {
 		streamer.stop();
 	});
 
+	void engineActual.ready();
+
 	return engineActual;
 };

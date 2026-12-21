@@ -17,6 +17,10 @@ Layout it needs) and returns it. No HTML, no UI of their own. Not published (`pr
   preset. React: `@endjinn/typescript/library-react.json` + `@endjinn/kit-renderer-essential-react`;
   Angular: `library-angular.json`. Add only `noEmit: true` locally.
 - ESLint: `@endjinn/eslint/library`. Workspace deps `workspace:*`, everything else `catalog:`.
+- **Call `engine.ready()` last.** `initLogic` ends with `void engineActual.ready();` (just before `return`), after every
+  Module, Renderer, Trigger and subscriber (e.g. a Reducer on a Courier) exists - it transmits the `SYSTEM_INIT`
+  Message, so listeners created later would miss it. The same holds for `tutorial/entry` (`src/index.tsx`, after its
+  setup and `renderRoot`).
 - Give the step's Redux slice its package name (`@tutorial/stepNNN`).
 - One export per file; helpers in their own files; constants in `<topic>.constant.ts`.
 

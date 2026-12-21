@@ -6,6 +6,7 @@ import {
 	createLayoutReactBase,
 	createRendererImage,
 	createRendererInput,
+	createRendererLayoutDual,
 	createRendererLayoutSingle,
 	createRendererMarkdown,
 	createRendererOutlet,
@@ -13,7 +14,12 @@ import {
 	createRendererText,
 } from "./renderer";
 import type { DomainArgsReact, LibraryArgs } from "./interface";
-import type { RendererLayoutSingleAlias, RendererLayoutSingleArea } from "./renderer";
+import type {
+	RendererLayoutDualAlias,
+	RendererLayoutDualArea,
+	RendererLayoutSingleAlias,
+	RendererLayoutSingleArea,
+} from "./renderer";
 
 /**
  * Entry point for the loader, or for manually registering the kit's React `Renderer`
@@ -61,6 +67,17 @@ export const registerProvidableConstructors: ProvidableLibrary<LibraryArgs>["reg
 	provider.register({
 		...addressInput,
 		constructorFn: createRendererInput(createRendererReactBase(baseRenderer)),
+	});
+
+	const addressLayoutDual = override({
+		provider: ProviderName.RENDERER,
+		address: { domain, key: KeyRendererEssential.LAYOUT_DUAL },
+	});
+	provider.register({
+		...addressLayoutDual,
+		constructorFn: createRendererLayoutDual(
+			createLayoutReactBase<RendererLayoutDualAlias, RendererLayoutDualArea>(createRendererReactBase(baseRenderer)),
+		),
 	});
 
 	const addressLayoutSingle = override({

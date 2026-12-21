@@ -3,7 +3,6 @@
 	max-inline-size: calc(100% - 2 * var(--edj-length-x8));
 	margin: var(--edj-length-x8);
 	animation: appear var(--edj-duration-long) ease-out both;
-	block-size: auto;
 	object-position: var(--edj-image-object-position, 50% 50%);
 	aspect-ratio: var(--edj-image-aspect-ratio, auto);
 }

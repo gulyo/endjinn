@@ -2,6 +2,7 @@
 	box-sizing: border-box;
 	display: flow-root;
 	min-inline-size: 0;
+	max-inline-size: 100%;
 	overflow: clip;
 	border-radius: var(--edj-border-radius);
 	box-shadow:
@@ -33,12 +34,13 @@
 .column {
 	display: flex;
 	flex-direction: column;
-	align-items: stretch;
+	align-items: flex-start;
 	overflow: hidden auto;
 }
 
 .grid {
 	display: grid;
+	justify-items: start;
 	grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
 	align-content: start;
 	overflow: hidden auto;

@@ -47,3 +47,4 @@ engine.instruct([
 ]);
 
 renderRoot({ elementId: "root", engine });
+void engine.ready();

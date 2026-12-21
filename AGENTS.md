@@ -105,7 +105,10 @@ endjinn/
    colors or lengths** (no `#fff`, `hsl(0 0% 100%)`, `black`, ad-hoc `rem`/`px` values for spacing). The only exception
    is a value derived from existing variables through a CSS function (`hsla(var(--edj-color-…), 0.3)`,
    `calc(2 * var(--edj-length-x8))`, `color-mix(...)`). The design system must never be broken.
-3. **Prefer relative units** ALWAYS use relative size and length units, like `em`, `rem`, or `vh`, `vw`. You may use `%`
+3. **Golden ratio by default.** When a space has to be divided into unequal parts, use the golden ratio through the
+   `--edj-ratio-golden` variable (`Ratio.GOLDEN`, `1.618`; e.g. `calc(var(--edj-ratio-golden) * 1fr) 1fr`), the larger
+   part first. Deviate only deliberately.
+4. **Prefer relative units** ALWAYS use relative size and length units, like `em`, `rem`, or `vh`, `vw`. You may use `%`
    as well.
 
 ## Skills (`.agents/skills/`, symlinked as `.claude/skills`)

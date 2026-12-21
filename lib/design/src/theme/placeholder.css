@@ -55,6 +55,8 @@
 
 	--edj-border-radius: var(--edj-length-x8);
 
+	--edj-ratio-golden: 1.618;
+
 	--edj-shadow-subtle: 0 0.0625rem 0.25rem hsl(var(--edj-color-text-primary) / 0.12);
 	--edj-shadow-prominent:
 		0 0.25rem 0.5rem hsl(var(--edj-color-text-primary) / 0.14),

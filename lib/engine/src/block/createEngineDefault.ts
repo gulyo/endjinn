@@ -1,10 +1,12 @@
 import type { Courier, PathTree, Renderable, Renderer, Transmitter } from "@endjinn/interface";
+import { DEFAULT_RENDERER_WEIGHT, generatePUid } from "@endjinn/util";
 import {
 	type DomainArgs,
 	type Engine,
 	type InstructFn,
 	type Instructor,
 	type Manager,
+	MessageType,
 	type ProvidableConstructor,
 	ProviderName,
 	type SystemArgs,
@@ -88,6 +90,19 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 				throw new UninitializedInstructorError();
 			}
 			return this.instructor.instruct;
+		}
+
+		public async ready(): Promise<void> {
+			await this.transmit({
+				type: MessageType.SYSTEM_INIT,
+				header: {
+					counter: 0,
+					defaultWeight: DEFAULT_RENDERER_WEIGHT,
+					engineId: this.pUid,
+					pUid: generatePUid(),
+					timestamp: Date.now(),
+				},
+			});
 		}
 
 		public get renderables(): Manager<Renderable> {

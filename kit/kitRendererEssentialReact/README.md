@@ -36,6 +36,12 @@ Implementations (registered by `registerProvidableConstructors` under `KeyRender
   `prefers-reduced-motion` turns it off). `fadingDisabled` in the payload commits chunks at once and renders plain.
   One Renderer per Module: two Renderers on the same streaming Module would compete for the chunks - set
   `fadingDisabled` then.
+- `layoutDual` — a Layout (`LayoutReact`) with two Areas, `primary` and `secondary`, shown in
+  the golden ratio (`--edj-ratio-golden`, `primary` is the wider). Its `ModuleLayout` Module (`ModuleLayoutPayload`) is bound
+  through the `layout` alias (`aliasMap: { layout: [...path] }`); the Areas stack their children vertically and scroll on
+  their own, so `displayFormat` is not used. The Areas sit next to each other by default; the optional `stacked: true`
+  flag of the Module payload puts `secondary` below `primary`. Children get a glass-like container like in `layoutSingle`
+  and join an Area through `area: "primary"` / `area: "secondary"` in their `CREATE_RENDERER` Command.
 - `layoutSingle` — a Layout (`LayoutReact`) with one Area, `main`. Its `ModuleLayout` Module (`ModuleLayoutPayload`) is
   bound through the `layout` alias (`aliasMap: { layout: [...path] }`) and sets the Area's `displayFormat`:
   `row` (horizontal scroll), `column` (default, vertical scroll) or `grid` (vertical scroll). It fills its parent and

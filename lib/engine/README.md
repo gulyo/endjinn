@@ -56,7 +56,8 @@ by `getDefaultProcessorList`:
 
 The Engine keeps its Couriers in a `Manager<Courier>` (`engine.couriers`, filled with `engine.addCourier`; `EngineDto`
 has a matching `couriers` dto). `engine.transmit(message)` is async and calls `transmit` of every registered Courier;
-a failing Courier does not affect the others. The tutorial entry and steps add a `DEBUG` and a `DIRECT` Courier when
+a failing Courier does not affect the others. `engine.ready()` transmits the `MessageType.SYSTEM_INIT` Message
+(counter `0`) and must be called once, after the whole setup (Modules, Renderers, Triggers, Reducers) is done. The tutorial entry and steps add a `DEBUG` and a `DIRECT` Courier when
 they create their Engine.
 
 ## Watchers and Triggers

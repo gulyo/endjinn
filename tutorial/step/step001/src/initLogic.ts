@@ -94,7 +94,12 @@ export const initLogic = (engine?: Engine): Engine => {
 			type: CommandType.CREATE_MODULE,
 			dto: {
 				path: ["yoda"],
-				content: { url: YODA_URL, alt: "Master Yoda (sculpt by Lawrence Noble, CC BY 2.0)", objectFit: "contain" },
+				content: {
+					url: YODA_URL,
+					alt: "Master Yoda (sculpt by Lawrence Noble, CC BY 2.0)",
+					objectFit: "contain",
+					height: 256,
+				},
 				providerName: ProviderName.MODULE,
 			},
 		} satisfies CommandCreateModuleDto<ModuleImagePayload>,
@@ -130,6 +135,8 @@ export const initLogic = (engine?: Engine): Engine => {
 			weight: DEFAULT_RENDERER_WEIGHT + JOKES_OFFSET,
 		} satisfies CommandCreateRendererDto<RendererMarkdownAlias, RendererLayoutSingleArea>,
 	]);
+
+	void engineActual.ready();
 
 	return engineActual;
 };

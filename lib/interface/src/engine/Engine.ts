@@ -46,6 +46,13 @@ export interface Engine extends Providable {
 	getRenderer(path: PathTree): Renderer | undefined;
 
 	/**
+	 * Signals that the setup of the Engine is finished (Modules, Renderers, Triggers, ... are all in place): transmits
+	 * the `MessageType.SYSTEM_INIT` Message through all registered Couriers. Call it once, as the last step of the
+	 * initialization.
+	 */
+	ready(): Promise<void>;
+
+	/**
 	 * Renderable trees
 	 */
 	readonly renderables: Manager<Renderable>;

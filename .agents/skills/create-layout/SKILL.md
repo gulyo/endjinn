@@ -34,6 +34,9 @@ General Renderer rules (renderContent, CSS modules, file layout): `create-react-
   (`background-color: hsla(var(--edj-color-bg-primary), 0.85)` + `backdrop-filter: blur(var(--edj-length-x4))`, the same
   frosted look as the Outlet selector). Keep that in the Area's stylesheet; deviate only deliberately.
 
+- Divide space between Areas in the golden ratio by default: `--edj-ratio-golden` (`Ratio.GOLDEN`), e.g.
+  `grid-template-columns: calc(var(--edj-ratio-golden) * 1fr) 1fr` (reference: `layoutDual`). Never hardcode `1.618`.
+
 ## Reactivity
 
 Areas are Sources: `createLayoutReactBase` subscribes to every Area added to `areas` and, on each `UPDATED` event,

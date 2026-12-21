@@ -52,7 +52,7 @@ export const initEngine = (engine?: Engine): Engine => {
 	});
 	const providerCourier = providers[ProviderName.COURIER];
 	created.addCourier(providerCourier.provide({ dto: {}, key: KeyCourier.DEBUG }));
-	created.addCourier(providerCourier.provide({ dto: {}, key: KeyCourier.DIRECT }));
+	created.addCourier(providerCourier.provide({ dto: { key: KeyCourier.DIRECT }, key: KeyCourier.DIRECT }));
 
 	return created;
 };

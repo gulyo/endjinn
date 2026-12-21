@@ -4,8 +4,8 @@ Contracts of the **Engine → logic** direction. Commands travel from the logic 
 (see [`../control`](../control)); Messages travel the other way, to a logic living outside the Engine.
 
 **Status:** the Engine owns a `Manager<Courier>` (`couriers`) and an async `transmit` that calls `transmit` of every
-registered Courier (see [`@endjinn/engine`](../../../engine)). Nothing in the Engine emits Messages yet; who owns the
-message counter and who calls `Engine.transmit` are not decided in code.
+registered Courier (see [`@endjinn/engine`](../../../engine)). `Engine.ready()` transmits the `SYSTEM_INIT` Message (the initialization code calls it last);
+the `dataRelay` Trigger sends `DATA` Messages. Who owns the message counter is not decided in code.
 
 | Element                                         | Concept                                                                                                                                                         |
 | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |

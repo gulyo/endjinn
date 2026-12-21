@@ -10,4 +10,5 @@ export * from "./Length";
 export * from "./LifeCycleEventType";
 export * from "./MessageType";
 export * from "./ProviderName";
+export * from "./Ratio";
 export * from "./Shadow";

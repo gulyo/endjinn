@@ -1,4 +1,14 @@
-import { ColorBackground, ColorText, Duration, Font, Layer, Length, Shadow, type ThemeDto } from "@endjinn/interface";
+import {
+	ColorBackground,
+	ColorText,
+	Duration,
+	Font,
+	Layer,
+	Length,
+	Ratio,
+	Shadow,
+	type ThemeDto,
+} from "@endjinn/interface";
 
 /**
  * A modern, neutral dark theme: blue-grey surfaces, near-white text,
@@ -51,6 +61,8 @@ export const themeDarkDto: ThemeDto = {
 		[Length.X512]: "32rem",
 		[Length.X768]: "48rem",
 		[Length.BORDER_RADIUS]: "var(--edj-length-x8)",
+
+		[Ratio.GOLDEN]: "1.618",
 
 		[Shadow.SUBTLE]: "0 0.0625rem 0.25rem hsla(var(--edj-color-text-primary), 0.12)",
 		[Shadow.PROMINENT]:
