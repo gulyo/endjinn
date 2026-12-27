@@ -31,6 +31,7 @@ engine.instruct([
 				step1: "Step 1 - Simple values",
 				step2: "Step 2 - Streamed Markdown",
 				step3: "Step 3 - Input fields",
+				step4: "Step 4 - Send data",
 			},
 			useRendererSelector: true,
 		},

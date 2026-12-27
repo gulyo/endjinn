@@ -2,6 +2,7 @@ import type { Alias, Engine, Renderer } from "@endjinn/interface";
 import { initLogic as step1Logic } from "@tutorial/step001";
 import { initLogic as step2Logic } from "@tutorial/step002";
 import { initLogic as step3Logic } from "@tutorial/step003";
+import { initLogic as step4Logic } from "@tutorial/step004";
 import { InvalidRendererAliasError } from "../error";
 import type { ActiveStep } from "./ActiveStep";
 
@@ -9,6 +10,7 @@ const stepEngines: { [alias: Alias]: () => Engine } = {
 	step1: () => step1Logic(),
 	step2: () => step2Logic(),
 	step3: () => step3Logic(),
+	step4: () => step4Logic(),
 };
 
 let active: ActiveStep | undefined;

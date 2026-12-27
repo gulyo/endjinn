@@ -20,6 +20,7 @@ library that carries one piece of application logic and exposes it through `init
 | [step001](./step001)   | `@tutorial/step001` | Sets up the `Engine` (`initEngine`); exposes `initLogic`. |
 | [step002](./step002)   | `@tutorial/step002` | Standalone; a `main` Layout with a `markdown` Renderer that is streamed chunk by chunk (typing + fade-in). |
 | [step003](./step003)   | `@tutorial/step003` | Standalone; a `main` Layout with `input` Renderers (HTML 5 input types) bound to Modules, each echoed by a `text` Renderer. |
+| [step004](./step004)   | `@tutorial/step004` | Standalone; three `input` Renderers and a `sendData` button that transmits their data as a `DATA` Message, shown by `markdown` Renderers. |
 
 ## Creating a new step
 

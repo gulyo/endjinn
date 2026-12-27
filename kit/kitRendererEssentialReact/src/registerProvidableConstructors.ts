@@ -11,6 +11,7 @@ import {
 	createRendererMarkdown,
 	createRendererOutlet,
 	createRendererReactBase,
+	createRendererSendData,
 	createRendererText,
 } from "./renderer";
 import type { DomainArgsReact, LibraryArgs } from "./interface";
@@ -107,6 +108,15 @@ export const registerProvidableConstructors: ProvidableLibrary<LibraryArgs>["reg
 	provider.register({
 		...addressOutlet,
 		constructorFn: createRendererOutlet(createRendererReactBase(baseRenderer)),
+	});
+
+	const addressSendData = override({
+		provider: ProviderName.RENDERER,
+		address: { domain, key: KeyRendererEssential.SEND_DATA },
+	});
+	provider.register({
+		...addressSendData,
+		constructorFn: createRendererSendData(createRendererReactBase(baseRenderer)),
 	});
 
 	const addressText = override({

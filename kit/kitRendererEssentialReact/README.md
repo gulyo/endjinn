@@ -20,6 +20,10 @@ Implementations (registered by `registerProvidableConstructors` under `KeyRender
 - `outlet` — renders null or one of the Renderers managed by it (`ModuleOutletPayload`). When the payload's
   `rendererLabelMap` is non-empty, a column of buttons (one per label, `RendererOutletSelector`) is shown beside the
   content; the click handler is still a placeholder;
+- `sendData` — displays a `ModuleSendData` Module as a `<button>`. A click transmits a `DATA` Message
+  (`Engine.transmit`) carrying every other Renderable bound to the Renderer (DTO + current `data` as `content`, by
+  alias); the payload's `action` becomes the Message's `action`. Bound through the `sendData` alias
+  (`aliasMap: { sendData: [...path], <anyAlias>: [...path] }`);
 - `text` — displays the primitive of a `ModulePrimitive` Module as text, with its optional label. The Module is
   bound through the `text` alias (`aliasMap: { text: [...path] }`);
 - `image` — displays a `ModuleImage` Module (`ModuleImagePayload`) as an `img` element, bound through the `image`

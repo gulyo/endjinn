@@ -15,3 +15,4 @@ Rules for working in `tutorial` projects: [`AGENTS.md`](./AGENTS.md).
 | [step001](./step/step001) | `@tutorial/step001` | First tutorial step (a `LogicLibrary`): `initEngine` provides the `Engine`; `initLogic` returns the passed one or creates it. |
 | [step002](./step/step002) | `@tutorial/step002` | Second tutorial step: standalone; streams Markdown chunk by chunk (typing + fade-in) into a `markdown` Renderer. |
 | [step003](./step/step003) | `@tutorial/step003` | Third tutorial step: standalone; `input` Renderers (text, number, checkbox, ...) whose `onChange` updates their Module. |
+| [step004](./step/step004) | `@tutorial/step004` | Fourth tutorial step: standalone; three `input` Renderers and a `sendData` button that transmits their data. |

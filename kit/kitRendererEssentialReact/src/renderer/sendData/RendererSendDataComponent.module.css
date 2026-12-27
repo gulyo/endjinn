@@ -1,0 +1,55 @@
+.sendData {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	margin: var(--edj-length-x8);
+	padding: var(--edj-length-x8) var(--edj-length-x16);
+	min-inline-size: 0;
+	animation: appear var(--edj-duration-long) ease-out both;
+	color: hsl(var(--edj-color-text-primary));
+}
+
+.sendData button {
+	box-sizing: border-box;
+	max-inline-size: 100%;
+	border: var(--edj-length-x1) solid hsla(var(--edj-color-text-secondary), 0.6);
+	border-radius: var(--edj-border-radius);
+	padding: var(--edj-length-x8) var(--edj-length-x16);
+	background-color: transparent;
+	color: inherit;
+	font: var(--edj-font-subtitle);
+	overflow-wrap: anywhere;
+	cursor: pointer;
+}
+
+.sendData button:focus-visible {
+	outline: var(--edj-length-x2) solid hsl(var(--edj-color-text-highlight));
+	outline-offset: var(--edj-length-x2);
+}
+
+.sendData button:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.sendData button:hover:not(:disabled) {
+	border-color: hsl(var(--edj-color-text-highlight));
+}
+
+@keyframes appear {
+	from {
+		opacity: 0;
+		transform: translateY(var(--edj-length-x8));
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sendData {
+		animation: none;
+	}
+}

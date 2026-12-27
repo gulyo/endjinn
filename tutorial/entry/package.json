@@ -31,6 +31,7 @@
 		"@tutorial/step001": "workspace:*",
 		"@tutorial/step002": "workspace:*",
 		"@tutorial/step003": "workspace:*",
+		"@tutorial/step004": "workspace:*",
 		"@reduxjs/toolkit": "catalog:",
 		"@types/react": "catalog:",
 		"@types/react-dom": "catalog:",

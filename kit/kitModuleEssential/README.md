@@ -28,7 +28,9 @@ Modules (payload interfaces, exported from `src/interface/<name>/`; each has `Mo
   the earliest chunk - or, when longer than `maxLength` (20), its first word - from `chunks` to `primitive`. The
   `markdown` Renderer calls `commitChunk` on a timer to type the text;
 - `outlet` — `ModuleOutlet`: active Renderer, labels and selector flag of an outlet Renderer;
-- `primitive` — `ModulePrimitive`: a primitive value with an optional label.
+- `primitive` — `ModulePrimitive`: a primitive value with an optional label;
+- `sendData` — `ModuleSendData`: a button (`label`, optional `disabled`, `name`, `type`) plus the optional `action`
+  `Alias` that the `sendData` Renderer stores in the `DATA` Message it transmits.
 
 `registerProvidableConstructors` registers the Module classes under `ProviderName.MODULE`. They extend the `Module`
 registered under the default key (e.g. the Redux one of `@endjinn/state-redux`), so register this kit **after** the

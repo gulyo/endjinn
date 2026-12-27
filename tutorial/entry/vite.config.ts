@@ -25,6 +25,7 @@ export default defineConfig(
 					"@tutorial/step001",
 					"@tutorial/step002",
 					"@tutorial/step003",
+					"@tutorial/step004",
 				],
 			}),
 		],
