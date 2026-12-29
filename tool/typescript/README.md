@@ -10,6 +10,7 @@ All configs are written for the latest TypeScript (7.x, the native compiler).
 | `library-react.json`   | library | Libraries that ship or consume React `.tsx` source (e.g. tutorial steps using the React renderer kit) |
 | `library-angular.json` | library | Libraries that ship or consume Angular source (e.g. tutorial steps using the Angular renderer kit)    |
 | `node.json`            | base    | Node.js runtime projects (Node latest LTS)                                                            |
+| `back.json`            | node    | Back-ends in `tutorial/back` (adds the `dom` lib for shared libs and `allowImportingTsExtensions`)    |
 | `vite.json`            | base    | The Node.js side of a Vite project (e.g. `vite.config.ts`)                                            |
 | `react.json`           | base    | Browser apps using React (built with Vite)                                                            |
 | `angular.json`         | base    | Browser apps using Angular (built with the Angular CLI)                                               |

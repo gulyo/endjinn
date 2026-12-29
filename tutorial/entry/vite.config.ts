@@ -16,6 +16,7 @@ export default defineConfig(
 				libraries: [
 					"@endjinn/design",
 					"@endjinn/communication-rxjs",
+					"@endjinn/courier-network",
 					"@endjinn/state-redux",
 					"@endjinn/engine",
 					"@endjinn/kit-module-essential",
@@ -26,6 +27,7 @@ export default defineConfig(
 					"@tutorial/step002",
 					"@tutorial/step003",
 					"@tutorial/step004",
+					"@tutorial/step005",
 				],
 			}),
 		],

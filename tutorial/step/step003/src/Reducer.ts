@@ -1,9 +1,8 @@
 import {
-	type CommandUpdateRenderableDto,
 	CommandType,
+	type CommandUpdateRenderableDto,
 	type Courier,
 	type Engine,
-	type MessageDataDto,
 	type MessageDto,
 	MessageType,
 	type PathTree,
@@ -46,7 +45,7 @@ export class Reducer {
 				break;
 			case MessageType.DATA:
 				this.#show(SYS_MODULE_PATH, this.#formatter.formatSystem(message));
-				this.#show(DATA_MODULE_PATH, this.#formatter.formatData(message as MessageDataDto));
+				this.#show(DATA_MODULE_PATH, this.#formatter.formatData(message));
 				break;
 			default:
 				break;

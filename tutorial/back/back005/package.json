@@ -1,0 +1,43 @@
+{
+	"name": "@tutorial/back005",
+	"version": "0.1.0",
+	"description": "Tutorial back-end 5: an Express app accepting the Messages of the HTTP Courier of step 005",
+	"license": "MIT",
+	"type": "module",
+	"main": "dist/index.js",
+	"scripts": {
+		"build": "vite build",
+		"check-types": "tsc -p tsconfig.json",
+		"dev": "tsx watch --conditions=@endjinn/source src/index.ts",
+		"lint": "eslint --fix .",
+		"start": "node dist/index.js"
+	},
+	"repository": {
+		"type": "git",
+		"url": "gitea@gitea.gulyo:gulyo/endjinn.git"
+	},
+	"private": true,
+	"dependencies": {
+		"@endjinn/courier-network": "workspace:*",
+		"@endjinn/interface": "workspace:*",
+		"@endjinn/kit-module-essential": "workspace:*",
+		"@endjinn/kit-renderer-essential-react": "workspace:*",
+		"@endjinn/util": "workspace:*",
+		"cors": "catalog:",
+		"express": "catalog:"
+	},
+	"devDependencies": {
+		"@endjinn/eslint": "workspace:*",
+		"@endjinn/prettier": "workspace:*",
+		"@endjinn/typescript": "workspace:*",
+		"@endjinn/vite-config": "workspace:*",
+		"@types/cors": "catalog:",
+		"@types/express": "catalog:",
+		"@types/node": "catalog:",
+		"eslint": "catalog:",
+		"prettier": "catalog:",
+		"tsx": "catalog:",
+		"typescript": "catalog:",
+		"vite": "catalog:"
+	}
+}

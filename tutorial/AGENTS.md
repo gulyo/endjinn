@@ -32,3 +32,10 @@
    step sets up everything it needs itself, even where that duplicates another step. Scaffolding procedure: **`create-tutorial-step`** skill (`.agents/skills/create-tutorial-step/SKILL.md`).
    Steps are libraries that use a Renderer kit, so their `tsconfig` extends `library-react.json` (React) or
    `library-angular.json` (Angular). If the framework is not stated when a step is requested, ask before creating it.
+6. **`back` holds back-ends.** Node.js apps (mostly Express) in `tutorial/back/backN` that contain and run the logic
+   controlling the Engine of the step `stepNNN` they serve (`back005` ↔ `step005`). Presets: `@endjinn/eslint/node`,
+   `@endjinn/typescript/back.json` (extends `node.json`; adds the `dom` lib, as shared libs use DOM types, and
+   `allowImportingTsExtensions`, as the Vite config imports `.ts` sources). Built with Vite (`defineLibraryConfig`, a single `dist/index.js`), run in dev
+   with `tsx watch --conditions=@endjinn/source`. Steps and back-ends are independent applications: `tutorial/entry`
+   carries no step-specific patches, so a back-end enables CORS itself and its step calls it by a fixed `localhost` URL
+   (demo only).

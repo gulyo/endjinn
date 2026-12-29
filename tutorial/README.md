@@ -16,3 +16,6 @@ Rules for working in `tutorial` projects: [`AGENTS.md`](./AGENTS.md).
 | [step002](./step/step002) | `@tutorial/step002` | Second tutorial step: standalone; streams Markdown chunk by chunk (typing + fade-in) into a `markdown` Renderer. |
 | [step003](./step/step003) | `@tutorial/step003` | Third tutorial step: standalone; `input` Renderers (text, number, checkbox, ...) whose `onChange` updates their Module. |
 | [step004](./step/step004) | `@tutorial/step004` | Fourth tutorial step: standalone; three `input` Renderers and a `sendData` button that transmits their data. |
+| [step005](./step/step005) | `@tutorial/step005` | Fifth tutorial step: standalone; a `layoutSingle` Layout and an HTTP Courier posting the Messages to `back005`. |
+| [back](./back) | — | Folder of tutorial back-ends (Node.js / Express apps running the logic that controls an Engine); each serves a step. Members: see its README. |
+| [back005](./back/back005) | `@tutorial/back005` | Back-end of step 005: an Express endpoint accepting the Messages of its HTTP Courier. |

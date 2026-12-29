@@ -6,6 +6,7 @@ packages:
   - "tool/*"
   - "tutorial/*"
   - "tutorial/step/*"
+  - "tutorial/back/*"
 
 # All versions in the monorepo come from the "catalog:" set below.
 catalog:
@@ -52,6 +53,10 @@ catalog:
   vitest: ^5.1.2
   "@modelcontextprotocol/sdk": ^1.32.3
   zod: ^4.6.7
+  express: ^5.3.0
+  cors: ^2.8.6
+  "@types/cors": ^2.8.19
+  "@types/express": ^5.0.6
 
 # TreeNode catalogs: "typescript-classic" (reference: "catalog:typescript-classic")
 # gives the lint toolchain the classic TypeScript 6 API, because

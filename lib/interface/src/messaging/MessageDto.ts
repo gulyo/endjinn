@@ -1,3 +1,3 @@
-import type { MessageFrame } from "./message";
+import type { MessageDataDto, MessageSystemInitDto, MessageSystemShutdownDto } from "./message";
 
-export type MessageDto = MessageFrame;
+export type MessageDto = MessageSystemInitDto | MessageSystemShutdownDto | MessageDataDto;

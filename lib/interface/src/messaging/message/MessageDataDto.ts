@@ -1,6 +1,7 @@
 import type { MessageFrame } from "./MessageFrame";
 import type { Alias } from "../../structure";
 import type { RenderableDto } from "../../render";
+import { MessageType } from "../../enumerable";
 
 /**
  * Content of a set of Renderables
@@ -12,4 +13,6 @@ export interface MessageDataDto extends MessageFrame {
 	renderables: {
 		[alias in Alias]: RenderableDto;
 	};
+
+	type: MessageType.DATA;
 }
