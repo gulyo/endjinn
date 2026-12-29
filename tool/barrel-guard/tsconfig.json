@@ -1,0 +1,9 @@
+{
+	"extends": "@endjinn/typescript/node.json",
+	"include": [
+		"src/**/*.ts",
+		"test/**/*.ts",
+		"vite.config.ts",
+		"eslint.config.ts"
+	]
+}

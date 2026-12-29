@@ -10,6 +10,7 @@ Rules for working in `tool` packages: [`AGENTS.md`](./AGENTS.md).
 
 | Package                                                         | Purpose                                                                                                                                                                        |
 | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`@endjinn/barrel-guard`](./barrel-guard)                       | MCP server (stdio) that checks and fixes barrel (`index.ts`) usage and the one-export-per-file rule; registered in the root `.mcp.json`.                                       |
 | [`@endjinn/eslint`](./eslint)                                   | Shared ESLint flat configs (`base`, `library`, `node`, `react`, `angular`) — TypeScript presets that also run Prettier as a lint rule.                                         |
 | [`@endjinn/prettier`](./prettier)                               | Shared Prettier configuration, as a TypeScript file that Prettier ≥ 3.6 loads natively.                                                                                        |
 | [`@endjinn/stylelint`](./stylelint)                             | Shared Stylelint configuration (design-system CSS rules) plus the shared `vite-plugin-stylelint` options.                                                                      |

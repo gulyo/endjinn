@@ -1,0 +1,31 @@
+{
+	"name": "@endjinn/barrel-guard",
+	"version": "0.1.0",
+	"private": true,
+	"description": "MCP server that checks and fixes barrel (index.ts) usage and the one-export-per-file rule.",
+	"type": "module",
+	"scripts": {
+		"start": "tsx src/main.ts",
+		"build": "vite build",
+		"check-types": "tsc -p tsconfig.json",
+		"lint": "eslint .",
+		"test": "vitest run"
+	},
+	"dependencies": {
+		"@modelcontextprotocol/sdk": "catalog:",
+		"typescript": "catalog:typescript-classic",
+		"zod": "catalog:"
+	},
+	"devDependencies": {
+		"@endjinn/eslint": "workspace:*",
+		"@endjinn/prettier": "workspace:*",
+		"@endjinn/typescript": "workspace:*",
+		"@types/node": "catalog:",
+		"eslint": "catalog:",
+		"jiti": "catalog:",
+		"prettier": "catalog:",
+		"tsx": "catalog:",
+		"vite": "catalog:",
+		"vitest": "catalog:"
+	}
+}

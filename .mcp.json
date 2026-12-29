@@ -1,0 +1,16 @@
+{
+	"mcpServers": {
+		"context7": {
+			"type": "stdio",
+			"command": "pnpm",
+			"args": ["dlx", "@upstash/context7-mcp"],
+			"env": {}
+		},
+		"barrel-guard": {
+			"type": "stdio",
+			"command": "pnpm",
+			"args": ["exec", "tsx", "tool/barrel-guard/src/main.ts"],
+			"env": {}
+		}
+	}
+}

@@ -93,6 +93,9 @@ endjinn/
 17. **Prefer skills over documentation.** Wherever a skill would make sense (a repeatable procedure, a checklist,
     exact file shapes), write it as a skill in `.agents/skills/` and only link to it from the docs, instead of
     expanding the `AGENTS.md` / `README.md` text.
+18. **Maintain barrels with the `barrel-guard` MCP tool** (`tool/barrel-guard`, registered in `.mcp.json`). After
+    adding, moving or renaming files, run `check_barrels` and `check_single_export`; fix violations with `fix_barrels`
+    (dry run first, then `apply: true`). Use the `context7` MCP server for current library documentation.
 
 ### Css
 

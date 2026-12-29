@@ -49,6 +49,9 @@ catalog:
   react-markdown: ^10.1.0
   remark-gfm: ^4.0.1
   remend: ^1.5.2
+  vitest: ^5.1.2
+  "@modelcontextprotocol/sdk": ^1.32.3
+  zod: ^4.6.7
 
 # TreeNode catalogs: "typescript-classic" (reference: "catalog:typescript-classic")
 # gives the lint toolchain the classic TypeScript 6 API, because
