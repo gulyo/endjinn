@@ -1,3 +1,3 @@
-import type { createLayoutReactBase } from "../renderer/base/createLayoutReactBase";
+import type { createLayoutReactBase } from "../renderer/base";
 
 export type LayoutReactBase = ReturnType<typeof createLayoutReactBase>;

@@ -22,7 +22,7 @@
 
 import type { ProvidableLibrary } from "@endjinn/interface";
 import { registerProvidableConstructors } from "./registerProvidableConstructors";
-import type { LibraryArgs } from "./interface/LibraryArgs";
+import type { LibraryArgs } from "./interface";
 
 export * from "./enumerable";
 export * from "./error";
