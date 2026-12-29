@@ -1,3 +1,8 @@
-import type { MessageDataDto, MessageSystemInitDto, MessageSystemShutdownDto } from "./message";
+import type {
+	MessageDataDto,
+	MessageSystemInitDto,
+	MessageSystemShutdownDto,
+	MessageSystemWarningDto,
+} from "./message";
 
-export type MessageDto = MessageSystemInitDto | MessageSystemShutdownDto | MessageDataDto;
+export type MessageDto = MessageSystemInitDto | MessageSystemShutdownDto | MessageSystemWarningDto | MessageDataDto;

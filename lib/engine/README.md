@@ -33,6 +33,8 @@ by `getDefaultProcessorList`:
   `control/typeguard`) and the Command specifies `area` or `weight`, it instructs an `ASSIGN_RENDERER_TO_AREA` Command;
 - `assignRendererToArea` — `ASSIGN_RENDERER_TO_AREA`: finds the parent Layout of `path` and calls its
   `assignRendererToArea`; ignored when the parent is not a Layout;
+- `deleteModule` — `DELETE_MODULE`: disposes the Module at `path` (and its sub-tree); an invalid path transmits a
+  `SYSTEM_WARNING` Message (`INVALID_PATH`, payload: the path, plus the `pUid` and type of the Command);
 - `updateRenderable` — `UPDATE_RENDERABLE`;
 - `debug` — logs every Command.
 

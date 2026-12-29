@@ -21,6 +21,10 @@ export const getDefaultProcessorList = (args?: { debug?: boolean }): ProcessorDt
 				weight: 30,
 			},
 			{
+				address: { key: KeyProcessor.DELETE_MODULE },
+				weight: 40,
+			},
+			{
 				address: { key: KeyProcessor.UPDATE_RENDERABLE },
 				weight: 40,
 			},

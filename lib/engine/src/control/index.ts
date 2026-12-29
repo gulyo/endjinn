@@ -4,5 +4,6 @@ export * from "./ProcessorBase";
 export * from "./ProcessorCreateRenderable";
 export * from "./ProcessorCreateRenderer";
 export * from "./ProcessorDebug";
+export * from "./ProcessorDeleteModule";
 export * from "./ProcessorUpdateRenderable";
 export * from "./typeguard";

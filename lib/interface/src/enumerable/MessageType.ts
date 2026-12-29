@@ -14,4 +14,9 @@ export enum MessageType {
 	 * React pattern - the state has changed
 	 */
 	DATA = "data",
+	/**
+	 * The Engine could not do what a Command asked for. The Message names the reason (`MessageSystemWarningType`) and
+	 * carries a reason specific payload.
+	 */
+	SYSTEM_WARNING = "systemWarning",
 }

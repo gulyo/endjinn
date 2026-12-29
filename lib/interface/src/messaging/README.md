@@ -16,7 +16,8 @@ the `dataRelay` Trigger sends `DATA` Messages. Who owns the message counter is n
 | [`MessageFrame`](./message/MessageFrame.ts)     | Properties every Message carries: `type` (`MessageType`, the main filtering property), `header`, optional `action` (an `Alias`).                                |
 | [`MessageHeader`](./message/MessageHeader.ts)   | `counter` (ordering / lost-message detection), `engineId`, `pUid`, `timestamp`, `defaultWeight`.                                                                |
 | [`MessageDataDto`](./message/MessageDataDto.ts) | A `DATA` Message: `renderables`, the `RenderableDto`-s by alias.                                                                                                |
-| [`MessageType`](../enumerable/MessageType.ts)   | `SYSTEM_INIT` (Engine set up), `SYSTEM_SHUTDOWN` (Engine being disposed), `DATA` (the state changed).                                                           |
+| [`MessageSystemWarningDto`](./message/systemWarning/MessageSystemWarningDto.ts) | A `SYSTEM_WARNING` Message, composed of subtypes on the `askRenderer` pattern: `MessageSystemWarningBase<TPayload>` (`warning`: `MessageSystemWarningType`, `payload`, plus `commandPUid` / `commandType` of the originating Command) and one interface per reason, e.g. `MessageSystemWarningInvalidPathDto` (payload: the invalid `PathTree`). |
+| [`MessageType`](../enumerable/MessageType.ts)   | `SYSTEM_INIT` (Engine set up), `SYSTEM_SHUTDOWN` (Engine being disposed), `DATA` (the state changed), `SYSTEM_WARNING` (the Engine could not do what a Command asked).                                                           |
 
 Design notes taken from the doc comments:
 

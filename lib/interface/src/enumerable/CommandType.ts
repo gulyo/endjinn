@@ -24,6 +24,10 @@ export enum CommandType {
 	 */
 	CREATE_RENDERER = "createRenderer",
 	/**
+	 * Deletes (disposes) a Module in the Engine's Renderable forest
+	 */
+	DELETE_MODULE = "deleteModule",
+	/**
 	 * Updates the content of a Renderable in the Engine's Renderable forest
 	 */
 	UPDATE_RENDERABLE = "updateRenderable",

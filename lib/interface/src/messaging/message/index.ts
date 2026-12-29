@@ -3,3 +3,4 @@ export type * from "./MessageFrame";
 export type * from "./MessageHeader";
 export type * from "./MessageSystemInitDto";
 export type * from "./MessageSystemShutdownDto";
+export type * from "./systemWarning";
