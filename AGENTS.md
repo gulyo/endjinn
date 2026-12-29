@@ -121,6 +121,7 @@ Procedures live in skills, not in the docs - load the matching skill before star
 | `providable-implementation`   | `createX(baseClass)` factories, `withSource`, registering in a Registry           |
 | `create-module`               | New Module type in `kit/kitModuleEssential`: payload / Module / Dto shapes       |
 | `create-react-renderer`       | React Renderers in the kit: `renderContent`, CSS modules, registration           |
+| `create-network-courier`      | Network Couriers in `lib/courierNetwork`: return path, Source, parsers, registry |
 | `create-layout`               | Layouts / Areas                                                                  |
 | `create-tutorial-step`        | New `tutorial/step/stepNNN`                                                      |
 | `kit-docs-sync`               | Catalogue sync after any kit Module / Renderer change                            |
