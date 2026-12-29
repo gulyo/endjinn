@@ -10,6 +10,7 @@ the `dataRelay` Trigger sends `DATA` Messages. Who owns the message counter is n
 | Element                                         | Concept                                                                                                                                                         |
 | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`Courier`](./Courier.ts)                       | A `Source<MessageDto>` with a `transmit` function that sends Messages over some channel. Transmission is not guaranteed: a Courier may filter or drop Messages. |
+| `Courier.commands` (optional)                   | The return channel: an `Observable<CommandDto[]>` of Commands the logic sent back. The Engine subscribes to it in `addCourier` and instructs every batch. |
 | [`Transmitter`](./Transmitter.ts)               | The function type `(message: MessageDto) => Promise<void>` - always async, so transmitting never blocks.                                                         |
 | [`MessageDto`](./MessageDto.ts)                 | Alias of `MessageFrame`: what a Courier transmits.                                                                                                              |
 | [`MessageFrame`](./message/MessageFrame.ts)     | Properties every Message carries: `type` (`MessageType`, the main filtering property), `header`, optional `action` (an `Alias`).                                |

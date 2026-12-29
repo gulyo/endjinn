@@ -12,6 +12,7 @@ published to npm. Rules for working in `lib` projects: [`AGENTS.md`](./AGENTS.md
 | Package                                                  | Purpose                                                                                                                       |
 | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | [`@endjinn/communication-rxjs`](./communicationRxJs)     | RxJS-backed implementation of EnDjinn's `communication` contracts — `Source` / `Observable` built directly on RxJS operators. |
+| [`@endjinn/courier-network`](./courierNetwork)           | Couriers that send Messages over the network and feed the returned Commands to the Engine (HTTP, SSE, NDJSON stream).                       |
 | [`@endjinn/dependency-injection`](./dependencyInjection) | Dependency-injection runtime that registers and provides `Providable` instances, incl. the generic `Module` base classes.     |
 | [`@endjinn/design`](./design)                            | Design-system primitives — CSS variables and theme tokens for the ecosystem.                                                  |
 | [`@endjinn/engine`](./engine)                            | The core engine: the runtime that drives EnDjinn web applications, incl. the generic `Block` and `Renderer` base classes.                    |

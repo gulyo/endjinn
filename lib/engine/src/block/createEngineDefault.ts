@@ -28,6 +28,7 @@ import { resolveProvider } from "@endjinn/dependency-injection";
  */
 export const createEngineDefault = (baseClass: ProvidableConstructor): ProvidableConstructor<Engine> =>
 	class EngineDefault extends baseClass implements Engine {
+		#commandSubscriptions: { unsubscribe(): void }[] = [];
 		#couriers?: Manager<Courier>;
 		#disposed = false;
 		#renderables?: Manager<Renderable>;
@@ -41,6 +42,12 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 
 		public addCourier(courier: Courier) {
 			this.#couriers?.addSafe({ uid: courier.pUid, item: courier });
+			const subscription = courier.commands?.subscribe((commands) => {
+				this.instruct(commands);
+			});
+			if (subscription) {
+				this.#commandSubscriptions.push(subscription);
+			}
 		}
 
 		public addRenderable(renderable: Renderable) {
@@ -165,7 +172,7 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 		}
 
 		/**
-		 * Idempotent cascade: Couriers go first, then Renderers (they subscribe to Renderables), then the Renderables, then the
+		 * Idempotent cascade: the Command subscriptions of the Couriers end first, then the Couriers, then Renderers (they subscribe to Renderables), then the Renderables, then the
 		 * Managers holding them and the Instructor, and finally the base class. Items are snapshotted before disposal
 		 * because their dispose handlers remove them from the Managers.
 		 */
@@ -174,6 +181,10 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 				return;
 			}
 			this.#disposed = true;
+			this.#commandSubscriptions.forEach((subscription) => {
+				subscription.unsubscribe();
+			});
+			this.#commandSubscriptions = [];
 			this.#disposeManager(this.#couriers);
 			this.#disposeManager(this.#renderers);
 			this.#disposeManager(this.#renderables);

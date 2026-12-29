@@ -1,12 +1,22 @@
 import type { Transmitter } from "./Transmitter";
 import type { MessageDto } from "./MessageDto";
-import type { Source } from "../communication";
+import type { Observable, Source } from "../communication";
+import type { CommandDto } from "../control";
 import type { Providable } from "../injection";
 
 /**
  * The logic lives outside the Engine, a Courier transmits Messages from the Engine to the logic.
  */
 export interface Courier extends Source<MessageDto> {
+	/**
+	 * Optional return channel: the Commands the logic on the other end of the channel sent back.
+	 *
+	 * When a Courier provides it, the Engine subscribes to it as the Courier is added (`Engine.addCourier`) and feeds
+	 * every emitted batch to its Instructor. It is available once the Courier has its `sysArgs` (a Courier typically
+	 * creates it from a `Source` Provider there).
+	 */
+	readonly commands?: Observable<CommandDto[]>;
+
 	readonly dto: Providable["dto"];
 
 	/**

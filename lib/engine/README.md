@@ -60,6 +60,9 @@ a failing Courier does not affect the others. `engine.ready()` transmits the `Me
 (counter `0`) and must be called once, after the whole setup (Modules, Renderers, Triggers, Reducers) is done. The tutorial entry and steps add a `DEBUG` and a `DIRECT` Courier when
 they create their Engine.
 
+If a Courier has the optional `commands` Observable, `engine.addCourier` subscribes to it and passes every emitted batch to
+`instruct`; the subscriptions end on dispose. Network Couriers live in [`@endjinn/courier-network`](../courierNetwork).
+
 ## Watchers and Triggers
 
 `createWatcherBase(baseClass)` (in [`src/watcher`](./src/watcher)) holds what Renderers and Triggers share: it resolves
