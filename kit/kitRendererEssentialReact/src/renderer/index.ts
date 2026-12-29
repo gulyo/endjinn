@@ -7,3 +7,4 @@ export * from "./markdown";
 export * from "./outlet";
 export * from "./sendData";
 export * from "./text";
+export * from "./toast";

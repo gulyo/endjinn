@@ -7,4 +7,5 @@ export enum KeyRendererEssential {
 	OUTLET = "outlet",
 	SEND_DATA = "sendData",
 	TEXT = "text",
+	TOAST = "toast",
 }

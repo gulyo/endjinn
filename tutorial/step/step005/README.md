@@ -5,7 +5,7 @@ standalone (it uses nothing from other steps) and has no UI of its own: it is th
 
 | Export      | Purpose                                                                                                                                      |
 |-------------|----------------------------------------------------------------------------------------------------------------------------------------------|
-| `initLogic` | Sets up an empty `layoutSingle` Layout (`main`, its Module has the same path - the Modules of `back005` are created below it); its content (`Query` input, `Send` button, `results` Outlet) is created by the Commands `back005` returns for `SYSTEM_INIT`. Ends with `engine.ready()`.                            |
+| `initLogic` | Sets up an empty `layoutSingle` Layout (`main`, its Module has the same path - the Modules of `back005` are created below it); its content (`Query` input, `Send` button, `results` Outlet) is created by the Commands `back005` returns for `SYSTEM_INIT`. Also creates the `toast` Renderer (`ModuleToast` at `main/toast`) that shows the Toasts `back005` sends, e.g. "connected" on `SYSTEM_INIT`. Ends with `engine.ready()`.                            |
 | `initEngine` | Creates the Engine: besides the `DEBUG` and `DIRECT` Couriers it has an HTTP Courier (`@endjinn/courier-network`) pointing to `back005`. |
 
 The HTTP Courier POSTs every Message the Engine transmits (starting with `SYSTEM_INIT`) to the endpoint

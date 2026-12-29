@@ -12,8 +12,16 @@ import { createOutletUpdateCommand } from "./createOutletUpdateCommand";
 import { createQueryCommands } from "./createQueryCommands";
 import { createResultsCommands } from "./createResultsCommands";
 import { createSendCommands } from "./createSendCommands";
+import { createToastCommand } from "./createToastCommand";
 import type { ImageSearch } from "./ImageSearch";
-import { GALLERY_IMAGE_COUNT, GALLERY_NAME_PREFIX, QUERY_NAME, RESULTS_NAME, SEND_ACTION } from "./reducer.constant";
+import {
+	GALLERY_IMAGE_COUNT,
+	GALLERY_NAME_PREFIX,
+	QUERY_NAME,
+	RESULTS_NAME,
+	SEND_ACTION,
+	TOAST_CONNECTED_MESSAGE,
+} from "./reducer.constant";
 
 /**
  * A `RenderableDto` as sent by a `sendData` Renderer: extended with the current state as `content`.
@@ -23,7 +31,8 @@ type RenderableWithContent<TContent> = RenderableDto & { content?: TContent };
 /**
  * Reduces a Message received from the Engine of step 005 into the Commands the Engine should execute:
  *
- * - `SYSTEM_INIT` builds the UI in the `main` Layout: the `Query` input, the `Send` button and the `results` Outlet;
+ * - `SYSTEM_INIT` builds the UI in the `main` Layout: the `Query` input, the `Send` button and the `results` Outlet, and
+ *   shows an `info` Toast (in the `toast` Renderer of the step) that the client connected;
  * - `DATA` with the action `newGalleryTopic` (the `Send` button) searches images for the text of `Query` and shows the
  *   first ones in a new gallery (a `GRID` Layout) in the `results` Outlet, labelled with the text.
  *
@@ -51,6 +60,7 @@ export class Reducer {
 					...createQueryCommands(DEFAULT_RENDERER_WEIGHT),
 					...createResultsCommands(DEFAULT_RENDERER_WEIGHT + 2),
 					...createSendCommands(DEFAULT_RENDERER_WEIGHT + 1),
+					createToastCommand(TOAST_CONNECTED_MESSAGE),
 				];
 			case MessageType.DATA:
 				return message.action === SEND_ACTION ? this.#newGalleryTopic(message) : [];

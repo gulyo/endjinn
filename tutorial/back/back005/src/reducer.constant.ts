@@ -10,6 +10,7 @@ export const RENDERER_KEY_INPUT = "input" satisfies `${KeyRendererEssential.INPU
 export const RENDERER_KEY_OUTLET = "outlet" satisfies `${KeyRendererEssential.OUTLET}`;
 export const RENDERER_KEY_LAYOUT_SINGLE = "layoutSingle" satisfies `${KeyRendererEssential.LAYOUT_SINGLE}`;
 export const RENDERER_KEY_SEND_DATA = "sendData" satisfies `${KeyRendererEssential.SEND_DATA}`;
+export const RENDERER_KEY_TOAST = "toast" satisfies `${KeyRendererEssential.TOAST}`;
 
 /**
  * Name of the Area of the `main` `layoutSingle` Layout of step 005 all the Renderers join.
@@ -30,6 +31,16 @@ export const SEND_NAME = "Send";
  * Name of the Outlet showing the results: the last element of its path.
  */
 export const RESULTS_NAME = "results";
+
+/**
+ * Name of the `toast` Renderer (and of its Module) the step creates in the `main` Layout: the last element of its path.
+ */
+export const TOAST_NAME = "toast";
+
+/**
+ * Text of the Toast shown when the client connects.
+ */
+export const TOAST_CONNECTED_MESSAGE = "Connected to the back-end (back005).";
 
 /**
  * `action` of the Messages the `Send` button transmits.
@@ -64,3 +75,4 @@ export const MAIN_PATH: PathTree = ["main"];
 export const QUERY_PATH: PathTree = [...MAIN_PATH, QUERY_NAME];
 export const SEND_PATH: PathTree = [...MAIN_PATH, SEND_NAME];
 export const RESULTS_PATH: PathTree = [...MAIN_PATH, RESULTS_NAME];
+export const TOAST_PATH: PathTree = [...MAIN_PATH, TOAST_NAME];

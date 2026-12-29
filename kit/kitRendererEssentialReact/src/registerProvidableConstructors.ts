@@ -13,6 +13,7 @@ import {
 	createRendererReactBase,
 	createRendererSendData,
 	createRendererText,
+	createRendererToast,
 } from "./renderer";
 import type { DomainArgsReact, LibraryArgs } from "./interface";
 import type {
@@ -126,6 +127,15 @@ export const registerProvidableConstructors: ProvidableLibrary<LibraryArgs>["reg
 	provider.register({
 		...addressText,
 		constructorFn: createRendererText(createRendererReactBase(baseRenderer)),
+	});
+
+	const addressToast = override({
+		provider: ProviderName.RENDERER,
+		address: { domain, key: KeyRendererEssential.TOAST },
+	});
+	provider.register({
+		...addressToast,
+		constructorFn: createRendererToast(createRendererReactBase(baseRenderer)),
 	});
 
 	return args;

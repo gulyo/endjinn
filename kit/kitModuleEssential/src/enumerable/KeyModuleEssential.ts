@@ -3,4 +3,5 @@
  */
 export enum KeyModuleEssential {
 	MARKDOWN = "markdown",
+	TOAST = "toast",
 }

@@ -27,6 +27,13 @@ Modules (payload interfaces, exported from `src/interface/<name>/`; each has `Mo
   synchronous step: `update({ chunk })` (an `UPDATE_RENDERABLE` payload) appends a chunk, `commitChunk(maxLength)` moves
   the earliest chunk - or, when longer than `maxLength` (20), its first word - from `chunks` to `primitive`. The
   `markdown` Renderer calls `commitChunk` on a timer to type the text;
+- `toast` — `ModuleToast` (registered under `KeyModuleEssential.TOAST`, a **class**): temporary messages for the user.
+  The payload holds the `visible` Toasts, the `queue` of waiting ones, `maxVisible` (default 2), `defaultTimeout` (ms,
+  the Renderer defaults it to 5000) and the anchor `corner`. A Toast (`ModuleToastItem`) has a `message`, a `variant`
+  (`info` / `success` / `warning` / `error`), `dismissible`, `timeout` and `noTimeout` (never expires). Two
+  operations: `update({ toast })` appends a new Toast to `queue` (the Module assigns the ascending `id`),
+  `update({ dismiss })` removes one by `id`; `admit()` moves waiting Toasts into `visible` while there is room. The
+  `toast` Renderer calls `admit` and removes expired Toasts;
 - `outlet` — `ModuleOutlet`: active Renderer, labels and selector flag of an outlet Renderer;
 - `primitive` — `ModulePrimitive`: a primitive value with an optional label;
 - `sendData` — `ModuleSendData`: a button (`label`, optional `disabled`, `name`, `type`) plus the optional `action`

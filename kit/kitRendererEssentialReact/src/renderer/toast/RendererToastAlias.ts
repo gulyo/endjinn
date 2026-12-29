@@ -1,0 +1,1 @@
+export type RendererToastAlias = "toast";

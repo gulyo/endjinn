@@ -26,6 +26,17 @@ Implementations (registered by `registerProvidableConstructors` under `KeyRender
   (`aliasMap: { sendData: [...path], <anyAlias>: [...path] }`);
 - `text` — displays the primitive of a `ModulePrimitive` Module as text, with its optional label. The Module is
   bound through the `text` alias (`aliasMap: { text: [...path] }`);
+- `toast` — displays the `visible` Toasts of a `ModuleToast` (message, `variant` colors from the Theme, a dismiss
+  button unless `dismissible` is `false`). Bound through the `toast` alias (`aliasMap: { toast: [...path] }`). Bound to a
+  `ModuleToast`, a `ToastScheduler` runs the stack: it admits the waiting Toasts (`admit`) as room frees up and removes
+  each Toast after its timeout (`timeout` / `defaultTimeout` / default 5000 ms, counted from the moment it became
+  visible; `noTimeout` keeps it), the two processes independent of each other. The dismiss button issues an
+  `UPDATE_RENDERABLE` Command `{ dismiss: id }`. Anchoring is pure CSS (anchor positioning, no JS layout): the stack is
+  `position: fixed` and placed in the payload's `corner` of the element that contains it - the stylesheet names that
+  parent an anchor (`:has(> .stack)`, `anchor-scope`; inside a Layout the wrapper `div[data-container-renderer]` is
+  skipped and the Layout's element is the anchor), so several Toast Renderers never meet and no container is
+  modified or has to be positioned. The width is limited to the container's (`anchor-size`). The newest Toast is the
+  closest to the corner;
 - `image` — displays a `ModuleImage` Module (`ModuleImagePayload`) as an `img` element, bound through the `image`
   alias (`aliasMap: { image: [...path] }`). The `base64` data url wins over `url`; `objectFit` is a CSS-module class,
   `objectPosition` / `aspectRatio` reach the stylesheet as CSS custom properties;

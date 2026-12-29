@@ -2,7 +2,7 @@ import { type ProvidableLibrary, ProviderName } from "@endjinn/interface";
 import { ProvidersNotSetError } from "@endjinn/dependency-injection";
 import { addressProviderIdentical, DEFAULT_KEY } from "@endjinn/util";
 import { KeyModuleEssential } from "./enumerable";
-import { createModuleMarkdown } from "./module";
+import { createModuleMarkdown, createModuleToast } from "./module";
 
 /**
  * Entry point for the loader, or for manually registering the kit's `Module`
@@ -33,6 +33,15 @@ export const registerProvidableConstructors: ProvidableLibrary["registerProvidab
 	provider.register({
 		...addressMarkdown,
 		constructorFn: createModuleMarkdown(baseClass),
+	});
+
+	const addressToast = override({
+		provider: ProviderName.MODULE,
+		address: { domain, key: KeyModuleEssential.TOAST },
+	});
+	provider.register({
+		...addressToast,
+		constructorFn: createModuleToast(baseClass),
 	});
 
 	return args;
