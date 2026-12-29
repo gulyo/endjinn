@@ -7,7 +7,7 @@ import styles from "./RendererLayoutSingleComponent.module.css";
 
 /**
  * Displays every Renderer of the "main" Area, in the display format of the layout Module
- * (`row`: horizontal scroll, `column` and `grid`: vertical scroll). Every Renderer sits in a glass-like container
+ * (`row`: horizontal scroll, `column` and `grid`: vertical scroll). Every Renderer sits in a container
  * `div` carrying its `pUid` in the `data-container-renderer` attribute (a hook for scrolling to a Renderer).
  */
 export const RendererLayoutSingleComponent: EnDjinnComponent<RendererLayoutSingleComponentProps> = ({

@@ -2,6 +2,9 @@ import type { MessageDto } from "@endjinn/interface";
 import { logger } from "@endjinn/util";
 import type { Request, Response } from "express";
 import { HTTP_STATUS_BAD_REQUEST } from "./back.constant";
+import { IconifyImageSearch } from "./IconifyImageSearch";
+import { SvgTileImageSearch } from "./SvgTileImageSearch";
+import { TopUpImageSearch } from "./TopUpImageSearch";
 import { Reducer } from "./Reducer";
 import { EnvelopeFactory } from "./EnvelopeFactory";
 
@@ -11,14 +14,14 @@ import { EnvelopeFactory } from "./EnvelopeFactory";
  */
 export class MessageController {
 	readonly #envelopes = new EnvelopeFactory();
-	readonly #reducer = new Reducer();
+	readonly #reducer = new Reducer(new TopUpImageSearch(new IconifyImageSearch(), new SvgTileImageSearch()));
 
 	/**
 	 * Express request handler: `400` for a body that is not a Message, otherwise `200` with a `MessageEnvelope`.
 	 * @param request
 	 * @param response
 	 */
-	public readonly handle = (request: Request, response: Response): void => {
+	public readonly handle = async (request: Request, response: Response): Promise<void> => {
 		const message = request.body as Partial<MessageDto> | undefined;
 		if (!message?.header || !message.type) {
 			logger.warn("back005: the request body is not a Message");
@@ -26,6 +29,6 @@ export class MessageController {
 			return;
 		}
 		logger.info(`back005: ${message.type} Message #${String(message.header.counter)}`);
-		response.json(this.#envelopes.create(this.#reducer.reduce(message as MessageDto)));
+		response.json(this.#envelopes.create(await this.#reducer.reduce(message as MessageDto)));
 	};
 }

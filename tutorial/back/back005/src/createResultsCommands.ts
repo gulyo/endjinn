@@ -7,7 +7,7 @@ import {
 import type { ModuleOutletPayload } from "@endjinn/kit-module-essential";
 import type { RendererLayoutSingleArea, RendererOutletAlias } from "@endjinn/kit-renderer-essential-react";
 import { commandHeader, DEFAULT_RENDERER_WEIGHT } from "@endjinn/util";
-import { MAIN_AREA, MAIN_PATH, RENDERER_KEY_OUTLET, RESULTS_NAME } from "./reducer.constant";
+import { MAIN_AREA, RENDERER_KEY_OUTLET, RESULTS_PATH } from "./reducer.constant";
 
 /**
  * Commands that create the `results` Outlet: its `ModuleOutlet` and the `outlet` Renderer in the `main` Layout.
@@ -22,12 +22,12 @@ export const createResultsCommands = (
 	{
 		...commandHeader(),
 		type: CommandType.CREATE_MODULE,
-		dto: { path: [RESULTS_NAME], content: {}, providerName: ProviderName.MODULE },
+		dto: { path: RESULTS_PATH, content: {}, providerName: ProviderName.MODULE },
 	},
 	{
 		...commandHeader(),
 		type: CommandType.CREATE_RENDERER,
-		dto: { path: [...MAIN_PATH, RESULTS_NAME], key: RENDERER_KEY_OUTLET, aliasMap: { outlet: [RESULTS_NAME] } },
+		dto: { path: RESULTS_PATH, key: RENDERER_KEY_OUTLET, aliasMap: { outlet: RESULTS_PATH } },
 		area: MAIN_AREA,
 		weight,
 	},

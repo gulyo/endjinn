@@ -8,11 +8,22 @@ import {
 import type { ModuleSendDataPayload } from "@endjinn/kit-module-essential";
 import type { RendererLayoutSingleArea, RendererSendDataAlias } from "@endjinn/kit-renderer-essential-react";
 import { commandHeader, DEFAULT_RENDERER_WEIGHT } from "@endjinn/util";
-import { MAIN_AREA, MAIN_PATH, QUERY_NAME, RENDERER_KEY_SEND_DATA, SEND_ACTION, SEND_NAME } from "./reducer.constant";
+import {
+	MAIN_AREA,
+	QUERY_NAME,
+	QUERY_PATH,
+	RENDERER_KEY_SEND_DATA,
+	RESULTS_NAME,
+	RESULTS_PATH,
+	SEND_ACTION,
+	SEND_NAME,
+	SEND_PATH,
+} from "./reducer.constant";
 
 /**
  * Commands that create the `Send` button: its `ModuleSendData` and the `sendData` Renderer in the `main` Layout. The
- * Renderer is bound to the Module of the `Query` input, so a click transmits its data.
+ * Renderer is bound to the Modules of the `Query` input and the `results` Outlet, so a click transmits their data (the
+ * Reducer needs the labels of the existing galleries to extend them).
  * @param weight weight of the Renderer in the Area
  */
 export const createSendCommands = (
@@ -25,7 +36,7 @@ export const createSendCommands = (
 		...commandHeader(),
 		type: CommandType.CREATE_MODULE,
 		dto: {
-			path: [SEND_NAME],
+			path: SEND_PATH,
 			content: { label: SEND_NAME, action: SEND_ACTION },
 			providerName: ProviderName.MODULE,
 		},
@@ -34,9 +45,13 @@ export const createSendCommands = (
 		...commandHeader(),
 		type: CommandType.CREATE_RENDERER,
 		dto: {
-			path: [...MAIN_PATH, SEND_NAME],
+			path: SEND_PATH,
 			key: RENDERER_KEY_SEND_DATA,
-			aliasMap: { [QUERY_NAME]: [QUERY_NAME], sendData: [SEND_NAME] } as AliasPathMap<RendererSendDataAlias>,
+			aliasMap: {
+				[QUERY_NAME]: QUERY_PATH,
+				[RESULTS_NAME]: RESULTS_PATH,
+				sendData: SEND_PATH,
+			} as AliasPathMap<RendererSendDataAlias>,
 		},
 		area: MAIN_AREA,
 		weight,

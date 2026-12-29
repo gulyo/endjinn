@@ -44,7 +44,7 @@ Implementations (registered by `registerProvidableConstructors` under `KeyRender
   the golden ratio (`--edj-ratio-golden`, `primary` is the wider). Its `ModuleLayout` Module (`ModuleLayoutPayload`) is bound
   through the `layout` alias (`aliasMap: { layout: [...path] }`); the Areas stack their children vertically and scroll on
   their own, so `displayFormat` is not used. The Areas sit next to each other by default; the optional `stacked: true`
-  flag of the Module payload puts `secondary` below `primary`. Children get a glass-like container like in `layoutSingle`
+  flag of the Module payload puts `secondary` below `primary`. Children are wrapped in a container `div` like in `layoutSingle`
   and join an Area through `area: "primary"` / `area: "secondary"` in their `CREATE_RENDERER` Command.
 - `layoutSingle` — a Layout (`LayoutReact`) with one Area, `main`. Its `ModuleLayout` Module (`ModuleLayoutPayload`) is
   bound through the `layout` alias (`aliasMap: { layout: [...path] }`) and sets the Area's `displayFormat`:
@@ -78,9 +78,8 @@ styles into the bundle, so a Renderer needs nothing from the consuming app.
 
 Content Renderers (text, image, input, markdown) share an airy look: an outer margin (`--edj-length-x8`), inner padding
 where they hold text, and a fade-in with a slight upward slide on mount (`--edj-duration-long`, disabled under
-`prefers-reduced-motion`). Layouts and the Outlet are intentionally unstyled in this respect. The exception is LayoutSingle: it wraps each child in a glass-like container `div` (no borders, no blur: the underlying page
-stays sharp; a slight `brightness` backdrop lift, a feathered inner glow and a soft drop shadow, all derived from
-existing design-system colors, mark the plane very subtly) marked with `data-container-renderer="<pUid>"`, a stable hook for
+`prefers-reduced-motion`). Layouts and the Outlet are intentionally unstyled in this respect. The exception are LayoutSingle and LayoutDual: they wrap each child in a plain container `div` (no borders, shadows or
+backdrop effects; in a column / Area it takes the full width and the content decides how much of it it fills) marked with `data-container-renderer="<pUid>"`, a stable hook for
 scrolling to a Renderer.
 
 **Size containment.** A Renderer component must never exceed the size of its container DOM element (usually an Area).

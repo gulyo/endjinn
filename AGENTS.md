@@ -127,6 +127,7 @@ Procedures live in skills, not in the docs - load the matching skill before star
 | `create-network-courier`      | Network Couriers in `lib/courierNetwork`: return path, Source, parsers, registry |
 | `create-layout`               | Layouts / Areas                                                                  |
 | `create-tutorial-step`        | New `tutorial/step/stepNNN`                                                      |
+| `structure-modules-and-renderers` | Paths and nesting of generated Modules / Renderers: mirrored trees, order, names |
 | `kit-docs-sync`               | Catalogue sync after any kit Module / Renderer change                            |
 | `state-in-modules`            | Where state lives (Module payloads)                                              |
 

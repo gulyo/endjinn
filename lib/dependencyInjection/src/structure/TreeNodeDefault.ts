@@ -2,10 +2,11 @@ import { type Alias, type PathTree, type TreeNode } from "@endjinn/interface";
 import { ProvidableBase } from "../providable";
 
 export class TreeNodeDefault extends ProvidableBase implements TreeNode {
+	#parent?: TreeNodeDefault;
 	protected readonly children: Map<Alias, TreeNode> = new Map();
 	declare public readonly dto: TreeNode["dto"];
-	protected readonly name: Alias;
 
+	protected readonly name: Alias;
 	protected readonly path: PathTree;
 
 	public constructor(dto: TreeNode["dto"]) {
@@ -20,6 +21,9 @@ export class TreeNodeDefault extends ProvidableBase implements TreeNode {
 			return;
 		}
 		this.children.set(uid, node);
+		if (node instanceof TreeNodeDefault) {
+			node.#parent = this;
+		}
 	}
 
 	public getAbsolute(path: PathTree): TreeNode | undefined {
@@ -41,7 +45,8 @@ export class TreeNodeDefault extends ProvidableBase implements TreeNode {
 	}
 
 	/**
-	 * Disposes the whole sub-tree (children first, depth first) before disposing the node itself.
+	 * Disposes the whole sub-tree (children first, depth first) before disposing the node itself, then removes the node
+	 * from the children of its parent: a disposed node is no longer reachable by its path.
 	 * The children are snapshotted and detached first, so dispose handlers reaching back into the tree are harmless.
 	 */
 	public override [Symbol.dispose](): void {
@@ -51,5 +56,15 @@ export class TreeNodeDefault extends ProvidableBase implements TreeNode {
 			child[Symbol.dispose]();
 		});
 		super[Symbol.dispose]();
+		if (this.#parent) {
+			this.#parent.#detach(this);
+			this.#parent = undefined;
+		}
+	}
+
+	#detach(child: TreeNodeDefault): void {
+		if (this.children.get(child.name) === child) {
+			this.children.delete(child.name);
+		}
 	}
 }

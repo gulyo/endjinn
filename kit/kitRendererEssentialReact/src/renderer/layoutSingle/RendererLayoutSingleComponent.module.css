@@ -5,10 +5,6 @@
 	max-inline-size: 100%;
 	overflow: clip;
 	border-radius: var(--edj-border-radius);
-	box-shadow:
-		inset 0 0 var(--edj-length-x16) hsla(var(--edj-color-text-secondary), 0.05),
-		var(--edj-length-x2) var(--edj-length-x4) var(--edj-length-x8) hsla(var(--edj-color-text-secondary), 0.08);
-	backdrop-filter: brightness(1.05);
 }
 
 .layout {
@@ -49,4 +45,8 @@
 .row > .item,
 .column > .item {
 	flex: none;
+}
+
+.column > .item {
+	inline-size: 100%;
 }
