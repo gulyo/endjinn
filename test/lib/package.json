@@ -1,0 +1,31 @@
+{
+	"name": "@test/lib",
+	"version": "0.1.0",
+	"description": "Vitest tests of the libraries in lib/",
+	"license": "MIT",
+	"type": "module",
+	"private": true,
+	"scripts": {
+		"check-types": "tsc -p tsconfig.json",
+		"lint": "eslint --fix .",
+		"test": "vitest run",
+		"test:watch": "vitest"
+	},
+	"devDependencies": {
+		"@endjinn/communication-rxjs": "workspace:*",
+		"@endjinn/courier-network": "workspace:*",
+		"@endjinn/dependency-injection": "workspace:*",
+		"@endjinn/engine": "workspace:*",
+		"@endjinn/eslint": "workspace:*",
+		"@endjinn/interface": "workspace:*",
+		"@endjinn/prettier": "workspace:*",
+		"@endjinn/typescript": "workspace:*",
+		"@endjinn/util": "workspace:*",
+		"eslint": "catalog:",
+		"prettier": "catalog:",
+		"rxjs": "catalog:",
+		"typescript": "catalog:",
+		"vite": "catalog:",
+		"vitest": "catalog:"
+	}
+}

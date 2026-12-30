@@ -19,7 +19,7 @@ endjinn/
 ├── tutorial/             # Tutorial apps demonstrating the ecosystem — tutorial/AGENTS.md
 ├── app/                  # Reserved for applications (no projects yet) — app-like projects
 │                         # live in tutorial/
-├── test/                 # Reserved for throwaway/test projects (no publishing, no catalog pins)
+├── test/                 # Test projects (Vitest, never published) — test/AGENTS.md
 ├── pnpm-workspace.yaml   # workspaces + version catalogs (package versions live HERE)
 ├── turbo.json            # Turborepo pipelines
 ├── .editorconfig         # editor rules, synchronized with @endjinn/prettier
@@ -161,8 +161,8 @@ Three levels:
    materially, fix its row. "Purpose" stays one sentence — detail belongs in the package's own README.
 2. **Detail lives with the code.** Never accumulate package-level detail in the root `AGENTS.md` / `README.md` — it
    belongs in the package's folder. Section-specific rules belong in the section's `AGENTS.md`.
-3. **Reserved sections stay at the root.** `app/` and `test/` are reserved and have no projects yet, so they remain
-   one-line descriptions here. When the first project lands in one of them, create its `AGENTS.md` + `README.md`
+3. **Reserved sections stay at the root.** `app/` is reserved and has no projects yet, so it remains
+   a one-line description here. When the first project lands in one of them, create its `AGENTS.md` + `README.md`
    pair as part of the same change.
 4. **Docs are part of "done".** A change that adds a package, changes a rule, or changes a package's purpose is
    incomplete until the owning folder's `AGENTS.md` / `README.md` (and the parent member table, rule 1) reflects it.

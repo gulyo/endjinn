@@ -13,8 +13,9 @@ elements, shared build tooling, and tutorial apps that show it all in action —
 | [`kit/`](./kit)           | Concrete, ready-to-use implementations of frequently used EnDjinn elements (e.g. `Block`, `Module`).                                           |
 | [`tool/`](./tool)         | Shared tooling as the single source of truth: ESLint, Prettier, and TypeScript presets, plus a JSON-schema Vite plugin.                        |
 | [`tutorial/`](./tutorial) | Tutorial apps demonstrating the ecosystem (built, not published to npm).                                                                       |
+| [`test/`](./test)         | Test projects (Vitest) verifying the libraries; never published.                                                                               |
 
-`app/` is reserved for applications, `test/` for throwaway/test projects — neither has projects yet.
+`app/` is reserved for applications — it has no projects yet.
 
 **Reading order for agents and developers**: this file → [`AGENTS.md`](./AGENTS.md) (global rules) → the section
 `README.md` you are working in → the package `README.md`.

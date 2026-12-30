@@ -5,7 +5,7 @@
 	"description": "A Typescript based ecosystem for building dynamic, remote controlled web applications.",
 	"main": "index.ts",
 	"scripts": {
-		"test": "echo \"Error: no test specified\" && exit 1",
+		"test": "turbo run test",
 		"prepare": "lefthook install",
 		"build": "turbo run build",
 		"watch": "turbo watch build",

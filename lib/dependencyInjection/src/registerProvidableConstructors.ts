@@ -44,7 +44,7 @@ export const registerProvidableConstructors: ProvidableLibrary["registerProvidab
 		address: { domain: domain ?? DEFAULT_DOMAIN, key: DEFAULT_KEY },
 		provider: ProviderName.MODULE,
 	});
-	const treeNodeClass = providers[ProviderName.TREE_NODE].resolve(override());
+	const treeNodeClass = providers[ProviderName.TREE_NODE].resolve(addressTreeNode);
 	providers[ProviderName.MODULE].register({ ...addressModule, constructorFn: createModuleDefault(treeNodeClass) });
 
 	return { ...args, providers };

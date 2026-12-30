@@ -15,6 +15,7 @@
 				"^build"
 			]
 		},
+		"test": {},
 		"dev": {
 			"persistent": true,
 			"cache": false
