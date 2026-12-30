@@ -34,7 +34,7 @@ Modules (payload interfaces, exported from `src/interface/<name>/`; each has `Mo
   operations: `update({ toast })` appends a new Toast to `queue` (the Module assigns the ascending `id`),
   `update({ dismiss })` removes one by `id`; `admit()` moves waiting Toasts into `visible` while there is room. The
   `toast` Renderer calls `admit` and removes expired Toasts;
-- `outlet` — `ModuleOutlet`: active Renderer, labels and selector flag of an outlet Renderer;
+- `outlet` — `ModuleOutlet`: active Renderer, labels, read-only flags (`rendererReadOnlyMap`) and selector flag of an outlet Renderer;
 - `primitive` — `ModulePrimitive`: a primitive value with an optional label;
 - `sendData` — `ModuleSendData`: a button (`label`, optional `disabled`, `name`, `type`) plus the optional `action`
   `Alias` that the `sendData` Renderer stores in the `DATA` Message it transmits.

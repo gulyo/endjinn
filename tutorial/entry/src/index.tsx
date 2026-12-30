@@ -34,6 +34,7 @@ engine.instruct([
 				step4: "Step 4 - Send data",
 				step5: "Step 5 - Back-end",
 			},
+			rendererReadOnlyMap: { step1: true, step2: true, step3: true, step4: true, step5: true },
 			useRendererSelector: true,
 		},
 	} satisfies CommandUpdateRenderableDto<ModuleOutletPayload>,

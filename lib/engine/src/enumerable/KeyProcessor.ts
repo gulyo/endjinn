@@ -6,9 +6,11 @@ export enum KeyProcessor {
 	CREATE_RENDERABLE = "createRenderable",
 	CREATE_RENDERER = "createRenderer",
 	CREATE_TRIGGER = "createTrigger",
-	DELETE_MODULE = "deleteModule",
+	DELETE_RENDERABLE = "deleteRenderable",
 	DELETE_RENDERER = "deleteRenderer",
+	PURGE_RENDERER = "purgeRenderer",
 	DELETE_TRIGGER = "deleteTrigger",
+	PURGE_TRIGGER = "purgeTrigger",
 	UPDATE_RENDERABLE = "updateRenderable",
 	DEBUG = "debug",
 }

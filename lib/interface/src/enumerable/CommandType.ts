@@ -28,17 +28,25 @@ export enum CommandType {
 	 */
 	CREATE_TRIGGER = "createTrigger",
 	/**
-	 * Deletes (disposes) a Module in the Engine's Renderable forest
+	 * Deletes (disposes) a Renderable (Module or Block) in the Engine's Renderable forest
 	 */
-	DELETE_MODULE = "deleteModule",
+	DELETE_RENDERABLE = "deleteRenderable",
 	/**
 	 * Deletes (disposes) a Renderer in the Engine's Renderer forest
 	 */
 	DELETE_RENDERER = "deleteRenderer",
 	/**
+	 * Deletes the Modules bound by the `aliasMap` of a Renderer, which disposes the Renderer itself
+	 */
+	PURGE_RENDERER = "purgeRenderer",
+	/**
 	 * Deletes (disposes) a Trigger in the Engine's Trigger forest
 	 */
 	DELETE_TRIGGER = "deleteTrigger",
+	/**
+	 * Deletes the Modules bound by the `aliasMap` of a Trigger, which disposes the Trigger itself
+	 */
+	PURGE_TRIGGER = "purgeTrigger",
 	/**
 	 * Updates the content of a Renderable in the Engine's Renderable forest
 	 */

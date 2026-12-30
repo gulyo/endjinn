@@ -18,8 +18,10 @@ Implementations (registered by `registerProvidableConstructors` under `KeyRender
   the Renderer's `pUid`); `onChange` writes the typed value (`boolean` / `number | null` / `string`) into `primitive`
   of the Module. Bound through the `input` alias (`aliasMap: { input: [...path] }`);
 - `outlet` — renders null or one of the Renderers managed by it (`ModuleOutletPayload`). When the payload's
-  `rendererLabelMap` is non-empty, a column of buttons (one per label, `RendererOutletSelector`) is shown beside the
-  content; the click handler is still a placeholder;
+  `rendererLabelMap` is non-empty, a column of rows (one per label, `RendererOutletSelector`) is shown beside the
+  content: a button that activates the Renderer (`UPDATE_RENDERABLE` on `activeRenderer`) and a `×` delete button, omitted
+  for the aliases flagged `true` in `rendererReadOnlyMap`. Delete instructs a `PURGE_RENDERER` Command for the Renderer
+  and an `UPDATE_RENDERABLE` that drops its label (and clears `activeRenderer` when it was active);
 - `sendData` — displays a `ModuleSendData` Module as a `<button>`. A click transmits a `DATA` Message
   (`Engine.transmit`) carrying every other Renderable bound to the Renderer (DTO + current `data` as `content`, by
   alias); the payload's `action` becomes the Message's `action`. Bound through the `sendData` alias

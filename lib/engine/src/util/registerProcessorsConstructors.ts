@@ -8,9 +8,11 @@ import {
 	ProcessorCreateRenderer,
 	ProcessorCreateTrigger,
 	ProcessorDebug,
-	ProcessorDeleteModule,
+	ProcessorDeleteRenderable,
 	ProcessorDeleteRenderer,
+	ProcessorPurgeRenderer,
 	ProcessorDeleteTrigger,
+	ProcessorPurgeTrigger,
 	ProcessorUpdateRenderable,
 } from "../control";
 
@@ -46,16 +48,24 @@ export const registerProcessorsConstructors: ProvidableLibrary["registerProvidab
 			constructorFn: ProcessorCreateTrigger,
 		},
 		{
-			key: KeyProcessor.DELETE_MODULE,
-			constructorFn: ProcessorDeleteModule,
+			key: KeyProcessor.DELETE_RENDERABLE,
+			constructorFn: ProcessorDeleteRenderable,
 		},
 		{
 			key: KeyProcessor.DELETE_RENDERER,
 			constructorFn: ProcessorDeleteRenderer,
 		},
 		{
+			key: KeyProcessor.PURGE_RENDERER,
+			constructorFn: ProcessorPurgeRenderer,
+		},
+		{
 			key: KeyProcessor.DELETE_TRIGGER,
 			constructorFn: ProcessorDeleteTrigger,
+		},
+		{
+			key: KeyProcessor.PURGE_TRIGGER,
+			constructorFn: ProcessorPurgeTrigger,
 		},
 		{
 			key: KeyProcessor.UPDATE_RENDERABLE,

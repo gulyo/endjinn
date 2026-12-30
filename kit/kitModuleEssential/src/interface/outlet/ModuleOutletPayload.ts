@@ -13,6 +13,11 @@ export interface ModuleOutletPayload {
 	 */
 	rendererLabelMap?: { [key: Alias]: string };
 	/**
+	 * Read-only flags of Renderers, keyed by their alias. Renderers are deletable by default: the outlet shows no delete
+	 * button for the ones flagged `true`.
+	 */
+	rendererReadOnlyMap?: { [key: Alias]: boolean };
+	/**
 	 * Flag that indicates the Renderer should use the Renderer selector function (usually provided in LibraryArgs)
 	 */
 	useRendererSelector?: boolean;

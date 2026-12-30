@@ -1,37 +1,36 @@
 import { ProcessorBase } from "./ProcessorBase";
 import {
-	type CommandDeleteModuleDto,
+	type CommandDeleteRenderableDto,
 	type CommandDto,
 	CommandType,
 	MessageSystemWarningType,
 	MessageType,
-	ProviderName,
 } from "@endjinn/interface";
 import { DEFAULT_RENDERER_WEIGHT, generatePUid } from "@endjinn/util";
 
 /**
- * Disposes the Module found at the `path` of a `DELETE_MODULE` Command, together with its sub-tree.
+ * Disposes the Renderable (Module or Block) found at the `path` of a `DELETE_RENDERABLE` Command, together with its sub-tree.
  *
- * When the path does not lead to a Module, nothing is deleted and a `SYSTEM_WARNING` Message
+ * When the path does not lead to a Renderable, nothing is deleted and a `SYSTEM_WARNING` Message
  * (`MessageSystemWarningType.INVALID_PATH`, payload: the path) is transmitted through the Engine.
  */
-export class ProcessorDeleteModule extends ProcessorBase {
+export class ProcessorDeleteRenderable extends ProcessorBase {
 	public process(command: CommandDto): boolean {
-		if (command.type !== CommandType.DELETE_MODULE) {
+		if (command.type !== CommandType.DELETE_RENDERABLE) {
 			return false;
 		}
 
-		const module = this.sysArgs.engine?.getRenderable(command.path);
-		if (module?.dto.providerName !== ProviderName.MODULE) {
+		const renderable = this.sysArgs.engine?.getRenderable(command.path);
+		if (!renderable) {
 			this.warnInvalidPath(command);
 			return false;
 		}
 
-		module[Symbol.dispose]();
+		renderable[Symbol.dispose]();
 		return true;
 	}
 
-	protected warnInvalidPath(command: CommandDeleteModuleDto): void {
+	protected warnInvalidPath(command: CommandDeleteRenderableDto): void {
 		const engine = this.sysArgs.engine;
 		void engine?.transmit({
 			type: MessageType.SYSTEM_WARNING,

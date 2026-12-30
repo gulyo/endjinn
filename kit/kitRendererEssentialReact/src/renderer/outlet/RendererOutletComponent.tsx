@@ -4,7 +4,8 @@ import { RendererOutletSelector } from "./RendererOutletSelector";
 import styles from "./RendererOutletComponent.module.css";
 
 export const RendererOutletComponent: EnDjinnComponent<RendererOutletComponentProps> = ({
-	outlet: { activeRenderer, rendererLabelMap, useRendererSelector },
+	deleteRenderer,
+	outlet: { activeRenderer, rendererLabelMap, rendererReadOnlyMap, useRendererSelector },
 	renderer,
 	rendererSelectorFn,
 	selectRenderer,
@@ -26,8 +27,10 @@ export const RendererOutletComponent: EnDjinnComponent<RendererOutletComponentPr
 		<div id={renderer.pUid} className={styles["outlet"]}>
 			<RendererOutletSelector
 				activeRenderer={activeRenderer}
+				onDelete={deleteRenderer}
 				onSelect={selectRenderer}
 				rendererLabelMap={rendererLabelMap}
+				rendererReadOnlyMap={rendererReadOnlyMap}
 			/>
 			<div className={styles["content"]}>{toRender?.render()}</div>
 		</div>

@@ -2,9 +2,11 @@ import type { CommandAssignRendererToAreaDto } from "./CommandAssignRendererToAr
 import type { CommandCreateRenderableDto } from "./CommandCreateRenderableDto";
 import type { CommandCreateRendererDto } from "./CommandCreateRendererDto";
 import type { CommandCreateTriggerDto } from "./CommandCreateTriggerDto";
-import type { CommandDeleteModuleDto } from "./CommandDeleteModuleDto";
+import type { CommandDeleteRenderableDto } from "./CommandDeleteRenderableDto";
 import type { CommandDeleteRendererDto } from "./CommandDeleteRendererDto";
 import type { CommandDeleteTriggerDto } from "./CommandDeleteTriggerDto";
+import type { CommandPurgeRendererDto } from "./CommandPurgeRendererDto";
+import type { CommandPurgeTriggerDto } from "./CommandPurgeTriggerDto";
 import type { CommandUpdateRenderableDto } from "./CommandUpdateRenderableDto";
 import type { CommandAskRendererDto } from "./askRenderer";
 
@@ -17,8 +19,10 @@ export type CommandDto =
 	| CommandCreateRenderableDto
 	| CommandCreateRendererDto
 	| CommandCreateTriggerDto
-	| CommandDeleteModuleDto
+	| CommandDeleteRenderableDto
 	| CommandDeleteRendererDto
+	| CommandPurgeRendererDto
 	| CommandDeleteTriggerDto
+	| CommandPurgeTriggerDto
 	| CommandUpdateRenderableDto
 	| CommandAskRendererDto;

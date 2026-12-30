@@ -8,6 +8,7 @@ import {
 } from "@endjinn/interface";
 import { commandHeader } from "@endjinn/util";
 import type { ModuleOutletPayload } from "@endjinn/kit-module-essential";
+import { createOutletDeleteCommands } from "./createOutletDeleteCommands";
 import type { RendererOutletComponentProps } from "./RendererOutletComponentProps";
 import { RendererOutletComponent } from "./RendererOutletComponent";
 import type { EnDjinnComponentProps, RendererReactBase } from "../../interface";
@@ -18,8 +19,25 @@ type Keys = "outlet";
 export const createRendererOutlet = (baseClass: RendererReactBase<Keys>): ProvidableConstructor<Renderer<Keys>> =>
 	class RendererOutlet extends baseClass {
 		declare public readonly aliasMap: { outlet: Renderable<RendererOutletComponentProps> };
+		/**
+		 * Issues a `PURGE_RENDERER` Command for the Renderer with the given alias and an `UPDATE_RENDERABLE` Command that
+		 * removes it from the outlet Module. Does nothing when the Renderer cannot be found.
+		 * @param alias alias of the Renderer to delete.
+		 */
+		public readonly deleteRenderer = (alias: Alias): void => {
+			const outletPath = this.dto.aliasMap?.outlet;
+			const { outlet, rendererSelectorFn } = this.getProps();
+			const child = outlet.useRendererSelector && rendererSelectorFn ? rendererSelectorFn(alias) : this.getNode(alias);
+			const rendererPath = child?.dto.path;
+			if (!outletPath || !rendererPath) {
+				return;
+			}
+			this.instruct(createOutletDeleteCommands({ alias, outlet, outletPath, rendererPath }));
+		};
 		declare public readonly getProps: () => EnDjinnComponentProps<RendererOutletComponentProps>;
+
 		public override readonly getPropsExtra = () => ({
+			deleteRenderer: this.deleteRenderer,
 			rendererSelectorFn: this.domainArgs?.rendererSelectorFn,
 			selectRenderer: this.selectRenderer,
 		});

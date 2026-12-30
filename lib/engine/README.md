@@ -34,16 +34,16 @@ by `getDefaultProcessorList`:
 - `assignRendererToArea` — `ASSIGN_RENDERER_TO_AREA`: finds the parent Layout of `path` and calls its
   `assignRendererToArea`; ignored when the parent is not a Layout;
 - `createTrigger` — `CREATE_TRIGGER`: creates a Trigger and adds it to the Engine's Trigger forest (`Engine.triggers`);
-- `createTrigger` — `CREATE_TRIGGER`: creates a Trigger and adds it to the Engine's Trigger forest (`Engine.triggers`);
-- `deleteModule` — `DELETE_MODULE`: disposes the Module at `path` (and its sub-tree); an invalid path transmits a
+- `deleteRenderable` — `DELETE_RENDERABLE`: disposes the Renderable (Module or Block) at `path` (and its sub-tree); an invalid path transmits a
   `SYSTEM_WARNING` Message (`INVALID_PATH`, payload: the path, plus the `pUid` and type of the Command);
 - `deleteRenderer` — `DELETE_RENDERER`: disposes the Renderer at `path` (and its sub-tree); the dispose handlers update the
   structure (parent's children, Manager, Layout Area entry); the watched Modules stay. An invalid path transmits a
-  `SYSTEM_WARNING` Message like `deleteModule`;
+  `SYSTEM_WARNING` Message like `deleteRenderable`;
 - `deleteTrigger` — `DELETE_TRIGGER`: disposes the Trigger at `path` (and its sub-tree); dispose handlers update the
-  structure; the watched Modules stay. An invalid path transmits a `SYSTEM_WARNING` Message like `deleteModule`;
-- `deleteTrigger` — `DELETE_TRIGGER`: disposes the Trigger at `path` (and its sub-tree); dispose handlers update the
-  structure; the watched Modules stay. An invalid path transmits a `SYSTEM_WARNING` Message like `deleteModule`;
+  structure; the watched Modules stay. An invalid path transmits a `SYSTEM_WARNING` Message like `deleteRenderable`;
+- `purgeRenderer` / `purgeTrigger` — `PURGE_RENDERER` / `PURGE_TRIGGER`: instruct a `DELETE_RENDERABLE` Command for every distinct
+  Renderable path of the `aliasMap` of the Renderer / Trigger at `path`; the Watcher disposes itself when its Renderables are
+  gone; a Watcher with an empty `aliasMap` is deleted through `DELETE_RENDERER` / `DELETE_TRIGGER`. An invalid path transmits a `SYSTEM_WARNING` Message like `deleteRenderable`;
 - `updateRenderable` — `UPDATE_RENDERABLE`;
 - `debug` — logs every Command.
 

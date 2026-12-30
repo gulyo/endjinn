@@ -25,7 +25,7 @@ export const getDefaultProcessorList = (args?: { debug?: boolean }): ProcessorDt
 				weight: 20,
 			},
 			{
-				address: { key: KeyProcessor.DELETE_MODULE },
+				address: { key: KeyProcessor.DELETE_RENDERABLE },
 				weight: 40,
 			},
 			{
@@ -33,7 +33,15 @@ export const getDefaultProcessorList = (args?: { debug?: boolean }): ProcessorDt
 				weight: 40,
 			},
 			{
+				address: { key: KeyProcessor.PURGE_RENDERER },
+				weight: 40,
+			},
+			{
 				address: { key: KeyProcessor.DELETE_TRIGGER },
+				weight: 40,
+			},
+			{
+				address: { key: KeyProcessor.PURGE_TRIGGER },
 				weight: 40,
 			},
 			{

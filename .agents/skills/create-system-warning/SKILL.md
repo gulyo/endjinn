@@ -7,7 +7,7 @@ description: Use when a Processor (or other Engine code) must tell the logic tha
 
 A `SYSTEM_WARNING` Message (`MessageType.SYSTEM_WARNING`) is how the Engine reports "I could not do what this Command
 asked" to the logic, through `engine.transmit`. It is composed like the `askRenderer` Commands: a base interface, one
-interface per reason, a union. Reference implementation: `ProcessorDeleteModule` (`lib/engine/src/control`).
+interface per reason, a union. Reference implementation: `ProcessorDeleteRenderable` (`lib/engine/src/control`).
 
 ## Adding a new reason (`lib/interface`)
 
