@@ -3,6 +3,7 @@ import type { Providable } from "../injection";
 import type { Courier, Transmitter } from "../messaging";
 import type { Renderable, Renderer } from "../render";
 import type { Manager, PathTree } from "../structure";
+import type { Trigger } from "./Trigger";
 
 /**
  * Main orchestrator of the app
@@ -27,6 +28,12 @@ export interface Engine extends Providable {
 	addRenderer(renderer: Renderer): void;
 
 	/**
+	 * Adds a Trigger instance to the Manager (triggers)
+	 * @param trigger
+	 */
+	addTrigger(trigger: Trigger): void;
+
+	/**
 	 * Courier instances, the channels Messages leave the Engine through
 	 */
 	readonly couriers: Manager<Courier>;
@@ -44,6 +51,12 @@ export interface Engine extends Providable {
 	 * @param path
 	 */
 	getRenderer(path: PathTree): Renderer | undefined;
+
+	/**
+	 * Returns a Trigger by path
+	 * @param path
+	 */
+	getTrigger(path: PathTree): Trigger | undefined;
 
 	/**
 	 * Signals that the setup of the Engine is finished (Modules, Renderers, Triggers, ... are all in place): transmits
@@ -68,4 +81,9 @@ export interface Engine extends Providable {
 	 * Asynchronous, so it never blocks the caller. A Courier failing to transmit does not affect the others.
 	 */
 	readonly transmit: Transmitter;
+
+	/**
+	 * Trigger trees
+	 */
+	readonly triggers: Manager<Trigger>;
 }

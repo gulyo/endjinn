@@ -33,8 +33,17 @@ by `getDefaultProcessorList`:
   `control/typeguard`) and the Command specifies `area` or `weight`, it instructs an `ASSIGN_RENDERER_TO_AREA` Command;
 - `assignRendererToArea` — `ASSIGN_RENDERER_TO_AREA`: finds the parent Layout of `path` and calls its
   `assignRendererToArea`; ignored when the parent is not a Layout;
+- `createTrigger` — `CREATE_TRIGGER`: creates a Trigger and adds it to the Engine's Trigger forest (`Engine.triggers`);
+- `createTrigger` — `CREATE_TRIGGER`: creates a Trigger and adds it to the Engine's Trigger forest (`Engine.triggers`);
 - `deleteModule` — `DELETE_MODULE`: disposes the Module at `path` (and its sub-tree); an invalid path transmits a
   `SYSTEM_WARNING` Message (`INVALID_PATH`, payload: the path, plus the `pUid` and type of the Command);
+- `deleteRenderer` — `DELETE_RENDERER`: disposes the Renderer at `path` (and its sub-tree); the dispose handlers update the
+  structure (parent's children, Manager, Layout Area entry); the watched Modules stay. An invalid path transmits a
+  `SYSTEM_WARNING` Message like `deleteModule`;
+- `deleteTrigger` — `DELETE_TRIGGER`: disposes the Trigger at `path` (and its sub-tree); dispose handlers update the
+  structure; the watched Modules stay. An invalid path transmits a `SYSTEM_WARNING` Message like `deleteModule`;
+- `deleteTrigger` — `DELETE_TRIGGER`: disposes the Trigger at `path` (and its sub-tree); dispose handlers update the
+  structure; the watched Modules stay. An invalid path transmits a `SYSTEM_WARNING` Message like `deleteModule`;
 - `updateRenderable` — `UPDATE_RENDERABLE`;
 - `debug` — logs every Command.
 

@@ -1,4 +1,4 @@
-import type { Courier, PathTree, Renderable, Renderer, Transmitter } from "@endjinn/interface";
+import type { Courier, PathTree, Renderable, Renderer, Transmitter, Trigger } from "@endjinn/interface";
 import { DEFAULT_RENDERER_WEIGHT, generatePUid } from "@endjinn/util";
 import {
 	type DomainArgs,
@@ -7,6 +7,7 @@ import {
 	type Instructor,
 	type Manager,
 	MessageType,
+	type Providable,
 	type ProvidableConstructor,
 	ProviderName,
 	type SystemArgs,
@@ -15,6 +16,7 @@ import {
 	CourierManagerIsUndefinedError,
 	RenderableManagerIsUndefinedError,
 	RendererManagerIsUndefinedError,
+	TriggerManagerIsUndefinedError,
 	UninitializedInstructorError,
 } from "../error";
 import { resolveProvider } from "@endjinn/dependency-injection";
@@ -33,6 +35,7 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 		#disposed = false;
 		#renderables?: Manager<Renderable>;
 		#renderers?: Manager<Renderer>;
+		#triggers?: Manager<Trigger>;
 		declare public readonly dto: Engine["dto"];
 		protected instructor?: Instructor;
 
@@ -58,6 +61,11 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 		public addRenderer(renderer: Renderer) {
 			const uid = renderer.dto.path[0];
 			this.#renderers?.addSafe({ uid, item: renderer });
+		}
+
+		public addTrigger(trigger: Trigger) {
+			const uid = trigger.dto.path[0];
+			this.#triggers?.addSafe({ uid, item: trigger });
 		}
 
 		public get couriers(): Manager<Courier> {
@@ -90,6 +98,14 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 				return rendererRoot;
 			}
 			return rendererRoot?.getAbsolute(path) as Renderer | undefined;
+		}
+
+		public getTrigger(path: PathTree): Trigger | undefined {
+			const triggerRoot = this.triggers.get(path[0]);
+			if (path.length === 1) {
+				return triggerRoot;
+			}
+			return triggerRoot?.getAbsolute(path) as Trigger | undefined;
 		}
 
 		public override get instruct(): InstructFn {
@@ -127,15 +143,7 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 		}
 
 		protected setUpCouriers(): void {
-			const providerManager = resolveProvider<Manager<Courier>>({
-				providerName: ProviderName.MANAGER,
-				containerProvider: this.sysArgs.providers,
-			});
-			const addressManager = this.translateAddressProvider({ provider: ProviderName.MANAGER });
-			this.#couriers = providerManager.provide({
-				dto: this.dto.couriers,
-				...addressManager,
-			});
+			this.#couriers = this.#provideManager<Courier>(this.dto.couriers);
 		}
 
 		protected setUpInstructor(): void {
@@ -148,27 +156,15 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 		}
 
 		protected setUpRenderables(): void {
-			const providerManager = resolveProvider<Manager<Renderable>>({
-				providerName: ProviderName.MANAGER,
-				containerProvider: this.sysArgs.providers,
-			});
-			const addressManager = this.translateAddressProvider({ provider: ProviderName.MANAGER });
-			this.#renderables = providerManager.provide({
-				dto: this.dto.renderables,
-				...addressManager,
-			});
+			this.#renderables = this.#provideManager<Renderable>(this.dto.renderables);
 		}
 
 		protected setUpRenderers(): void {
-			const providerManager = resolveProvider<Manager<Renderer>>({
-				providerName: ProviderName.MANAGER,
-				containerProvider: this.sysArgs.providers,
-			});
-			const addressManager = this.translateAddressProvider({ provider: ProviderName.MANAGER });
-			this.#renderers = providerManager.provide({
-				dto: this.dto.renderers,
-				...addressManager,
-			});
+			this.#renderers = this.#provideManager<Renderer>(this.dto.renderers);
+		}
+
+		protected setUpTriggers(): void {
+			this.#triggers = this.#provideManager<Trigger>(this.dto.triggers);
 		}
 
 		/**
@@ -187,9 +183,11 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 			this.#commandSubscriptions = [];
 			this.#disposeManager(this.#couriers);
 			this.#disposeManager(this.#renderers);
+			this.#disposeManager(this.#triggers);
 			this.#disposeManager(this.#renderables);
 			this.#couriers = undefined;
 			this.#renderers = undefined;
+			this.#triggers = undefined;
 			this.#renderables = undefined;
 			this.instructor?.[Symbol.dispose]();
 			this.instructor = undefined;
@@ -205,8 +203,16 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 			this.sysArgs.engine = this;
 			this.setUpRenderables();
 			this.setUpRenderers();
+			this.setUpTriggers();
 			this.setUpCouriers();
 			this.setUpInstructor();
+		}
+
+		public get triggers(): Manager<Trigger> {
+			if (!this.#triggers) {
+				throw new TriggerManagerIsUndefinedError();
+			}
+			return this.#triggers;
 		}
 
 		#disposeManager(manager?: Manager): void {
@@ -217,5 +223,14 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 				item[Symbol.dispose]();
 			});
 			manager[Symbol.dispose]();
+		}
+
+		#provideManager<TItem extends Providable>(dto: Manager<TItem>["dto"]): Manager<TItem> {
+			const providerManager = resolveProvider<Manager<TItem>>({
+				providerName: ProviderName.MANAGER,
+				containerProvider: this.sysArgs.providers,
+			});
+			const addressManager = this.translateAddressProvider({ provider: ProviderName.MANAGER });
+			return providerManager.provide({ dto, ...addressManager });
 		}
 	};

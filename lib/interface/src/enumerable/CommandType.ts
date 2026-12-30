@@ -24,9 +24,21 @@ export enum CommandType {
 	 */
 	CREATE_RENDERER = "createRenderer",
 	/**
+	 * Creates a new Trigger in the Engine's Trigger forest
+	 */
+	CREATE_TRIGGER = "createTrigger",
+	/**
 	 * Deletes (disposes) a Module in the Engine's Renderable forest
 	 */
 	DELETE_MODULE = "deleteModule",
+	/**
+	 * Deletes (disposes) a Renderer in the Engine's Renderer forest
+	 */
+	DELETE_RENDERER = "deleteRenderer",
+	/**
+	 * Deletes (disposes) a Trigger in the Engine's Trigger forest
+	 */
+	DELETE_TRIGGER = "deleteTrigger",
 	/**
 	 * Updates the content of a Renderable in the Engine's Renderable forest
 	 */

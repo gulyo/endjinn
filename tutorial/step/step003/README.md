@@ -15,8 +15,8 @@ date, colour, ...), `number | null` (number, range), `boolean` (checkbox). See
 [`kit-module-essential`](../../../kit/kitModuleEssential) and
 [`kit-renderer-essential-react`](../../../kit/kitRendererEssentialReact).
 
-The `dataRelay` Trigger ([`kit-trigger-essential`](../../../kit/kitTriggerEssential), created in
-[`createDataRelay`](./src/createDataRelay.ts)) watches the Module of every demo input and, on each change, sends a
+The `dataRelay` Trigger ([`kit-trigger-essential`](../../../kit/kitTriggerEssential), created by a
+`CREATE_TRIGGER` Command, see [`createDataRelayCommand`](./src/createDataRelayCommand.ts)) watches the Module of every demo input and, on each change, sends a
 `DATA` Message with their current state through the Couriers of the Engine (the `DEBUG` Courier logs it).
 
 Library project: configs come from `@endjinn/eslint/library` and `@endjinn/typescript/library-react.json`, bundled

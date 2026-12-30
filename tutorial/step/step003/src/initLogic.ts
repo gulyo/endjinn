@@ -17,7 +17,7 @@ import { KeyCourier } from "@endjinn/engine";
 import { initEngine } from "./initEngine";
 import { createReducerCommands } from "./createReducerCommands";
 import { Reducer } from "./Reducer";
-import { createDataRelay } from "./createDataRelay";
+import { createDataRelayCommand } from "./createDataRelayCommand";
 import { createInputCommands } from "./createInputCommands";
 import { INPUT_DEMO_ENTRIES } from "./inputDemo.constant";
 
@@ -56,8 +56,8 @@ export const initLogic = (engine?: Engine): Engine => {
 		} satisfies CommandCreateRendererDto<RendererLayoutDualAlias, RendererLayoutDualArea>,
 		...INPUT_DEMO_ENTRIES.flatMap((entry, index) => createInputCommands(entry, index)),
 		...createReducerCommands(),
+		createDataRelayCommand(),
 	]);
-	createDataRelay(engineActual);
 
 	for (const [, courier] of engineActual.couriers) {
 		if (courier.dto.key === KeyCourier.DIRECT) {

@@ -35,6 +35,7 @@ export const initEntry = () => {
 			couriers: {},
 			renderables: {},
 			renderers: {},
+			triggers: {},
 		},
 	});
 	const providerCourier = providers[ProviderName.COURIER];

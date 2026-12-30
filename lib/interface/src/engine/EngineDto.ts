@@ -3,6 +3,7 @@ import type { Courier } from "../messaging";
 import type { Manager } from "../structure";
 import type { Renderable, Renderer } from "../render";
 import type { ProvidableDto } from "../injection";
+import type { Trigger } from "./Trigger";
 
 /**
  * Data Transfer Object for Engine.
@@ -27,4 +28,9 @@ export interface EngineDto extends ProvidableDto {
 	 * Renderer trees
 	 */
 	renderers: Manager<Renderer>["dto"];
+
+	/**
+	 * Trigger trees
+	 */
+	triggers: Manager<Trigger>["dto"];
 }

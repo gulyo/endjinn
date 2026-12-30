@@ -54,6 +54,7 @@ export const initEngine = (engine?: Engine): Engine => {
 			couriers: {},
 			renderables: {},
 			renderers: {},
+			triggers: {},
 		},
 	});
 	const providerCourier = providers[ProviderName.COURIER];
