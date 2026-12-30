@@ -20,10 +20,6 @@ body {
 
 .app__content {
 	overflow: auto;
-	background-image: url("/image/endjinn_background.webp");
-	background-position: 50% 50%;
-	background-repeat: no-repeat;
-	background-size: contain;
 }
 
 /* Menu bar */
