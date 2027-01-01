@@ -3,10 +3,11 @@ import { registerProvidableConstructors as registerNetwork } from "@endjinn/cour
 import { ProvidersNotSetError, registerProvidableConstructors as registerDI } from "@endjinn/dependency-injection";
 import { registerProvidableConstructors as registerEngine } from "@endjinn/engine";
 import type { AllProviders } from "@endjinn/interface";
+import { registerTestLayout } from "./registerTestLayout";
 
 /**
  * Builds a fresh, fully registered set of Providers: dependency injection, RxJS Source, Engine (incl. its Processors
- * and Couriers) and the network Couriers. Every call returns an independent container.
+ * and Couriers) the network Couriers and the dummy test Layout. Every call returns an independent container.
  */
 export const createTestProviders = (): AllProviders => {
 	const args = registerDI({});
@@ -16,5 +17,6 @@ export const createTestProviders = (): AllProviders => {
 	registerSource(args);
 	registerEngine(args);
 	registerNetwork(args);
+	registerTestLayout(args.providers);
 	return args.providers;
 };

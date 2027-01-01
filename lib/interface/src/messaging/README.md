@@ -4,7 +4,8 @@ Contracts of the **Engine → logic** direction. Commands travel from the logic 
 (see [`../control`](../control)); Messages travel the other way, to a logic living outside the Engine.
 
 **Status:** the Engine owns a `Manager<Courier>` (`couriers`) and an async `transmit` that calls `transmit` of every
-registered Courier (see [`@endjinn/engine`](../../../engine)). `Engine.ready()` transmits the `SYSTEM_INIT` Message (the initialization code calls it last);
+registered Courier (see [`@endjinn/engine`](../../../engine)). `Engine.ready()` transmits the `SYSTEM_INIT` Message (the initialization code calls it last), `Engine.restored()` the
+`SYSTEM_RESTORED` Message instead when the Engine was rebuilt from a snapshot;
 the `dataRelay` Trigger sends `DATA` Messages. Who owns the message counter is not decided in code.
 
 | Element                                         | Concept                                                                                                                                                         |
@@ -17,7 +18,7 @@ the `dataRelay` Trigger sends `DATA` Messages. Who owns the message counter is n
 | [`MessageHeader`](./message/MessageHeader.ts)   | `counter` (ordering / lost-message detection), `engineId`, `pUid`, `timestamp`, `defaultWeight`.                                                                |
 | [`MessageDataDto`](./message/MessageDataDto.ts) | A `DATA` Message: `renderables`, the `RenderableDto`-s by alias.                                                                                                |
 | [`MessageSystemWarningDto`](./message/systemWarning/MessageSystemWarningDto.ts) | A `SYSTEM_WARNING` Message, composed of subtypes on the `askRenderer` pattern: `MessageSystemWarningBase<TPayload>` (`warning`: `MessageSystemWarningType`, `payload`, plus `commandPUid` / `commandType` of the originating Command) and one interface per reason, e.g. `MessageSystemWarningInvalidPathDto` (payload: the invalid `PathTree`). |
-| [`MessageType`](../enumerable/MessageType.ts)   | `SYSTEM_INIT` (Engine set up), `SYSTEM_SHUTDOWN` (Engine being disposed), `DATA` (the state changed), `SYSTEM_WARNING` (the Engine could not do what a Command asked).                                                           |
+| [`MessageType`](../enumerable/MessageType.ts)   | `SYSTEM_INIT` (Engine set up), `SYSTEM_RESTORED` (Engine rebuilt from a snapshot, instead of `SYSTEM_INIT`), `SYSTEM_SHUTDOWN` (Engine being disposed), `DATA` (the state changed), `SYSTEM_WARNING` (the Engine could not do what a Command asked).                                                           |
 
 Design notes taken from the doc comments:
 

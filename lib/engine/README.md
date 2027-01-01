@@ -68,7 +68,10 @@ by `getDefaultProcessorList`:
 The Engine keeps its Couriers in a `Manager<Courier>` (`engine.couriers`, filled with `engine.addCourier`; `EngineDto`
 has a matching `couriers` dto). `engine.transmit(message)` is async and calls `transmit` of every registered Courier;
 a failing Courier does not affect the others. `engine.ready()` transmits the `MessageType.SYSTEM_INIT` Message
-(counter `0`) and must be called once, after the whole setup (Modules, Renderers, Triggers, Reducers) is done. The tutorial entry and steps add a `DEBUG` and a `DIRECT` Courier when
+(counter `0`) and must be called once, after the whole setup (Modules, Renderers, Triggers, Reducers) is done.
+`engine.restored()` is its counterpart for an Engine rebuilt from a snapshot (`EngineBuilder` in
+[`@endjinn/serialization`](../serialization)): it transmits `MessageType.SYSTEM_RESTORED` instead. Both headers come
+from `LifeCycleHeaderFactory` (in [`src/util`](./src/util)). The tutorial entry and steps add a `DEBUG` and a `DIRECT` Courier when
 they create their Engine.
 
 If a Courier has the optional `commands` Observable, `engine.addCourier` subscribes to it and passes every emitted batch to

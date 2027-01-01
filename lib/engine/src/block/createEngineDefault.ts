@@ -7,7 +7,6 @@ import type {
 	Transmitter,
 	Trigger,
 } from "@endjinn/interface";
-import { DEFAULT_RENDERER_WEIGHT, generatePUid } from "@endjinn/util";
 import {
 	type DomainArgs,
 	type Engine,
@@ -28,7 +27,7 @@ import {
 	UninitializedInstructorError,
 } from "../error";
 import { resolveProvider } from "@endjinn/dependency-injection";
-import { ManagerDisposer } from "../util";
+import { LifeCycleHeaderFactory, ManagerDisposer } from "../util";
 import { EngineSnapshotBuilder } from "@endjinn/serialization";
 
 /**
@@ -44,6 +43,7 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 		#couriers?: Manager<Courier>;
 		#disposed = false;
 		#disposer = new ManagerDisposer();
+		readonly #headerFactory = new LifeCycleHeaderFactory();
 		#renderables?: Manager<Renderable>;
 		#renderers?: Manager<Renderer>;
 		#triggers?: Manager<Trigger>;
@@ -127,16 +127,7 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 		}
 
 		public async ready(): Promise<void> {
-			await this.transmit({
-				type: MessageType.SYSTEM_INIT,
-				header: {
-					counter: 0,
-					defaultWeight: DEFAULT_RENDERER_WEIGHT,
-					engineId: this.pUid,
-					pUid: generatePUid(),
-					timestamp: Date.now(),
-				},
-			});
+			await this.transmit({ type: MessageType.SYSTEM_INIT, header: this.#headerFactory.create(this.pUid) });
 		}
 
 		public get renderables(): Manager<Renderable> {
@@ -151,6 +142,10 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 				throw new RendererManagerIsUndefinedError();
 			}
 			return this.#renderers;
+		}
+
+		public async restored(): Promise<void> {
+			await this.transmit({ type: MessageType.SYSTEM_RESTORED, header: this.#headerFactory.create(this.pUid) });
 		}
 
 		public override serialize(): EngineSnapshotDto {

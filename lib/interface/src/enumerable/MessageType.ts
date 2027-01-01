@@ -7,6 +7,10 @@ export enum MessageType {
 	 */
 	SYSTEM_INIT = "systemInit",
 	/**
+	 * The Engine was rebuilt from a snapshot on the client. (Life cycle start, sent instead of `SYSTEM_INIT`)
+	 */
+	SYSTEM_RESTORED = "systemRestored",
+	/**
 	 * The client Engine is being disposed. (Life cycle end)
 	 */
 	SYSTEM_SHUTDOWN = "systemShutdown",

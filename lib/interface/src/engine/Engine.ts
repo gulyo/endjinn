@@ -77,6 +77,13 @@ export interface Engine extends Providable {
 	readonly renderers: Manager<Renderer>;
 
 	/**
+	 * Signals that the Engine was rebuilt from a snapshot (the counterpart of `ready()`): transmits the
+	 * `MessageType.SYSTEM_RESTORED` Message through all registered Couriers. Call it once, instead of `ready()`, as the
+	 * last step of the rebuild.
+	 */
+	restored(): Promise<void>;
+
+	/**
 	 * Full snapshot: the structure plus the payloads (Module content). Flat, parent-first lists per forest.
 	 * Couriers and Processors are not part of it. Never returns `dto`: it is built from the live state.
 	 */

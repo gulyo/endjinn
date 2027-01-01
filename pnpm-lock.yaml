@@ -768,6 +768,9 @@ importers:
       '@endjinn/interface':
         specifier: workspace:*
         version: link:../interface
+      '@endjinn/util':
+        specifier: workspace:*
+        version: link:../util
     devDependencies:
       '@endjinn/eslint':
         specifier: workspace:*
@@ -778,9 +781,6 @@ importers:
       '@endjinn/typescript':
         specifier: workspace:*
         version: link:../../tool/typescript
-      '@endjinn/util':
-        specifier: workspace:*
-        version: link:../util
       '@endjinn/vite-config':
         specifier: workspace:*
         version: link:../../tool/vite-config
