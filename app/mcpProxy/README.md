@@ -19,7 +19,8 @@ pnpm --filter @app/mcp-proxy dev     # sources, watch mode
 pnpm --filter @app/mcp-proxy build && pnpm --filter @app/mcp-proxy start
 ```
 
-`HOST` (default `127.0.0.1`) and `PORT` (default `3100`) configure the server. Local hosts get DNS rebinding
+`HOST` (default `127.0.0.1`), `PORT` (default `3100`) and `MCP_PROXY_CONFIG` (path of the JSON configuration, see
+[Configuration](#configuration-srcconfig-srcprovider)) configure the server. Local hosts get DNS rebinding
 protection (Host header validation) on `/mcp`. Register it in an MCP client as a Streamable HTTP server at
 `http://127.0.0.1:3100/mcp`.
 
@@ -53,6 +54,30 @@ from the **capability providers**. The proxy itself has no tools: every capabili
 (`ProxyAppOptions.providers`) without touching the proxy. `ResourceSubscriptions` handles `resources/subscribe`, which
 the SDK's `McpServer` does not.
 
+## Configuration (`src/config`, `src/provider`)
+
+Extra capability providers come from the JSON file named by `MCP_PROXY_CONFIG`:
+
+```json
+{ "providers": [{ "type": "<provider type>", "...": "options of that type" }] }
+```
+
+`ProxyConfigLoader` checks the shape (every entry needs a `type`); the `CapabilityProviderRegistry` maps each entry to
+the `CapabilityProviderFactory` registered for its `type`, which checks its own options and creates the provider. An
+unknown type stops the proxy at start (`UnknownProviderTypeError`, listing the registered types). The registry of
+`src/index.ts` has no factories yet.
+
+## Relay contracts (`src/relay`)
+
+The configuration shapes of the planned relays, reserved under `RelayProviderType`; no factory exists for them yet:
+
+| Type        | Config                 | Plan                                                                                   |
+|-------------|------------------------|----------------------------------------------------------------------------------------|
+| `mcpServer` | `McpServerRelayConfig` | Connect to an upstream MCP server (`url`, `headers`) and relay its capabilities, names prefixed with `prefix` |
+| `skills`    | `SkillsRelayConfig`    | Serve the skills of `directory` (one `SKILL.md` per subfolder) as prompts and resources, names prefixed with `prefix` |
+
+Implementing one means a factory for its type, registered in `src/index.ts`; the proxy itself does not change.
+
 ## Engine capabilities (`src/engineCapability`)
 
 `EngineCapabilityProvider`, the built-in provider:
@@ -69,8 +94,11 @@ The provider also sends `resources/list_changed` when Engines come and go.
 
 ## Notes and limits
 
-- Tests live in [`test/app`](../../test/app); they import `ProxyApp` through the `@endjinn/source` export condition
-  (the package's `main` starts the server).
+- Tests live in [`test/app`](../../test/app); they import through `@endjinn/source` exports (`.` → `ProxyApp`, plus
+  `./config`, `./mcp`, `./provider`, `./relay`), because the package's `main` starts the server.
+- The build is a Vite SSR build for Node (built-ins and npm dependencies stay external, workspace libraries are
+  inlined).
+- Provider names are not checked for collisions across providers; relays are expected to prefix theirs.
 - State is in memory: restarting the proxy loses the queues and structures.
 - There is no authentication; keep the default local binding unless the network is trusted.
 - A long-lived envelope stream depends on intermediaries (proxies, load balancers) keeping idle responses open; there

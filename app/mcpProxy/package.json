@@ -9,6 +9,18 @@
 		".": {
 			"@endjinn/source": "./src/ProxyApp.ts",
 			"import": "./dist/index.js"
+		},
+		"./config": {
+			"@endjinn/source": "./src/config/index.ts"
+		},
+		"./mcp": {
+			"@endjinn/source": "./src/mcp/index.ts"
+		},
+		"./provider": {
+			"@endjinn/source": "./src/provider/index.ts"
+		},
+		"./relay": {
+			"@endjinn/source": "./src/relay/index.ts"
 		}
 	},
 	"scripts": {
