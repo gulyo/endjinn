@@ -17,8 +17,7 @@ endjinn/
 ├── kit/                  # Concrete implementations of generic EnDjinn elements — kit/AGENTS.md
 ├── tool/                 # Shared tooling, the single source of truth — tool/AGENTS.md
 ├── tutorial/             # Tutorial apps demonstrating the ecosystem — tutorial/AGENTS.md
-├── app/                  # Reserved for applications (no projects yet) — app-like projects
-│                         # live in tutorial/
+├── app/                  # Stand-alone applications (e.g. the MCP proxy) — app/AGENTS.md
 ├── test/                 # Test projects (Vitest, never published) — test/AGENTS.md
 ├── pnpm-workspace.yaml   # workspaces + version catalogs (package versions live HERE)
 ├── turbo.json            # Turborepo pipelines
@@ -161,9 +160,8 @@ Three levels:
    materially, fix its row. "Purpose" stays one sentence — detail belongs in the package's own README.
 2. **Detail lives with the code.** Never accumulate package-level detail in the root `AGENTS.md` / `README.md` — it
    belongs in the package's folder. Section-specific rules belong in the section's `AGENTS.md`.
-3. **Reserved sections stay at the root.** `app/` is reserved and has no projects yet, so it remains
-   a one-line description here. When the first project lands in one of them, create its `AGENTS.md` + `README.md`
-   pair as part of the same change.
+3. **Reserved sections stay at the root.** A section without projects remains a one-line description here. When the
+   first project lands in one of them, create its `AGENTS.md` + `README.md` pair as part of the same change.
 4. **Docs are part of "done".** A change that adds a package, changes a rule, or changes a package's purpose is
    incomplete until the owning folder's `AGENTS.md` / `README.md` (and the parent member table, rule 1) reflects it.
 5. **Claude Code alias.** Whenever creating an `AGENTS.md` file, create a `CLAUDE.md` file next to it with the following

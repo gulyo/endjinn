@@ -1,0 +1,9 @@
+{
+	"$schema": "https://json.schemastore.org/tsconfig",
+	"extends": "@endjinn/typescript/back.json",
+	"compilerOptions": {
+		"customConditions": [],
+		"noEmit": true
+	},
+	"include": ["src", "eslint.config.ts", "vite.config.ts"]
+}

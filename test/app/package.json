@@ -1,0 +1,30 @@
+{
+	"name": "@test/app",
+	"version": "0.1.0",
+	"description": "Vitest tests of the applications in app/",
+	"license": "MIT",
+	"type": "module",
+	"private": true,
+	"scripts": {
+		"check-types": "tsc -p tsconfig.json",
+		"lint": "eslint --fix .",
+		"test": "vitest run",
+		"test:watch": "vitest"
+	},
+	"devDependencies": {
+		"@app/mcp-proxy": "workspace:*",
+		"@endjinn/courier-network": "workspace:*",
+		"@endjinn/eslint": "workspace:*",
+		"@endjinn/interface": "workspace:*",
+		"@endjinn/prettier": "workspace:*",
+		"@endjinn/typescript": "workspace:*",
+		"@endjinn/util": "workspace:*",
+		"@modelcontextprotocol/sdk": "catalog:",
+		"@types/node": "catalog:",
+		"eslint": "catalog:",
+		"prettier": "catalog:",
+		"typescript": "catalog:",
+		"vite": "catalog:",
+		"vitest": "catalog:"
+	}
+}

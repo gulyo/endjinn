@@ -1,0 +1,49 @@
+{
+	"name": "@app/mcp-proxy",
+	"version": "0.1.0",
+	"description": "Generic Message / Command proxy between EnDjinn Engines and MCP clients",
+	"license": "MIT",
+	"type": "module",
+	"main": "dist/index.js",
+	"exports": {
+		".": {
+			"@endjinn/source": "./src/ProxyApp.ts",
+			"import": "./dist/index.js"
+		}
+	},
+	"scripts": {
+		"build": "vite build",
+		"check-types": "tsc -p tsconfig.json",
+		"dev": "tsx watch --conditions=@endjinn/source src/index.ts",
+		"lint": "eslint --fix .",
+		"start": "node dist/index.js"
+	},
+	"repository": {
+		"type": "git",
+		"url": "gitea@gitea.gulyo:gulyo/endjinn.git"
+	},
+	"private": true,
+	"dependencies": {
+		"@endjinn/courier-network": "workspace:*",
+		"@endjinn/interface": "workspace:*",
+		"@endjinn/util": "workspace:*",
+		"@modelcontextprotocol/sdk": "catalog:",
+		"cors": "catalog:",
+		"express": "catalog:",
+		"zod": "catalog:"
+	},
+	"devDependencies": {
+		"@endjinn/eslint": "workspace:*",
+		"@endjinn/prettier": "workspace:*",
+		"@endjinn/typescript": "workspace:*",
+		"@endjinn/vite-config": "workspace:*",
+		"@types/cors": "catalog:",
+		"@types/express": "catalog:",
+		"@types/node": "catalog:",
+		"eslint": "catalog:",
+		"prettier": "catalog:",
+		"tsx": "catalog:",
+		"typescript": "catalog:",
+		"vite": "catalog:"
+	}
+}
