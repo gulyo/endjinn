@@ -1,5 +1,6 @@
 import {
 	type Block,
+	type DataTransferObject,
 	type FunctionContainer,
 	type LifeCycleDto,
 	type Observable,
@@ -28,6 +29,14 @@ export const createBlockBase = (baseClass: ProvidableConstructor<TreeNode>): Pro
 
 		public get fnContainer(): FunctionContainer {
 			return this._fnContainer;
+		}
+
+		/**
+		 * The `dto` without its `content`: a Block has derived data only, so it is left out of the snapshot.
+		 */
+		public override structure(): DataTransferObject {
+			const { content: _content, ...structure } = super.structure() as DataTransferObject & { content?: unknown };
+			return structure;
 		}
 
 		/**

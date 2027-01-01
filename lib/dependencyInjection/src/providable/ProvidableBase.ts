@@ -54,8 +54,19 @@ export class ProvidableBase implements Providable, Serializable {
 		this.#disposeHandlers.delete(pUid);
 	}
 
+	/**
+	 * Structure plus the payload; the base has none, descendants add theirs on top of `structure()`.
+	 */
 	public serialize(): DataTransferObject {
+		return this.structure();
+	}
+
+	/**
+	 * A new object from the constructor `dto` with the actual `pUid`; never the `dto` itself.
+	 */
+	public structure(): DataTransferObject {
 		return {
+			...this.dto,
 			pUid: this.pUid,
 		};
 	}

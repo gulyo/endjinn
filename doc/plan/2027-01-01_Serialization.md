@@ -1,7 +1,7 @@
 # Serialization of the Engine
 
 Status: **plan, round 3**. All decisions are recorded below; no open questions remain.
-Nothing is implemented yet.
+Phases 1 and 2 are implemented.
 
 ## Goal
 

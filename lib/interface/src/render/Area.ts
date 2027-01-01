@@ -18,6 +18,12 @@ export interface Area<TAlias extends Alias = Alias> extends Source<LifeCycleDto>
 	deleteEntry(alias: TAlias): void;
 
 	/**
+	 * The entries of the Area (alias, Renderer, weight) in the order they were set.
+	 * Unlike iterating the Area, this keeps the `weight`, so the Area can be serialized.
+	 */
+	getEntries(): AreaEntry[];
+
+	/**
 	 * Gets a Renderer by Alias
 	 * @param alias
 	 */

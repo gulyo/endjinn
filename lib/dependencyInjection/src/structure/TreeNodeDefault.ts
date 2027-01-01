@@ -26,10 +26,6 @@ export class TreeNodeDefault extends ProvidableBase implements TreeNode {
 		}
 	}
 
-	public [Symbol.iterator](): IterableIterator<[Alias, TreeNode]> {
-		return this.children[Symbol.iterator]();
-	}
-
 	public getAbsolute(path: PathTree): TreeNode | undefined {
 		return this.getRelative(path.slice(this.path.length - 1) as PathTree);
 	}
@@ -64,6 +60,10 @@ export class TreeNodeDefault extends ProvidableBase implements TreeNode {
 			this.#parent.#detach(this);
 			this.#parent = undefined;
 		}
+	}
+
+	public [Symbol.iterator](): IterableIterator<[Alias, TreeNode]> {
+		return this.children[Symbol.iterator]();
 	}
 
 	#detach(child: TreeNodeDefault): void {

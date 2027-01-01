@@ -6,7 +6,9 @@ Snapshots of an Engine, at two levels: `structure()` (nodes, addresses, `aliasMa
 
 ## Status
 
-Phase 1 of the plan: iteration and traversal.
+Phases 1 and 2 of the plan are done: iteration and traversal (here), and node-level `structure()` / `serialize()`
+(in the classes that own the data: `ProvidableBase`, `createModuleBase`, `createBlockBase`, `createLayoutReactBase`;
+an Area exposes `getEntries()` with the weights). Both methods are flat: one node, no children.
 
 | Member          | Purpose                                                                                           |
 | --------------- | ------------------------------------------------------------------------------------------------- |

@@ -1,4 +1,5 @@
 import {
+	type DataTransferObject,
 	type LifeCycleDto,
 	type Module,
 	type Observable,
@@ -15,6 +16,22 @@ export const createModuleBase = (baseClass: ProvidableConstructor<TreeNode>): Pr
 
 		public get data(): unknown {
 			return {};
+		}
+
+		/**
+		 * Structure plus the current payload as `content`, read from the state (`data`), not from the stale `dto`.
+		 */
+		public override serialize(): DataTransferObject {
+			const serialized = { ...super.serialize(), content: this.data };
+			return serialized;
+		}
+
+		/**
+		 * The `dto` without its `content`: the payload is not part of the structure.
+		 */
+		public override structure(): DataTransferObject {
+			const { content: _content, ...structure } = super.structure() as DataTransferObject & { content?: unknown };
+			return structure;
 		}
 
 		/**

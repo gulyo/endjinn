@@ -24,6 +24,10 @@ export class AreaDefault<TAlias extends Alias = Alias> extends withSource(Provid
 		this.updateRenderers();
 	}
 
+	public getEntries(): AreaEntry[] {
+		return Array.from(this.#entries.values());
+	}
+
 	public getRenderer(alias: TAlias): Renderer {
 		const renderer = this.#entries.get(alias)?.renderer;
 		if (!renderer) {

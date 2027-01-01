@@ -2,6 +2,8 @@ import {
 	type Alias,
 	type Area,
 	type AssignRendererToAreaArgs,
+	type DataTransferObject,
+	type LayoutAreasDto,
 	type Manager,
 	LifeCycleEventType,
 	type ProvidableConstructor,
@@ -49,6 +51,21 @@ export const createLayoutReactBase = <TAlias extends Alias = Alias, TArea extend
 		}
 
 		public setUpAreas(): void {}
+
+		/**
+		 * The structure of the Renderer plus `areas`: the alias and weight of every entry, by Area key.
+		 */
+		public override structure(): DataTransferObject {
+			const areas: LayoutAreasDto = {};
+			Array.from(this.#areas ?? []).forEach(([key, area]) => {
+				areas[key] = area.getEntries().map(({ alias, weight }) => ({
+					alias,
+					...(weight === undefined ? {} : { weight }),
+				}));
+			});
+			const structure = { ...super.structure(), areas };
+			return structure;
+		}
 
 		public override [Symbol.dispose]() {
 			this.#areaSubscriptions.forEach((subscription) => {
