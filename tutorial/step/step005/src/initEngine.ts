@@ -20,7 +20,9 @@ import {
 	type LibraryArgs,
 	registerProvidableConstructors as registerProvidableConstructorsRendererReact,
 } from "@endjinn/kit-renderer-essential-react";
-import { type Engine, ProviderName } from "@endjinn/interface";
+import { type CommandCreateCourierDto, CommandType, type Engine, ProviderName } from "@endjinn/interface";
+import { commandHeader } from "@endjinn/util";
+import { COURIER_ALIAS_DEBUG, COURIER_ALIAS_DIRECT, COURIER_ALIAS_BACK } from "./courier.constant";
 import { BACK_ENDPOINT } from "./back.constant";
 
 /**
@@ -57,11 +59,24 @@ export const initEngine = (engine?: Engine): Engine => {
 			triggers: {},
 		},
 	});
-	const providerCourier = providers[ProviderName.COURIER];
-	created.addCourier(providerCourier.provide({ dto: {}, key: KeyCourier.DEBUG }));
-	created.addCourier(providerCourier.provide({ dto: {}, key: KeyCourier.DIRECT }));
-	const dtoBack: CourierNetworkDto = { url: BACK_ENDPOINT };
-	created.addCourier(providerCourier.provide({ dto: dtoBack, key: KeyCourierNetwork.HTTP }));
+	const createBack: CommandCreateCourierDto<CourierNetworkDto> = {
+		...commandHeader(),
+		type: CommandType.CREATE_COURIER,
+		dto: { alias: COURIER_ALIAS_BACK, key: KeyCourierNetwork.HTTP, url: BACK_ENDPOINT },
+	};
+	created.instruct([
+		{
+			...commandHeader(),
+			type: CommandType.CREATE_COURIER,
+			dto: { alias: COURIER_ALIAS_DEBUG, key: KeyCourier.DEBUG },
+		} satisfies CommandCreateCourierDto,
+		{
+			...commandHeader(),
+			type: CommandType.CREATE_COURIER,
+			dto: { alias: COURIER_ALIAS_DIRECT, key: KeyCourier.DIRECT },
+		} satisfies CommandCreateCourierDto,
+		createBack,
+	]);
 
 	return created;
 };

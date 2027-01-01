@@ -91,6 +91,6 @@ class CourierX extends createCourierBase(baseClass) implements Courier {
 - From the repo root: `pnpm --filter @endjinn/courier-network run lint`, `run check-types`, `run build` - zero errors.
 - The package has no test runner. Check behaviour against a local `node:http` server using the built `dist` of
   `dependencyInjection`, `communicationRxJs`, `stateRedux`, `engine`, `courierNetwork`, `interface`: register the
-  libraries, provide an Engine, `addCourier(providers[ProviderName.COURIER].provide({ dto: { url }, key }))`, override
+  libraries, provide an Engine, instruct a `CREATE_COURIER` Command (`dto: { alias, key, url }`), override
   `instruct` to collect batches, `await engine.ready()`. For streams, send payloads split mid-chunk and keep the
   response open to prove `ready()` returns early.

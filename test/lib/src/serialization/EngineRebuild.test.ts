@@ -57,6 +57,7 @@ describe("EngineBuilder", () => {
 
 	const spyCourier = () => ({
 		addDisposeHandler: () => toPUid("handler"),
+		dto: {},
 		pUid: toPUid("spy-courier"),
 		transmit: vi.fn((_message: MessageDto) => Promise.resolve()),
 	});

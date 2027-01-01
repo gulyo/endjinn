@@ -35,7 +35,7 @@ All four phases of the plan are done.
 const engine = await new EngineBuilder(providers).build({
 	engine: { dto: { instructor: { processorContainer: getDefaultProcessorList() }, couriers: {}, renderables: {}, renderers: {}, triggers: {} } },
 	snapshot: saved, // from engine.serialize()
-	setup: (restored) => restored.addCourier(courier),
+	setup: (restored) => restored.instruct(createCourier), // a CREATE_COURIER Command
 });
 ```
 

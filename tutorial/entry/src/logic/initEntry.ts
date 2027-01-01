@@ -12,7 +12,9 @@ import {
 } from "@endjinn/engine";
 import type { LibraryArgs } from "@endjinn/kit-renderer-essential-react";
 import { registerProvidableConstructors as registerProvidableConstructorsRendererReact } from "@endjinn/kit-renderer-essential-react";
-import { ProviderName } from "@endjinn/interface";
+import { type CommandCreateCourierDto, CommandType, ProviderName } from "@endjinn/interface";
+import { commandHeader } from "@endjinn/util";
+import { COURIER_ALIAS_DEBUG, COURIER_ALIAS_DIRECT } from "./courier.constant";
 import { rendererSelectorFn } from "./rendererSelectorFn";
 
 export const initEntry = () => {
@@ -38,9 +40,18 @@ export const initEntry = () => {
 			triggers: {},
 		},
 	});
-	const providerCourier = providers[ProviderName.COURIER];
-	engine.addCourier(providerCourier.provide({ dto: {}, key: KeyCourier.DEBUG }));
-	engine.addCourier(providerCourier.provide({ dto: {}, key: KeyCourier.DIRECT }));
+	engine.instruct([
+		{
+			...commandHeader(),
+			type: CommandType.CREATE_COURIER,
+			dto: { alias: COURIER_ALIAS_DEBUG, key: KeyCourier.DEBUG },
+		} satisfies CommandCreateCourierDto,
+		{
+			...commandHeader(),
+			type: CommandType.CREATE_COURIER,
+			dto: { alias: COURIER_ALIAS_DIRECT, key: KeyCourier.DIRECT },
+		} satisfies CommandCreateCourierDto,
+	]);
 
 	return engine;
 };

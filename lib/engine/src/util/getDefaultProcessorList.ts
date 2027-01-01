@@ -49,6 +49,22 @@ export const getDefaultProcessorList = (args?: { debug?: boolean }): ProcessorDt
 				weight: 40,
 			},
 			{
+				address: { key: KeyProcessor.CREATE_COURIER },
+				weight: 50,
+			},
+			{
+				address: { key: KeyProcessor.CREATE_INTERCEPTOR },
+				weight: 50,
+			},
+			{
+				address: { key: KeyProcessor.DELETE_INTERCEPTOR },
+				weight: 50,
+			},
+			{
+				address: { key: KeyProcessor.DELETE_COURIER },
+				weight: 50,
+			},
+			{
 				address: { key: KeyProcessor.REQUEST_STRUCTURE },
 				weight: 50,
 			},

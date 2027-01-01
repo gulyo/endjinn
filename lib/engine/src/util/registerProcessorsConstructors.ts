@@ -4,10 +4,14 @@ import { addressProviderIdentical } from "@endjinn/util";
 import { KeyProcessor } from "../enumerable";
 import {
 	ProcessorAssignRendererToArea,
+	ProcessorCreateCourier,
+	ProcessorCreateInterceptor,
 	ProcessorCreateRenderable,
 	ProcessorCreateRenderer,
 	ProcessorCreateTrigger,
 	ProcessorDebug,
+	ProcessorDeleteCourier,
+	ProcessorDeleteInterceptor,
 	ProcessorDeleteRenderable,
 	ProcessorDeleteRenderer,
 	ProcessorPurgeRenderer,
@@ -67,6 +71,22 @@ export const registerProcessorsConstructors: ProvidableLibrary["registerProvidab
 		{
 			key: KeyProcessor.PURGE_TRIGGER,
 			constructorFn: ProcessorPurgeTrigger,
+		},
+		{
+			key: KeyProcessor.CREATE_COURIER,
+			constructorFn: ProcessorCreateCourier,
+		},
+		{
+			key: KeyProcessor.DELETE_COURIER,
+			constructorFn: ProcessorDeleteCourier,
+		},
+		{
+			key: KeyProcessor.CREATE_INTERCEPTOR,
+			constructorFn: ProcessorCreateInterceptor,
+		},
+		{
+			key: KeyProcessor.DELETE_INTERCEPTOR,
+			constructorFn: ProcessorDeleteInterceptor,
 		},
 		{
 			key: KeyProcessor.REQUEST_STRUCTURE,

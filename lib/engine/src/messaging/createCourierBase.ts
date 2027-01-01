@@ -1,7 +1,9 @@
 import {
+	type AddressProvider,
 	type Courier,
 	type CourierDto,
 	type Interceptor,
+	type InterceptorDto,
 	type MessageDto,
 	type Observable,
 	type ProvidableConstructor,
@@ -24,6 +26,7 @@ import { resolveProvider, withSource } from "@endjinn/dependency-injection";
  *
  * `interceptors` is built from `dto.interceptors` with the `ProviderName.INTERCEPTOR` Provider as the Courier receives
  * its `sysArgs`, and disposed with the Courier. The Provider is not touched when the DTO lists no Interceptors.
+ * `addInterceptor` / `deleteInterceptors` change the live chain only; `dto.interceptors` stays the initial list.
  */
 export const createCourierBase = (baseClass: ProvidableConstructor): ProvidableConstructor<Courier> =>
 	class CourierBase extends withSource(baseClass) implements Courier {
@@ -35,6 +38,21 @@ export const createCourierBase = (baseClass: ProvidableConstructor): ProvidableC
 			this.next(message);
 			await Promise.resolve();
 		};
+
+		public addInterceptor(dto: InterceptorDto): Interceptor {
+			const interceptor = this.#provideInterceptor(dto);
+			this.#interceptors.push(interceptor);
+			return interceptor;
+		}
+
+		public deleteInterceptors(address: AddressProvider): number {
+			const deleted = this.#interceptors.filter(({ dto }) => this.#matches(dto, address));
+			this.#interceptors = this.#interceptors.filter((interceptor) => !deleted.includes(interceptor));
+			deleted.forEach((interceptor) => {
+				interceptor[Symbol.dispose]();
+			});
+			return deleted.length;
+		}
 
 		public get interceptors(): readonly Interceptor[] {
 			return this.#interceptors;
@@ -60,21 +78,23 @@ export const createCourierBase = (baseClass: ProvidableConstructor): ProvidableC
 			this.#interceptors = this.#provideInterceptors();
 		}
 
-		#provideInterceptors(): Interceptor[] {
-			const dtos = this.dto.interceptors ?? [];
-			if (dtos.length === 0) {
-				return [];
-			}
+		#matches(dto: InterceptorDto, address: AddressProvider): boolean {
+			return dto.key === address.key && (address.domain === undefined || dto.domain === address.domain);
+		}
+
+		#provideInterceptor(dto: InterceptorDto): Interceptor {
 			const provider = resolveProvider<Interceptor>({
 				providerName: ProviderName.INTERCEPTOR,
 				containerProvider: this.sysArgs.providers,
 			});
-			return dtos.map((dto) => {
-				const address = this.translateAddressProvider({
-					address: { domain: dto.domain, key: dto.key },
-					provider: ProviderName.INTERCEPTOR,
-				});
-				return provider.provide({ ...address, dto });
+			const address = this.translateAddressProvider({
+				address: { domain: dto.domain, key: dto.key },
+				provider: ProviderName.INTERCEPTOR,
 			});
+			return provider.provide({ ...address, dto });
+		}
+
+		#provideInterceptors(): Interceptor[] {
+			return (this.dto.interceptors ?? []).map((dto) => this.#provideInterceptor(dto));
 		}
 	};

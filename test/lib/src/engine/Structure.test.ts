@@ -1,18 +1,37 @@
 import { KeyCourier, KeyInterceptor } from "@endjinn/engine";
-import { CommandType, type Courier, type Engine, type MessageDto, MessageType, ProviderName } from "@endjinn/interface";
+import {
+	type CommandCreateCourierDto,
+	type CommandCreateInterceptorDto,
+	CommandType,
+	type Engine,
+	type MessageDto,
+	MessageType,
+	ProviderName,
+} from "@endjinn/interface";
 import { commandHeader } from "@endjinn/util";
 import { describe, expect, it, vi } from "vitest";
 import { createModuleCommand, createTestEngine, createTestMessage } from "../support";
 
-const addListenedCourier = (engine: Engine, dto: Courier["dto"] = {}) => {
-	const courier = engine.sysArgs.providers[ProviderName.COURIER].provide({ key: KeyCourier.DIRECT, dto });
+const LISTENED = "listened";
+
+const addListenedCourier = (engine: Engine, withStructure = false) => {
+	engine.instruct({
+		...commandHeader(),
+		type: CommandType.CREATE_COURIER,
+		dto: { alias: LISTENED, key: KeyCourier.DIRECT },
+	} satisfies CommandCreateCourierDto);
+	if (withStructure) {
+		engine.instruct({
+			...commandHeader(),
+			type: CommandType.CREATE_INTERCEPTOR,
+			courier: LISTENED,
+			dto: { key: KeyInterceptor.STRUCTURE },
+		} satisfies CommandCreateInterceptorDto);
+	}
 	const listener = vi.fn();
-	courier.observable.subscribe(listener);
-	engine.addCourier(courier);
+	engine.couriers.getSafe(LISTENED).observable.subscribe(listener);
 	return () => listener.mock.calls.map(([message]) => message as MessageDto);
 };
-
-const structureInterceptor = { interceptors: [{ key: KeyInterceptor.STRUCTURE }] };
 
 describe("Engine structure cache", () => {
 	it("returns the same snapshot while nothing changes", () => {
@@ -69,7 +88,7 @@ describe("REQUEST_STRUCTURE", () => {
 describe("InterceptorStructure", () => {
 	it("sends the structure before the first Message, then only after a change", async () => {
 		const engine = createTestEngine();
-		const messages = addListenedCourier(engine, structureInterceptor);
+		const messages = addListenedCourier(engine, true);
 		await engine.transmit(createTestMessage());
 		await engine.transmit(createTestMessage());
 		engine.instruct(createModuleCommand(["a"]));
@@ -85,7 +104,7 @@ describe("InterceptorStructure", () => {
 
 	it("counts a requested SYSTEM_STRUCTURE Message as sent", async () => {
 		const engine = createTestEngine();
-		const messages = addListenedCourier(engine, structureInterceptor);
+		const messages = addListenedCourier(engine, true);
 		engine.instruct({ ...commandHeader(), type: CommandType.REQUEST_STRUCTURE });
 		await vi.waitFor(() => {
 			expect(messages()).toHaveLength(1);
@@ -96,7 +115,7 @@ describe("InterceptorStructure", () => {
 
 	it("never sends the structure before SYSTEM_SHUTDOWN", async () => {
 		const engine = createTestEngine();
-		const messages = addListenedCourier(engine, structureInterceptor);
+		const messages = addListenedCourier(engine, true);
 		await engine.transmit({ ...createTestMessage(), type: MessageType.SYSTEM_SHUTDOWN });
 		expect(messages().map(({ type }) => type)).toEqual([MessageType.SYSTEM_SHUTDOWN]);
 	});

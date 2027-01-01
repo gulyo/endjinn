@@ -13,7 +13,7 @@ import {
 	type RendererLayoutDualAlias,
 	type RendererLayoutDualArea,
 } from "@endjinn/kit-renderer-essential-react";
-import { KeyCourier } from "@endjinn/engine";
+import { COURIER_ALIAS_DIRECT } from "./courier.constant";
 import { initEngine } from "./initEngine";
 import { createReducerCommands } from "./createReducerCommands";
 import { Reducer } from "./Reducer";
@@ -59,10 +59,9 @@ export const initLogic = (engine?: Engine): Engine => {
 		...createReducerCommands(),
 	]);
 
-	for (const [, courier] of engineActual.couriers) {
-		if (courier.dto.key === KeyCourier.DIRECT) {
-			new Reducer(engineActual, courier);
-		}
+	const courierDirect = engineActual.couriers.get(COURIER_ALIAS_DIRECT);
+	if (courierDirect) {
+		new Reducer(engineActual, courierDirect);
 	}
 	void engineActual.ready();
 

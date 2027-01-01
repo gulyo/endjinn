@@ -47,7 +47,17 @@ by `getDefaultProcessorList`:
 - `updateRenderable` — `UPDATE_RENDERABLE`;
 - `requestStructure` — `REQUEST_STRUCTURE`: transmits `engine.structure()` in a `SYSTEM_STRUCTURE` Message through every
   Courier (see [Structure](#structure));
+- `createCourier` / `deleteCourier` — `CREATE_COURIER` / `DELETE_COURIER`: create a Courier from its DTO (with its
+  initial Interceptor chain) and add it under `dto.alias` / dispose the Courier registered under `alias` (it leaves the
+  Manager, its Command subscription ends, its Interceptors are disposed);
+- `createInterceptor` / `deleteInterceptor` — `CREATE_INTERCEPTOR` / `DELETE_INTERCEPTOR`: append an Interceptor to the
+  chain of the Courier registered under `courier` / dispose the Interceptors matching `address` (`key`, plus `domain`
+  when given) in that chain;
 - `debug` — logs every Command.
+
+The four Courier / Interceptor Processors share `ProcessorCourierBase` (Courier lookup by alias). An unknown or (for
+`createCourier`) already taken alias transmits a `SYSTEM_WARNING` Message (`INVALID_ALIAS`, payload: the alias); an
+address matching no Interceptor transmits one with `INVALID_ADDRESS` (payload: the address).
 
 ## Build
 
@@ -67,13 +77,15 @@ by `getDefaultProcessorList`:
 - `KeyCourier.DEBUG` (`createCourierDebug`) — logs every Message with `logger.debug`; forwards nothing.
 - `KeyCourier.DIRECT` (`createCourierDirect`) — transmits nowhere, only feeds the Message to its own Source (`next`).
 
-The Engine keeps its Couriers in a `Manager<Courier>` (`engine.couriers`, filled with `engine.addCourier`; `EngineDto`
-has a matching `couriers` dto). `engine.transmit(message)` is async and calls `transmit` of every registered Courier;
+The Engine keeps its Couriers in a `Manager<Courier>` (`engine.couriers`, keyed by `dto.alias`, or by `pUid` for a
+Courier without one; `EngineDto` has a matching `couriers` dto). Couriers are added and deleted with the
+`CREATE_COURIER` / `DELETE_COURIER` Commands (see [Processors](#processors)); `engine.addCourier` is the low-level call
+behind them. Disposing a Courier removes it from the Manager and ends its Command subscription. `engine.transmit(message)` is async and calls `transmit` of every registered Courier;
 a failing Courier does not affect the others. `engine.ready()` transmits the `MessageType.SYSTEM_INIT` Message
 (counter `0`) and must be called once, after the whole setup (Modules, Renderers, Triggers, Reducers) is done.
 `engine.restored()` is its counterpart for an Engine rebuilt from a snapshot (`EngineBuilder` in
 [`@endjinn/serialization`](../serialization)): it transmits `MessageType.SYSTEM_RESTORED` instead. Both headers come
-from `LifeCycleHeaderFactory` (in [`src/util`](./src/util)). The tutorial entry and steps add a `DEBUG` and a `DIRECT` Courier when
+from `LifeCycleHeaderFactory` (in [`src/util`](./src/util)). The tutorial entry and steps create a `DEBUG` and a `DIRECT` Courier with `CREATE_COURIER` Commands when
 they create their Engine.
 
 If a Courier has the optional `commands` Observable, `engine.addCourier` subscribes to it and passes every emitted batch to
@@ -87,6 +99,9 @@ Engine structure), so neither the other Couriers nor the Engine core get more co
 - The Courier's `dto.interceptors` (`InterceptorDto[]`, addressed by `key` / `domain`) lists the chain.
   `createCourierBase` builds `courier.interceptors` from it with the `ProviderName.INTERCEPTOR` Provider when the
   Courier gets its `sysArgs`, and disposes them with the Courier. No list: the Provider is never touched.
+- At run time the chain is changed with the `CREATE_INTERCEPTOR` (append) / `DELETE_INTERCEPTOR` (by address)
+  Commands, which address the Courier by its alias and call `courier.addInterceptor` / `courier.deleteInterceptors`.
+  `dto.interceptors` stays the initial list.
 - `engine.transmit` runs each Courier's chain separately (`InterceptorChain`, in [`src/messaging`](./src/messaging))
   and then calls that Courier's `transmit` once per resulting Message, in order. The chain runs in the Engine, not in
   the Courier, because concrete Couriers replace `transmit` entirely and the Engine is where the Interceptors' input
@@ -111,7 +126,8 @@ The structure is never attached to other Messages; it travels in its own `SYSTEM
 `StructureMessageFactory` (in [`src/messaging`](./src/messaging)), on two triggers:
 
 - **on request**: the `REQUEST_STRUCTURE` Command (`requestStructure` Processor, in the default Processor list);
-- **on change, opt-in per Courier**: `{ interceptors: [{ key: KeyInterceptor.STRUCTURE }] }` in a Courier DTO makes
+- **on change, opt-in per Courier**: a `CREATE_INTERCEPTOR` Command with `dto: { key: KeyInterceptor.STRUCTURE }` (or
+  the same entry in the `interceptors` of the `CREATE_COURIER` Command) makes
   that Courier send `SYSTEM_STRUCTURE` before its next outbound Message whenever the cached snapshot differs (by
   identity) from the one it last sent. A passing `SYSTEM_STRUCTURE` counts as sent; `SYSTEM_SHUTDOWN` never triggers
   one. Couriers without the Interceptor (the tutorial steps and back-ends) are unaffected.

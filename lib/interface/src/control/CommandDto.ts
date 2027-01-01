@@ -1,7 +1,11 @@
 import type { CommandAssignRendererToAreaDto } from "./CommandAssignRendererToAreaDto";
+import type { CommandCreateCourierDto } from "./CommandCreateCourierDto";
+import type { CommandCreateInterceptorDto } from "./CommandCreateInterceptorDto";
 import type { CommandCreateRenderableDto } from "./CommandCreateRenderableDto";
 import type { CommandCreateRendererDto } from "./CommandCreateRendererDto";
 import type { CommandCreateTriggerDto } from "./CommandCreateTriggerDto";
+import type { CommandDeleteCourierDto } from "./CommandDeleteCourierDto";
+import type { CommandDeleteInterceptorDto } from "./CommandDeleteInterceptorDto";
 import type { CommandDeleteRenderableDto } from "./CommandDeleteRenderableDto";
 import type { CommandDeleteRendererDto } from "./CommandDeleteRendererDto";
 import type { CommandDeleteTriggerDto } from "./CommandDeleteTriggerDto";
@@ -17,9 +21,13 @@ import type { CommandAskRendererDto } from "./askRenderer";
  */
 export type CommandDto =
 	| CommandAssignRendererToAreaDto
+	| CommandCreateCourierDto
+	| CommandCreateInterceptorDto
 	| CommandCreateRenderableDto
 	| CommandCreateRendererDto
 	| CommandCreateTriggerDto
+	| CommandDeleteCourierDto
+	| CommandDeleteInterceptorDto
 	| CommandDeleteRenderableDto
 	| CommandDeleteRendererDto
 	| CommandPurgeRendererDto

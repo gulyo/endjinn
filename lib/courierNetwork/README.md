@@ -43,10 +43,17 @@ Placeholder by design: network errors, non-2xx statuses and malformed bodies, ev
 ## Usage
 
 ```ts
-import { registerProvidableConstructors, KeyCourierNetwork } from "@endjinn/courier-network";
+import { type CourierNetworkDto, KeyCourierNetwork, registerProvidableConstructors } from "@endjinn/courier-network";
+import { type CommandCreateCourierDto, CommandType } from "@endjinn/interface";
+import { commandHeader } from "@endjinn/util";
 
 registerProvidableConstructors(args);
-engine.addCourier(providers[ProviderName.COURIER].provide({ dto: { url: "https://example.com/engine" }, key: KeyCourierNetwork.HTTP }));
+const createCourier: CommandCreateCourierDto<CourierNetworkDto> = {
+	...commandHeader(),
+	type: CommandType.CREATE_COURIER,
+	dto: { alias: "back", key: KeyCourierNetwork.HTTP, url: "https://example.com/engine" },
+};
+engine.instruct(createCourier);
 ```
 
 Workspace dependency: `"@endjinn/courier-network": "workspace:*"`.

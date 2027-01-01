@@ -70,12 +70,15 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 		};
 
 		public addCourier(courier: Courier) {
-			this.#couriers?.addSafe({ uid: courier.pUid, item: courier });
+			this.#couriers?.addSafe({ uid: courier.dto.alias ?? courier.pUid, item: courier });
 			const subscription = courier.commands?.subscribe((commands) => {
 				this.instruct(commands);
 			});
 			if (subscription) {
 				this.#commandSubscriptions.push(subscription);
+				courier.addDisposeHandler(() => {
+					subscription.unsubscribe();
+				});
 			}
 		}
 

@@ -95,6 +95,10 @@ endjinn/
 18. **Maintain barrels with the `barrel-guard` MCP tool** (`tool/barrel-guard`, registered in `.mcp.json`). After
     adding, moving or renaming files, run `check_barrels` and `check_single_export`; fix violations with `fix_barrels`
     (dry run first, then `apply: true`). Use the `context7` MCP server for current library documentation.
+19. **Providables are built by Commands.** Engine Providables (Modules, Blocks, Renderers, Triggers, Couriers,
+    Interceptors, ...) are created and deleted through Commands handled by Processors (`CREATE_X` / `DELETE_X`), never
+    by calling `engine.addX` / `provide` directly in setup code. Direct calls are for the Processors themselves and for
+    unit tests of the low-level API.
 
 ### Css
 

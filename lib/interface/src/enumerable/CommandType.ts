@@ -12,6 +12,14 @@ export enum CommandType {
 	 */
 	CREATE_BLOCK = "createBlock",
 	/**
+	 * Creates a new Courier and adds it to the Engine under its alias
+	 */
+	CREATE_COURIER = "createCourier",
+	/**
+	 * Creates a new Interceptor and appends it to the outbound chain of a Courier (addressed by alias)
+	 */
+	CREATE_INTERCEPTOR = "createInterceptor",
+	/**
 	 * Creates a new Module in the Engine's Renderable forest
 	 */
 	CREATE_MODULE = "createModule",
@@ -27,6 +35,14 @@ export enum CommandType {
 	 * Creates a new Trigger in the Engine's Trigger forest
 	 */
 	CREATE_TRIGGER = "createTrigger",
+	/**
+	 * Deletes (disposes) a Courier of the Engine (addressed by alias)
+	 */
+	DELETE_COURIER = "deleteCourier",
+	/**
+	 * Deletes (disposes) the Interceptors of a Courier's outbound chain that match a Provider address
+	 */
+	DELETE_INTERCEPTOR = "deleteInterceptor",
 	/**
 	 * Deletes (disposes) a Renderable (Module or Block) in the Engine's Renderable forest
 	 */

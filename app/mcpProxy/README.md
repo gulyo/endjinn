@@ -33,8 +33,9 @@ Point a network Courier of `@endjinn/courier-network` at `http://<host>:<port>/e
   the latest Message is kept; the previous one is ended.
 - **Plain HTTP Courier**: Commands wait and travel in the response of the Engine's next Message (`delivery: "queued"`).
 
-For an always-current structure, add the structure Interceptor to the Courier:
-`{ url, interceptors: [{ key: KeyInterceptor.STRUCTURE }] }` (see `@endjinn/engine`). Without it the proxy asks for the
+For an always-current structure, add the structure Interceptor to the Courier with a `CREATE_INTERCEPTOR` Command,
+`{ courier: <alias>, dto: { key: KeyInterceptor.STRUCTURE } }`, or list it in the `CREATE_COURIER` Command that creates
+the Courier: `dto: { alias, key, url, interceptors: [{ key: KeyInterceptor.STRUCTURE }] }` (see `@endjinn/engine`). Without it the proxy asks for the
 structure on demand (`REQUEST_STRUCTURE`).
 
 | Class                   | Role                                                                                             |

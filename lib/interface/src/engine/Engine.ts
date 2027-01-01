@@ -11,7 +11,8 @@ import type { Trigger } from "./Trigger";
  */
 export interface Engine extends Providable {
 	/**
-	 * Adds a Courier instance to the Manager (couriers)
+	 * Adds a Courier instance to the Manager (couriers), under `courier.dto.alias` (its `pUid` when it has none).
+	 * Disposing the Courier removes it and ends its Command subscription. Prefer the `CREATE_COURIER` Command.
 	 * @param courier
 	 */
 	addCourier(courier: Courier): void;
@@ -35,7 +36,7 @@ export interface Engine extends Providable {
 	addTrigger(trigger: Trigger): void;
 
 	/**
-	 * Courier instances, the channels Messages leave the Engine through
+	 * Courier instances, the channels Messages leave the Engine through, keyed by alias
 	 */
 	readonly couriers: Manager<Courier>;
 

@@ -1,10 +1,14 @@
 export type * from "./askRenderer";
 export type * from "./CommandAssignRendererToAreaDto";
 export type * from "./CommandCreateBlockDto";
+export type * from "./CommandCreateCourierDto";
+export type * from "./CommandCreateInterceptorDto";
 export type * from "./CommandCreateModuleDto";
 export type * from "./CommandCreateRenderableDto";
 export type * from "./CommandCreateRendererDto";
 export type * from "./CommandCreateTriggerDto";
+export type * from "./CommandDeleteCourierDto";
+export type * from "./CommandDeleteInterceptorDto";
 export type * from "./CommandDeleteRenderableDto";
 export type * from "./CommandDeleteRendererDto";
 export type * from "./CommandDeleteTriggerDto";

@@ -15,7 +15,9 @@ import {
 	type LibraryArgs,
 	registerProvidableConstructors as registerProvidableConstructorsRendererReact,
 } from "@endjinn/kit-renderer-essential-react";
-import { type Engine, ProviderName } from "@endjinn/interface";
+import { type CommandCreateCourierDto, CommandType, type Engine, ProviderName } from "@endjinn/interface";
+import { commandHeader } from "@endjinn/util";
+import { COURIER_ALIAS_DEBUG, COURIER_ALIAS_DIRECT } from "./courier.constant";
 
 /**
  * Creates the Engine, with every library of this step registered.
@@ -49,9 +51,18 @@ export const initEngine = (engine?: Engine): Engine => {
 			triggers: {},
 		},
 	});
-	const providerCourier = providers[ProviderName.COURIER];
-	created.addCourier(providerCourier.provide({ dto: {}, key: KeyCourier.DEBUG }));
-	created.addCourier(providerCourier.provide({ dto: {}, key: KeyCourier.DIRECT }));
+	created.instruct([
+		{
+			...commandHeader(),
+			type: CommandType.CREATE_COURIER,
+			dto: { alias: COURIER_ALIAS_DEBUG, key: KeyCourier.DEBUG },
+		} satisfies CommandCreateCourierDto,
+		{
+			...commandHeader(),
+			type: CommandType.CREATE_COURIER,
+			dto: { alias: COURIER_ALIAS_DIRECT, key: KeyCourier.DIRECT },
+		} satisfies CommandCreateCourierDto,
+	]);
 
 	return created;
 };

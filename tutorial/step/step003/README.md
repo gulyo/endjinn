@@ -22,7 +22,7 @@ The `dataRelay` Trigger ([`kit-trigger-essential`](../../../kit/kitTriggerEssent
 Library project: configs come from `@endjinn/eslint/library` and `@endjinn/typescript/library-react.json`, bundled
 with Vite. Not published (`private: true`).
 
-The [`Reducer`](./src/Reducer.ts) signs up to the `CourierDirect` of the Engine (found through `dto.key`) and turns its
+The [`Reducer`](./src/Reducer.ts) signs up to the `CourierDirect` of the Engine (found through its alias, `COURIER_ALIAS_DIRECT`) and turns its
 Messages into Markdown ([`MessageMarkdownFormatter`](./src/MessageMarkdownFormatter.ts)), written with
 `UPDATE_RENDERABLE` into the Module behind a `markdown` Renderer (both created by
 [`createReducerCommands`](./src/createReducerCommands.ts), both with `fadingDisabled: true`):
