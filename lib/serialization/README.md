@@ -12,7 +12,8 @@ All four phases of the plan are done.
   `createLayoutReactBase`; an Area exposes `getEntries()` with the weights): `structure()` / `serialize()`, both flat
   (one node, no children).
 - **Engine level** (here): `Engine.structure()` / `Engine.serialize()` return an `EngineSnapshotDto` (flat,
-  parent-first lists of Renderables, Renderers and Triggers; no Couriers / Processors).
+  parent-first lists of Renderables, Renderers and Triggers; no Couriers / Processors). The Engine caches its
+  `structure()` and rebuilds it only after a change (see [`@endjinn/engine`](../engine)).
 - **Rebuild** (here): `EngineBuilder` provides a new Engine with the snapshot's `pUid`, runs the setup hook (add
   Couriers, Processors), instructs the Commands of `SnapshotCommandTranslator` through the full Instructor chain and
   calls `engine.restored()` (`SYSTEM_RESTORED` instead of `SYSTEM_INIT`). Only Providers and Commands are used, so

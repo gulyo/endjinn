@@ -27,7 +27,7 @@ import {
 	UninitializedInstructorError,
 } from "../error";
 import { resolveProvider } from "@endjinn/dependency-injection";
-import { LifeCycleHeaderFactory, ManagerDisposer } from "../util";
+import { ForestLookup, LifeCycleHeaderFactory, ManagerDisposer, StructureCache } from "../util";
 import { EngineSnapshotBuilder } from "@endjinn/serialization";
 import { InterceptorChain } from "../messaging";
 
@@ -44,12 +44,23 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 		#couriers?: Manager<Courier>;
 		#disposed = false;
 		#disposer = new ManagerDisposer();
+		readonly #forestLookup = new ForestLookup();
 		readonly #headerFactory = new LifeCycleHeaderFactory();
+		readonly #instruct: InstructFn = (commands) => {
+			if (!this.instructor) {
+				throw new UninitializedInstructorError();
+			}
+			this.#structureCache.invalidateFor(commands);
+			this.instructor.instruct(commands);
+			this.#structureCache.invalidateFor(commands);
+		};
 		readonly #interceptorChain = new InterceptorChain();
 		#renderables?: Manager<Renderable>;
 		#renderers?: Manager<Renderer>;
+		readonly #structureCache = new StructureCache();
 		#triggers?: Manager<Trigger>;
 		declare public readonly dto: Engine["dto"];
+
 		protected instructor?: Instructor;
 
 		public readonly transmit: Transmitter = async (message) => {
@@ -71,16 +82,19 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 		public addRenderable(renderable: Renderable) {
 			const uid = renderable.dto.path[0];
 			this.#renderables?.addSafe({ uid, item: renderable });
+			this.#structureCache.invalidate();
 		}
 
 		public addRenderer(renderer: Renderer) {
 			const uid = renderer.dto.path[0];
 			this.#renderers?.addSafe({ uid, item: renderer });
+			this.#structureCache.invalidate();
 		}
 
 		public addTrigger(trigger: Trigger) {
 			const uid = trigger.dto.path[0];
 			this.#triggers?.addSafe({ uid, item: trigger });
+			this.#structureCache.invalidate();
 		}
 
 		public get couriers(): Manager<Courier> {
@@ -100,34 +114,22 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 		}
 
 		public getRenderable(path: PathTree): Renderable | undefined {
-			const renderableRoot = this.renderables.get(path[0]);
-			if (path.length === 1) {
-				return renderableRoot;
-			}
-			return renderableRoot?.getAbsolute(path) as Renderable | undefined;
+			return this.#forestLookup.find(this.renderables, path);
 		}
 
 		public getRenderer(path: PathTree): Renderer | undefined {
-			const rendererRoot = this.renderers.get(path[0]);
-			if (path.length === 1) {
-				return rendererRoot;
-			}
-			return rendererRoot?.getAbsolute(path) as Renderer | undefined;
+			return this.#forestLookup.find(this.renderers, path);
 		}
 
 		public getTrigger(path: PathTree): Trigger | undefined {
-			const triggerRoot = this.triggers.get(path[0]);
-			if (path.length === 1) {
-				return triggerRoot;
-			}
-			return triggerRoot?.getAbsolute(path) as Trigger | undefined;
+			return this.#forestLookup.find(this.triggers, path);
 		}
 
 		public override get instruct(): InstructFn {
 			if (!this.instructor) {
 				throw new UninitializedInstructorError();
 			}
-			return this.instructor.instruct;
+			return this.#instruct;
 		}
 
 		public async ready(): Promise<void> {
@@ -182,7 +184,7 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 		}
 
 		public override structure(): EngineSnapshotDto {
-			return new EngineSnapshotBuilder().build(this, "structure");
+			return this.#structureCache.get(() => new EngineSnapshotBuilder().build(this, "structure"));
 		}
 
 		/**

@@ -11,6 +11,7 @@ export enum KeyProcessor {
 	PURGE_RENDERER = "purgeRenderer",
 	DELETE_TRIGGER = "deleteTrigger",
 	PURGE_TRIGGER = "purgeTrigger",
+	REQUEST_STRUCTURE = "requestStructure",
 	UPDATE_RENDERABLE = "updateRenderable",
 	DEBUG = "debug",
 }

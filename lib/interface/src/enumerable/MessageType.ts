@@ -23,4 +23,10 @@ export enum MessageType {
 	 * carries a reason specific payload.
 	 */
 	SYSTEM_WARNING = "systemWarning",
+	/**
+	 * Carries the structure of the Engine (`Engine.structure()`: the Renderable, Renderer and Trigger forests without
+	 * payloads). Sent on a `REQUEST_STRUCTURE` Command, or by the structure Interceptor of a Courier when the structure
+	 * changed since that Courier last sent it. Never attached to other Messages.
+	 */
+	SYSTEM_STRUCTURE = "systemStructure",
 }

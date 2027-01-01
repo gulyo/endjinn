@@ -3,8 +3,14 @@ import type {
 	MessageSystemInitDto,
 	MessageSystemRestoredDto,
 	MessageSystemShutdownDto,
+	MessageSystemStructureDto,
 	MessageSystemWarningDto,
 } from "./message";
 
 export type MessageDto =
-	MessageSystemInitDto | MessageSystemRestoredDto | MessageSystemShutdownDto | MessageSystemWarningDto | MessageDataDto;
+	| MessageSystemInitDto
+	| MessageSystemRestoredDto
+	| MessageSystemShutdownDto
+	| MessageSystemStructureDto
+	| MessageSystemWarningDto
+	| MessageDataDto;

@@ -12,4 +12,5 @@ export type * from "./CommandDto";
 export type * from "./CommandFrame";
 export type * from "./CommandPurgeRendererDto";
 export type * from "./CommandPurgeTriggerDto";
+export type * from "./CommandRequestStructureDto";
 export type * from "./CommandUpdateRenderableDto";

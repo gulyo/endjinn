@@ -13,6 +13,7 @@ import {
 	ProcessorPurgeRenderer,
 	ProcessorDeleteTrigger,
 	ProcessorPurgeTrigger,
+	ProcessorRequestStructure,
 	ProcessorUpdateRenderable,
 } from "../control";
 
@@ -66,6 +67,10 @@ export const registerProcessorsConstructors: ProvidableLibrary["registerProvidab
 		{
 			key: KeyProcessor.PURGE_TRIGGER,
 			constructorFn: ProcessorPurgeTrigger,
+		},
+		{
+			key: KeyProcessor.REQUEST_STRUCTURE,
+			constructorFn: ProcessorRequestStructure,
 		},
 		{
 			key: KeyProcessor.UPDATE_RENDERABLE,

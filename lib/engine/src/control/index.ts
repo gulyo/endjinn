@@ -11,5 +11,6 @@ export * from "./ProcessorDeleteTrigger";
 export * from "./ProcessorPurgeBase";
 export * from "./ProcessorPurgeRenderer";
 export * from "./ProcessorPurgeTrigger";
+export * from "./ProcessorRequestStructure";
 export * from "./ProcessorUpdateRenderable";
 export * from "./typeguard";

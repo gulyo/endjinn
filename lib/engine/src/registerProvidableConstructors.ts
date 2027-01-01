@@ -4,7 +4,7 @@ import { createBlockBase, createEngineDefault } from "./block";
 import { AreaDefault, createRendererBase } from "./render";
 import { InstructorDefault } from "./control";
 import { createTriggerDefault } from "./trigger";
-import { registerCouriersConstructors, registerProcessorsConstructors } from "./util";
+import { registerCouriersConstructors, registerInterceptorsConstructors, registerProcessorsConstructors } from "./util";
 import { ProvidableBase, ProvidersNotSetError } from "@endjinn/dependency-injection";
 
 export const registerProvidableConstructors: ProvidableLibrary["registerProvidableConstructors"] = (args) => {
@@ -95,6 +95,7 @@ export const registerProvidableConstructors: ProvidableLibrary["registerProvidab
 	});
 
 	registerCouriersConstructors(args);
+	registerInterceptorsConstructors(args);
 
 	return registerProcessorsConstructors(args);
 };

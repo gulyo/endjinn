@@ -7,6 +7,7 @@ import type { CommandDeleteRendererDto } from "./CommandDeleteRendererDto";
 import type { CommandDeleteTriggerDto } from "./CommandDeleteTriggerDto";
 import type { CommandPurgeRendererDto } from "./CommandPurgeRendererDto";
 import type { CommandPurgeTriggerDto } from "./CommandPurgeTriggerDto";
+import type { CommandRequestStructureDto } from "./CommandRequestStructureDto";
 import type { CommandUpdateRenderableDto } from "./CommandUpdateRenderableDto";
 import type { CommandAskRendererDto } from "./askRenderer";
 
@@ -24,5 +25,6 @@ export type CommandDto =
 	| CommandPurgeRendererDto
 	| CommandDeleteTriggerDto
 	| CommandPurgeTriggerDto
+	| CommandRequestStructureDto
 	| CommandUpdateRenderableDto
 	| CommandAskRendererDto;

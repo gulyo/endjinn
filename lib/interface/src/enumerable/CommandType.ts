@@ -48,6 +48,10 @@ export enum CommandType {
 	 */
 	PURGE_TRIGGER = "purgeTrigger",
 	/**
+	 * Asks the Engine to transmit its structure in a `SYSTEM_STRUCTURE` Message
+	 */
+	REQUEST_STRUCTURE = "requestStructure",
+	/**
 	 * Updates the content of a Renderable in the Engine's Renderable forest
 	 */
 	UPDATE_RENDERABLE = "updateRenderable",

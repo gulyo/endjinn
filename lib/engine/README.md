@@ -45,6 +45,8 @@ by `getDefaultProcessorList`:
   Renderable path of the `aliasMap` of the Renderer / Trigger at `path`; the Watcher disposes itself when its Renderables are
   gone; a Watcher with an empty `aliasMap` is deleted through `DELETE_RENDERER` / `DELETE_TRIGGER`. An invalid path transmits a `SYSTEM_WARNING` Message like `deleteRenderable`;
 - `updateRenderable` — `UPDATE_RENDERABLE`;
+- `requestStructure` — `REQUEST_STRUCTURE`: transmits `engine.structure()` in a `SYSTEM_STRUCTURE` Message through every
+  Courier (see [Structure](#structure));
 - `debug` — logs every Command.
 
 ## Build
@@ -91,8 +93,28 @@ Engine structure), so neither the other Couriers nor the Engine core get more co
   comes from (Interceptors still reach it through `sysArgs.engine`).
 - An Interceptor returns `MessageDto[]`: `[]` drops the Message, `[message]` passes it, more items add Messages. A
   failing Interceptor is logged and skipped (its input passes unchanged).
-- `createInterceptorBase(baseClass)` is the pass-through base concrete Interceptors extend. None is registered yet.
+- `createInterceptorBase(baseClass)` is the pass-through base concrete Interceptors extend. The Interceptors of this
+  library are registered by `registerProvidableConstructors` under `KeyInterceptor`:
+  - `KeyInterceptor.STRUCTURE` (`createInterceptorStructure`) — see [Structure](#structure).
 - Only outbound Messages are intercepted; Commands coming back through `commands` are not.
+
+## Structure
+
+`engine.structure()` (the snapshot of [`@endjinn/serialization`](../serialization), without payloads) is cached by a
+`StructureCache` (in [`src/util`](./src/util)) and rebuilt only after a change. The Engine invalidates it around every
+instructed batch that contains a Command type not listed in `COMMAND_TYPES_KEEPING_STRUCTURE`
+(`REQUEST_STRUCTURE`, `UPDATE_RENDERABLE`; custom types always invalidate), and on `addRenderable` / `addRenderer` /
+`addTrigger`. Attaching nodes to trees directly (`addNode`) outside Commands is not tracked. The cached snapshot is
+shared: treat it as read-only.
+
+The structure is never attached to other Messages; it travels in its own `SYSTEM_STRUCTURE` Message, built by
+`StructureMessageFactory` (in [`src/messaging`](./src/messaging)), on two triggers:
+
+- **on request**: the `REQUEST_STRUCTURE` Command (`requestStructure` Processor, in the default Processor list);
+- **on change, opt-in per Courier**: `{ interceptors: [{ key: KeyInterceptor.STRUCTURE }] }` in a Courier DTO makes
+  that Courier send `SYSTEM_STRUCTURE` before its next outbound Message whenever the cached snapshot differs (by
+  identity) from the one it last sent. A passing `SYSTEM_STRUCTURE` counts as sent; `SYSTEM_SHUTDOWN` never triggers
+  one. Couriers without the Interceptor (the tutorial steps and back-ends) are unaffected.
 
 ## Watchers and Triggers
 
