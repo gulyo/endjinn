@@ -2,6 +2,7 @@ export type * from "./Block";
 export type * from "./BlockDto";
 export type * from "./Engine";
 export type * from "./EngineDto";
+export type * from "./EngineSnapshotDto";
 export type * from "./FunctionContainer";
 export type * from "./InstructFn";
 export type * from "./Instructor";

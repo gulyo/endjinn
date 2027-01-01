@@ -695,6 +695,9 @@ importers:
       '@endjinn/interface':
         specifier: workspace:*
         version: link:../interface
+      '@endjinn/serialization':
+        specifier: workspace:*
+        version: link:../serialization
       '@endjinn/util':
         specifier: workspace:*
         version: link:../util

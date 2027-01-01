@@ -6,4 +6,5 @@
  * ```
  */
 
+export * from "./snapshot";
 export * from "./traversal";

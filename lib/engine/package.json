@@ -30,6 +30,7 @@
 	"dependencies": {
 		"@endjinn/dependency-injection": "workspace:*",
 		"@endjinn/interface": "workspace:*",
+		"@endjinn/serialization": "workspace:*",
 		"@endjinn/util": "workspace:*"
 	},
 	"devDependencies": {

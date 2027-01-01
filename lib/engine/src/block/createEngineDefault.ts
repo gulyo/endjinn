@@ -1,4 +1,12 @@
-import type { Courier, PathTree, Renderable, Renderer, Transmitter, Trigger } from "@endjinn/interface";
+import type {
+	Courier,
+	EngineSnapshotDto,
+	PathTree,
+	Renderable,
+	Renderer,
+	Transmitter,
+	Trigger,
+} from "@endjinn/interface";
 import { DEFAULT_RENDERER_WEIGHT, generatePUid } from "@endjinn/util";
 import {
 	type DomainArgs,
@@ -20,6 +28,8 @@ import {
 	UninitializedInstructorError,
 } from "../error";
 import { resolveProvider } from "@endjinn/dependency-injection";
+import { ManagerDisposer } from "../util";
+import { EngineSnapshotBuilder } from "@endjinn/serialization";
 
 /**
  * Creates an Engine constructor that extends the given TreeNode base class.
@@ -33,6 +43,7 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 		#commandSubscriptions: { unsubscribe(): void }[] = [];
 		#couriers?: Manager<Courier>;
 		#disposed = false;
+		#disposer = new ManagerDisposer();
 		#renderables?: Manager<Renderable>;
 		#renderers?: Manager<Renderer>;
 		#triggers?: Manager<Trigger>;
@@ -142,6 +153,10 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 			return this.#renderers;
 		}
 
+		public override serialize(): EngineSnapshotDto {
+			return new EngineSnapshotBuilder().build(this, "serialize");
+		}
+
 		protected setUpCouriers(): void {
 			this.#couriers = this.#provideManager<Courier>(this.dto.couriers);
 		}
@@ -167,6 +182,10 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 			this.#triggers = this.#provideManager<Trigger>(this.dto.triggers);
 		}
 
+		public override structure(): EngineSnapshotDto {
+			return new EngineSnapshotBuilder().build(this, "structure");
+		}
+
 		/**
 		 * Idempotent cascade: the Command subscriptions of the Couriers end first, then the Couriers, then Renderers (they subscribe to Renderables), then the Renderables, then the
 		 * Managers holding them and the Instructor, and finally the base class. Items are snapshotted before disposal
@@ -177,18 +196,11 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 				return;
 			}
 			this.#disposed = true;
-			this.#commandSubscriptions.forEach((subscription) => {
+			this.#commandSubscriptions.splice(0).forEach((subscription) => {
 				subscription.unsubscribe();
 			});
-			this.#commandSubscriptions = [];
-			this.#disposeManager(this.#couriers);
-			this.#disposeManager(this.#renderers);
-			this.#disposeManager(this.#triggers);
-			this.#disposeManager(this.#renderables);
-			this.#couriers = undefined;
-			this.#renderers = undefined;
-			this.#triggers = undefined;
-			this.#renderables = undefined;
+			this.#disposer.dispose(this.#couriers, this.#renderers, this.#triggers, this.#renderables);
+			this.#couriers = this.#renderers = this.#triggers = this.#renderables = undefined;
 			this.instructor?.[Symbol.dispose]();
 			this.instructor = undefined;
 			super[Symbol.dispose]();
@@ -213,16 +225,6 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 				throw new TriggerManagerIsUndefinedError();
 			}
 			return this.#triggers;
-		}
-
-		#disposeManager(manager?: Manager): void {
-			if (!manager) {
-				return;
-			}
-			Array.from(manager).forEach(([, item]) => {
-				item[Symbol.dispose]();
-			});
-			manager[Symbol.dispose]();
 		}
 
 		#provideManager<TItem extends Providable>(dto: Manager<TItem>["dto"]): Manager<TItem> {

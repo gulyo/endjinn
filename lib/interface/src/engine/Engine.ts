@@ -1,4 +1,5 @@
 import type { EngineDto } from "./EngineDto";
+import type { EngineSnapshotDto } from "./EngineSnapshotDto";
 import type { Providable } from "../injection";
 import type { Courier, Transmitter } from "../messaging";
 import type { Renderable, Renderer } from "../render";
@@ -74,6 +75,18 @@ export interface Engine extends Providable {
 	 * Renderer trees
 	 */
 	readonly renderers: Manager<Renderer>;
+
+	/**
+	 * Full snapshot: the structure plus the payloads (Module content). Flat, parent-first lists per forest.
+	 * Couriers and Processors are not part of it. Never returns `dto`: it is built from the live state.
+	 */
+	serialize(): EngineSnapshotDto;
+
+	/**
+	 * Structure snapshot for run-time analysis: nodes, addresses, `aliasMap`s and Areas, without payloads.
+	 * Flat, parent-first lists per forest.
+	 */
+	structure(): EngineSnapshotDto;
 
 	/**
 	 * Transmits a Message through all registered Couriers.

@@ -10,7 +10,7 @@ the repo root). The libraries are resolved to their TypeScript source (`@endjinn
 | [`src/dependencyInjection`](./src/dependencyInjection) | `@endjinn/dependency-injection` | Providers (`ProviderBase`, `RegistryBase`, `ContainerProvider`, `BuilderContainerProvider`), Providables (`ProvidableBase`, `TaggedDefault`, `ManagerDefault`, `withSource`), registration. |
 | [`src/engine`](./src/engine)                   | `@endjinn/engine`               | Processors (create / update / delete Renderables, Renderers, Triggers, purge, debug), `InstructorDefault`, default Processor list, Couriers (`base`, `direct`, `debug`) and Engine transmission. |
 | [`src/courierNetwork`](./src/courierNetwork)   | `@endjinn/courier-network`      | `MessageEnvelopeParser`, `CommandUnwrapper`, `NdjsonParser`, `SseParser`, and the HTTP / SSE / stream Couriers (with `fetch` stubbed).             |
-| [`src/serialization`](./src/serialization) | `@endjinn/serialization` | `TreeNodeDefault` iteration and `TreeTraversal` (order, context, skipping). |
+| [`src/serialization`](./src/serialization) | `@endjinn/serialization` | `TreeNodeDefault` iteration, `TreeTraversal` (order, context, skipping), node `structure()` / `serialize()`, `Engine.structure()` / `Engine.serialize()` snapshots. |
 
 Not covered (yet): `ProcessorAssignRendererToArea` (needs a Layout from a kit), `@endjinn/state-redux`, and the kits.
 
