@@ -17,5 +17,6 @@ published to npm. Rules for working in `lib` projects: [`AGENTS.md`](./AGENTS.md
 | [`@endjinn/design`](./design)                            | Design-system primitives — CSS variables and theme tokens for the ecosystem.                                                  |
 | [`@endjinn/engine`](./engine)                            | The core engine: the runtime that drives EnDjinn web applications, incl. the generic `Block` and `Renderer` base classes.                    |
 | [`@endjinn/interface`](./interface)                      | Shared types and DTOs — the monorepo's one canonical source of interfaces, published with JSON schemas.                       |
+| [`@endjinn/serialization`](./serialization)             | Engine snapshots: tree traversal, structure / full serialization and rebuild from a snapshot (in progress).                   |
 | [`@endjinn/state-redux`](./stateRedux)                   | Redux-backed state-management primitives wrapped in EnDjinn's `Providable` model.                                             |
 | [`@endjinn/util`](./util)                                | Small, cross-cutting utility helpers used across the ecosystem.                                                               |

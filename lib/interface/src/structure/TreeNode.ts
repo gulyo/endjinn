@@ -7,8 +7,10 @@ import type { Alias } from "./Alias";
  * To support structures, certain items support naming.
  * The name is a human-readable identifier, which is unique inside the parent item.
  * This makes it possible to navigate a path of names inside a structure - a tree by definition.
+ *
+ * Iterating a TreeNode yields its direct children as `[alias, node]` entries in insertion order, like a Map.
  */
-export interface TreeNode extends Providable {
+export interface TreeNode extends Providable, Iterable<[Alias, TreeNode]> {
 	/**
 	 * Adds a TreeNode as a child node to this TreeNode
 	 * @param node

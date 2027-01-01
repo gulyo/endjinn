@@ -18,6 +18,7 @@
 		"@endjinn/engine": "workspace:*",
 		"@endjinn/eslint": "workspace:*",
 		"@endjinn/interface": "workspace:*",
+		"@endjinn/serialization": "workspace:*",
 		"@endjinn/prettier": "workspace:*",
 		"@endjinn/typescript": "workspace:*",
 		"@endjinn/util": "workspace:*",
