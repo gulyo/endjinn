@@ -1,9 +1,9 @@
-import type { ProvidableDto } from "@endjinn/interface";
+import type { CourierDto } from "@endjinn/interface";
 
 /**
  * Settings of the network Couriers.
  */
-export interface CourierNetworkDto extends ProvidableDto {
+export interface CourierNetworkDto extends CourierDto {
 	/**
 	 * Extra request headers (e.g. `Authorization`).
 	 */

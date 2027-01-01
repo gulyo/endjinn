@@ -4,6 +4,7 @@ export enum ProviderName {
 	COURIER = "providerCourier",
 	ENGINE = "providerEngine",
 	INSTRUCTOR = "providerInstructor",
+	INTERCEPTOR = "providerInterceptor",
 	MANAGER = "providerManager",
 	MODULE = "registryModule",
 	PROCESSOR = "providerProcessor",

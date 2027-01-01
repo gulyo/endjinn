@@ -7,7 +7,7 @@ import type { Theme } from "../design";
 import type { Manager, TreeNode } from "../structure";
 import type { Area, Renderer } from "../render";
 import type { Source } from "../communication";
-import type { Courier } from "../messaging";
+import type { Courier, Interceptor } from "../messaging";
 import type { Tagged } from "./Tagged";
 
 export type AllProviders = AllProvidersVerified extends true ? AllProvidersShape : never;
@@ -27,6 +27,7 @@ type AllProvidersShape = {
 	readonly [ProviderName.COURIER]: Provider<Courier>;
 	readonly [ProviderName.ENGINE]: Provider<Engine>;
 	readonly [ProviderName.INSTRUCTOR]: Provider<Instructor>;
+	readonly [ProviderName.INTERCEPTOR]: Provider<Interceptor>;
 	readonly [ProviderName.MANAGER]: Provider<Manager>;
 	readonly [ProviderName.MODULE]: Registry<Module>;
 	readonly [ProviderName.PROCESSOR]: Provider<Processor>;

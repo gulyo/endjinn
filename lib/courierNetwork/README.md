@@ -9,7 +9,7 @@ Instructor. Dual Node.js / browser: only `fetch` and `AbortController` are used.
 | [`createCourierSse`](./src/stream)     | `SSE`                     | A Server-Sent Events stream, the `data` of every event is an envelope.   |
 | [`createCourierStream`](./src/stream)  | `STREAM`                  | Newline-delimited JSON (NDJSON), every line is an envelope.              |
 
-All of them POST the Message and take the same settings ([`CourierNetworkDto`](./src/dto): `url`, `headers`).
+All of them POST the Message and take the same settings ([`CourierNetworkDto`](./src/dto): `url`, `headers`, plus the optional `interceptors` chain inherited from `CourierDto`).
 The SSE and NDJSON Couriers are one implementation, `createCourierStreaming`, parameterized with a `StreamParser`
 (`SseParser`, the SSE protocol interpreter, or `NdjsonParser`). A Vercel AI SDK based Courier is a separate, later topic.
 

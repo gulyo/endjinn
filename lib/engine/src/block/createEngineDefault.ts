@@ -29,6 +29,7 @@ import {
 import { resolveProvider } from "@endjinn/dependency-injection";
 import { LifeCycleHeaderFactory, ManagerDisposer } from "../util";
 import { EngineSnapshotBuilder } from "@endjinn/serialization";
+import { InterceptorChain } from "../messaging";
 
 /**
  * Creates an Engine constructor that extends the given TreeNode base class.
@@ -44,6 +45,7 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 		#disposed = false;
 		#disposer = new ManagerDisposer();
 		readonly #headerFactory = new LifeCycleHeaderFactory();
+		readonly #interceptorChain = new InterceptorChain();
 		#renderables?: Manager<Renderable>;
 		#renderers?: Manager<Renderer>;
 		#triggers?: Manager<Trigger>;
@@ -51,7 +53,9 @@ export const createEngineDefault = (baseClass: ProvidableConstructor): Providabl
 		protected instructor?: Instructor;
 
 		public readonly transmit: Transmitter = async (message) => {
-			await Promise.allSettled(Array.from(this.couriers, ([, courier]) => courier.transmit(message)));
+			await Promise.allSettled(
+				Array.from(this.couriers, ([, courier]) => this.#interceptorChain.transmit(courier, message)),
+			);
 		};
 
 		public addCourier(courier: Courier) {

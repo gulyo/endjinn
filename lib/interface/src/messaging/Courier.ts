@@ -1,8 +1,9 @@
 import type { Transmitter } from "./Transmitter";
 import type { MessageDto } from "./MessageDto";
+import type { CourierDto } from "./CourierDto";
+import type { Interceptor } from "./Interceptor";
 import type { Observable, Source } from "../communication";
 import type { CommandDto } from "../control";
-import type { Providable } from "../injection";
 
 /**
  * The logic lives outside the Engine, a Courier transmits Messages from the Engine to the logic.
@@ -17,7 +18,14 @@ export interface Courier extends Source<MessageDto> {
 	 */
 	readonly commands?: Observable<CommandDto[]>;
 
-	readonly dto: Providable["dto"];
+	readonly dto: CourierDto;
+
+	/**
+	 * Optional outbound Interceptor chain, built from `dto.interceptors`. The Engine runs it before calling `transmit`:
+	 * `transmit` receives the Messages the last Interceptor returned. Absent or empty: every Message reaches `transmit`
+	 * unchanged.
+	 */
+	readonly interceptors?: readonly Interceptor[];
 
 	/**
 	 * Transmits a Message over the channel the Courier implements.

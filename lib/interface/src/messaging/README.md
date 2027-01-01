@@ -4,7 +4,7 @@ Contracts of the **Engine → logic** direction. Commands travel from the logic 
 (see [`../control`](../control)); Messages travel the other way, to a logic living outside the Engine.
 
 **Status:** the Engine owns a `Manager<Courier>` (`couriers`) and an async `transmit` that calls `transmit` of every
-registered Courier (see [`@endjinn/engine`](../../../engine)). `Engine.ready()` transmits the `SYSTEM_INIT` Message (the initialization code calls it last), `Engine.restored()` the
+registered Courier, after running that Courier's Interceptor chain (see [`@endjinn/engine`](../../../engine)). `Engine.ready()` transmits the `SYSTEM_INIT` Message (the initialization code calls it last), `Engine.restored()` the
 `SYSTEM_RESTORED` Message instead when the Engine was rebuilt from a snapshot;
 the `dataRelay` Trigger sends `DATA` Messages. Who owns the message counter is not decided in code.
 
@@ -12,6 +12,10 @@ the `dataRelay` Trigger sends `DATA` Messages. Who owns the message counter is n
 | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`Courier`](./Courier.ts)                       | A `Source<MessageDto>` with a `transmit` function that sends Messages over some channel. Transmission is not guaranteed: a Courier may filter or drop Messages. |
 | `Courier.commands` (optional)                   | The return channel: an `Observable<CommandDto[]>` of Commands the logic sent back. The Engine subscribes to it in `addCourier` and instructs every batch. |
+| [`CourierDto`](./CourierDto.ts)                 | The Courier's DTO: optional `interceptors`, its outbound chain in execution order. |
+| [`Interceptor`](./Interceptor.ts)               | A Providable step of a Courier's outbound chain: `intercept(message)` returns the `MessageDto[]` to transmit instead (`[]` drops, more items add Messages). Provided by `ProviderName.INTERCEPTOR`; outbound only. |
+| [`InterceptorDto`](./InterceptorDto.ts)         | Alias of `ProvidableDto`: the `key` / `domain` address the Interceptor constructor. |
+| `Courier.interceptors` (optional)               | The chain built from `dto.interceptors`; the Engine runs it before the Courier's `transmit`. |
 | [`Transmitter`](./Transmitter.ts)               | The function type `(message: MessageDto) => Promise<void>` - always async, so transmitting never blocks.                                                         |
 | [`MessageDto`](./MessageDto.ts)                 | Alias of `MessageFrame`: what a Courier transmits.                                                                                                              |
 | [`MessageFrame`](./message/MessageFrame.ts)     | Properties every Message carries: `type` (`MessageType`, the main filtering property), `header`, optional `action` (an `Alias`).                                |

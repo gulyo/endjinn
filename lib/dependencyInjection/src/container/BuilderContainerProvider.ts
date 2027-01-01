@@ -5,6 +5,7 @@ import {
 	ProviderCourier,
 	ProviderEngine,
 	ProviderInstructor,
+	ProviderInterceptor,
 	ProviderManager,
 	ProviderProcessor,
 	ProviderSource,
@@ -38,6 +39,7 @@ export class BuilderContainerProvider {
 		this.setManager(containerProvider, sysArgs);
 		this.setSource(containerProvider, sysArgs);
 		this.setCourier(containerProvider, sysArgs);
+		this.setInterceptor(containerProvider, sysArgs);
 		this.setTagged(containerProvider, sysArgs);
 		this.setTheme(containerProvider, sysArgs);
 		this.setTreeNode(containerProvider, sysArgs);
@@ -118,6 +120,19 @@ export class BuilderContainerProvider {
 		const provider = new ProviderInstructor({ ...DEFAULT_DTO, pUid: generatePUid() });
 		provider.sysArgs = sysArgs;
 		containerProvider[ProviderName.INSTRUCTOR] = provider;
+	}
+
+	/**
+	 * Sets `ProviderName.INTERCEPTOR` in a ContainerProvider
+	 * @param containerProvider
+	 * @param sysArgs
+	 * @protected
+	 */
+	protected setInterceptor(containerProvider: ContainerProvider, sysArgs: SystemArgs) {
+		const provider = new ProviderInterceptor({ ...DEFAULT_DTO, pUid: generatePUid() });
+		provider.sysArgs = sysArgs;
+
+		containerProvider[ProviderName.INTERCEPTOR] = provider;
 	}
 
 	/**

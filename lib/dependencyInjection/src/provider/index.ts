@@ -3,6 +3,7 @@ export * from "./ProviderBase";
 export * from "./ProviderCourier";
 export * from "./ProviderEngine";
 export * from "./ProviderInstructor";
+export * from "./ProviderInterceptor";
 export * from "./ProviderManager";
 export * from "./ProviderProcessor";
 export * from "./ProviderSource";

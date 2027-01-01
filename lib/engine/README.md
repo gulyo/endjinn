@@ -77,6 +77,23 @@ they create their Engine.
 If a Courier has the optional `commands` Observable, `engine.addCourier` subscribes to it and passes every emitted batch to
 `instruct`; the subscriptions end on dispose. Network Couriers live in [`@endjinn/courier-network`](../courierNetwork).
 
+### Interceptors
+
+A Courier may carry an outbound **Interceptor chain**, for optional features a single Courier needs (e.g. sending the
+Engine structure), so neither the other Couriers nor the Engine core get more complex:
+
+- The Courier's `dto.interceptors` (`InterceptorDto[]`, addressed by `key` / `domain`) lists the chain.
+  `createCourierBase` builds `courier.interceptors` from it with the `ProviderName.INTERCEPTOR` Provider when the
+  Courier gets its `sysArgs`, and disposes them with the Courier. No list: the Provider is never touched.
+- `engine.transmit` runs each Courier's chain separately (`InterceptorChain`, in [`src/messaging`](./src/messaging))
+  and then calls that Courier's `transmit` once per resulting Message, in order. The chain runs in the Engine, not in
+  the Courier, because concrete Couriers replace `transmit` entirely and the Engine is where the Interceptors' input
+  comes from (Interceptors still reach it through `sysArgs.engine`).
+- An Interceptor returns `MessageDto[]`: `[]` drops the Message, `[message]` passes it, more items add Messages. A
+  failing Interceptor is logged and skipped (its input passes unchanged).
+- `createInterceptorBase(baseClass)` is the pass-through base concrete Interceptors extend. None is registered yet.
+- Only outbound Messages are intercepted; Commands coming back through `commands` are not.
+
 ## Watchers and Triggers
 
 `createWatcherBase(baseClass)` (in [`src/watcher`](./src/watcher)) holds what Renderers and Triggers share: it resolves
