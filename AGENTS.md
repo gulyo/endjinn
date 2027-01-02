@@ -112,8 +112,10 @@ endjinn/
    is a value derived from existing variables through a CSS function (`hsla(var(--edj-color-…), 0.3)`,
    `calc(2 * var(--edj-length-x8))`, `color-mix(...)`). The design system must never be broken.
 3. **Golden ratio by default.** When a space has to be divided into unequal parts, use the golden ratio through the
-   `--edj-ratio-golden` variable (`Ratio.GOLDEN`, `1.618`; e.g. `calc(var(--edj-ratio-golden) * 1fr) 1fr`), the larger
-   part first. Deviate only deliberately.
+   `--edj-ratio-golden` variable (`Ratio.GOLDEN`, `1.618`), the larger part first, e.g. as flex-grow factors:
+   `flex: var(--edj-ratio-golden) 1 0%` on the larger part, `flex: 1 1 0%` on the smaller one. `calc()` cannot
+   produce `fr` units, so `calc(var(--edj-ratio-golden) * 1fr)` is invalid and drops the whole declaration. Deviate only
+   deliberately.
 4. **Prefer relative units** ALWAYS use relative size and length units, like `em`, `rem`, or `vh`, `vw`. You may use `%`
    as well.
 

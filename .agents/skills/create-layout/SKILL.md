@@ -35,7 +35,9 @@ General Renderer rules (renderContent, CSS modules, file layout): `create-react-
   frosted look as the Outlet selector). Keep that in the Area's stylesheet; deviate only deliberately.
 
 - Divide space between Areas in the golden ratio by default: `--edj-ratio-golden` (`Ratio.GOLDEN`), e.g.
-  `grid-template-columns: calc(var(--edj-ratio-golden) * 1fr) 1fr` (reference: `layoutDual`). Never hardcode `1.618`.
+  `flex: var(--edj-ratio-golden) 1 0%` on the larger Area and `flex: 1 1 0%` on the smaller one (reference:
+  `layoutDual`). Never `calc(var(--edj-ratio-golden) * 1fr)`: `calc()` cannot produce `fr` units, so the browser drops
+  the declaration. Never hardcode `1.618`.
 
 ## Reactivity
 
