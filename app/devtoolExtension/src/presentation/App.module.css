@@ -1,0 +1,15 @@
+.app {
+	display: grid;
+	grid-template-rows: auto 1fr;
+	block-size: 100vh;
+}
+
+.content {
+	min-block-size: 0;
+	overflow: auto;
+}
+
+.empty {
+	margin: var(--edj-length-x16);
+	color: hsl(var(--edj-color-text-comment));
+}

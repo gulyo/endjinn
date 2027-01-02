@@ -4,8 +4,21 @@ Chrome DevTools extension (Manifest V3) that shows the structure and the Message
 inspected page. The page side is [`@endjinn/devtools`](../../lib/devtools) (`CourierDevtools`); the plan is
 [`doc/plan/2027-01-02_Devtools.md`](../../doc/plan/2027-01-02_Devtools.md).
 
-Status: **phase 3** — the relay works end to end; the panel shows every page message as raw JSON. The React panel
-(trees, Engine picker, Message log with payload switch) is phase 4.
+Status: **phase 4** — relay and React panel are implemented.
+
+## The panel
+
+- **Toolbar**: view tabs (**Structure** / **Messages**), Engine picker (`pUid` and Message count), **Show payloads**
+  switch (Messages view), **Refresh** (sends `REQUEST_STRUCTURE` to the selected Engine), **Clear**.
+- **Structure**: the Renderable (Modules / Blocks), Renderer and Trigger forests of the last `SYSTEM_STRUCTURE`
+  Message as trees (badge: `providerName` or `key`), and the details of the selected node (address, alias map, DTO).
+- **Messages**: the last `MESSAGE_LOG_LIMIT` (500) Messages of the Engine, newest first; with the switch on, each
+  shows its payload (everything but `header` and `type`).
+- The theme follows DevTools (`ThemeDark` / `ThemeLight` of [`@endjinn/design`](../../lib/design) applied to the
+  body), styles are CSS modules on the design-system variables. The panel forgets every Engine when the inspected
+  page navigates; it asks for the structure when it opens.
+- State: `PanelStore` ([`src/model`](./src/model)) holds one immutable `PanelState`; React reads it with
+  `useSyncExternalStore` (`usePanelState`). Components: [`src/presentation`](./src/presentation).
 
 ## How messages travel
 
@@ -19,7 +32,7 @@ page window ◄─(BridgeSource.PANEL)── content script ◄─tabs.sendMessa
 | content script    | `ContentRelay` ([`src/content`](./src/content)) | Forwards same-window `PAGE` messages to its port (opened lazily), posts panel requests to the page. |
 | service worker    | `BackgroundRouter` ([`src/background`](./src/background)) | Content port → panels of that tab; panel requests → `chrome.tabs.sendMessage` to the bound tab.      |
 | DevTools page     | [`src/entry/devtools.ts`](./src/entry/devtools.ts) | Registers the **EnDjinn** panel.                                                           |
-| panel             | `PanelConnection`, `PanelLogView` ([`src/panel`](./src/panel)) | Binds its port to the inspected tab (`RelayPanelInit`), reconnects when the service worker restarts, sends `REQUEST_STRUCTURE` on open. |
+| panel             | `PanelConnection` ([`src/panel`](./src/panel)), `PanelStore` ([`src/model`](./src/model)), `App` ([`src/presentation`](./src/presentation)) | Binds its port to the inspected tab (`RelayPanelInit`), reconnects when the service worker restarts, sends `REQUEST_STRUCTURE` on open. |
 
 - The relay classes depend on `RelayPort` ([`src/relay`](./src/relay)), the narrow part of `chrome.runtime.Port` they
   use, not on the `chrome` globals: only the files in [`src/entry`](./src/entry) touch `chrome.*`. That keeps them
@@ -58,4 +71,4 @@ one IIFE `content.js`, because Chrome does not load content scripts as ES module
 ## Known limits
 
 - Page messages sent while no panel is open are dropped; the panel asks for the structure when it opens.
-- After a page reload the panel keeps the old entries and does not ask for the structure again (phase 4).
+- Trees are always expanded; there is no filtering or search yet.

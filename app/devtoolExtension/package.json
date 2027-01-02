@@ -14,6 +14,9 @@
 		"./enumerable": {
 			"@endjinn/source": "./src/enumerable/index.ts"
 		},
+		"./model": {
+			"@endjinn/source": "./src/model/index.ts"
+		},
 		"./panel": {
 			"@endjinn/source": "./src/panel/index.ts"
 		},
@@ -24,7 +27,7 @@
 	"scripts": {
 		"build:extension": "vite build && vite build -c vite.content.config.ts",
 		"check-types": "tsc -p tsconfig.json",
-		"lint": "eslint --fix ."
+		"lint": "eslint --fix . && stylelint --fix --allow-empty-input \"**/*.css\""
 	},
 	"repository": {
 		"type": "git",
@@ -32,16 +35,23 @@
 	},
 	"private": true,
 	"devDependencies": {
+		"@endjinn/design": "workspace:*",
 		"@endjinn/devtools": "workspace:*",
 		"@endjinn/eslint": "workspace:*",
 		"@endjinn/interface": "workspace:*",
 		"@endjinn/prettier": "workspace:*",
+		"@endjinn/stylelint": "workspace:*",
 		"@endjinn/typescript": "workspace:*",
 		"@endjinn/util": "workspace:*",
 		"@endjinn/vite-config": "workspace:*",
 		"@types/chrome": "catalog:",
+		"@types/react": "catalog:",
+		"@types/react-dom": "catalog:",
 		"eslint": "catalog:",
 		"prettier": "catalog:",
+		"react": "catalog:",
+		"react-dom": "catalog:",
+		"stylelint": "catalog:",
 		"typescript": "catalog:",
 		"vite": "catalog:"
 	}

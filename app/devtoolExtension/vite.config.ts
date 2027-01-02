@@ -6,7 +6,7 @@ import { defineConfig, mergeConfig } from "vite";
  * `resource/manifest.json` refers to them. The content script is a separate build (`vite.content.config.ts`).
  */
 export default defineConfig((env) =>
-	mergeConfig(defineAppReactConfig({ stylelint: false })(env), {
+	mergeConfig(defineAppReactConfig()(env), {
 		build: {
 			rolldownOptions: {
 				input: {

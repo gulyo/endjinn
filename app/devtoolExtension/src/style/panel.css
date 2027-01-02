@@ -1,0 +1,15 @@
+/*
+ * panel.css — page shell of the DevTools panel. The design-system variables are applied to the body by the theme
+ * (entry/panel.tsx).
+ */
+html,
+body {
+	margin: 0;
+	block-size: 100%;
+}
+
+body {
+	background-color: hsl(var(--edj-color-bg-primary));
+	color: hsl(var(--edj-color-text-primary));
+	font: var(--edj-font-default);
+}

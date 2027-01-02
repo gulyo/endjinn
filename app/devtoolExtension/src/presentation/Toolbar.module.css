@@ -1,0 +1,54 @@
+.toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--edj-length-x8);
+	padding: var(--edj-length-x4) var(--edj-length-x8);
+	border-block-end: var(--edj-length-x1) solid hsla(var(--edj-color-text-secondary), 0.4);
+	background-color: hsl(var(--edj-color-bg-secondary));
+	font: var(--edj-font-subtitle);
+}
+
+.tabs {
+	display: flex;
+	gap: var(--edj-length-x4);
+}
+
+.field {
+	display: flex;
+	align-items: center;
+	gap: var(--edj-length-x4);
+	color: hsl(var(--edj-color-text-secondary));
+}
+
+.field select {
+	border: var(--edj-length-x1) solid hsla(var(--edj-color-text-secondary), 0.6);
+	border-radius: var(--edj-border-radius);
+	background-color: hsl(var(--edj-color-bg-primary));
+	color: hsl(var(--edj-color-text-primary));
+	font: var(--edj-font-subtitle);
+}
+
+.spacer {
+	flex: 1;
+}
+
+.button {
+	border: var(--edj-length-x1) solid hsla(var(--edj-color-text-secondary), 0.6);
+	border-radius: var(--edj-border-radius);
+	padding: var(--edj-length-x2) var(--edj-length-x8);
+	background-color: transparent;
+	color: hsl(var(--edj-color-text-primary));
+	font: var(--edj-font-subtitle);
+	cursor: pointer;
+	transition: background-color var(--edj-duration-short) ease;
+}
+
+.button:hover,
+.button[aria-pressed="true"] {
+	background-color: hsl(var(--edj-color-bg-highlight));
+}
+
+.button:focus-visible {
+	outline: var(--edj-length-x2) solid hsl(var(--edj-color-text-highlight));
+}

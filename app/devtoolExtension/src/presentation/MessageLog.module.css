@@ -1,0 +1,39 @@
+.log {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.entry {
+	padding: var(--edj-length-x4) var(--edj-length-x8);
+	border-block-end: var(--edj-length-x1) solid hsla(var(--edj-color-text-secondary), 0.2);
+}
+
+.summary {
+	display: flex;
+	align-items: baseline;
+	gap: var(--edj-length-x8);
+}
+
+.meta {
+	color: hsl(var(--edj-color-text-comment));
+	font: var(--edj-font-subtitle);
+}
+
+.type {
+	color: hsl(var(--edj-color-text-highlight));
+}
+
+.action {
+	color: hsl(var(--edj-color-text-secondary));
+}
+
+.payload {
+	margin: var(--edj-length-x4) 0 0;
+	padding: var(--edj-length-x4) var(--edj-length-x8);
+	border-radius: var(--edj-border-radius);
+	background-color: hsl(var(--edj-color-bg-secondary));
+	color: hsl(var(--edj-color-text-primary));
+	tab-size: 2;
+	white-space: pre-wrap;
+}

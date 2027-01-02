@@ -1,0 +1,26 @@
+.structure {
+	display: flex;
+	block-size: 100%;
+}
+
+.forests {
+	flex: var(--edj-ratio-golden) 1 0%;
+	min-inline-size: 0;
+	padding: var(--edj-length-x8);
+	overflow: auto;
+}
+
+.side {
+	display: flex;
+	flex: 1 1 0%;
+	min-inline-size: 0;
+}
+
+.side > * {
+	flex: 1;
+}
+
+.empty {
+	margin: var(--edj-length-x16);
+	color: hsl(var(--edj-color-text-comment));
+}
