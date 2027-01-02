@@ -32,6 +32,7 @@
 		"@endjinn/courier-network": "workspace:*",
 		"@endjinn/dependency-injection": "workspace:*",
 		"@endjinn/design": "workspace:*",
+		"@endjinn/devtools": "workspace:*",
 		"@endjinn/engine": "workspace:*",
 		"@endjinn/interface": "workspace:*",
 		"@endjinn/kit-module-essential": "workspace:*",

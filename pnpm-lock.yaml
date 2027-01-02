@@ -1399,6 +1399,9 @@ importers:
       '@endjinn/design':
         specifier: workspace:*
         version: link:../../lib/design
+      '@endjinn/devtools':
+        specifier: workspace:*
+        version: link:../../lib/devtools
       '@endjinn/engine':
         specifier: workspace:*
         version: link:../../lib/engine
@@ -1733,6 +1736,9 @@ importers:
       '@endjinn/design':
         specifier: workspace:*
         version: link:../../../lib/design
+      '@endjinn/devtools':
+        specifier: workspace:*
+        version: link:../../../lib/devtools
       '@endjinn/engine':
         specifier: workspace:*
         version: link:../../../lib/engine

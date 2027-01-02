@@ -22,7 +22,7 @@
 		}
 	},
 	"scripts": {
-		"build": "vite build && vite build -c vite.content.config.ts",
+		"build:extension": "vite build && vite build -c vite.content.config.ts",
 		"check-types": "tsc -p tsconfig.json",
 		"lint": "eslint --fix ."
 	},

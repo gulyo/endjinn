@@ -10,6 +10,9 @@ Rules for the applications in `app/`. Global rules: [`../AGENTS.md`](../AGENTS.m
   `tsx watch --conditions=@endjinn/source` for `dev`, but build with a **Vite SSR build** (`build.ssr: "src/index.ts"`,
   `target: "node24"`), not `defineLibraryConfig`: the library build targets browsers and stubs Node built-ins
   (`node:fs`, `node:crypto`, ...), which breaks the bundle at runtime.
+- **Opt-in builds**: apps that are not part of the regular pipeline (the DevTools browser extension) have no `build`
+  script, so `pnpm build` / `turbo run build` skip them; they get a dedicated script (e.g. `build:extension`), a
+  matching task in `turbo.json` (`dependsOn: ["^build"]`) and a root `package.json` script (`build:devtool`).
 - **Source exports for tests**: `main` starts the app, so tests import side-effect-free modules through
   `@endjinn/source` subpath exports of the package (`"./<folder>": { "@endjinn/source": "./src/<folder>/index.ts" }`).
 - **Tests** live in the test section ([`../test`](../test)), never inside the app.

@@ -9,6 +9,14 @@
 				"dist/**"
 			]
 		},
+		"build:extension": {
+			"dependsOn": [
+				"^build"
+			],
+			"outputs": [
+				"dist/**"
+			]
+		},
 		"check-types": {
 			"dependsOn": [
 				"^check-types",

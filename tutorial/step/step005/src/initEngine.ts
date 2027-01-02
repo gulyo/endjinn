@@ -11,8 +11,13 @@ import {
 import { registerProvidableConstructors as registerProvidableConstructorsRedux } from "@endjinn/state-redux";
 import { registerProvidableConstructors as registerProvidableConstructorsDesign } from "@endjinn/design";
 import {
+	KeyCourierDevtools,
+	registerProvidableConstructors as registerProvidableConstructorsDevtools,
+} from "@endjinn/devtools";
+import {
 	getDefaultProcessorList,
 	KeyCourier,
+	KeyInterceptor,
 	registerProvidableConstructors as registerProvidableConstructorsEngine,
 } from "@endjinn/engine";
 import { registerProvidableConstructors as registerProvidableConstructorsModuleEssential } from "@endjinn/kit-module-essential";
@@ -22,12 +27,18 @@ import {
 } from "@endjinn/kit-renderer-essential-react";
 import { type CommandCreateCourierDto, CommandType, type Engine, ProviderName } from "@endjinn/interface";
 import { commandHeader } from "@endjinn/util";
-import { COURIER_ALIAS_DEBUG, COURIER_ALIAS_DIRECT, COURIER_ALIAS_BACK } from "./courier.constant";
+import {
+	COURIER_ALIAS_BACK,
+	COURIER_ALIAS_DEBUG,
+	COURIER_ALIAS_DEVTOOLS,
+	COURIER_ALIAS_DIRECT,
+} from "./courier.constant";
 import { BACK_ENDPOINT } from "./back.constant";
 
 /**
  * Creates the Engine, with every library of this step registered. Besides the `DEBUG` and `DIRECT` Couriers it gets an
- * HTTP Courier that POSTs every Message to `back005`.
+ * HTTP Courier that POSTs every Message to `back005`, and the DevTools Courier (with the structure Interceptor) that
+ * connects the Engine to the EnDjinn DevTools extension.
  * @param engine When set, it is returned immediately and unchanged (the very same instance).
  */
 export const initEngine = (engine?: Engine): Engine => {
@@ -48,6 +59,7 @@ export const initEngine = (engine?: Engine): Engine => {
 	registerProvidableConstructorsModuleEssential(args);
 	registerProvidableConstructorsEngine(args);
 	registerProvidableConstructorsCourierNetwork(args);
+	registerProvidableConstructorsDevtools(args);
 	registerProvidableConstructorsRendererReact({ ...args, libraryArgs: {} satisfies LibraryArgs });
 
 	const created = providers[ProviderName.ENGINE].provide({
@@ -76,6 +88,15 @@ export const initEngine = (engine?: Engine): Engine => {
 			dto: { alias: COURIER_ALIAS_DIRECT, key: KeyCourier.DIRECT },
 		} satisfies CommandCreateCourierDto,
 		createBack,
+		{
+			...commandHeader(),
+			type: CommandType.CREATE_COURIER,
+			dto: {
+				alias: COURIER_ALIAS_DEVTOOLS,
+				key: KeyCourierDevtools.DEVTOOLS,
+				interceptors: [{ key: KeyInterceptor.STRUCTURE }],
+			},
+		} satisfies CommandCreateCourierDto,
 	]);
 
 	return created;

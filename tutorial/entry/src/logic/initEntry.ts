@@ -6,15 +6,20 @@ import { registerProvidableConstructors as registerProvidableConstructorsSource 
 import { registerProvidableConstructors as registerProvidableConstructorsRedux } from "@endjinn/state-redux";
 import { registerProvidableConstructors as registerProvidableConstructorsDesign } from "@endjinn/design";
 import {
+	KeyCourierDevtools,
+	registerProvidableConstructors as registerProvidableConstructorsDevtools,
+} from "@endjinn/devtools";
+import {
 	getDefaultProcessorList,
 	KeyCourier,
+	KeyInterceptor,
 	registerProvidableConstructors as registerProvidableConstructorsEngine,
 } from "@endjinn/engine";
 import type { LibraryArgs } from "@endjinn/kit-renderer-essential-react";
 import { registerProvidableConstructors as registerProvidableConstructorsRendererReact } from "@endjinn/kit-renderer-essential-react";
 import { type CommandCreateCourierDto, CommandType, ProviderName } from "@endjinn/interface";
 import { commandHeader } from "@endjinn/util";
-import { COURIER_ALIAS_DEBUG, COURIER_ALIAS_DIRECT } from "./courier.constant";
+import { COURIER_ALIAS_DEBUG, COURIER_ALIAS_DEVTOOLS, COURIER_ALIAS_DIRECT } from "./courier.constant";
 import { rendererSelectorFn } from "./rendererSelectorFn";
 
 export const initEntry = () => {
@@ -29,6 +34,7 @@ export const initEntry = () => {
 	registerProvidableConstructorsSource(args);
 	registerProvidableConstructorsRedux({ ...args, libraryArgs: { name: "@tutorial/entry" } });
 	registerProvidableConstructorsEngine(args);
+	registerProvidableConstructorsDevtools(args);
 	registerProvidableConstructorsRendererReact({ ...args, libraryArgs: { rendererSelectorFn } satisfies LibraryArgs });
 
 	const engine = providers[ProviderName.ENGINE].provide({
@@ -50,6 +56,15 @@ export const initEntry = () => {
 			...commandHeader(),
 			type: CommandType.CREATE_COURIER,
 			dto: { alias: COURIER_ALIAS_DIRECT, key: KeyCourier.DIRECT },
+		} satisfies CommandCreateCourierDto,
+		{
+			...commandHeader(),
+			type: CommandType.CREATE_COURIER,
+			dto: {
+				alias: COURIER_ALIAS_DEVTOOLS,
+				key: KeyCourierDevtools.DEVTOOLS,
+				interceptors: [{ key: KeyInterceptor.STRUCTURE }],
+			},
 		} satisfies CommandCreateCourierDto,
 	]);
 

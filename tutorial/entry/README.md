@@ -7,7 +7,9 @@ communication, state, design and engine libraries together (`src/logic/initEntry
 
 - `src/index.html` — the page shell: just `<div id="root">` and the module script.
 - `src/index.tsx` — bootstraps the engine (`appInit`, commands) and then mounts React with `renderRoot()`.
-- `src/logic/` — engine initialisation (no React).
+- `src/logic/` — engine initialisation (no React). Besides the `DEBUG` and `DIRECT` Couriers the Engine gets the
+  DevTools Courier (`@endjinn/devtools`, with the structure Interceptor), so the
+  [EnDjinn DevTools extension](../../app/devtoolExtension) can inspect it.
 - `src/presentation/` — the React tree: `App` → `MenuBar` (top bar with a button that opens a native popover) →
   `DesignSystemShowcase` (the design-system presentation and the theme selector).
 - `src/style/` — style sheets built on the design-system CSS variables.

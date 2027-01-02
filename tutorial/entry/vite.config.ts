@@ -19,6 +19,7 @@ export default defineConfig(
 					"@endjinn/courier-network",
 					"@endjinn/state-redux",
 					"@endjinn/engine",
+					"@endjinn/devtools",
 					"@endjinn/kit-module-essential",
 					"@endjinn/kit-block-essential",
 					"@endjinn/kit-renderer-essential-react",

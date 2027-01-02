@@ -27,15 +27,33 @@ page window ◄─(BridgeSource.PANEL)── content script ◄─tabs.sendMessa
   subpath exports).
 - Port names and panel message kinds: [`src/enumerable`](./src/enumerable).
 
-## Build and load
+## Installation
 
-- `pnpm --filter @app/devtool-extension build` writes the unpacked extension to `dist/`: the main Vite build
-  (`vite.config.ts`: the HTML pages and `background.js`, stable entry names) and a second one for the content script
-  (`vite.content.config.ts`: one IIFE `content.js`, because Chrome does not load content scripts as ES modules).
-  `resource/manifest.json` is copied as it is.
-- Chrome → `chrome://extensions` → Developer mode → **Load unpacked** → `app/devtoolExtension/dist`.
-- The inspected app has to add the Courier (see the [`@endjinn/devtools`](../../lib/devtools) README), then open
-  DevTools → **EnDjinn**.
+1. **Build** (from the repo root, after `pnpm install`):
+
+   ```sh
+   pnpm build:devtool
+   ```
+
+   The extension is **not** part of `pnpm build` / `turbo run build`: its package has no `build` script, only
+   `build:extension`, which the root `build:devtool` script runs through Turbo (`turbo.json` task `build:extension`,
+   after the `build` of the libraries it depends on). The unpacked extension is written to
+   `app/devtoolExtension/dist`.
+2. **Load** it in Chrome (or another Chromium browser):
+   1. open `chrome://extensions`,
+   2. switch on **Developer mode** (top right),
+   3. click **Load unpacked** and select the `app/devtoolExtension/dist` folder.
+3. **Update** after a change: run `pnpm build:devtool` again, then press the reload button of **EnDjinn DevTools**
+   on `chrome://extensions` and reload the inspected page (close and reopen DevTools to reload the panel).
+4. **Use**: the inspected app must add the DevTools Courier (see the [`@endjinn/devtools`](../../lib/devtools) README;
+   [`tutorial/entry`](../../tutorial/entry) and [`step005`](../../tutorial/step/step005) do). Open DevTools on the page
+   → **EnDjinn** tab.
+
+### How the build works
+
+Two Vite builds write into `dist/`: `vite.config.ts` builds the HTML pages and `background.js` (stable entry names,
+`resource/manifest.json` refers to them and is copied as it is); `vite.content.config.ts` builds the content script as
+one IIFE `content.js`, because Chrome does not load content scripts as ES modules.
 
 ## Known limits
 
