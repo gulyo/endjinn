@@ -1,0 +1,48 @@
+{
+	"name": "@app/devtool-extension",
+	"version": "0.1.0",
+	"description": "Chrome DevTools extension that shows the structure and the Messages of EnDjinn Engines",
+	"license": "MIT",
+	"type": "module",
+	"exports": {
+		"./background": {
+			"@endjinn/source": "./src/background/index.ts"
+		},
+		"./content": {
+			"@endjinn/source": "./src/content/index.ts"
+		},
+		"./enumerable": {
+			"@endjinn/source": "./src/enumerable/index.ts"
+		},
+		"./panel": {
+			"@endjinn/source": "./src/panel/index.ts"
+		},
+		"./relay": {
+			"@endjinn/source": "./src/relay/index.ts"
+		}
+	},
+	"scripts": {
+		"build": "vite build && vite build -c vite.content.config.ts",
+		"check-types": "tsc -p tsconfig.json",
+		"lint": "eslint --fix ."
+	},
+	"repository": {
+		"type": "git",
+		"url": "gitea@gitea.gulyo:gulyo/endjinn.git"
+	},
+	"private": true,
+	"devDependencies": {
+		"@endjinn/devtools": "workspace:*",
+		"@endjinn/eslint": "workspace:*",
+		"@endjinn/interface": "workspace:*",
+		"@endjinn/prettier": "workspace:*",
+		"@endjinn/typescript": "workspace:*",
+		"@endjinn/util": "workspace:*",
+		"@endjinn/vite-config": "workspace:*",
+		"@types/chrome": "catalog:",
+		"eslint": "catalog:",
+		"prettier": "catalog:",
+		"typescript": "catalog:",
+		"vite": "catalog:"
+	}
+}

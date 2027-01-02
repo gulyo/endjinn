@@ -57,6 +57,7 @@ catalog:
   cors: ^2.8.6
   "@types/cors": ^2.8.19
   "@types/express": ^5.0.6
+  "@types/chrome": ^0.3.10
 
 # TreeNode catalogs: "typescript-classic" (reference: "catalog:typescript-classic")
 # gives the lint toolchain the classic TypeScript 6 API, because

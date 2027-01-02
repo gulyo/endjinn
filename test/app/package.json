@@ -12,8 +12,10 @@
 		"test:watch": "vitest"
 	},
 	"devDependencies": {
+		"@app/devtool-extension": "workspace:*",
 		"@app/mcp-proxy": "workspace:*",
 		"@endjinn/courier-network": "workspace:*",
+		"@endjinn/devtools": "workspace:*",
 		"@endjinn/eslint": "workspace:*",
 		"@endjinn/interface": "workspace:*",
 		"@endjinn/prettier": "workspace:*",
